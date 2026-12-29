@@ -291,3 +291,4 @@ function isOfficialDomain(domain: string, tld: string): boolean {
   if (OFFICIAL_DOMAINS.has(lower)) return true;
   if (tld === 'gov.in' || tld === 'nic.in') return true;
   return false;
+}
