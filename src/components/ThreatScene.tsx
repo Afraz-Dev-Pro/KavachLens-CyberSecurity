@@ -841,6 +841,7 @@ export function ThreatScene({
           const theme = STATUS_THEME[stage.status];
           const active = stage.id === selectedStage.id;
           return (
+            <button
       </div>
     </section>
   );
