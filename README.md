@@ -281,3 +281,4 @@ KavachLens/
 │   │   ├── urlAnatomy.ts          # Safe URL parser, defanger, brand lookalike & risky-TLD detector
 │   │   ├── safeSignals.ts         # TRAI DLT header & legitimate bank-disclaimer trust signals
 │   │   ├── privacyGuard.ts        # Production fetch() / navigator.sendBeacon() blocker
+│   │   ├── index.ts               # Public engine exports
