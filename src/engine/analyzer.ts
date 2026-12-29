@@ -789,3 +789,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     });
 
     candidateHighlights.push(...item.spans);
+  }
