@@ -180,8 +180,7 @@ export function App() {
           <ScannerLab
             inputText={inputText}
             onInputChange={setInputText}
-            analysis={analysis}
-            rules={rules}
+            analysis={analysisResult}
             onNavigateTab={setActiveTab}
           />
         )}
