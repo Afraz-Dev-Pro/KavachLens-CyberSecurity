@@ -41,3 +41,4 @@ export function RulesEvalLab({
             className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 text-left transition hover:border-cyan-500/40"
           >
             <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-cyan-400">{rule.id}</span>
