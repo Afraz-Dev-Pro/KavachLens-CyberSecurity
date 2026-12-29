@@ -503,3 +503,4 @@ function buildUrlFindings(
   const highlights: HighlightSpan[] = riskySpans.map((entry) => ({
     start: entry.start,
     end: entry.end,
+    text: text.slice(entry.start, entry.end),
