@@ -360,3 +360,4 @@ function buildCharAnomalyFindings(
   anomalies: CharAnomaly[]
 ): { matchedRules: MatchedRule[]; highlights: HighlightSpan[]; totalScore: number } {
   if (anomalies.length === 0) {
+    return { matchedRules: [], highlights: [], totalScore: 0 };
