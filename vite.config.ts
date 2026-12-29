@@ -38,6 +38,7 @@ export default defineConfig({
               priority: 20,
             },
             {
+              name: 'r3f-drei',
   },
   test: {
     environment: 'node',
