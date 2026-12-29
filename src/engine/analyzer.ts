@@ -283,3 +283,4 @@ function collectRuleRegexMatches(
   rule: ScamRule,
   normalized: string,
   rawStartMap: number[],
+  rawEndMap: number[],
