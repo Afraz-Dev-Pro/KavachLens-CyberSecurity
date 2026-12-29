@@ -663,3 +663,4 @@ function buildSummary(
   }
   if (level === 'caution') {
     return `Caution (${score}/100): partial risk signals detected (${matchedRules.length} rule match). Double-check sender authenticity.`;
+  }
