@@ -711,3 +711,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
             kwRegex,
             rule,
             normalized,
+            rawStartMap,
