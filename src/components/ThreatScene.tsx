@@ -796,6 +796,7 @@ export function ThreatScene({
 
               {stages.slice(0, -1).map((stage, index) => (
                 <ConduitBeam
+                  key={`${stage.id}-beam`}
       </div>
     </section>
   );
