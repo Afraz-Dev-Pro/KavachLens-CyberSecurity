@@ -152,6 +152,7 @@ export function App() {
                 {riskStyle.label}: {analysisResult.score}/100
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-slate-900/70 px-2.5 py-1 font-mono text-slate-300">
+                <Gauge className="h-3.5 w-3.5 text-cyan-400" />
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-8">
