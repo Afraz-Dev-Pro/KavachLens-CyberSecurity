@@ -154,3 +154,4 @@ export interface MatchedRule {
   /** Actual points added to the final risk score after capping/diminishing rules. */
   scoreContribution: number;
   /** Matched substrings or tokens extracted from the message. */
+  matchedText: string[];
