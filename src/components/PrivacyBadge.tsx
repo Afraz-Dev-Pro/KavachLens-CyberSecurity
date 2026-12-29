@@ -78,3 +78,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 <p className="text-xs text-emerald-300/90">Strictly offline in browser memory</p>
               </div>
             </div>
+            <button
