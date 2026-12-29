@@ -7,3 +7,4 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 1. **Everyone imports shared interfaces from `src/types.ts`.**
 2. **Never edit another member's files.** Respect the strict file ownership boundaries below so parallel work produces zero merge conflicts.
 3. **Always run `npm run build` before committing** (along with `npx tsc --noEmit` and `npm test`).
+4. **100% Offline-First Privacy Guarantee:** Never add `fetch()`, `XMLHttpRequest`, `WebSocket`, analytics, external fonts, CDN scripts, or remote HDRI/texture assets. `index.html` enforces `connect-src 'none';` via Content-Security-Policy.
