@@ -832,6 +832,7 @@ export function ScannerLab({
                                 flag === 'verified_official_domain'
                                   ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
                                   : 'border-rose-500/35 bg-rose-500/15 text-rose-200'
+                              }`}
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
