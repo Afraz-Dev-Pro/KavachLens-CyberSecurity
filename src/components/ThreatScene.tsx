@@ -250,6 +250,7 @@ function createStageLabelTexture(
   ctx.stroke();
 
   // Status indicator dot
+  ctx.beginPath();
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
