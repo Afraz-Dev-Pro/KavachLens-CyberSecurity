@@ -164,3 +164,4 @@ describe('KavachLens Core Engine', () => {
         '2) http://192.168.1.45:8080/update.apk',
         '3) bit.ly/3xKyc',
         '4) https://xn--sbi-kyc-9ta.com/login',
+        '5) hxxps://hdfc.secure-kyc[.]xyz/verify',
