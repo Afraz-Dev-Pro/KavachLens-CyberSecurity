@@ -47,6 +47,7 @@ export default defineConfig({
               test: /node_modules[\\/](react|react-dom|scheduler|lucide-react)[\\/]/,
               priority: 10,
             },
+          ],
   },
   test: {
     environment: 'node',
