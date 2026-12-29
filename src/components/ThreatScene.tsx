@@ -328,6 +328,7 @@ function StageNodeMesh({
     const speedFactor = stage.status === 'critical' ? 1.8 : stage.status === 'triggered' ? 1.2 : 0.6;
 
     if (groupRef.current) {
+      const targetScale = isSelected ? 1.22 : isHovered ? 1.12 : 1.0;
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
