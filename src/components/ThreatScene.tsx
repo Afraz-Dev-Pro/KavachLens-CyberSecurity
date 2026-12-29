@@ -836,6 +836,7 @@ export function ThreatScene({
       )}
 
       {/* Keyboard / Touch Quick Stage Selector */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
       </div>
     </section>
   );
