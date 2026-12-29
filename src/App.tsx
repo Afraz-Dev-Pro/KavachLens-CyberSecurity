@@ -27,6 +27,7 @@ interface TabConfig {
 const TABS: TabConfig[] = [
   { id: 'scanner', label: 'Scanner Lab', mobileLabel: 'Scanner', icon: Activity },
   { id: 'visualizer', label: '3D Attack Path', mobileLabel: '3D Path', icon: Box },
+  { id: 'eval', label: 'Rules & Eval Lab', mobileLabel: 'Rules', icon: FlaskConical },
 ];
 
 export function App() {
