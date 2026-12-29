@@ -37,3 +37,4 @@ export interface HighlightSpan {
   category: RuleCategory;
   /** Visual and analytical severity of this span. */
   severity: Severity;
+  /** Human-readable forensic explanation for this highlighted phrase or token. */
