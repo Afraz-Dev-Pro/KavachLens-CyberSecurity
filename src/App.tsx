@@ -72,3 +72,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
             label: 'Phase 1 Stub Baseline',
             detail: `${enabledCount} rules loaded. Full zero-latency analyzer engine is scheduled for Phase 2.`,
           },
+        ]
