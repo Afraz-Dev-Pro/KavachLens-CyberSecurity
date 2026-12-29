@@ -703,6 +703,8 @@ export function ThreatScene({
     attackerGoal: selectedStage.description,
     safeNote: selectedStage.description,
   };
+
+  const use2DMode = liteMode || webglCrashed || !webglAvailable;
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
