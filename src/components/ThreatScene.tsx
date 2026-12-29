@@ -70,6 +70,7 @@ const STATUS_THEME: Record<
     badge: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200',
     border: 'border-emerald-500/35 hover:border-cyan-400/60',
     text: 'text-emerald-300',
+    label: 'Clear',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
