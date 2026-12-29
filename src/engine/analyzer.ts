@@ -62,3 +62,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       '(?:approve|accept)\\s+(?:the\\s+)?(?:upi\\s+)?(?:collect|payment)\\s+request',
       'scan\\s+(?:this\\s+)?qr\\s+(?:code\\s+)?to\\s+receive',
     ],
+    indianContext: 'Exploits confusion between UPI Collect Requests and incoming payments.',
