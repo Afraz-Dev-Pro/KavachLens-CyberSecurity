@@ -480,6 +480,8 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
       controlsRef.current.update();
     }
   }, [resetCounter, isNarrow, camera]);
+
+  return (
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
