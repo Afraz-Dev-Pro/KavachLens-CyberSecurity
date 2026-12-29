@@ -290,3 +290,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       const nextCp = i + 1 < codePoints.length ? codePoints[i + 1] : undefined;
       const skipIndic =
         invisible.indicAware &&
+        ((isIndicCodePoint(prevCp) && isIndicCodePoint(nextCp)) ||
