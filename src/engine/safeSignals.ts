@@ -56,3 +56,4 @@ const TRANSACTIONAL_LEGIT_PATTERNS = [
 
 function hasNonNegatedCredentialAsk(text: string): boolean {
   CREDENTIAL_ASK_PATTERN.lastIndex = 0;
+  let match: RegExpExecArray | null;
