@@ -95,3 +95,4 @@ const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
 
   // Latin Extended / IPA lookalikes
   0x0131: { looksLike: 'i', name: 'Latin Small Letter Dotless I', alwaysFlag: true },
+  0x0261: { looksLike: 'g', name: 'Latin Small Letter Script G', alwaysFlag: true },
