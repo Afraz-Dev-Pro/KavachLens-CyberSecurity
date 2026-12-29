@@ -313,3 +313,4 @@ export interface RulesEvalLabProps {
   onUpdateRuleWeight?: (ruleId: string, weight: number) => void;
   onResetRules?: () => void;
   evaluateText?: (text: string) => AnalysisResult;
+  onLoadInScanner?: (text: string) => void;
