@@ -391,6 +391,7 @@ function StageNodeMesh({
 
       <mesh position={[0, -0.78, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.32, 0.52, 24]} />
+        <meshBasicMaterial
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
