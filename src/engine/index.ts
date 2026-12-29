@@ -6,3 +6,4 @@ export {
   normalizeTextWithOffsetMap,
   type NormalizedOffsetMap,
 } from './charXray';
+export {
