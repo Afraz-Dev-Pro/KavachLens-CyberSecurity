@@ -552,3 +552,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
     seenRanges.add(rangeKey);
     results.push({
       start: rawStart,
+      end: rawEnd,
