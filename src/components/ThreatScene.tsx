@@ -893,6 +893,8 @@ export function ThreatScene({
             </p>
             <p className="text-xs leading-relaxed text-slate-400">{selectedStage.description}</p>
           </div>
+
+          <div className="space-y-3">
     </section>
   );
 }
