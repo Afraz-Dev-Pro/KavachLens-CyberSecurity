@@ -788,6 +788,7 @@ export function ThreatScene({
             <Canvas camera={{ position: DEFAULT_CAMERA_POS, fov: 44 }} dpr={[1, 2]}>
               <color attach="background" args={['#020617']} />
               <fog attach="fog" args={['#020617', 11, 22]} />
+              <ambientLight intensity={0.65} />
       </div>
     </section>
   );
