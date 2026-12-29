@@ -780,6 +780,7 @@ export function ScannerLab({
                             }`}
                           >
                             <span
+                              className={`block text-[10px] font-semibold uppercase tracking-wider ${
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
