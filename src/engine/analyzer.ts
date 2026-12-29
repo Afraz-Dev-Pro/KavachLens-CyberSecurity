@@ -263,3 +263,4 @@ function mapNormalizedSpanToRaw(
     return null;
   }
   return {
+    start: rawStartMap[normStart],
