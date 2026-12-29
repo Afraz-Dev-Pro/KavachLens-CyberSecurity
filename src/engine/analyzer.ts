@@ -48,3 +48,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     category: 'upi_payment',
     weight: 35,
     enabled: true,
+    description:
