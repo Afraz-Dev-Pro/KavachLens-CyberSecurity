@@ -65,3 +65,4 @@ const URL_SHORTENERS = new Set([
   'is.gd',
   'shorturl.at',
   'ow.ly',
+  'goo.gl',
