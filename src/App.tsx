@@ -43,3 +43,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       matchedRules: [],
     },
     {
+      id: 'impact',
