@@ -817,6 +817,7 @@ export function ThreatScene({
               ))}
 
               <CameraController autoRotate={autoRotate} resetCounter={resetCounter} />
+            </Canvas>
       </div>
     </section>
   );
