@@ -136,3 +136,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'kotak',
   'pnb',
   'canara',
+  'paytm',
