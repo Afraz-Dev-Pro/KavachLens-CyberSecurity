@@ -118,3 +118,4 @@ export function App() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-6 w-6 text-cyan-400" />
+            <div>
