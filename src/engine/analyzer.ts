@@ -16,3 +16,4 @@ import type {
 } from '../types';
 import { inspectCharAnomalies, normalizeTextWithOffsetMap } from './charXray';
 import { assessLegitContext } from './safeSignals';
+import { extractUrlsWithSpans, type ExtractedUrlSpan } from './urlAnatomy';
