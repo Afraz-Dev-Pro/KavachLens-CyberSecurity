@@ -367,3 +367,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (queryIdx >= 0) {
     path = hashSplit.slice(0, queryIdx);
     query = hashSplit.slice(queryIdx);
+  } else {
