@@ -157,3 +157,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'airtel',
   'bsnl',
   'lic',
+  'indiapost',
