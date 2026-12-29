@@ -485,3 +485,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   ) {
     return {
       raw,
+      protocol,
