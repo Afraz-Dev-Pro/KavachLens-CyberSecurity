@@ -53,3 +53,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     keywords: [
       'enter upi pin to receive',
       'approve collect request',
+      'scan qr to receive',
