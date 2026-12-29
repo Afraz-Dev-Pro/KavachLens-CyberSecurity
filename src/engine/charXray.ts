@@ -275,3 +275,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
     }
 
     while (tokenCursor < tokens.length && tokens[tokenCursor].end <= utf16Index) {
+      tokenCursor += 1;
