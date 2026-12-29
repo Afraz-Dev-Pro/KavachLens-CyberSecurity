@@ -317,3 +317,4 @@ function collectRuleRegexMatches(
       reason: `${rule.name}: ${rule.description}`,
     });
   }
+}
