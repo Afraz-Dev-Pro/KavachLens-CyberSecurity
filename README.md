@@ -209,3 +209,4 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 
 | Rule ID | Name | Category | Default Weight | Indian Fraud Context |
 |---|---|---|---:|---|
+| `IN_UPI_COLLECT_TRAP` | UPI Collect / PIN-to-Receive Trap | `upi_payment` | `35` | Exploits PhonePe/GPay/Paytm collect approvals claiming PIN is needed to receive money |
