@@ -4,3 +4,4 @@ import { IndiaActionKit } from './components/IndiaActionKit';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
 import { ThreatScene } from './components/ThreatScene';
+import defaultScamRules from './data/rules';
