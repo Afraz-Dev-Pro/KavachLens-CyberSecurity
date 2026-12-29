@@ -297,3 +297,4 @@ export interface ScannerLabProps {
   onInputChange: (value: string) => void;
   analysis: AnalysisResult;
   rules: ScamRule[];
+  onNavigateTab?: (tab: AppTab) => void;
