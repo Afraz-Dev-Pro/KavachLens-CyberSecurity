@@ -817,3 +817,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const level = classifyRiskLevel(score);
   const highlights = resolveNonOverlappingHighlights(candidateHighlights);
   const attackPath = buildAttackPath(score, matchedRules, charAnomalies, extractedUrls);
+  const summary = buildSummary(level, score, matchedRules, legitContext.safeSignals.length);
