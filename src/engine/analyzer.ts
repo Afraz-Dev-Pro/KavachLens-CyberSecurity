@@ -495,3 +495,4 @@ function buildUrlFindings(
       scoreContribution: totalScore,
       matchedText: riskySpans.map((entry) => entry.anatomy.raw),
       reason: `Flagged ${riskySpans.length} risky URL(s) with indicators: ${allFlags.join(', ')}.`,
+      indianContext:
