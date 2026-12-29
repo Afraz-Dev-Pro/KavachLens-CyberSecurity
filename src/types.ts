@@ -99,3 +99,5 @@ export interface SafeSignal {
   /** Detailed explanation shown in the "Why Safe?" forensics panel. */
   detail: string;
 }
+
+/** Progression status of an attack chain stage in the 3D Attack-Path Visualizer. */
