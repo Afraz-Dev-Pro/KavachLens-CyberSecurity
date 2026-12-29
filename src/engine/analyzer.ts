@@ -479,3 +479,4 @@ function buildUrlFindings(
   const sortedByRisk = [...riskySpans].sort(
     (a, b) => b.anatomy.riskContribution - a.anatomy.riskContribution
   );
+  const strongest = sortedByRisk[0].anatomy.riskContribution;
