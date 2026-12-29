@@ -805,3 +805,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     matchedRules.some((r) =>
       ['upi_payment', 'credential_harvest', 'remote_access', 'authority'].includes(r.category)
     );
+
+  const legitContext = assessLegitContext(text, {
