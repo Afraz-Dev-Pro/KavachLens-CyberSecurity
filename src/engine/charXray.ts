@@ -320,3 +320,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
 
     const homoglyph = lookupHomoglyph(cp);
     if (homoglyph) {
+      const tokenMixedWithAscii = Boolean(activeToken?.hasAscii);
