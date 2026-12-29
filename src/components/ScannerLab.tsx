@@ -316,6 +316,7 @@ export function ScannerLab({
     setSeverityFilter('all');
     const isDemoPreset = DEMO_SAMPLES.some((sample) => sample.text === inputText);
     const delayMs = isDemoPreset ? 0 : 700;
+    const timer = window.setTimeout(() => {
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
