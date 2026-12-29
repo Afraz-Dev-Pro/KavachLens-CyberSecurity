@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import {
-  AlertTriangle,
-  CheckCircle2,
+  AlertCircle,
+  ChevronDown,
   Copy,
   Download,
   ExternalLink,
-  MessageSquareShare,
   PhoneCall,
+  Share2,
   ShieldAlert,
 } from 'lucide-react';
 import defaultSafetyResources, {
@@ -17,9 +17,7 @@ import defaultSafetyResources, {
   buildWhatsAppShareUrl,
   downloadTextReport,
 } from '../data/safetyResources';
-import type { AlertLanguage, IndiaActionKitProps, SafetyResource } from '../types';
-
-type TriageMode = 'loss' | 'no-loss';
+import type { AlertLanguage, IndiaActionKitProps } from '../types';
 
 async function copyTextWithFallback(text: string): Promise<boolean> {
   if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -36,7 +34,6 @@ async function copyTextWithFallback(text: string): Promise<boolean> {
     textarea.setAttribute('readonly', '');
     textarea.style.position = 'fixed';
     textarea.style.left = '-9999px';
-    textarea.style.top = '0';
     document.body.appendChild(textarea);
     textarea.select();
     textarea.setSelectionRange(0, textarea.value.length);
@@ -48,29 +45,15 @@ async function copyTextWithFallback(text: string): Promise<boolean> {
   }
 }
 
-function getChannelPriority(resource: SafetyResource, mode: TriageMode): number {
-  if (mode === 'loss') {
-    if (resource.id === 'cybercrime-1930') return 1;
-    if (resource.id === 'ncrp-portal') return 2;
-    if (resource.id === 'upi-freeze-steps') return 3;
-    if (resource.id === 'sanchar-saathi-chakshu') return 4;
-    if (resource.id === 'sanchar-saathi-portal') return 5;
-    return 6;
-  }
-  if (resource.id === 'sanchar-saathi-chakshu') return 1;
-  if (resource.id === 'ncrp-portal') return 2;
-  if (resource.id === 'cybercrime-1930') return 3;
-  if (resource.id === 'sanchar-saathi-portal') return 4;
-  if (resource.id === 'upi-freeze-steps') return 5;
-  return 6;
-}
-
 export function IndiaActionKit({
   analysis,
   inputText,
   resources = defaultSafetyResources,
 }: IndiaActionKitProps) {
-  const [triageMode, setTriageMode] = useState<TriageMode>('loss');
+  const [moneyDebited, setMoneyDebited] = useState(true);
+  const [sharedOtp, setSharedOtp] = useState(false);
+  const [installedRemote, setInstalledRemote] = useState(false);
+
   const [dateTime, setDateTime] = useState('');
   const [suspectContact, setSuspectContact] = useState('');
   const [amountInr, setAmountInr] = useState('');
@@ -83,21 +66,34 @@ export function IndiaActionKit({
   const [alertCopied, setAlertCopied] = useState(false);
   const [downloadedNotice, setDownloadedNotice] = useState(false);
 
-  const actionableChannels = useMemo(() => {
-    return resources
-      .filter((r) => r.category !== 'guideline')
-      .sort((a, b) => getChannelPriority(a, triageMode) - getChannelPriority(b, triageMode));
-  }, [resources, triageMode]);
-
+  const triageMode = moneyDebited ? 'loss' : 'no-loss';
   const primaryUrl = analysis.urls[0]?.raw;
   const category = analysis.matchedRules[0]?.name ?? 'Suspected Online Fraud';
   const summaryLine = inputText.trim()
     ? analysis.summary
     : 'No message scanned yet — manual incident details recorded locally.';
 
+  const prioritySteps = useMemo(() => {
+    const steps: string[] = [];
+    if (installedRemote) {
+      steps.push('Disconnect Wi-Fi / Mobile Data immediately and uninstall AnyDesk / TeamViewer / RustDesk.');
+    }
+    if (sharedOtp) {
+      steps.push('Reset your UPI PIN, netbanking password, and ask your bank to temporarily lock debit/credit cards.');
+    }
+    if (moneyDebited) {
+      steps.push('Call 1930 & notify your bank/UPI app immediately with your 12-digit UTR to freeze the receiving account.');
+      steps.push('File a formal complaint on cybercrime.gov.in within 24 hours and save your acknowledgement number.');
+    } else {
+      steps.push('Report the sender number/SMS/WhatsApp on Chakshu (sancharsaathi.gov.in/sfc/) before anyone else loses money.');
+    }
+    steps.push('Preserve evidence: keep uncropped SMS/WhatsApp screenshots and the defanged URL ready.');
+    return steps;
+  }, [moneyDebited, sharedOtp, installedRemote]);
+
   const complaintInput = useMemo(
     () => ({
-      triageMode,
+      triageMode: triageMode as 'loss' | 'no-loss',
       dateTime,
       suspectContact,
       amountInr,
@@ -140,9 +136,22 @@ export function IndiaActionKit({
       '---',
       base,
       '---',
-      'Disclaimer: Educational triage and reporting-prep summary only. This does not constitute legal advice or automatically file a government complaint.',
+      'Disclaimer: Educational triage and reporting-prep summary only.',
     ].join('\n');
   }, [complaintInput]);
+
+  const callScript = useMemo(() => {
+    return [
+      `Namaste, I am reporting a suspected cyber fraud (${category}).`,
+      dateTime ? `It happened on ${dateTime}.` : 'I have the exact date and time ready.',
+      moneyDebited
+        ? `An amount of INR ${amountInr || '___'} was debited from my ${bankOrApp || 'bank/UPI app'}. My 12-digit UTR/transaction ID is ${utrNumber || '___'}. Please place an urgent freeze/lien on the beneficiary account.`
+        : 'No money has been debited yet, and I want to report this phishing attempt.',
+      suspectContact ? `The suspect contact/UPI ID is ${suspectContact}.` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }, [category, dateTime, moneyDebited, amountInr, bankOrApp, utrNumber, suspectContact]);
 
   const familyAlertText = useMemo(
     () =>
@@ -162,8 +171,13 @@ export function IndiaActionKit({
   );
   const progressPct = Math.round((checkedCount / EVIDENCE_CHECKLIST.length) * 100);
   const summaryCharCount = displayedSummary.length;
-  const ncrpProgressPct = Math.min(100, Math.round((summaryCharCount / 200) * 100));
   const meetsNcrpMin = summaryCharCount >= 200;
+
+  const findResource = (id: string) => resources.find((r) => r.id === id);
+  const res1930 = findResource('cybercrime-1930');
+  const resNcrp = findResource('ncrp-portal');
+  const resChakshu = findResource('sanchar-saathi-chakshu');
+  const resPortal = findResource('sanchar-saathi-portal');
 
   const handleCopySummary = async () => {
     const ok = await copyTextWithFallback(displayedSummary);
@@ -188,375 +202,527 @@ export function IndiaActionKit({
     window.setTimeout(() => setDownloadedNotice(false), 2200);
   };
 
-  const handleFillSampleIncident = () => {
-    setDateTime('29 Dec 2026, 3:10 PM IST');
-    setSuspectContact('+91-98XXXXXX10 / refund-help@upi');
-    if (triageMode === 'loss') {
-      setAmountInr('4500');
-      setUtrNumber('636412345678');
-      setBankOrApp('SBI / PhonePe');
-    }
+  const handleClearDetails = () => {
+    setDateTime('');
+    setSuspectContact('');
+    setAmountInr('');
+    setUtrNumber('');
+    setBankOrApp('');
   };
 
   return (
-    <div className="space-y-6 pb-8">
-      {/* Triage Mode & Official Channels */}
-      <section className="rounded-2xl border border-cyan-500/20 bg-slate-900/70 p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold text-white sm:text-xl">
-              <ShieldAlert className="h-5 w-5 text-rose-400" />
-              India Cyber Safety Action Kit
-            </h2>
-            <p className="text-xs text-slate-400 sm:text-sm">
-              Prioritizes verified Indian government helplines &amp; builds your NCRP complaint draft offline.
-            </p>
-          </div>
-          <span className="rounded-full border border-slate-700 bg-slate-950/80 px-3 py-1 font-mono text-xs text-cyan-200">
-            Scan: {analysis.level.toUpperCase()} ({analysis.score}/100)
+    <div className="mx-auto max-w-6xl space-y-6 pb-8 text-[#F1F5F9]">
+      {/* Pre-filled Scan Context Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#263554] bg-[#131E36] px-4 py-3 text-xs">
+        <div className="flex items-center gap-2">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              analysis.level === 'safe' ? 'bg-[#10B981]' : 'bg-[#EF4444]'
+            }`}
+          />
+          <span className="text-[#CBD5E1]">
+            Pre-filled from your last scan ·{' '}
+            <strong className="text-[#F8FAFC]">
+              {category} ({analysis.score}/100 {analysis.level.toUpperCase()})
+            </strong>
           </span>
         </div>
-
-        <div
-          role="tablist"
-          aria-label="Incident triage status"
-          className="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-slate-800 bg-slate-950/80 p-1.5 sm:grid-cols-2"
+        <button
+          type="button"
+          onClick={handleClearDetails}
+          className="font-semibold text-[#94A3B8] transition hover:text-white"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={triageMode === 'loss'}
-            onClick={() => setTriageMode('loss')}
-            className={`min-h-[44px] rounded-lg px-4 py-2 text-sm font-bold transition ${
-              triageMode === 'loss'
-                ? 'bg-rose-600 text-white shadow-[0_0_20px_rgba(225,29,72,0.3)]'
-                : 'text-slate-300 hover:bg-slate-900'
-            }`}
-          >
-            Money Already Lost
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={triageMode === 'no-loss'}
-            onClick={() => setTriageMode('no-loss')}
-            className={`min-h-[44px] rounded-lg px-4 py-2 text-sm font-bold transition ${
-              triageMode === 'no-loss'
-                ? 'bg-cyan-500 text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.28)]'
-                : 'text-slate-300 hover:bg-slate-900'
-            }`}
-          >
-            Suspicious Message (No Loss Yet)
-          </button>
-        </div>
+          Clear details
+        </button>
+      </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2">
-          {actionableChannels.map((channel, index) => {
-            const isTop = index === 0;
-            const isPhone = channel.url?.startsWith('tel:') ?? false;
-            return (
-              <article
-                key={channel.id}
-                className={`flex flex-col justify-between rounded-xl border p-4 transition ${
-                  isTop
-                    ? triageMode === 'loss'
-                      ? 'border-rose-500/50 bg-rose-950/35'
-                      : 'border-cyan-400/50 bg-cyan-950/30'
-                    : 'border-slate-800 bg-slate-950/65'
+      {/* Quick Triage — 3 Fast Questions */}
+      <section className="rounded-2xl border border-[#263554] bg-[#131E36] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.25)] sm:p-6">
+        <h2
+          className="text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-[26px]"
+          style={{ fontFamily: 'Georgia, Cambria, "Times New Roman", serif' }}
+        >
+          Quick Triage — Answer 3 fast questions
+        </h2>
+        <p className="mt-1 text-xs text-[#94A3B8] sm:text-sm">
+          Get your exact first steps in 5 seconds. Everything stays in your browser.
+        </p>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+          {/* Q1 */}
+          <div className="flex flex-col justify-between rounded-xl border border-[#263554] bg-[#090F1D]/70 p-4">
+            <p className="mb-3 text-sm font-semibold text-[#F1F5F9]">1. Money debited?</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                aria-pressed={moneyDebited}
+                onClick={() => setMoneyDebited(true)}
+                className={`min-h-[40px] rounded-lg text-xs font-bold transition ${
+                  moneyDebited
+                    ? 'bg-[#B91C1C] text-white'
+                    : 'border border-[#263554] bg-[#1C2A48] text-[#CBD5E1]'
                 }`}
               >
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                      Priority {index + 1}
-                    </span>
-                    {isTop && (
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
-                          triageMode === 'loss'
-                            ? 'bg-rose-500 text-white'
-                            : 'bg-cyan-400 text-slate-950'
-                        }`}
-                      >
-                        Recommended First
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-sm font-bold text-white sm:text-base">{channel.title}</h3>
-                  <p className="font-mono text-xs text-cyan-300">{channel.contact}</p>
-                  <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
-                    {channel.description}
-                  </p>
-                  <ul className="space-y-1 pt-1 text-xs text-slate-400">
-                    {channel.steps.map((step) => (
-                      <li key={step} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/70" />
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                Yes
+              </button>
+              <button
+                type="button"
+                aria-pressed={!moneyDebited}
+                onClick={() => setMoneyDebited(false)}
+                className={`min-h-[40px] rounded-lg text-xs font-bold transition ${
+                  !moneyDebited
+                    ? 'bg-[#1D4ED8] text-white'
+                    : 'border border-[#263554] bg-[#1C2A48] text-[#CBD5E1]'
+                }`}
+              >
+                No
+              </button>
+            </div>
+          </div>
 
-                {channel.url && (
-                  <div className="mt-4">
-                    <a
-                      href={channel.url}
-                      {...(isPhone ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                      className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:w-auto sm:text-sm ${
-                        isTop && triageMode === 'loss'
-                          ? 'bg-rose-600 text-white hover:bg-rose-500'
-                          : isTop
-                            ? 'bg-cyan-400 text-slate-950 hover:bg-cyan-300'
-                            : 'border border-slate-700 bg-slate-900 text-slate-100 hover:border-cyan-400/60'
-                      }`}
-                    >
-                      {isPhone ? (
-                        <PhoneCall className="h-4 w-4" />
-                      ) : (
-                        <ExternalLink className="h-4 w-4" />
-                      )}
-                      {isPhone ? 'Call 1930 Now' : `Open ${channel.contact}`}
-                    </a>
-                  </div>
-                )}
-              </article>
-            );
-          })}
+          {/* Q2 */}
+          <div className="flex flex-col justify-between rounded-xl border border-[#263554] bg-[#090F1D]/70 p-4">
+            <p className="mb-3 text-sm font-semibold text-[#F1F5F9]">2. Shared OTP or UPI PIN?</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                aria-pressed={sharedOtp}
+                onClick={() => setSharedOtp(true)}
+                className={`min-h-[40px] rounded-lg text-xs font-bold transition ${
+                  sharedOtp
+                    ? 'bg-[#B45309] text-white'
+                    : 'border border-[#263554] bg-[#1C2A48] text-[#CBD5E1]'
+                }`}
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                aria-pressed={!sharedOtp}
+                onClick={() => setSharedOtp(false)}
+                className={`min-h-[40px] rounded-lg text-xs font-bold transition ${
+                  !sharedOtp
+                    ? 'bg-[#1D4ED8] text-white'
+                    : 'border border-[#263554] bg-[#1C2A48] text-[#CBD5E1]'
+                }`}
+              >
+                No
+              </button>
+            </div>
+          </div>
+
+          {/* Q3 */}
+          <div className="flex flex-col justify-between rounded-xl border border-[#263554] bg-[#090F1D]/70 p-4">
+            <p className="mb-3 text-sm font-semibold text-[#F1F5F9]">
+              3. Installed AnyDesk / TeamViewer / RustDesk?
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                aria-pressed={installedRemote}
+                onClick={() => setInstalledRemote(true)}
+                className={`min-h-[40px] rounded-lg text-xs font-bold transition ${
+                  installedRemote
+                    ? 'bg-[#B91C1C] text-white'
+                    : 'border border-[#263554] bg-[#1C2A48] text-[#CBD5E1]'
+                }`}
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                aria-pressed={!installedRemote}
+                onClick={() => setInstalledRemote(false)}
+                className={`min-h-[40px] rounded-lg text-xs font-bold transition ${
+                  !installedRemote
+                    ? 'bg-[#1D4ED8] text-white'
+                    : 'border border-[#263554] bg-[#1C2A48] text-[#CBD5E1]'
+                }`}
+              >
+                No
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Dynamic Action Banner */}
+        <div
+          className={`mt-4 rounded-xl border p-4 ${
+            moneyDebited || installedRemote
+              ? 'border-[#B91C1C]/70 bg-[#450A0A]'
+              : sharedOtp
+                ? 'border-[#B45309]/70 bg-[#451A03]'
+                : 'border-[#0F766E]/70 bg-[#064E3B]'
+          }`}
+        >
+          <p className="flex items-center gap-2 text-sm font-bold text-white">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            Do These Steps First
+          </p>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-[#F1F5F9] sm:text-sm">
+            {prioritySteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Complaint Summary Builder */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h3 className="text-base font-bold text-white">
-              Complaint Summary Builder (Optional Details)
-            </h3>
-            <p className="text-xs text-slate-400 sm:text-sm">
-              Stays 100% in browser memory. Pre-filled with your current scan result.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleFillSampleIncident}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-400/60"
+      {/* Official India Channels (2x2 Grid) */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3
+            className="text-xl font-bold text-[#F8FAFC]"
+            style={{ fontFamily: 'Georgia, Cambria, "Times New Roman", serif' }}
           >
-            Fill Sample Details
-          </button>
+            Official India Channels
+          </h3>
+          <span className="text-xs text-[#94A3B8]">Verified Govt &amp; Telecom Portals</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label htmlFor="kit-datetime" className="mb-1 block text-xs font-medium text-slate-300">
-              Date &amp; Time of Incident
-            </label>
-            <input
-              id="kit-datetime"
-              type="text"
-              value={dateTime}
-              onChange={(e) => setDateTime(e.target.value)}
-              placeholder="e.g. 29 Dec 2026, 2:45 PM"
-              className="min-h-[42px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
-          <div>
-            <label htmlFor="kit-suspect" className="mb-1 block text-xs font-medium text-slate-300">
-              Suspect Phone / UPI ID / Handle
-            </label>
-            <input
-              id="kit-suspect"
-              type="text"
-              value={suspectContact}
-              onChange={(e) => setSuspectContact(e.target.value)}
-              placeholder="e.g. +91-98XXXXXX10 or fake@upi"
-              className="min-h-[42px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* 1930 */}
+          <article
+            className={`flex flex-col justify-between rounded-2xl border p-5 ${
+              moneyDebited
+                ? 'border-[#B91C1C]/80 bg-[#131E36] ring-1 ring-[#B91C1C]/40'
+                : 'border-[#263554] bg-[#131E36]'
+            }`}
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-full bg-[#450A0A] px-2.5 py-0.5 text-[11px] font-semibold text-[#FECACA]">
+                  Money Lost · Golden Hour
+                </span>
+                <span className="text-[11px] text-[#94A3B8]">24×7 Toll-Free MHA</span>
+              </div>
+              <h4 className="text-base font-bold text-[#F8FAFC]">
+                {res1930?.title ?? 'Call 1930 — Cyber Fraud Helpline'}
+              </h4>
+              <p className="text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
+                {res1930?.description ??
+                  'Call immediately if money was debited. Have your 12-digit UTR, bank name, and transaction timestamp ready.'}
+              </p>
+            </div>
+            <a
+              href="tel:1930"
+              className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#B91C1C] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#991B1B]"
+            >
+              <PhoneCall className="h-4 w-4" />
+              Dial 1930
+            </a>
+          </article>
 
-          {triageMode === 'loss' && (
-            <>
-              <div>
-                <label htmlFor="kit-amount" className="mb-1 block text-xs font-medium text-slate-300">
-                  Amount Lost (INR)
-                </label>
-                <input
-                  id="kit-amount"
-                  type="text"
-                  inputMode="decimal"
-                  value={amountInr}
-                  onChange={(e) => setAmountInr(e.target.value)}
-                  placeholder="e.g. 4500"
-                  className="min-h-[42px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
-                />
+          {/* NCRP */}
+          <article className="flex flex-col justify-between rounded-2xl border border-[#263554] bg-[#131E36] p-5">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-full bg-[#172554] px-2.5 py-0.5 text-[11px] font-semibold text-[#DBEAFE]">
+                  Formal Complaint
+                </span>
+                <span className="font-mono text-[11px] text-[#94A3B8]">cybercrime.gov.in</span>
               </div>
-              <div>
-                <label htmlFor="kit-utr" className="mb-1 block text-xs font-medium text-slate-300">
-                  12-digit UTR / Transaction ID
-                </label>
-                <input
-                  id="kit-utr"
-                  type="text"
-                  inputMode="numeric"
-                  value={utrNumber}
-                  onChange={(e) => setUtrNumber(e.target.value)}
-                  placeholder="e.g. 636412345678"
-                  className="min-h-[42px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
-                />
+              <h4 className="text-base font-bold text-[#F8FAFC]">
+                {resNcrp?.title ?? 'cybercrime.gov.in (NCRP)'}
+              </h4>
+              <p className="text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
+                Upload ID proof in <strong>.jpg/.jpeg/.png</strong> (max 5 MB) and write a 200+ character description without <code>#$@^*</code> symbols.
+              </p>
+            </div>
+            <a
+              href="https://cybercrime.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#263554] bg-[#1C2A48] px-4 py-2 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#384C75]"
+            >
+              Open NCRP Portal
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </article>
+
+          {/* Chakshu */}
+          <article
+            className={`flex flex-col justify-between rounded-2xl border p-5 ${
+              !moneyDebited
+                ? 'border-[#0F766E]/80 bg-[#131E36] ring-1 ring-[#0F766E]/40'
+                : 'border-[#263554] bg-[#131E36]'
+            }`}
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-full bg-[#064E3B] px-2.5 py-0.5 text-[11px] font-semibold text-[#A7F3D0]">
+                  No Money Lost Yet
+                </span>
+                <span className="font-mono text-[11px] text-[#94A3B8]">
+                  {resChakshu?.contact ?? 'sancharsaathi.gov.in/sfc/'}
+                </span>
               </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="kit-bank" className="mb-1 block text-xs font-medium text-slate-300">
-                  Bank / UPI App Used
-                </label>
-                <input
-                  id="kit-bank"
-                  type="text"
-                  value={bankOrApp}
-                  onChange={(e) => setBankOrApp(e.target.value)}
-                  placeholder="e.g. SBI / HDFC / PhonePe / Google Pay"
-                  className="min-h-[42px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
-                />
+              <h4 className="text-base font-bold text-[#F8FAFC]">
+                {resChakshu?.title ?? 'Chakshu — Sanchar Saathi'}
+              </h4>
+              <p className="text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
+                {resChakshu?.description ??
+                  'Report suspected fraud calls, SMS, or WhatsApp messages before any financial loss occurs so DoT can block the sender.'}
+              </p>
+            </div>
+            <a
+              href={resChakshu?.url ?? 'https://sancharsaathi.gov.in/sfc/'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#263554] bg-[#1C2A48] px-4 py-2 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#384C75]"
+            >
+              Report on Chakshu
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </article>
+
+          {/* Sanchar Saathi Portal */}
+          <article className="flex flex-col justify-between rounded-2xl border border-[#263554] bg-[#131E36] p-5">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-full bg-[#1C2A48] px-2.5 py-0.5 text-[11px] font-semibold text-[#CBD5E1]">
+                  Extra Telecom Tools
+                </span>
+                <span className="font-mono text-[11px] text-[#94A3B8]">sancharsaathi.gov.in</span>
               </div>
-            </>
-          )}
+              <h4 className="text-base font-bold text-[#F8FAFC]">
+                {resPortal?.title ?? 'Sanchar Saathi Official Portal'}
+              </h4>
+              <p className="text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
+                {resPortal?.description ??
+                  'Check SIM connections issued in your name (TAFCOP) or block a lost/stolen handset via CEIR.'}
+              </p>
+            </div>
+            <a
+              href="https://sancharsaathi.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#263554] bg-[#1C2A48] px-4 py-2 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#384C75]"
+            >
+              Visit Portal
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </article>
         </div>
+      </section>
 
-        <div className="space-y-2 pt-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-1">
+      {/* Incident Details (5 cols) + Complaint Summary (7 cols) */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <section className="space-y-3 rounded-2xl border border-[#263554] bg-[#131E36] p-5 lg:col-span-5">
+          <div>
+            <h3 className="text-base font-bold text-[#F8FAFC]">Incident Details</h3>
+            <p className="text-xs text-[#94A3B8]">Auto-fills your summary and 1930 call script.</p>
+          </div>
+
+          <div className="space-y-3">
+            <div>
+              <label htmlFor="kl-dt" className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                Date &amp; Time
+              </label>
+              <input
+                id="kl-dt"
+                type="text"
+                value={dateTime}
+                onChange={(e) => setDateTime(e.target.value)}
+                placeholder="29 Dec 2026, 15:40 IST"
+                className="min-h-[42px] w-full rounded-xl border border-[#263554] bg-[#090F1D] px-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="kl-suspect" className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                Suspect Phone / UPI / Handle
+              </label>
+              <input
+                id="kl-suspect"
+                type="text"
+                value={suspectContact}
+                onChange={(e) => setSuspectContact(e.target.value)}
+                placeholder="+91-98XXX-XXXXX / kyc-help@okaxis"
+                className="min-h-[42px] w-full rounded-xl border border-[#263554] bg-[#090F1D] px-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+              />
+            </div>
+
+            {moneyDebited && (
+              <>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="kl-amt" className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                      Amount (INR)
+                    </label>
+                    <input
+                      id="kl-amt"
+                      type="text"
+                      inputMode="decimal"
+                      value={amountInr}
+                      onChange={(e) => setAmountInr(e.target.value)}
+                      placeholder="14500"
+                      className="min-h-[42px] w-full rounded-xl border border-[#263554] bg-[#090F1D] px-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="kl-bank" className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                      Bank / UPI App
+                    </label>
+                    <input
+                      id="kl-bank"
+                      type="text"
+                      value={bankOrApp}
+                      onChange={(e) => setBankOrApp(e.target.value)}
+                      placeholder="SBI YONO / GPay"
+                      className="min-h-[42px] w-full rounded-xl border border-[#263554] bg-[#090F1D] px-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="kl-utr" className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                    12-Digit UTR / Transaction ID
+                  </label>
+                  <input
+                    id="kl-utr"
+                    type="text"
+                    inputMode="numeric"
+                    value={utrNumber}
+                    onChange={(e) => setUtrNumber(e.target.value)}
+                    placeholder="636419284712"
+                    className="min-h-[42px] w-full rounded-xl border border-[#263554] bg-[#090F1D] px-3 font-mono text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+                  />
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+
+        <div className="space-y-4 lg:col-span-7">
+          <section className="space-y-3 rounded-2xl border border-[#263554] bg-[#131E36] p-5">
+            <h3 className="text-base font-bold text-[#F8FAFC]">Copyable Complaint Summary</h3>
+
+            <div className="inline-flex rounded-xl border border-[#263554] bg-[#090F1D] p-1">
               <button
                 type="button"
                 onClick={() => setNcrpSafe(false)}
-                className={`min-h-[34px] rounded-lg px-3 text-xs font-semibold transition ${
-                  !ncrpSafe ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  !ncrpSafe ? 'bg-[#1C2A48] text-white' : 'text-[#94A3B8] hover:text-white'
                 }`}
               >
-                Standard
+                Standard Summary
               </button>
               <button
                 type="button"
                 onClick={() => setNcrpSafe(true)}
-                className={`min-h-[34px] rounded-lg px-3 text-xs font-semibold transition ${
-                  ncrpSafe ? 'bg-cyan-500/20 text-cyan-200' : 'text-slate-400 hover:text-slate-200'
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  ncrpSafe ? 'bg-[#172554] text-[#DBEAFE]' : 'text-[#94A3B8] hover:text-white'
                 }`}
               >
-                NCRP Portal-Safe (no #$@^*)
+                NCRP Portal-Safe (strips #$@^*)
               </button>
             </div>
 
-            <span
-              className={`font-mono text-xs font-semibold ${
-                meetsNcrpMin ? 'text-emerald-300' : 'text-amber-300'
-              }`}
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              {summaryCharCount} / 200 min chars recommended for NCRP
-            </span>
-          </div>
-
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-            <div
-              className={`h-full rounded-full transition-all duration-300 ${
-                meetsNcrpMin ? 'bg-emerald-400' : 'bg-amber-400'
-              }`}
-              style={{ width: `${ncrpProgressPct}%` }}
+            <textarea
+              readOnly
+              aria-label="Generated complaint summary"
+              value={displayedSummary}
+              rows={7}
+              className="w-full rounded-xl border border-[#263554] bg-[#090F1D] px-4 py-3 font-mono text-xs leading-relaxed text-[#E2E8F0] focus:outline-none"
             />
-          </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-mono text-[#94A3B8]" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                {summaryCharCount} / 200 min chars recommended for NCRP
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  meetsNcrpMin
+                    ? 'bg-[#064E3B] text-[#A7F3D0]'
+                    : 'bg-[#451A03] text-[#FDE68A]'
+                }`}
+              >
+                {meetsNcrpMin ? 'Ready for Portal' : 'Add more detail'}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  void handleCopySummary();
+                }}
+                className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition ${
+                  summaryCopied ? 'bg-[#0F766E]' : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                }`}
+              >
+                <Copy className="h-4 w-4" />
+                {summaryCopied ? 'Copied!' : 'Copy Summary'}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadReport}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#263554] bg-[#1C2A48] px-4 py-2 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#384C75]"
+              >
+                <Download className="h-4 w-4" />
+                {downloadedNotice ? 'Downloaded!' : 'Download .txt Report'}
+              </button>
+            </div>
+          </section>
+
+          {/* Collapsible Read-Aloud Call Script */}
+          <details className="group overflow-hidden rounded-2xl border border-[#263554] bg-[#131E36]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-5 py-3.5 text-sm font-semibold text-[#F1F5F9] hover:bg-[#1C2A48]/50">
+              <span className="flex items-center gap-2">
+                <PhoneCall className="h-4 w-4 text-[#60A5FA]" />
+                Read-Aloud Call Script (1930 / Bank)
+              </span>
+              <ChevronDown className="h-4 w-4 text-[#94A3B8] transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-[#263554] bg-[#090F1D]/80 px-5 py-4 text-xs leading-relaxed text-[#E2E8F0] sm:text-sm">
+              {callScript}
+            </div>
+          </details>
         </div>
+      </div>
 
-        <textarea
-          readOnly
-          aria-label="Generated complaint summary"
-          value={displayedSummary}
-          rows={9}
-          className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-3 font-mono text-xs leading-relaxed text-slate-200 focus:outline-none"
-        />
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              void handleCopySummary();
-            }}
-            className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
-              summaryCopied
-                ? 'bg-emerald-500 text-slate-950'
-                : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400'
-            }`}
-          >
-            <Copy className="h-4 w-4" />
-            {summaryCopied ? 'Copied!' : 'Copy Summary'}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleDownloadReport}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/60"
-          >
-            <Download className="h-4 w-4" />
-            {downloadedNotice ? 'Report Downloaded!' : 'Download .txt Report'}
-          </button>
-        </div>
-      </section>
-
-      {/* Evidence Checklist + Golden Safety Rules */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
+      {/* Evidence Checklist + 5 Golden Safety Rules */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-2xl border border-[#263554] bg-[#131E36] p-5">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-base font-bold text-white">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              Evidence Checklist
-            </h3>
-            <span
-              className="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300"
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              {checkedCount} / {EVIDENCE_CHECKLIST.length}
+            <h3 className="text-base font-bold text-[#F8FAFC]">Evidence Checklist</h3>
+            <span className="rounded-full bg-[#172554] px-2.5 py-0.5 font-mono text-xs font-bold text-[#DBEAFE]">
+              {checkedCount} / {EVIDENCE_CHECKLIST.length} collected
             </span>
           </div>
-
-          <div className="mb-4 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-[#263554]">
             <div
-              className="h-full rounded-full bg-emerald-400 transition-all duration-300"
+              className="h-full rounded-full bg-[#0F766E] transition-all duration-200"
               style={{ width: `${progressPct}%` }}
             />
           </div>
-
           <ul className="space-y-2">
             {EVIDENCE_CHECKLIST.map((item) => {
               const checked = Boolean(checkedItems[item.id]);
               return (
                 <li key={item.id}>
-                  <label
-                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${
-                      checked
-                        ? 'border-emerald-500/35 bg-emerald-950/25'
-                        : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
-                    }`}
-                  >
+                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#263554] bg-[#090F1D]/60 p-3 transition hover:border-[#384C75]">
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() =>
                         setCheckedItems((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                       }
-                      className="mt-0.5 h-4 w-4 rounded accent-emerald-400"
+                      className="mt-0.5 h-4 w-4 rounded accent-[#1D4ED8]"
                     />
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`text-sm font-medium ${
-                            checked ? 'line-through text-slate-400' : 'text-slate-100'
-                          }`}
-                        >
-                          {item.label}
+                    <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`text-xs font-medium sm:text-sm ${
+                          checked ? 'line-through text-[#94A3B8]' : 'text-[#F1F5F9]'
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                      {item.requiredForLoss && (
+                        <span className="shrink-0 rounded-full bg-[#451A03] px-2 py-0.5 text-[10px] font-semibold text-[#FDE68A]">
+                          Needed if money lost
                         </span>
-                        {item.requiredForLoss && (
-                          <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
-                            Loss required
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-400">{item.detail}</p>
+                      )}
                     </div>
                   </label>
                 </li>
@@ -565,56 +731,39 @@ export function IndiaActionKit({
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-4 sm:p-6">
-          <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-amber-200">
-            <AlertTriangle className="h-4 w-4 text-amber-400" />
-            Golden Safety Rules
+        <section className="rounded-2xl border border-[#B45309]/70 bg-[#451A03]/65 p-5">
+          <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-[#FDE68A]">
+            <ShieldAlert className="h-4 w-4" />
+            5 Golden Safety Rules
           </h3>
-          <ul className="space-y-2.5 text-sm text-amber-100/90">
-            {GOLDEN_SAFETY_RULES.map((rule, idx) => (
-              <li
-                key={rule}
-                className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-slate-950/60 p-3"
-              >
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/20 font-mono text-[11px] font-bold text-amber-300">
-                  {idx + 1}
-                </span>
-                <span className="leading-relaxed">{rule}</span>
-              </li>
+          <ol className="list-decimal space-y-2.5 pl-5 text-xs leading-relaxed text-[#FEF3C7] sm:text-sm">
+            {GOLDEN_SAFETY_RULES.map((rule) => (
+              <li key={rule}>{rule}</li>
             ))}
-          </ul>
+          </ol>
         </section>
       </div>
 
-      {/* WhatsApp Family Alert */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
+      {/* Warn Your Family Group */}
+      <section className="space-y-4 rounded-2xl border border-[#263554] bg-[#131E36] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="flex items-center gap-2 text-base font-bold text-white">
-              <MessageSquareShare className="h-4 w-4 text-emerald-400" />
-              WhatsApp Family Alert
-            </h3>
-            <p className="text-xs text-slate-400 sm:text-sm">
-              Share a defanged warning in English, हिन्दी, or Hinglish.
+            <h3 className="text-base font-bold text-[#F8FAFC]">Warn Your Family Group</h3>
+            <p className="text-xs text-[#94A3B8]">
+              Share a clear, non-clickable warning with parents and shopkeepers.
             </p>
           </div>
-
-          <div
-            role="tablist"
-            aria-label="Alert language"
-            className="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-1"
-          >
+          <div className="inline-flex rounded-xl border border-[#263554] bg-[#090F1D] p-1">
             {(['en', 'hi', 'hinglish'] as AlertLanguage[]).map((lang) => (
               <button
                 key={lang}
                 type="button"
-                role="tab"
-                aria-selected={alertLang === lang}
+                aria-pressed={alertLang === lang}
                 onClick={() => setAlertLang(lang)}
-                className={`min-h-[34px] rounded-lg px-3 text-xs font-bold transition ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   alertLang === lang
-                    ? 'bg-emerald-500/20 text-emerald-200'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#1C2A48] text-white'
+                    : 'text-[#94A3B8] hover:text-white'
                 }`}
               >
                 {FAMILY_ALERT_TEMPLATES[lang].label}
@@ -623,30 +772,20 @@ export function IndiaActionKit({
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-emerald-500/30 bg-slate-950/80">
-          <div className="flex items-center gap-2.5 bg-emerald-900/80 px-4 py-2 text-white">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-[11px] font-bold">
-              KL
-            </span>
-            <div>
-              <p className="text-xs font-semibold">Family Safety Group</p>
-              <p className="text-[10px] text-emerald-200">Preview · links defanged</p>
-            </div>
-          </div>
-          <div className="p-4">
-            <div className="max-w-xl whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm bg-emerald-950/60 border border-emerald-500/20 p-3.5 text-sm leading-relaxed text-slate-100">
-              {familyAlertText}
-            </div>
+        <div className="max-w-2xl whitespace-pre-wrap break-words rounded-2xl border border-[#0F766E]/60 bg-[#064E3B] p-4 text-xs leading-relaxed text-[#ECFDF5] sm:text-sm">
+          {familyAlertText}
+          <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-[#A7F3D0]">
+            <span>Preview · ✓✓</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             onClick={() => {
               void handleCopyAlert();
             }}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-emerald-400/60"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#263554] bg-[#1C2A48] px-4 py-2 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#384C75]"
           >
             <Copy className="h-4 w-4" />
             {alertCopied ? 'Copied!' : 'Copy Alert'}
@@ -655,16 +794,16 @@ export function IndiaActionKit({
             href={buildWhatsAppShareUrl(familyAlertText)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-500"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#0F766E] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#0D9488]"
           >
+            <Share2 className="h-4 w-4" />
             Share on WhatsApp
-            <ExternalLink className="h-4 w-4" />
           </a>
         </div>
       </section>
 
-      <footer className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs leading-relaxed text-slate-400">
-        <strong className="text-slate-200">Disclaimer:</strong> KavachLens is an educational triage and reporting-preparation tool running locally in your browser. It does not provide legal advice, guarantee fraud recovery, or automatically file complaints with government authorities. Always verify transaction details and submit complaints directly via <strong>1930</strong>, <strong>cybercrime.gov.in</strong>, or <strong>sancharsaathi.gov.in/sfc</strong>.
+      <footer className="text-center text-[11px] text-[#94A3B8]">
+        KavachLens is an educational triage and reporting-prep tool—not legal advice, and it does not submit complaints to government portals automatically.
       </footer>
     </div>
   );
