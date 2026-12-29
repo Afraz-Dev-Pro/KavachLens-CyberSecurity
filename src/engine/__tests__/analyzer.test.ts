@@ -85,3 +85,4 @@ describe('KavachLens Core Engine', () => {
   });
 
   describe('Tricky legitimate Indian alerts and Why Safe signals', () => {
+    it('keeps real HDFC OTP warning safe and explains trust signals', () => {
