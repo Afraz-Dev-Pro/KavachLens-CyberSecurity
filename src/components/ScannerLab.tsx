@@ -8,3 +8,4 @@ export function ScannerLab({
   rules,
   onNavigateTab,
 }: ScannerLabProps) {
+  return (
