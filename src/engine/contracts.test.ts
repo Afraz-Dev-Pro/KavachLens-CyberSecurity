@@ -9,6 +9,7 @@ import type { DatasetSample } from '../types';
 describe('integrated Phase 4 contracts and dataset evaluation', () => {
   it('validates 14 unique Indian ScamRule definitions and their RegExp patterns', () => {
     expect(SCAM_RULES.length).toBeGreaterThanOrEqual(12);
+    expect(SCAM_RULES.length).toBeLessThanOrEqual(20);
     for (const rule of SCAM_RULES) {
       expect(rule.id.length).toBeGreaterThan(0);
       expect(rule.weight).toBeGreaterThan(0);
