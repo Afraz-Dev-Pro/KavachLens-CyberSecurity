@@ -444,3 +444,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     if (subBrand) {
       flags.push(`brand_in_subdomain:${subBrand}`);
       riskContribution += 30;
+    }
