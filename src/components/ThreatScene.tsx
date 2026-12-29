@@ -80,6 +80,7 @@ const STATUS_THEME: Record<
     border: 'border-amber-500/45 hover:border-amber-300/80',
     text: 'text-amber-300',
     label: 'Triggered',
+  },
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
