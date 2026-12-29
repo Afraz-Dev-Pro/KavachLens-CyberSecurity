@@ -239,3 +239,4 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
       return new RegExp(pattern.source, Array.from(flags).join(''));
     }
     return new RegExp(pattern, 'gi');
+  } catch {
