@@ -31,3 +31,4 @@ export function ScannerLab({
       </div>
 
       <textarea
+        value={inputText}
