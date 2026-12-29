@@ -240,3 +240,5 @@ function stripTrailingPunctuation(token: string): string {
   }
   return result;
 }
+
+function isValidIpv4(host: string): boolean {
