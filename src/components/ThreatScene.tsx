@@ -921,6 +921,7 @@ export function ThreatScene({
                       key={ruleId}
                       className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-xs text-cyan-300"
                     >
+                      {ruleId}
     </section>
   );
 }
