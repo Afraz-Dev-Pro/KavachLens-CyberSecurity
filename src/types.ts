@@ -174,3 +174,4 @@ export interface DatasetSample {
   /** Ground-truth label (`'scam'` or `'legit'`). */
   label: SampleLabel;
   /** Scenario or typology label (e.g., `KYC Expiry`, `Legitimate Bank Alert`). */
+  category: string;
