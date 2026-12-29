@@ -161,6 +161,7 @@ export function App() {
       </header>
 
       {/* Mobile Compact Live Verdict Strip */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 pt-3 text-xs md:hidden">
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
