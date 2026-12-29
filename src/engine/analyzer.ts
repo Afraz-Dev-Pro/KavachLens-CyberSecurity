@@ -295,3 +295,4 @@ function collectRuleRegexMatches(
       regex.lastIndex += 1;
       continue;
     }
+    if (isNegatedCredentialMatch(rule, normalized, match.index)) continue;
