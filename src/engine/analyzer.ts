@@ -144,3 +144,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     name: 'Lottery, Cashback & Reward Lure',
     category: 'reward_lure',
     weight: 28,
+    enabled: true,
