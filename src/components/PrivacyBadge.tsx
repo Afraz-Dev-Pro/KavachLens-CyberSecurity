@@ -24,3 +24,5 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         setOpen(false);
       }
     };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
