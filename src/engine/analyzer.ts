@@ -338,3 +338,4 @@ function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[
     }
   }
   return resolved;
+}
