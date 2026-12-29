@@ -85,3 +85,4 @@ function extractDltHeader(text: string): string | null {
  * "Why Safe?" explanations and false-positive mitigation.
  */
 export function assessLegitContext(
+  text: string,
