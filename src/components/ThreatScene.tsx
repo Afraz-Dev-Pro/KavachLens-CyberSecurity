@@ -176,6 +176,7 @@ function detectWebGLSupport(): boolean {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
     if (!gl) return false;
+    const loseExt = (gl as WebGLRenderingContext).getExtension?.('WEBGL_lose_context');
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
