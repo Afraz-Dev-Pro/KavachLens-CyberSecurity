@@ -307,3 +307,5 @@ function hasLureKeyword(haystack: string): boolean {
   const lower = haystack.toLowerCase();
   return LURE_TOKENS.some((token) => lower.includes(token));
 }
+
+function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy | null {
