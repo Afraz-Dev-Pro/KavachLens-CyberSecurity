@@ -17,3 +17,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
   const guardStatus = getPrivacyGuardStatus();
 
   useEffect(() => {
+    if (!open) return;
