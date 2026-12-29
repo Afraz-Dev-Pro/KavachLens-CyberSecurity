@@ -648,6 +648,7 @@ function AttackPath2DFlowchart({
       <p className="mt-3 text-xs text-slate-400">
         2D Lite Mode renders an interactive attack-path flowchart with zero WebGL overhead.
       </p>
+    </div>
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
