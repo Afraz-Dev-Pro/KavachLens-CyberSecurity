@@ -13,6 +13,7 @@ import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import {
   AlertTriangle,
+  ArrowRight,
   Box,
   Layers,
   Pause,
@@ -43,7 +44,7 @@ export interface ThreatSceneComponentProps {
   onNavigateTab?: (tab: AppTab) => void;
 }
 
-const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.3, 9.6];
+const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.35, 9.5];
 const MOBILE_CAMERA_POS: [number, number, number] = [0, 2.8, 16.6];
 
 const STAGE_POSITIONS: [number, number, number][] = [
@@ -68,10 +69,10 @@ const STATUS_THEME: Record<
 > = {
   clear: {
     primary: '#10b981',
-    emissive: '#0891b2',
-    beam: '#22d3ee',
-    badge: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200',
-    border: 'border-emerald-500/35 hover:border-cyan-400/60',
+    emissive: '#059669',
+    beam: '#38bdf8',
+    badge: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
+    border: 'border-[#1E2536] hover:border-sky-400/50',
     text: 'text-emerald-300',
     label: 'Clear',
   },
@@ -79,17 +80,17 @@ const STATUS_THEME: Record<
     primary: '#f59e0b',
     emissive: '#d97706',
     beam: '#fbbf24',
-    badge: 'border-amber-400/50 bg-amber-500/15 text-amber-200',
-    border: 'border-amber-500/45 hover:border-amber-300/80',
+    badge: 'border-amber-500/45 bg-amber-500/15 text-amber-300',
+    border: 'border-amber-500/45 hover:border-amber-400/75',
     text: 'text-amber-300',
     label: 'Triggered',
   },
   critical: {
-    primary: '#f43f5e',
-    emissive: '#e11d48',
-    beam: '#fb7185',
-    badge: 'border-rose-400/55 bg-rose-500/20 text-rose-200',
-    border: 'border-rose-500/55 hover:border-rose-300/80',
+    primary: '#ef4444',
+    emissive: '#dc2626',
+    beam: '#f87171',
+    badge: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
+    border: 'border-rose-500/50 hover:border-rose-400/80',
     text: 'text-rose-300',
     label: 'Critical',
   },
@@ -232,12 +233,11 @@ function createStageLabelTexture(
   const theme = STATUS_THEME[status];
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Pill background
   const x = 12;
   const y = 16;
   const w = 488;
   const h = 80;
-  const r = 40;
+  const r = 18;
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -246,24 +246,21 @@ function createStageLabelTexture(
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 
-  ctx.fillStyle = isSelected ? 'rgba(15, 23, 42, 0.96)' : 'rgba(2, 6, 23, 0.88)';
+  ctx.fillStyle = isSelected ? 'rgba(18, 24, 38, 0.96)' : 'rgba(5, 7, 11, 0.92)';
   ctx.fill();
-  ctx.lineWidth = isSelected ? 4 : 2.5;
-  ctx.strokeStyle = isSelected ? '#e2e8f0' : theme.beam;
+  ctx.lineWidth = isSelected ? 3.5 : 2;
+  ctx.strokeStyle = isSelected ? '#38bdf8' : theme.beam;
   ctx.stroke();
 
-  // Status indicator dot
   ctx.beginPath();
-  ctx.arc(54, 56, 10, 0, Math.PI * 2);
+  ctx.arc(48, 56, 9, 0, Math.PI * 2);
   ctx.fillStyle = theme.primary;
   ctx.fill();
 
-  // Crisp offline system font label
-  ctx.font = '600 28px ui-sans-serif, system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#f8fafc';
+  ctx.font = '600 26px ui-sans-serif, system-ui, -apple-system, sans-serif';
+  ctx.fillStyle = '#f4f4f5';
   ctx.textBaseline = 'middle';
-  const label = `0${step} · ${title}`;
-  ctx.fillText(label, 80, 57, 396);
+  ctx.fillText(`0${step} · ${title}`, 74, 57, 404);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.minFilter = THREE.LinearFilter;
@@ -328,22 +325,22 @@ function StageNodeMesh({
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
-    const speedFactor = stage.status === 'critical' ? 1.8 : stage.status === 'triggered' ? 1.2 : 0.6;
+    const speedFactor = stage.status === 'critical' ? 1.7 : stage.status === 'triggered' ? 1.15 : 0.55;
 
     if (groupRef.current) {
-      const targetScale = isSelected ? 1.22 : isHovered ? 1.12 : 1.0;
+      const targetScale = isSelected ? 1.2 : isHovered ? 1.1 : 1.0;
       const nextScale = THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.14);
       groupRef.current.scale.setScalar(nextScale);
-      groupRef.current.position.y = position[1] + Math.sin(t * 1.4 + stage.step) * 0.08;
+      groupRef.current.position.y = position[1] + Math.sin(t * 1.3 + stage.step) * 0.07;
     }
 
     if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.55 * speedFactor;
-      coreRef.current.rotation.x += delta * 0.25 * speedFactor;
+      coreRef.current.rotation.y += delta * 0.5 * speedFactor;
+      coreRef.current.rotation.x += delta * 0.2 * speedFactor;
     }
 
     if (ringRef.current) {
-      ringRef.current.rotation.z -= delta * 0.7 * speedFactor;
+      ringRef.current.rotation.z -= delta * 0.65 * speedFactor;
     }
   });
 
@@ -366,38 +363,38 @@ function StageNodeMesh({
     >
       <mesh ref={coreRef}>
         {stage.step === 5 ? (
-          <dodecahedronGeometry args={[0.48, 0]} />
+          <dodecahedronGeometry args={[0.47, 0]} />
         ) : stage.step % 2 === 0 ? (
-          <octahedronGeometry args={[0.46, 0]} />
+          <octahedronGeometry args={[0.45, 0]} />
         ) : (
-          <icosahedronGeometry args={[0.46, 0]} />
+          <icosahedronGeometry args={[0.45, 0]} />
         )}
         <meshStandardMaterial
           color={theme.primary}
           emissive={theme.emissive}
-          emissiveIntensity={isSelected ? 1.35 : stage.status === 'critical' ? 1.0 : 0.55}
-          roughness={0.25}
-          metalness={0.65}
+          emissiveIntensity={isSelected ? 1.25 : stage.status === 'critical' ? 0.95 : 0.5}
+          roughness={0.22}
+          metalness={0.78}
         />
       </mesh>
 
       <mesh ref={ringRef} rotation={[Math.PI / 2.6, 0.2, 0]}>
-        <torusGeometry args={[0.68, 0.03, 12, 40]} />
+        <torusGeometry args={[0.68, 0.028, 12, 44]} />
         <meshStandardMaterial
-          color={theme.beam}
+          color={isSelected ? '#38bdf8' : theme.beam}
           emissive={theme.emissive}
-          emissiveIntensity={isSelected ? 1.1 : 0.5}
+          emissiveIntensity={isSelected ? 1.0 : 0.45}
           roughness={0.2}
-          metalness={0.8}
+          metalness={0.85}
         />
       </mesh>
 
       <mesh position={[0, -0.78, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.32, 0.52, 24]} />
+        <ringGeometry args={[0.32, 0.52, 28]} />
         <meshBasicMaterial
-          color={theme.beam}
+          color={isSelected ? '#38bdf8' : theme.beam}
           transparent
-          opacity={isSelected ? 0.65 : 0.24}
+          opacity={isSelected ? 0.6 : 0.22}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -430,7 +427,7 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
     const mid = startVec.clone().add(endVec).multiplyScalar(0.5);
     mid.y += 0.35;
     const catmull = new THREE.CatmullRomCurve3([startVec, mid, endVec]);
-    const geometry = new THREE.TubeGeometry(catmull, 24, 0.035, 8, false);
+    const geometry = new THREE.TubeGeometry(catmull, 24, 0.032, 8, false);
     return { curve: catmull, tubeGeo: geometry };
   }, [from, to]);
 
@@ -442,7 +439,7 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
 
   useFrame((state) => {
     if (!pulseRef.current) return;
-    const speed = status === 'critical' ? 0.65 : status === 'triggered' ? 0.45 : 0.25;
+    const speed = status === 'critical' ? 0.65 : status === 'triggered' ? 0.45 : 0.24;
     const progress = (state.clock.elapsedTime * speed + offsetSeed * 0.22) % 1;
     curve.getPointAt(progress, scratchPoint.current);
     pulseRef.current.position.copy(scratchPoint.current);
@@ -454,11 +451,11 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
         <meshBasicMaterial
           color={theme.beam}
           transparent
-          opacity={status === 'clear' ? 0.35 : 0.72}
+          opacity={status === 'clear' ? 0.32 : 0.72}
         />
       </mesh>
       <mesh ref={pulseRef}>
-        <sphereGeometry args={[status === 'clear' ? 0.08 : 0.11, 12, 12]} />
+        <sphereGeometry args={[status === 'clear' ? 0.075 : 0.105, 12, 12]} />
         <meshBasicMaterial color={theme.primary} />
       </mesh>
     </group>
@@ -495,7 +492,7 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
       minPolarAngle={Math.PI * 0.18}
       maxPolarAngle={Math.PI * 0.64}
       autoRotate={autoRotate}
-      autoRotateSpeed={0.65}
+      autoRotateSpeed={0.6}
     />
   );
 }
@@ -550,15 +547,14 @@ function AttackPath2DFlowchart({
   reason,
 }: Fallback2DFlowProps) {
   return (
-    <div className="kavach-grid-bg relative flex min-h-[21rem] flex-col justify-between rounded-xl border border-slate-800/90 bg-slate-950/90 p-4 sm:p-6">
+    <div className="kavach-grid-bg relative flex min-h-[21rem] flex-col justify-between rounded-lg border border-[#1E2536] bg-[#05070B] p-4 sm:p-5">
       {reason && (
-        <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-xs text-amber-200">
-          <AlertTriangle className="h-3.5 w-3.5" />
+        <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-md border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-xs text-amber-200">
+          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{reason}</span>
         </div>
       )}
 
-      {/* Desktop horizontal energy conduit SVG behind node cards */}
       <div className="relative my-auto">
         <svg
           aria-hidden="true"
@@ -579,7 +575,7 @@ function AttackPath2DFlowchart({
                   x2={x2}
                   y2={40}
                   stroke={strokeColor}
-                  strokeOpacity={0.22}
+                  strokeOpacity={0.2}
                   strokeWidth={4}
                 />
                 <line
@@ -588,7 +584,7 @@ function AttackPath2DFlowchart({
                   x2={x2}
                   y2={40}
                   stroke={strokeColor}
-                  strokeWidth={2.5}
+                  strokeWidth={2.2}
                   className="kavach-flow-line"
                 />
               </g>
@@ -607,39 +603,46 @@ function AttackPath2DFlowchart({
                   onClick={() => onSelect(stage)}
                   onMouseEnter={() => onHover(stage)}
                   onMouseLeave={() => onHover(null)}
-                  className={`flex h-full flex-col justify-between rounded-xl border bg-slate-900/90 p-3.5 text-left backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                  className={`flex h-full cursor-pointer flex-col justify-between rounded-lg border bg-[#0D111A] p-3.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                     isSelected
-                      ? 'border-cyan-300/80 ring-1 ring-cyan-400/50 shadow-[0_0_24px_rgba(34,211,238,0.18)]'
+                      ? 'border-sky-400/75 bg-[#121826] ring-1 ring-sky-400/35'
                       : theme.border
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] text-slate-400">0{stage.step}</span>
-                      <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${theme.badge}`}>
+                      <span className="font-mono text-[11px] font-semibold text-zinc-400 tabular-nums">
+                        STAGE 0{stage.step}
+                      </span>
+                      <span
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${theme.badge}`}
+                      >
                         {theme.label}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-sm font-semibold text-slate-100">{stage.title}</h3>
-                    <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-400">
+                    <h3 className="mt-2 text-sm font-semibold text-zinc-100">{stage.title}</h3>
+                    <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-zinc-400">
                       {stage.description}
                     </p>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-800/80 pt-2 text-[11px]">
+                  <div className="mt-3 flex items-center justify-between border-t border-[#1E2536] pt-2 font-mono text-[11px] tabular-nums">
                     <span className={theme.text}>
                       {stage.matchedRules.length} signal{stage.matchedRules.length === 1 ? '' : 's'}
                     </span>
-                    <span className="text-slate-500">{isSelected ? 'Inspecting' : 'Select'}</span>
+                    <span className="text-zinc-500">{isSelected ? 'Selected' : 'Inspect'}</span>
                   </div>
                 </button>
 
-                {/* Mobile vertical connector */}
                 {index < stages.length - 1 && (
                   <div
                     aria-hidden="true"
                     className="mx-auto my-1 h-4 w-0.5 rounded-full md:hidden"
-                    style={{ backgroundColor: STATUS_THEME[higherSeverityStatus(stage.status, stages[index + 1].status)].beam }}
+                    style={{
+                      backgroundColor:
+                        STATUS_THEME[higherSeverityStatus(stage.status, stages[index + 1].status)]
+                          .beam,
+                    }}
                   />
                 )}
               </div>
@@ -648,8 +651,8 @@ function AttackPath2DFlowchart({
         </div>
       </div>
 
-      <p className="mt-3 text-xs text-slate-400">
-        2D Lite Mode renders an interactive attack-path flowchart with zero WebGL overhead.
+      <p className="mt-3 font-mono text-[11px] text-zinc-500">
+        2D Lite Mode · SVG vector kill-chain graph with zero WebGL overhead.
       </p>
     </div>
   );
@@ -676,7 +679,6 @@ export function ThreatScene({
   const [selectedStageId, setSelectedStageId] = useState<string>(stages[0].id);
   const [hoveredStage, setHoveredStage] = useState<AttackStage | null>(null);
 
-  // Auto-focus highest severity stage when a new analysis arrives
   useEffect(() => {
     const highest =
       stages.find((s) => s.status === 'critical') ??
@@ -711,19 +713,19 @@ export function ThreatScene({
   const use2DMode = liteMode || webglCrashed || !webglAvailable;
 
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-800/90 bg-slate-900/55 p-4 shadow-xl shadow-black/35 backdrop-blur-xl sm:p-6">
+    <section className="space-y-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5">
       {/* Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-slate-100">
+          <h2 className="text-lg font-semibold tracking-tight text-zinc-50 sm:text-xl">
             Attack-Path Forensics Visualizer
           </h2>
-          <p className="text-xs text-slate-400 sm:text-sm">
+          <p className="text-xs text-zinc-400 sm:text-sm">
             {!inputText.trim()
-              ? 'No message scanned yet — showing baseline idle shield (paste text in Scanner Lab to trace an attack)'
+              ? 'No message scanned yet — showing baseline idle shield (paste text in Scanner Lab to trace an attack).'
               : activeResult
-                ? `Score ${activeResult.score}/100 (${activeResult.level}) · Click or hover any stage node to inspect attacker tactics`
-                : `Baseline idle shield · ${inputText.length} characters queued`}
+                ? `Score ${activeResult.score}/100 (${activeResult.level}) · Select or hover any stage node to inspect attacker tactics.`
+                : `Baseline idle shield · ${inputText.length} characters queued.`}
           </p>
         </div>
 
@@ -733,18 +735,22 @@ export function ThreatScene({
               <button
                 type="button"
                 onClick={() => setAutoRotate((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white"
               >
-                {autoRotate ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                {autoRotate ? (
+                  <Pause className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                ) : (
+                  <Play className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                )}
                 {autoRotate ? 'Pause Orbit' : 'Auto-Rotate'}
               </button>
 
               <button
                 type="button"
                 onClick={() => setResetCounter((c) => c + 1)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
                 Reset Camera
               </button>
             </>
@@ -754,19 +760,26 @@ export function ThreatScene({
             type="button"
             disabled={!webglAvailable || webglCrashed}
             onClick={() => setLiteMode((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-200 transition hover:border-cyan-400/70 hover:bg-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-200 transition-colors hover:border-sky-400/70 hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {use2DMode ? <Box className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}
+            {use2DMode ? (
+              <Box className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
             {use2DMode ? 'Switch to 3D View' : '2D Lite Mode'}
           </button>
 
           {onNavigateTab && (
             <button
               type="button"
-              onClick={() => onNavigateTab(activeResult && activeResult.score >= 25 ? 'action' : 'scanner')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
+              onClick={() =>
+                onNavigateTab(activeResult && activeResult.score >= 25 ? 'action' : 'scanner')
+              }
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400"
             >
-              {activeResult && activeResult.score >= 25 ? 'Open Action Kit' : 'Scan Message'}
+              <span>{activeResult && activeResult.score >= 25 ? 'Open Action Kit' : 'Scan Message'}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -781,7 +794,7 @@ export function ThreatScene({
           onHover={setHoveredStage}
           reason={
             !webglAvailable
-              ? 'WebGL unavailable on this browser — displaying 2D Attack-Path Flowchart'
+              ? 'WebGL unavailable — displaying 2D Attack-Path Flowchart'
               : webglCrashed
                 ? 'WebGL context recovered into 2D Lite Mode'
                 : undefined
@@ -800,15 +813,39 @@ export function ThreatScene({
             />
           }
         >
-          <div className="relative h-80 w-full overflow-hidden rounded-xl border border-slate-800/90 bg-slate-950/95 sm:h-96">
-            <Canvas camera={{ position: DEFAULT_CAMERA_POS, fov: 44 }} dpr={[1, 2]}>
-              <color attach="background" args={['#020617']} />
-              <fog attach="fog" args={['#020617', 11, 22]} />
-              <ambientLight intensity={0.65} />
-              <pointLight position={[5, 6, 6]} intensity={1.6} color="#38bdf8" />
-              <pointLight position={[-5, 3, -4]} intensity={1.1} color="#10b981" />
+          <div className="relative h-80 w-full overflow-hidden rounded-lg border border-[#1E2536] bg-[#05070B] sm:h-96">
+            <Canvas
+              camera={{ position: DEFAULT_CAMERA_POS, fov: 44 }}
+              dpr={[1, 2]}
+              style={{ background: '#05070B' }}
+              gl={{
+                alpha: true,
+                antialias: true,
+                preserveDrawingBuffer: true,
+                powerPreference: 'default',
+              }}
+              onCreated={({ gl }) => {
+                gl.setClearColor('#05070B', 1);
+                const canvasEl = gl.domElement;
+                canvasEl.style.backgroundColor = '#05070B';
+                canvasEl.addEventListener(
+                  'webglcontextlost',
+                  (event) => {
+                    event.preventDefault();
+                    setWebglCrashed(true);
+                  },
+                  { once: true }
+                );
+              }}
+            >
+              <color attach="background" args={['#05070B']} />
+              <fog attach="fog" args={['#05070B', 11, 24]} />
+              <ambientLight intensity={0.55} />
+              <directionalLight position={[4, 8, 6]} intensity={1.45} color="#e0f2fe" />
+              <pointLight position={[5, 5, 5]} intensity={1.5} color="#38bdf8" />
+              <pointLight position={[-5, 3, -4]} intensity={0.9} color="#10b981" />
 
-              <gridHelper args={[16, 24, '#0e7490', '#0f172a']} position={[0, -1.25, 0]} />
+              <gridHelper args={[16, 24, '#164e63', '#0f172a']} position={[0, -1.25, 0]} />
 
               {stages.slice(0, -1).map((stage, index) => (
                 <ConduitBeam
@@ -835,17 +872,17 @@ export function ThreatScene({
               <CameraController autoRotate={autoRotate} resetCounter={resetCounter} />
             </Canvas>
 
-            <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-800/80 bg-slate-950/80 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-md">
+            <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 rounded-md border border-[#1E2536] bg-[#07090E]/90 px-3 py-1.5 font-mono text-[11px] text-zinc-300 backdrop-blur-sm">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" /> Clear
+                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" /> Clear
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" /> Triggered
+                <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" /> Triggered
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-rose-500" /> Critical
+                <span className="h-2 w-2 rounded-full bg-rose-500" aria-hidden="true" /> Critical
               </span>
-              <span className="hidden text-slate-500 sm:inline">· Drag to orbit · Scroll to zoom</span>
+              <span className="hidden text-zinc-500 sm:inline">· Drag to orbit · Scroll to zoom</span>
             </div>
           </div>
         </WebGLErrorBoundary>
@@ -861,72 +898,82 @@ export function ThreatScene({
               key={stage.id}
               type="button"
               onClick={() => handleSelectStage(stage)}
-              className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
+              aria-pressed={active}
+              className={`cursor-pointer rounded-lg border px-3 py-2 text-left text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                 active
-                  ? 'border-cyan-400/70 bg-cyan-500/15 text-slate-100'
-                  : 'border-slate-800/90 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  ? 'border-sky-400/70 bg-[#121826] text-zinc-50'
+                  : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
               }`}
             >
-              <div className="flex items-center justify-between gap-1">
-                <span className="font-mono text-[10px]">Step 0{stage.step}</span>
+              <div className="flex items-center justify-between gap-1 font-mono text-[10px] tabular-nums">
+                <span>STAGE 0{stage.step}</span>
                 <span className={`font-semibold ${theme.text}`}>{theme.label}</span>
               </div>
-              <p className="mt-0.5 truncate font-medium text-slate-200">{stage.title}</p>
+              <p className="mt-0.5 truncate font-medium text-zinc-100">{stage.title}</p>
             </button>
           );
         })}
       </div>
 
-      {/* Synchronized Stage Forensics HUD Detail Card */}
-      <div className="rounded-xl border border-slate-800/90 bg-slate-950/85 p-4 backdrop-blur-md sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/80 pb-3">
+      {/* Synchronized Stage Forensics HUD Detail Panel */}
+      <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1E2536] pb-3">
           <div className="flex items-center gap-2.5">
             {selectedStage.status === 'clear' ? (
-              <ShieldCheck className="h-5 w-5 text-emerald-400" />
+              <ShieldCheck className="h-5 w-5 text-emerald-400" aria-hidden="true" />
             ) : (
               <ShieldAlert
+                aria-hidden="true"
                 className={`h-5 w-5 ${
                   selectedStage.status === 'critical' ? 'text-rose-400' : 'text-amber-400'
                 }`}
               />
             )}
             <div>
-              <p className="font-mono text-xs text-slate-400">Stage 0{selectedStage.step}</p>
-              <h3 className="text-base font-semibold text-slate-100">{selectedStage.title}</h3>
+              <p className="font-mono text-[11px] text-zinc-400 tabular-nums">
+                STAGE 0{selectedStage.step}
+              </p>
+              <h3 className="text-base font-semibold text-zinc-100">{selectedStage.title}</h3>
             </div>
           </div>
 
-          <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${selectedTheme.badge}`}>
+          <span
+            className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${selectedTheme.badge}`}
+          >
             {selectedTheme.label}
           </span>
         </div>
 
-        <div className="mt-3 grid gap-4 md:grid-cols-2">
+        <div className="mt-3.5 grid gap-4 md:grid-cols-2">
           <div className="space-y-2">
-            <p className="text-xs font-medium text-slate-400">Forensic Interpretation</p>
-            <p className="text-sm leading-relaxed text-slate-200">
+            <p className="font-mono text-[11px] font-medium text-zinc-400">
+              FORENSIC INTERPRETATION
+            </p>
+            <p className="text-sm leading-relaxed text-zinc-200">
               {selectedStage.status === 'clear' ? explanation.safeNote : explanation.attackerGoal}
             </p>
-            <p className="text-xs leading-relaxed text-slate-400">{selectedStage.description}</p>
+            <p className="text-xs leading-relaxed text-zinc-400">{selectedStage.description}</p>
           </div>
 
           <div className="space-y-3">
             <div>
-              <p className="text-xs font-medium text-slate-400">
-                Matched Rules ({stageMatchedRules.length || selectedStage.matchedRules.length})
+              <p className="font-mono text-[11px] font-medium text-zinc-400 tabular-nums">
+                MATCHED RULES ({stageMatchedRules.length || selectedStage.matchedRules.length})
               </p>
               {stageMatchedRules.length > 0 ? (
                 <ul className="mt-1.5 space-y-1.5">
                   {stageMatchedRules.map((rule) => (
                     <li
                       key={rule.ruleId}
-                      className="rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-2 text-xs"
+                      className="rounded-lg border border-[#1E2536] bg-[#0D111A] px-3 py-2 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-medium text-slate-100">{rule.name}</span>
-                        <span className="font-mono text-cyan-300">+{rule.scoreContribution}</span>
+                        <span className="font-medium text-zinc-100">{rule.name}</span>
+                        <span className="font-mono font-semibold text-sky-300 tabular-nums">
+                          +{rule.scoreContribution}
+                        </span>
                       </div>
-                      <p className="mt-0.5 text-slate-400">{rule.indianContext}</p>
+                      <p className="mt-0.5 text-zinc-400">{rule.indianContext}</p>
                     </li>
                   ))}
                 </ul>
@@ -935,20 +982,20 @@ export function ThreatScene({
                   {selectedStage.matchedRules.map((ruleId) => (
                     <span
                       key={ruleId}
-                      className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-xs text-cyan-300"
+                      className="rounded border border-[#283249] bg-[#0D111A] px-2 py-0.5 font-mono text-xs text-sky-300"
                     >
                       {ruleId}
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="mt-1 text-xs text-slate-500">No adversarial rules triggered here.</p>
+                <p className="mt-1 text-xs text-zinc-500">No adversarial rules triggered here.</p>
               )}
             </div>
 
             <div>
-              <p className="text-xs font-medium text-slate-400">
-                Highlighted Evidence ({stageHighlights.length})
+              <p className="font-mono text-[11px] font-medium text-zinc-400 tabular-nums">
+                HIGHLIGHTED EVIDENCE ({stageHighlights.length})
               </p>
               {stageHighlights.length > 0 ? (
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -956,14 +1003,14 @@ export function ThreatScene({
                     <span
                       key={`${span.start}-${span.end}-${span.ruleId}`}
                       title={span.reason}
-                      className="rounded-md border border-rose-500/35 bg-rose-500/10 px-2 py-0.5 font-mono text-xs text-rose-200"
+                      className="rounded border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 font-mono text-xs text-rose-200"
                     >
                       {span.text}
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="mt-1 text-xs text-slate-500">No suspicious spans tied to this stage.</p>
+                <p className="mt-1 text-xs text-zinc-500">No suspicious spans tied to this stage.</p>
               )}
             </div>
           </div>

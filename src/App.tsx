@@ -4,9 +4,7 @@ import {
   Box,
   FlaskConical,
   Gauge,
-  Shield,
   ShieldAlert,
-  ShieldCheck,
 } from 'lucide-react';
 import { IndiaActionKit } from './components/IndiaActionKit';
 import { PrivacyBadge } from './components/PrivacyBadge';
@@ -36,26 +34,63 @@ const RISK_STYLES: Record<
   { badge: string; dot: string; label: string }
 > = {
   safe: {
-    badge: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200',
+    badge: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300',
     dot: 'bg-emerald-400',
     label: 'Safe',
   },
   caution: {
-    badge: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-200',
-    dot: 'bg-yellow-400',
+    badge: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+    dot: 'bg-amber-400',
     label: 'Caution',
   },
   suspicious: {
-    badge: 'border-amber-500/45 bg-amber-500/15 text-amber-200',
-    dot: 'bg-amber-400',
+    badge: 'border-orange-500/45 bg-orange-500/15 text-orange-300',
+    dot: 'bg-orange-400',
     label: 'Suspicious',
   },
   critical: {
-    badge: 'border-rose-500/50 bg-rose-500/15 text-rose-200',
+    badge: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
     dot: 'bg-rose-500',
-    label: 'Critical Threat',
+    label: 'Critical',
   },
 };
+
+function KavachShieldMark() {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      className="h-9 w-9 shrink-0"
+      aria-hidden="true"
+    >
+      <rect
+        x="1"
+        y="1"
+        width="34"
+        height="34"
+        rx="9"
+        fill="#0D111A"
+        stroke="#283249"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M18 6.5L27 10.2V17.4C27 22.8 23.1 27.6 18 29.5C12.9 27.6 9 22.8 9 17.4V10.2L18 6.5Z"
+        fill="#081424"
+        stroke="#38BDF8"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="18"
+        cy="17.5"
+        r="4.2"
+        fill="none"
+        stroke="#10B981"
+        strokeWidth="1.5"
+      />
+      <circle cx="18" cy="17.5" r="1.5" fill="#38BDF8" />
+    </svg>
+  );
+}
 
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
@@ -96,20 +131,22 @@ export function App() {
   const riskStyle = RISK_STYLES[analysisResult.level];
 
   return (
-    <div className="min-h-screen bg-slate-950 pb-20 text-slate-100 md:pb-10">
-      {/* Global Sticky Cyber-Glassmorphic Header */}
-      <header className="sticky top-0 z-40 border-b border-cyan-500/15 bg-slate-950/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#07090E] pb-20 text-zinc-100 md:pb-12">
+      {/* Precision Obsidian Sticky Header */}
+      <header className="sticky top-0 z-40 border-b border-[#1E2536] bg-[#07090E]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10 shadow-[0_0_24px_rgba(34,211,238,0.2)]">
-              <Shield className="h-5 w-5 text-cyan-300" />
-              <ShieldCheck className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-slate-950 text-emerald-400" />
-            </div>
+            <KavachShieldMark />
             <div className="min-w-0">
-              <h1 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
-                KavachLens
-              </h1>
-              <p className="truncate text-xs text-cyan-200/75">
+              <div className="flex items-center gap-2">
+                <h1 className="truncate text-base font-semibold tracking-tight text-zinc-50 sm:text-lg">
+                  KavachLens
+                </h1>
+                <span className="hidden rounded border border-[#283249] bg-[#0D111A] px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-400 sm:inline-block">
+                  OFFLINE ENGINE
+                </span>
+              </div>
+              <p className="truncate text-xs text-zinc-400">
                 Client-Side Indian Scam Shield
               </p>
             </div>
@@ -121,13 +158,13 @@ export function App() {
           />
         </div>
 
-        {/* Desktop / Tablet Segmented Tab Bar */}
-        <div className="hidden border-t border-slate-800/70 md:block">
+        {/* Desktop Tactile Segmented Tab Navigation + Telemetry Strip */}
+        <div className="hidden border-t border-[#161B28] md:block">
           <nav
             aria-label="Workspace Tabs"
-            className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2.5"
+            className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2"
           >
-            <div className="flex items-center gap-2">
+            <div className="inline-flex items-center gap-1 rounded-xl border border-[#1E2536] bg-[#05070B] p-1">
               {TABS.map(({ id, label, icon: Icon }) => {
                 const isActive = activeTab === id;
                 return (
@@ -136,28 +173,31 @@ export function App() {
                     type="button"
                     onClick={() => setActiveTab(id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                       isActive
-                        ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-100 shadow-[0_0_18px_rgba(34,211,238,0.16)]'
-                        : 'border-slate-800/90 bg-slate-900/50 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                        ? 'border border-[#2C3752] bg-[#121826] text-zinc-50 shadow-sm'
+                        : 'border border-transparent text-zinc-400 hover:bg-[#0D111A] hover:text-zinc-200'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon
+                      aria-hidden="true"
+                      className={`h-3.5 w-3.5 ${isActive ? 'text-sky-400' : 'text-zinc-500'}`}
+                    />
                     <span>{label}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center gap-2.5 text-xs">
+            <div className="flex items-center gap-2 text-xs">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${riskStyle.badge}`}
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono font-medium tabular-nums ${riskStyle.badge}`}
               >
-                <span className={`h-2 w-2 rounded-full ${riskStyle.dot}`} />
-                {riskStyle.label}: {analysisResult.score}/100
+                <span className={`h-1.5 w-1.5 rounded-full ${riskStyle.dot}`} aria-hidden="true" />
+                {riskStyle.label} · {analysisResult.score}/100
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-slate-900/70 px-2.5 py-1 font-mono text-slate-300">
-                <Gauge className="h-3.5 w-3.5 text-cyan-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1E2536] bg-[#0D111A] px-2.5 py-1 font-mono text-zinc-300 tabular-nums">
+                <Gauge className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
                 {analysisResult.latencyMs.toFixed(2)} ms
               </span>
             </div>
@@ -165,21 +205,21 @@ export function App() {
         </div>
       </header>
 
-      {/* Mobile Compact Live Verdict Strip */}
+      {/* Mobile Compact Telemetry Strip */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 pt-3 text-xs md:hidden">
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium ${riskStyle.badge}`}
+          className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono font-medium tabular-nums ${riskStyle.badge}`}
         >
-          <span className={`h-2 w-2 rounded-full ${riskStyle.dot}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${riskStyle.dot}`} aria-hidden="true" />
           {riskStyle.label} ({analysisResult.score}/100)
         </span>
-        <span className="inline-flex items-center gap-1 font-mono text-slate-400">
-          <Gauge className="h-3.5 w-3.5 text-cyan-400" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-zinc-400 tabular-nums">
+          <Gauge className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
           {analysisResult.latencyMs.toFixed(2)} ms · {enabledRuleCount} rules
         </span>
       </div>
 
-      {/* Active Tab Content */}
+      {/* Main Workspace */}
       <main className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
         {activeTab === 'scanner' && (
           <ScannerLab
@@ -218,10 +258,10 @@ export function App() {
         )}
       </main>
 
-      {/* Mobile Bottom Navigation Bar */}
+      {/* Mobile Bottom Instrument Dock */}
       <nav
         aria-label="Mobile Navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-cyan-500/20 bg-slate-950/95 backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[#1E2536] bg-[#07090E]/95 backdrop-blur-md md:hidden"
       >
         {TABS.map(({ id, mobileLabel, icon: Icon }) => {
           const isActive = activeTab === id;
@@ -231,13 +271,16 @@ export function App() {
               type="button"
               onClick={() => setActiveTab(id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition ${
+              className={`flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-t-2 px-1 py-2 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 ${
                 isActive
-                  ? 'border-t-2 border-cyan-400 bg-cyan-500/10 text-cyan-200'
-                  : 'border-t-2 border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-sky-400 bg-[#0D111A] text-zinc-50'
+                  : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <Icon
+                aria-hidden="true"
+                className={`h-4 w-4 ${isActive ? 'text-sky-400' : 'text-zinc-500'}`}
+              />
               <span className="truncate">{mobileLabel}</span>
             </button>
           );

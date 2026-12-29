@@ -2,23 +2,29 @@
 
 :root {
   color-scheme: dark;
-  --kavach-bg: #030712;
-  --kavach-surface: #0b1222;
-  --kavach-border: rgba(56, 189, 248, 0.16);
-  --kavach-accent: #22d3ee;
+  --kl-bg: #07090e;
+  --kl-surface-1: #0d111a;
+  --kl-surface-2: #121826;
+  --kl-recessed: #05070b;
+  --kl-border: #1e2536;
+  --kl-border-strong: #2c3752;
+  --kl-text: #f4f4f5;
+  --kl-text-secondary: #a1a1aa;
+  --kl-text-muted: #71717a;
+  --kl-accent: #38bdf8;
 }
 
 html,
 body,
 #root {
   min-height: 100%;
-  background-color: var(--kavach-bg);
+  background-color: var(--kl-bg);
+  color: var(--kl-text);
 }
 
 body {
   font-family:
-    ui-sans-serif,
-    system-ui,
+    "Inter",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -26,9 +32,18 @@ body {
     "Noto Sans Devanagari",
     sans-serif;
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.14), transparent 36%),
-    radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.1), transparent 34%);
+    radial-gradient(ellipse 80% 42% at 50% -10%, rgba(56, 189, 248, 0.08), transparent),
+    radial-gradient(ellipse 50% 35% at 88% 0%, rgba(16, 185, 129, 0.045), transparent);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.kl-display {
+  letter-spacing: -0.02em;
 }
 
 code,
@@ -36,7 +51,7 @@ pre,
 .font-mono {
   font-family:
     ui-monospace,
-    SFMono-Regular,
+    "SFMono-Regular",
     Menlo,
     Monaco,
     Consolas,
@@ -45,11 +60,19 @@ pre,
     monospace;
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 .kavach-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.kavach-hairline {
+  border: 1px solid var(--kl-border);
 }
 
 @keyframes kavach-dash-flow {
@@ -64,6 +87,25 @@ pre,
 .kavach-flow-line {
   stroke-dasharray: 6 6;
   animation: kavach-dash-flow 1.1s linear infinite;
+}
+
+/* Precision obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--kl-recessed);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273147;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #384664;
 }
 
 @media (prefers-reduced-motion: reduce) {

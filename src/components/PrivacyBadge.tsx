@@ -1,5 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Cpu, Lock, ShieldCheck, WifiOff, X } from 'lucide-react';
+import {
+  Activity,
+  ChevronDown,
+  Cpu,
+  Lock,
+  ShieldCheck,
+  Terminal,
+  WifiOff,
+  X,
+} from 'lucide-react';
 import { getPrivacyGuardStatus } from '../engine/index';
 
 export interface PrivacyBadgeProps {
@@ -47,18 +56,21 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label="Inspect 0 Bytes Sent local privacy telemetry"
-        className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.16)] backdrop-blur-md transition hover:border-emerald-300/70 hover:bg-emerald-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/35 bg-[#061812] px-3 py-1.5 text-xs font-medium text-emerald-200 transition-colors duration-150 hover:border-emerald-400/60 hover:bg-[#09241b] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
       >
-        <span className="relative flex h-2 w-2" aria-hidden="true">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+        <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
         </span>
-        <Lock className="h-3.5 w-3.5 text-emerald-300" />
-        <span className="whitespace-nowrap">
-          0 Bytes Sent <span className="hidden sm:inline text-emerald-300/90">· 100% Local</span>
+        <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+        <span className="whitespace-nowrap font-mono tabular-nums">
+          0 Bytes Sent <span className="hidden sm:inline text-emerald-300/80">· 100% Local</span>
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-emerald-300/80 transition-transform ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+          className={`h-3.5 w-3.5 text-emerald-400/80 transition-transform duration-150 ${
+            open ? 'rotate-180' : ''
+          }`}
         />
       </button>
 
@@ -66,84 +78,108 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         <div
           role="dialog"
           aria-label="Local Execution & Zero-Network Telemetry"
-          className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-emerald-500/30 bg-slate-950/95 p-4 shadow-2xl shadow-black/70 backdrop-blur-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-88"
+          className="fixed inset-x-3 top-16 z-50 rounded-xl border border-[#283249] bg-[#090C12] p-4 shadow-2xl shadow-black/80 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
         >
-          <div className="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-3">
+          {/* Inspector Header */}
+          <div className="flex items-start justify-between gap-3 border-b border-[#1E2536] pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
-                <ShieldCheck className="h-4 w-4" />
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-400">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-100">Zero-Network Privacy Lock</p>
-                <p className="text-xs text-emerald-300/90">Strictly offline in browser memory</p>
+                <p className="text-sm font-semibold tracking-tight text-zinc-100">
+                  Security Telemetry Inspector
+                </p>
+                <p className="font-mono text-[11px] text-emerald-400">
+                  AIR-GAPPED CLIENT EXECUTION
+                </p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close privacy telemetry panel"
-              className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+              className="cursor-pointer rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-[#121826] hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <dl className="mt-3 grid grid-cols-2 gap-2.5 text-xs">
-            <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
-              <dt className="text-slate-400">Outbound Network</dt>
-              <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300">
+          {/* Telemetry Ledger Grid */}
+          <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
+            <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
+              <dt className="flex items-center justify-between text-[11px] text-zinc-400">
+                <span>Outbound Network</span>
+                <Activity className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+              </dt>
+              <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300 tabular-nums">
                 0 calls · 0 B
               </dd>
             </div>
-            <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
-              <dt className="text-slate-400">Last Scan Latency</dt>
-              <dd className="mt-1 font-mono text-sm font-semibold text-cyan-300">
+
+            <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
+              <dt className="text-[11px] text-zinc-400">Scan Latency</dt>
+              <dd className="mt-1 font-mono text-sm font-semibold text-sky-300 tabular-nums">
                 {lastLatencyMs.toFixed(2)} ms
               </dd>
             </div>
-            <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
-              <dt className="text-slate-400">Offline Policy</dt>
-              <dd className="mt-1 inline-flex items-center gap-1 font-medium text-emerald-200">
-                <WifiOff className="h-3.5 w-3.5 text-emerald-400" />
+
+            <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
+              <dt className="text-[11px] text-zinc-400">CSP Policy</dt>
+              <dd className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-200">
+                <WifiOff className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 {guardStatus.cspEnforced ? "connect-src 'none'" : 'Guard Enforced'}
               </dd>
             </div>
-            <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
-              <dt className="text-slate-400">Active Rules</dt>
-              <dd className="mt-1 inline-flex items-center gap-1 font-mono text-sm font-medium text-slate-200">
-                <Cpu className="h-3.5 w-3.5 text-cyan-400" />
-                {activeRuleCount} local
+
+            <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
+              <dt className="text-[11px] text-zinc-400">Rule Engine</dt>
+              <dd className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-200 tabular-nums">
+                <Cpu className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                {activeRuleCount} active
               </dd>
             </div>
           </dl>
 
           {guardStatus.blockedAttempts > 0 && (
-            <p className="mt-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200">
-              Runtime guard intercepted {guardStatus.blockedAttempts} blocked call attempt(s).
+            <p className="mt-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 font-mono text-[11px] text-amber-200">
+              Guard intercepted {guardStatus.blockedAttempts} outbound attempt(s).
             </p>
           )}
 
+          {/* Expandable Proof Brief */}
           <div className="mt-3">
             <button
               type="button"
+              aria-expanded={showExecutionDetails}
               onClick={() => setShowExecutionDetails((prev) => !prev)}
-              className="w-full rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-3 py-2 text-left text-xs font-medium text-cyan-200 transition hover:border-cyan-400/60 hover:bg-cyan-500/15"
+              className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#283249] bg-[#121826] px-3 py-2 text-left text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              {showExecutionDetails
-                ? 'Hide how local execution works'
-                : 'How local execution protects your data'}
+              <span className="inline-flex items-center gap-1.5">
+                <Terminal className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                {showExecutionDetails
+                  ? 'Hide local execution proof'
+                  : 'Inspect local execution guarantee'}
+              </span>
+              <ChevronDown
+                aria-hidden="true"
+                className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${
+                  showExecutionDetails ? 'rotate-180' : ''
+                }`}
+              />
             </button>
 
             {showExecutionDetails && (
-              <div className="mt-2.5 space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs leading-relaxed text-slate-300">
+              <div className="mt-2 space-y-2 rounded-lg border border-[#1E2536] bg-[#05070B] p-3 text-xs leading-relaxed text-zinc-300">
                 <p>
-                  Every SMS, OTP alert, UPI link, and URL is inspected synchronously on your device
-                  via deterministic rule matching, Unicode homoglyph X-Ray, and URL anatomy slicing.
+                  Every SMS, OTP alert, UPI prompt, and URL is scored synchronously in browser memory
+                  using deterministic rules, Unicode homoglyph X-Ray, and URL slicing.
                 </p>
-                <p className="text-slate-400">
+                <p className="text-zinc-400">
                   Browser CSP (<code className="text-emerald-300">connect-src &apos;none&apos;</code>)
-                  and the runtime privacy guard block external <code className="text-cyan-300">fetch</code>{' '}
-                  or beacon transmissions so sensitive messages never leave your browser.
+                  and the runtime privacy guard block external{' '}
+                  <code className="text-sky-300">fetch</code> and{' '}
+                  <code className="text-sky-300">sendBeacon</code> calls at runtime.
                 </p>
               </div>
             )}
