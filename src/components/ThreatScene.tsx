@@ -382,6 +382,7 @@ function StageNodeMesh({
         <torusGeometry args={[0.68, 0.03, 12, 40]} />
         <meshStandardMaterial
           color={theme.beam}
+          emissive={theme.emissive}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
