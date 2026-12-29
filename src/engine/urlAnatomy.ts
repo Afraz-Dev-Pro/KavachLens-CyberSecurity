@@ -276,3 +276,4 @@ function splitRegistrableDomain(host: string): {
   }
 
   if (MULTI_LEVEL_TLDS.has(lastTwo) && labels.length === 2) {
+    return { subdomain: '', domain: lastTwo, tld: lastTwo };
