@@ -653,3 +653,4 @@ function buildSummary(
 ): string {
   if (level === 'critical') {
     const topNames = matchedRules
+      .slice(0, 2)
