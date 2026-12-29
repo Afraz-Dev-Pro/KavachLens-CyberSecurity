@@ -361,3 +361,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (!host) return null;
 
   let path = '';
+  let query = '';
