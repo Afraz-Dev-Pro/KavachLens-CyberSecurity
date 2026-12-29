@@ -1019,6 +1019,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                                     </div>
                                     <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">
                                       {mr.reason}
+                                    </p>
                             </div>
                           )}
                         </div>
