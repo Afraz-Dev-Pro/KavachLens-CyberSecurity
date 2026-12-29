@@ -326,6 +326,7 @@ export function ScannerLab({
             label: shortLabel,
             score: analysis.score,
             level: analysis.level,
+            text: inputText,
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
