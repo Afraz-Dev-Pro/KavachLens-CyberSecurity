@@ -368,3 +368,4 @@ export function normalizeObfuscatedText(text: string): string {
           isEmojiJoinContext(prevCp, nextCp))
       ) {
         out += ch;
+      }
