@@ -935,6 +935,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                     meetsNcrpMin
                       ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
                       : 'border-amber-500/35 bg-amber-500/10 text-amber-200'
+                  }`}
             </div>
             <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200">
               {displayedSummary}
