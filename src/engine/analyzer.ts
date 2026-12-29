@@ -533,3 +533,4 @@ function buildAttackPath(
   const stage2Rules = Array.from(
     new Set([
       ...byCategory(['authority', 'impersonation', 'obfuscation']),
+      ...(charAnomalies.length > 0 ? ['TECH_CHAR_XRAY'] : []),
