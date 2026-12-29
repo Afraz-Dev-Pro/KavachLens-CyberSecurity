@@ -69,3 +69,4 @@ export interface UrlAnatomy {
   isShortener: boolean;
   /** Numeric risk score points [0-100] contributed by this URL. */
   riskContribution: number;
+}
