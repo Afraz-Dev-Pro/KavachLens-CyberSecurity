@@ -66,6 +66,7 @@ const STATUS_THEME: Record<
   clear: {
     primary: '#10b981',
     emissive: '#0891b2',
+    beam: '#22d3ee',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
