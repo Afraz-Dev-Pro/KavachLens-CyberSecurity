@@ -3,3 +3,4 @@ import {
   getPrivacyGuardStatus,
   hasStrictConnectNoneCsp,
   installPrivacyGuard,
+  resetPrivacyGuardState,
