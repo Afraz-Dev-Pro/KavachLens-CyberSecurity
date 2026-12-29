@@ -9,3 +9,4 @@ import {
 
 describe('privacyGuard', () => {
   beforeEach(() => {
+    resetPrivacyGuardState();
