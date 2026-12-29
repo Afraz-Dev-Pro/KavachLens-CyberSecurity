@@ -5,3 +5,4 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 ## Core Golden Rules
 
 1. **Everyone imports shared interfaces from `src/types.ts`.**
+2. **Never edit another member's files.** Respect the strict file ownership boundaries below so parallel work produces zero merge conflicts.
