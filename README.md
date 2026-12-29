@@ -36,3 +36,5 @@
 ---
 
 ## Table of Contents
+
+- [Why KavachLens?](#why-kavachlens)
