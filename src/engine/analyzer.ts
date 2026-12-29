@@ -702,3 +702,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     const matchedStrings = new Set<string>();
     const ruleSpans: HighlightSpan[] = [];
     const severity = severityFromWeight(rule.weight);
+
+    if (rule.keywords) {
