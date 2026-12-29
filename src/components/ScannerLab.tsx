@@ -787,6 +787,7 @@ export function ScannerLab({
                               Domain / Host
                             </span>
                             <span
+                              className={`break-all font-mono font-bold ${
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
