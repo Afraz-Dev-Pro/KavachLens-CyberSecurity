@@ -47,3 +47,4 @@
   - [Mobile-First Ergonomics (`375×812`)](#mobile-first-ergonomics-375812)
 - [Detection Engine & 14-Rule Catalog](#detection-engine--14-rule-catalog)
 - [Evaluation Benchmark & Honest Engineering Limits](#evaluation-benchmark--honest-engineering-limits)
+- [Architecture & Project Structure](#architecture--project-structure)
