@@ -242,3 +242,4 @@ export type SafetyResourceCategory =
   | 'upi_freeze'
   | 'bank_action'
   | 'telecom'
+  | 'guideline';
