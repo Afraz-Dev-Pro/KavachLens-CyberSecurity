@@ -355,3 +355,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       host = hostPort.slice(0, colonIdx);
       port = hostPort.slice(colonIdx + 1);
     }
+  }
