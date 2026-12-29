@@ -765,6 +765,7 @@ export function ThreatScene({
           onHover={setHoveredStage}
           reason={
             !webglAvailable
+              ? 'WebGL unavailable on this browser — displaying 2D Attack-Path Flowchart'
       </div>
     </section>
   );
