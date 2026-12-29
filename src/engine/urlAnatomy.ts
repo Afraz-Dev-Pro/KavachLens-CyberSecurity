@@ -5,3 +5,4 @@ export interface ExtractedUrlSpan {
   start: number;
   end: number;
   anatomy: UrlAnatomy;
+}
