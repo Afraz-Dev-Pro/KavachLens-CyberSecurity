@@ -56,3 +56,4 @@ describe('privacyGuard', () => {
     };
 
     expect(hasStrictConnectNoneCsp(withCsp)).toBe(true);
+    expect(hasStrictConnectNoneCsp(withoutCsp)).toBe(false);
