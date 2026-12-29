@@ -181,3 +181,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
     [0x1d400, 'Mathematical Bold'],
     [0x1d434, 'Mathematical Italic'],
     [0x1d468, 'Mathematical Bold Italic'],
+    [0x1d5a0, 'Mathematical Sans-Serif'],
