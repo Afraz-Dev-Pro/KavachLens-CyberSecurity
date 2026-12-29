@@ -163,3 +163,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'fedex',
   'bescom',
   'msedcl',
+  'mahavitaran',
