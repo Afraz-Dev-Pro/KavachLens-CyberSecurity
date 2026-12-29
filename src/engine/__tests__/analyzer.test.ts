@@ -113,3 +113,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'VK-IRCTCi: Ticket PNR 4521897612 confirmed for Train 12951. Check status at https://www.irctc.co.in. Never share OTP.';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeLessThan(25);
