@@ -259,3 +259,5 @@ flowchart LR
   Eval["RulesEvalLab.tsx (60-Sample Corpus · Toggles · Confusion Matrix)"] --> Analyzer
   CSP["CSP connect-src 'none' + privacyGuard.ts"] -. "Enforces 0 Bytes Egress" .-> Tab1
 ```
+
+```text
