@@ -32,3 +32,4 @@ describe('KavachLens Core Engine', () => {
       const result = analyzeMessage(msg);
 
       expect(result.score).toBeGreaterThanOrEqual(50);
+      expect(['suspicious', 'critical']).toContain(result.level);
