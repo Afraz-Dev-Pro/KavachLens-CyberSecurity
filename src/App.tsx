@@ -33,3 +33,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       description: 'Checks Punycode, shorteners, homoglyphs, and invisible characters.',
       status: 'clear',
       matchedRules: [],
+    },
