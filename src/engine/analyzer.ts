@@ -354,3 +354,5 @@ function findEnclosingTokenBounds(text: string, index: number, charLen: number):
   }
   return { start, end };
 }
+
+function buildCharAnomalyFindings(
