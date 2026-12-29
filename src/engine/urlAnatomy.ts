@@ -98,3 +98,4 @@ const OFFICIAL_DOMAINS = new Set([
   'rbi.org.in',
   'npci.org.in',
   'bhimupi.org.in',
+  'paytm.com',
