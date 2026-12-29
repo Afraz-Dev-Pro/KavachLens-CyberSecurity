@@ -317,6 +317,7 @@ export function ScannerLab({
     const isDemoPreset = DEMO_SAMPLES.some((sample) => sample.text === inputText);
     const delayMs = isDemoPreset ? 0 : 700;
     const timer = window.setTimeout(() => {
+      const shortLabel = trimmed.length > 28 ? `${trimmed.slice(0, 26)}…` : trimmed;
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
