@@ -21,3 +21,4 @@ export type RuleCategory =
   | (string & {});
 
 /** Severity tier for matched evidence highlights and UI callouts. */
+export type Severity = 'low' | 'medium' | 'high' | 'critical';
