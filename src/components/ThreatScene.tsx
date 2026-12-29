@@ -795,6 +795,7 @@ export function ThreatScene({
               <gridHelper args={[16, 24, '#0e7490', '#0f172a']} position={[0, -1.25, 0]} />
 
               {stages.slice(0, -1).map((stage, index) => (
+                <ConduitBeam
       </div>
     </section>
   );
