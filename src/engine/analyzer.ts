@@ -287,3 +287,4 @@ function collectRuleRegexMatches(
   rawText: string,
   severity: Severity,
   matchedStrings: Set<string>,
+  ruleSpans: HighlightSpan[]
