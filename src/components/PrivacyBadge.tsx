@@ -74,3 +74,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 <ShieldCheck className="h-4 w-4" />
               </div>
               <div>
+                <p className="text-sm font-semibold text-slate-100">Zero-Network Privacy Lock</p>
