@@ -1,2 +1,4 @@
 // TODO(Member 2): Replace this stub with the complete Indian scam rule catalog.
 import type { ScamRule } from '../types';
+
+export const SCAM_RULES: ScamRule[] = [
