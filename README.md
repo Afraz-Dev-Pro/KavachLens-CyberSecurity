@@ -264,3 +264,4 @@ flowchart LR
 KavachLens/
 ├── docs/screenshots/              # 11 verified live production screenshots for documentation
 ├── src/
+│   ├── components/
