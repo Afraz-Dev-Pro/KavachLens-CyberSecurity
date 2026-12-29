@@ -323,3 +323,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const protocol = rawProtocolMatch ? rawProtocolMatch[1].toLowerCase() : '';
 
   if (!explicitProtocolMatch) {
+    cleaned = `http://${cleaned}`;
