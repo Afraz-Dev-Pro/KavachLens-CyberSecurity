@@ -135,3 +135,4 @@ export interface ScamRule {
   description: string;
   /** Case-insensitive literal keyword phrases to match. */
   keywords?: string[];
+  /** Regular expression strings or RegExp literals matched against message text. */
