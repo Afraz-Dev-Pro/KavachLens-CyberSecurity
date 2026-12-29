@@ -105,6 +105,7 @@ export function App() {
                 KavachLens
               </h1>
               <p className="truncate text-xs text-cyan-200/75">
+                Client-Side Indian Scam Shield
               </p>
             </div>
           </div>
