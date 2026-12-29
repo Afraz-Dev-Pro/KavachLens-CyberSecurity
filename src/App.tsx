@@ -80,3 +80,5 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
       : 'Paste a suspicious SMS, WhatsApp forward, UPI request, or URL to inspect it locally.',
   };
 }
+
+const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
