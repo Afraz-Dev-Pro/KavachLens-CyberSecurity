@@ -291,3 +291,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       const skipIndic =
         invisible.indicAware &&
         ((isIndicCodePoint(prevCp) && isIndicCodePoint(nextCp)) ||
+          isEmojiJoinContext(prevCp, nextCp));
