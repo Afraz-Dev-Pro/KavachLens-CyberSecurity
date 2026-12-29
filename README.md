@@ -176,3 +176,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **Evidence Preservation Checklist & 5 Golden Anti-Scam Habits:** Tracks critical proof needed before calling `1930` or filing on NCRP.
 
 <div align="center">
+  <img src="docs/screenshots/09-action-kit-portals-complaint.png" alt="India Action Kit showing 4 official reporting portals, Quick Triage, and immediate action steps" width="95%" />
