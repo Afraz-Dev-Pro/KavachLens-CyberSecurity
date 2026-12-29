@@ -227,3 +227,5 @@ describe('KavachLens Core Engine', () => {
           notes: 'Legitimate OTP alert',
         },
       ];
+
+      const customRules: ScamRule[] = [
