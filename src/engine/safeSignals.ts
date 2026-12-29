@@ -154,3 +154,4 @@ export function assessLegitContext(
       safeSignals.push({
         id: 'safe-security-disclaimer',
         label: 'Anti-Fraud Security Disclaimer',
+        detail:
