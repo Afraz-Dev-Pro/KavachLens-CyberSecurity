@@ -91,3 +91,4 @@ export function assessLegitContext(
   if (!text.trim()) {
     return {
       hasDltHeader: false,
+      dltHeaderMatch: null,
