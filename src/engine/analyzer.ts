@@ -625,3 +625,4 @@ function buildAttackPath(
       description:
         stage4Rules.length > 0
           ? 'Targets sensitive OTP/PIN/CVV theft, UPI collect approval, or device takeover.'
+          : 'No credential harvesting or UPI PIN trap detected.',
