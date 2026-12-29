@@ -422,3 +422,4 @@ function buildCharAnomalyFindings(
         list.map((item) =>
           item.looksLike
             ? `${item.codePoint} (looks like '${item.looksLike}')`
+            : `${item.codePoint} (${item.name})`
