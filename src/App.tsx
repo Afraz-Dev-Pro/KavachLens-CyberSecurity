@@ -130,6 +130,7 @@ export function App() {
                     key={id}
                     type="button"
                     onClick={() => setActiveTab(id)}
+                    aria-current={isActive ? 'page' : undefined}
               >
                 <Icon className="h-4 w-4" />
                 {label}
