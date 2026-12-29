@@ -55,4 +55,5 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
     expect(metrics.precision).toBeGreaterThanOrEqual(0.95);
     expect(metrics.recall).toBeGreaterThanOrEqual(0.88);
     expect(metrics.falsePositiveRate).toBe(0);
+    expect(metrics.avgLatencyMs).toBeLessThan(15);
 });
