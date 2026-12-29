@@ -11,3 +11,4 @@ export type RuleCategory =
   | 'urgency'
   | 'authority'
   | 'upi_payment'
+  | 'link_deception'
