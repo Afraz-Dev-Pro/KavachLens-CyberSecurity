@@ -171,3 +171,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'fedex parcel',
       'illegal items in your parcel',
     ],
+    patterns: [
