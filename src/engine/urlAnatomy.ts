@@ -283,3 +283,4 @@ function splitRegistrableDomain(host: string): {
     subdomain: labels.slice(0, -2).join('.'),
     domain: lastTwo,
     tld: labels[labels.length - 1],
+  };
