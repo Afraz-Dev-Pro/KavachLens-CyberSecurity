@@ -184,3 +184,4 @@ export function App() {
 
         {activeTab === 'action' && (
           <IndiaActionKit analysis={analysis} inputText={inputText} />
+        )}
