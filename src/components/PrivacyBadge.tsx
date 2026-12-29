@@ -11,3 +11,4 @@ export interface PrivacyBadgeProps {
 
 export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgeProps) {
   const [open, setOpen] = useState(false);
+  const [showExecutionDetails, setShowExecutionDetails] = useState(false);
