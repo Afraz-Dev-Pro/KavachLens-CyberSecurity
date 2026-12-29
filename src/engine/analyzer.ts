@@ -294,3 +294,4 @@ function collectRuleRegexMatches(
     if (match[0].length === 0) {
       regex.lastIndex += 1;
       continue;
+    }
