@@ -856,6 +856,7 @@ export function ThreatScene({
                 <span className={`font-semibold ${theme.text}`}>{theme.label}</span>
               </div>
               <p className="mt-0.5 truncate font-medium text-slate-200">{stage.title}</p>
+            </button>
       </div>
     </section>
   );
