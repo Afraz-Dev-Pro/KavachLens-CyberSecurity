@@ -187,7 +187,7 @@ export function App() {
         )}
 
         {activeTab === 'visualizer' && (
-          <ThreatScene analysis={analysis} inputText={inputText} />
+          <ThreatScene result={analysisResult} inputText={inputText} />
         )}
 
         {activeTab === 'eval' && (
