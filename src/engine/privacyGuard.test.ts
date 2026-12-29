@@ -2,3 +2,4 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import {
   getPrivacyGuardStatus,
   hasStrictConnectNoneCsp,
+  installPrivacyGuard,
