@@ -114,3 +114,4 @@ const OFFICIAL_DOMAINS = new Set([
   'indiapost.gov.in',
   'licindia.in',
   'airtel.in',
+  'jio.com',
