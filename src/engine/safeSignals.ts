@@ -67,3 +67,4 @@ function hasNonNegatedCredentialAsk(text: string): boolean {
 }
 
 function extractDltHeader(text: string): string | null {
+  const exactEntity = DLT_CASE_INSENSITIVE_ENTITY_REGEX.exec(text);
