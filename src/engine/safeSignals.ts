@@ -176,3 +176,4 @@ export function assessLegitContext(
           'Zero risky URLs, zero homoglyph/ZWSP evasion, and no demand for remote-access apps or UPI PIN entry.',
       });
     }
+  } else if (hasDltHeader || hasSecurityDisclaimer) {
