@@ -14,3 +14,4 @@ export type RuleCategory =
   | 'link_deception'
   | 'credential_harvest'
   | 'reward_lure'
+  | 'obfuscation'
