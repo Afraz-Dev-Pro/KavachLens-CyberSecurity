@@ -123,3 +123,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   1. `01 · Lure & Channel` (psychological urgency / reward hook)
   2. `02 · Deception Layer` (authority impersonation / Unicode evasion)
   3. `03 · Delivery Vector` (phishing URL / shortener / APK / remote-access lure)
+  4. `04 · Payload / Action` (OTP/CVV/PIN harvest or UPI collect trap)
