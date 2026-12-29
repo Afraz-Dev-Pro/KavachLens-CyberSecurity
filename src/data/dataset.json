@@ -1,1 +1,482 @@
-[]
+[
+  {
+    "id": "SCAM_001",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "WhatsApp",
+    "text": "Cashback approved ₹2,500! Approve the UPI collect request and enter your UPI PIN to receive money into your bank account.",
+    "notes": "Classic UPI collect request deception claiming PIN entry is needed to receive cashback."
+  },
+  {
+    "id": "SCAM_002",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "UPI",
+    "text": "Refund ₹1,999 approved - enter UPI PIN to claim cashback into account",
+    "notes": "Short zero-link UPI memo note tricking recipients into authorizing an outgoing debit."
+  },
+  {
+    "id": "SCAM_003",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "WhatsApp",
+    "text": "Sir maine aapke bike ke advance bheja hai, paise receive karne ke liye UPI PIN daalo aur collect request approve karo.",
+    "notes": "Hinglish marketplace advance-payment scam using a UPI collect trap without any URL."
+  },
+  {
+    "id": "SCAM_004",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "SMS",
+    "text": "URGENT: Dear SBI YONO user, your KYC has expired and account will be blocked today. Update immediately at https://sbi.verify-kyc.example/login",
+    "notes": "High-urgency bank KYC block threat paired with brand-in-subdomain synthetic URL."
+  },
+  {
+    "id": "SCAM_005",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "SMS",
+    "text": "TRAI notice: we will block your SIM within 2 hours because e-KYC is pending. Call officer +91-98XXXXXX10 or visit https://trai-rekyc-help.example/verify",
+    "notes": "Telecom SIM deactivation threat combining KYC urgency with a fake mobile callback."
+  },
+  {
+    "id": "SCAM_006",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "WhatsApp",
+    "text": "Namaste customer, aapka wallet KYC band ho jayega aaj raat. Account block hone se bachane ke liye abhi KYC update karo: https://wallet-kyc-update.example/check",
+    "notes": "Polite Hinglish wallet KYC suspension pretext."
+  },
+  {
+    "id": "SCAM_007",
+    "label": "scam",
+    "category": "Digital Arrest",
+    "channel": "Call",
+    "text": "Mumbai Cyber Cell CBI officer speaking: a narcotics parcel linked to your Aadhaar was seized. You are under digital arrest; stay on Skype video verification and do not tell family.",
+    "notes": "Zero-link voice call coercion impersonating CBI and Cyber Cell."
+  },
+  {
+    "id": "SCAM_008",
+    "label": "scam",
+    "category": "Digital Arrest",
+    "channel": "WhatsApp",
+    "text": "Supreme Court order notice from Enforcement Directorate: your bank account is linked to money laundering case #ED-9941. Transfer funds to RBI verification account immediately.",
+    "notes": "ED/Supreme Court escrow transfer coercion demanding transfer to a fake RBI safe account."
+  },
+  {
+    "id": "SCAM_009",
+    "label": "scam",
+    "category": "Digital Arrest",
+    "channel": "SMS",
+    "text": "Delhi Police Cyber Cell alert: arrest warrant issued against your Aadhaar linked to crime. Join WhatsApp video interrogation at +91-97XXXXXX22 within 30 mins.",
+    "notes": "Zero-link SMS intimidation using arrest warrant pressure and personal WhatsApp number."
+  },
+  {
+    "id": "SCAM_010",
+    "label": "scam",
+    "category": "Electricity Disconnect",
+    "channel": "SMS",
+    "text": "Dear Consumer, your electricity power supply will be disconnected tonight at 9:30 PM because previous month bill not updated. Call electricity officer +91-98XXXXXX14.",
+    "notes": "Late-night BESCOM/state discom disconnection SMS directing to a personal mobile."
+  },
+  {
+    "id": "SCAM_011",
+    "label": "scam",
+    "category": "Electricity Disconnect",
+    "channel": "WhatsApp",
+    "text": "MSEDCL Officer Notice: Aapka bijli bill update nahi hua hai, aaj raat 10 baje bijli kat jayegi. Turant helpline +91-99XXXXXX31 par call karein.",
+    "notes": "Hinglish utility disconnection threat impersonating MSEDCL."
+  },
+  {
+    "id": "SCAM_012",
+    "label": "scam",
+    "category": "Electricity Disconnect",
+    "channel": "SMS",
+    "text": "Tata Power alert: power supply will be disconnected today as last month bill was not paid. Contact BESCOM support number +91-96XXXXXX05 or open https://bill-power-update.example/pay",
+    "notes": "Mixed discom brand error paired with urgent disconnection and synthetic payment link."
+  },
+  {
+    "id": "SCAM_013",
+    "label": "scam",
+    "category": "Parcel Customs",
+    "channel": "SMS",
+    "text": "India Post delivery failed due to incomplete address. Pay ₹25 redelivery fee within 24 hours at https://indiapost-redelivery-fee.example/track",
+    "notes": "Small-value card-harvesting lure masquerading as India Post redelivery notice."
+  },
+  {
+    "id": "SCAM_014",
+    "label": "scam",
+    "category": "Parcel Customs",
+    "channel": "Email",
+    "text": "Dear Recipient, your FedEx parcel containing illegal passport documents is held at customs. Pay customs clearance fee of ₹4,800 within 2 hours or face Mumbai Police cyber cell legal action.",
+    "notes": "Zero-link courier customs extortion email threatening legal seizure."
+  },
+  {
+    "id": "SCAM_015",
+    "label": "scam",
+    "category": "Parcel Customs",
+    "channel": "WhatsApp",
+    "text": "BlueDart Update: Aapka parcel customs mein atka hai. Delivery resume karne ke liye customs charge bharo at https://bluedart-customs-pay.example/clear",
+    "notes": "Hinglish courier customs clearance fee lure."
+  },
+  {
+    "id": "SCAM_016",
+    "label": "scam",
+    "category": "Task & Investment",
+    "channel": "WhatsApp",
+    "text": "Hello! Flexible part time job available: complete simple YouTube like and subscribe task from home and earn ₹2,500 to ₹5,000 daily via Telegram.",
+    "notes": "Polite zero-link prepaid merchant task recruitment lure."
+  },
+  {
+    "id": "SCAM_017",
+    "label": "scam",
+    "category": "Task & Investment",
+    "channel": "WhatsApp",
+    "text": "Ghar baithe paise kamao! Google Maps review task karke roz ₹3,000 kamai pao. Last chance—act within 2 hours or slot expires, join Telegram VIP trading group: https://vip-task-earn.example/join",
+    "notes": "Hinglish Telegram task and VIP trading recruitment lure."
+  },
+  {
+    "id": "SCAM_018",
+    "label": "scam",
+    "category": "Task & Investment",
+    "channel": "Email",
+    "text": "Exclusive Institutional Desk: Join our WhatsApp VIP trading group for guaranteed 100% profit in upcoming IPO allotment and crypto signals.",
+    "notes": "Polite investment-return scam promising guaranteed IPO/crypto ROI."
+  },
+  {
+    "id": "SCAM_019",
+    "label": "scam",
+    "category": "Remote Access APK",
+    "channel": "WhatsApp",
+    "text": "Customer Care: Your ₹3,200 refund is ready. Please install AnyDesk QuickSupport from Play Store and share the 9-digit code so our team can verify.",
+    "notes": "Zero-link screen-sharing trap impersonating customer support for a fake refund."
+  },
+  {
+    "id": "SCAM_020",
+    "label": "scam",
+    "category": "Remote Access APK",
+    "channel": "WhatsApp",
+    "text": "RTO Traffic Notice: Vehicle challan pending ₹2,000. Download eChallan-official.apk attached or from https://echallan-apk-pay.example/app.apk to view photo.",
+    "notes": "Malicious Android APK dropper disguised as an RTO e-Challan notice."
+  },
+  {
+    "id": "SCAM_021",
+    "label": "scam",
+    "category": "Remote Access APK",
+    "channel": "SMS",
+    "text": "Bank KYC team: screen share karo aur support-kyc.apk install karo taaki aapka reward credit ho sake.",
+    "notes": "Hinglish remote screen-share and malicious APK installation demand."
+  },
+  {
+    "id": "SCAM_022",
+    "label": "scam",
+    "category": "Suspicious URL",
+    "channel": "SMS",
+    "text": "Alert from HDFC Care: Your netbanking access needs verification at https://hdfcbank.com@mock-phish-portal.example/auth?id=912",
+    "notes": "@-userinfo credential trap impersonating official HDFC domain before @."
+  },
+  {
+    "id": "SCAM_023",
+    "label": "scam",
+    "category": "Suspicious URL",
+    "channel": "SMS",
+    "text": "Axis Bank server update required immediately. Open http://192.0.2.45:8080/axis-login to keep services active.",
+    "notes": "Raw IPv4 host literal with non-standard port 8080 (RFC 5737 test IP)."
+  },
+  {
+    "id": "SCAM_024",
+    "label": "scam",
+    "category": "Suspicious URL",
+    "channel": "Email",
+    "text": "Dear Paytm Merchant, settle your held payout of ₹8,400 by confirming details at https://paytm-refund-claim.example/settlement",
+    "notes": "Subtle merchant payout lure using hyphenated brand lookalike domain."
+  },
+  {
+    "id": "SCAM_025",
+    "label": "scam",
+    "category": "Obfuscation Evasion",
+    "channel": "SMS",
+    "text": "S\u0412I Security: Your YONO profile is restricted. Complete verification at https://s\u200Bbi-kyc.example/login",
+    "notes": "Cyrillic capital Ve (U+0412) homoglyph in SBI and hidden ZWSP (U+200B) inside URL."
+  },
+  {
+    "id": "SCAM_026",
+    "label": "scam",
+    "category": "Obfuscation Evasion",
+    "channel": "WhatsApp",
+    "text": "P\u0430ytm wallet verification due: open hxxps://paytm-kyc[.]mock-portal[.]example/verify to avoid freeze.",
+    "notes": "Cyrillic small a (U+0430) homoglyph combined with defanged hxxps and [.] link."
+  },
+  {
+    "id": "SCAM_027",
+    "label": "scam",
+    "category": "Obfuscation Evasion",
+    "channel": "SMS",
+    "text": "ICICI team: update k y c and o t p details at https://icici-ver1fy.example/l0gin for your p\u03BFrtal.",
+    "notes": "Combines spaced-out keywords, leetspeak domain tokens, and Greek omicron (U+03BF) homoglyph."
+  },
+  {
+    "id": "SCAM_028",
+    "label": "scam",
+    "category": "Obfuscation Evasion",
+    "channel": "Email",
+    "text": "Aadhaar verification required: open https://xn--uidai-kyc-9ta.example/portal\u202Egpj.exe to review document.",
+    "notes": "Punycode IDN domain combined with Unicode BiDi RLO (U+202E) extension spoofing."
+  },
+  {
+    "id": "SCAM_029",
+    "label": "scam",
+    "category": "Govt / Tax / Subsidy",
+    "channel": "SMS",
+    "text": "Income Tax Refund approved for ₹18,450! Submit bank account to claim your ITR refund within 24 hrs at https://itr-refund-portal.example/claim",
+    "notes": "Fake Income Tax Department refund lure using urgency and lookalike domain."
+  },
+  {
+    "id": "SCAM_030",
+    "label": "scam",
+    "category": "Govt / Tax / Subsidy",
+    "channel": "WhatsApp",
+    "text": "PM Kisan Yojana bonus approved ₹6,000! Sarkari yojana paisa lene ke liye turant apply karo at https://pmkisan-subsidy-claim.example/form",
+    "notes": "Hinglish government subsidy impersonation lure."
+  },
+  {
+    "id": "SCAM_031",
+    "label": "scam",
+    "category": "Govt / Tax / Subsidy",
+    "channel": "Email",
+    "text": "RBI Clearance Desk: Your unclaimed ₹45,000 deposit is ready. Final warning: pay RBI clearance fee of ₹950 within 2 hours or funds will be forfeited.",
+    "notes": "Polite zero-link advance-fee scam impersonating the Reserve Bank of India."
+  },
+  {
+    "id": "SCAM_032",
+    "label": "scam",
+    "category": "Urgency & Penalty",
+    "channel": "SMS",
+    "text": "FINAL WARNING: Your PAN-bank profile has an unresolved discrepancy. Act within 2 hours or pay a heavy penalty of ₹10,000 and face legal action.",
+    "notes": "Zero-link panic inducement using countdown deadline and financial/legal penalty threat."
+  },
+  {
+    "id": "SCAM_033",
+    "label": "scam",
+    "category": "Urgency & Penalty",
+    "channel": "WhatsApp",
+    "text": "Akhiri mauka! Aaj raat tak apna bank account KYC turant verify karo warna account band ho jayega aur ₹5,000 jurmana lagega: https://sbi-kyc-penalty.example/pay",
+    "notes": "Hinglish deadline urgency and legal penalty threat with mobile callback."
+  },
+  {
+    "id": "SCAM_034",
+    "label": "scam",
+    "category": "Credential Harvest",
+    "channel": "Call",
+    "text": "Hello ma'am, calling from Bank Card Protection Desk to cancel an unauthorized ₹19,999 charge. Please tell me your CVV and share the 6-digit OTP you just received.",
+    "notes": "Polite zero-link vishing transcript harvesting CVV and OTP under a fraud-reversal pretext."
+  },
+  {
+    "id": "SCAM_035",
+    "label": "scam",
+    "category": "Credential Harvest",
+    "channel": "WhatsApp",
+    "text": "Aapka reward points expire ho rahe hain, cash mein convert karne ke liye apna OTP batao aur ATM PIN bhejo.",
+    "notes": "Hinglish credential harvesting trap requesting OTP and ATM PIN."
+  },
+  {
+    "id": "SCAM_036",
+    "label": "scam",
+    "category": "QR Deception",
+    "channel": "WhatsApp",
+    "text": "OLX sofa buyer here: I am an army officer transferring ₹12,000 advance. Please scan this QR code to receive money directly into your GPay.",
+    "notes": "Classic Indian OLX army-impersonator QR scan-to-receive scam."
+  },
+  {
+    "id": "SCAM_037",
+    "label": "scam",
+    "category": "QR Deception",
+    "channel": "WhatsApp",
+    "text": "Bhaiya aapka rent deposit refund bhej diya hai, QR code scan karo paise lene ke liye aur amount verify karo.",
+    "notes": "Hinglish rental-deposit refund scam using QR scan-to-receive deception."
+  },
+  {
+    "id": "SCAM_038",
+    "label": "scam",
+    "category": "QR Deception",
+    "channel": "UPI",
+    "text": "Scan QR to receive ₹4,500 merchant cashback credit instantly",
+    "notes": "UPI memo note instructing payee to scan a QR code for cashback credit."
+  },
+  {
+    "id": "SCAM_039",
+    "label": "scam",
+    "category": "Prize / Loan Bait",
+    "channel": "WhatsApp",
+    "text": "Congratulations! Aap jeet gaye ₹25 Lakh KBC WhatsApp lottery! Final warning: claim your reward within 2 hours by paying ₹4,500 processing fee at https://kbc-prize-claim.example/win",
+    "notes": "Hinglish KBC WhatsApp lottery advance-fee scam."
+  },
+  {
+    "id": "SCAM_040",
+    "label": "scam",
+    "category": "Prize / Loan Bait",
+    "channel": "SMS",
+    "text": "Instant pre-approved loan up to ₹5,00,000 in 2 mins! Loan without CIBIL or documents—bina CIBIL turant loan ke liye install instant-loan.apk from https://instant-loan-nocibil.example/app.apk",
+    "notes": "Bilingual predatory instant loan bait targeting low/no-CIBIL borrowers."
+  },
+  {
+    "id": "LEGIT_001",
+    "label": "legit",
+    "category": "Bank Debit Alert",
+    "channel": "SMS",
+    "text": "VM-SBIINB: Dear Customer, A/c XX4321 debited by ₹2,500.00 on 29Dec26. UPI Ref 436120984512. If not done by you, visit https://sbi.co.in to block card.",
+    "notes": "Genuine DLT SBI debit alert containing trigger words 'block' and 'UPI' plus official sbi.co.in link."
+  },
+  {
+    "id": "LEGIT_002",
+    "label": "legit",
+    "category": "OTP Disclaimer",
+    "channel": "SMS",
+    "text": "AX-HDFCBK: OTP 482910 for ₹1,499 at Amazon. Valid 5 mins. NEVER share OTP, PIN, or CVV with anyone including bank staff.",
+    "notes": "Genuine DLT HDFC OTP alert testing negation handling on 'NEVER share OTP'."
+  },
+  {
+    "id": "LEGIT_003",
+    "label": "legit",
+    "category": "Official KYC Reminder",
+    "channel": "SMS",
+    "text": "JD-ICICIB: Annual KYC update reminder for A/c XX8812. Please verify details inside the official iMobile app or visit a branch. Bank never sends external KYC links.",
+    "notes": "Legitimate KYC reminder with 'KYC', 'verify', and 'links' but zero risky URLs or coercion."
+  },
+  {
+    "id": "LEGIT_004",
+    "label": "legit",
+    "category": "IRCTC Update",
+    "channel": "SMS",
+    "text": "VK-IRCTCi: Ticket PNR 4521897612 confirmed for Train 12951. Check status at https://www.irctc.co.in. Never share OTP with anyone.",
+    "notes": "Genuine IRCTC booking confirmation with official domain and anti-OTP disclaimer."
+  },
+  {
+    "id": "LEGIT_005",
+    "label": "legit",
+    "category": "Utility Confirmation",
+    "channel": "SMS",
+    "text": "BP-BESCOM: Thank you! Payment of ₹1,840.00 received for Account CA-9044XXXX01. Electricity bill status is PAID. Receipt at https://bescom.karnataka.gov.in.",
+    "notes": "Genuine BESCOM electricity bill receipt using verified .gov.in portal."
+  },
+  {
+    "id": "LEGIT_006",
+    "label": "legit",
+    "category": "Courier Delivery PIN",
+    "channel": "SMS",
+    "text": "VM-BLUDRT: Your BlueDart parcel AWB BD7741XXXX41 is out for delivery. Share delivery OTP 6182 only with the courier executive at your doorstep.",
+    "notes": "Genuine courier doorstep delivery PIN alert containing 'BlueDart', 'parcel', 'Share', and 'OTP'."
+  },
+  {
+    "id": "LEGIT_007",
+    "label": "legit",
+    "category": "Bank Credit Alert",
+    "channel": "SMS",
+    "text": "AX-AXISBK: Your A/c XX3190 is credited with ₹72,500.00 on 29-Dec-26 (IMPS Ref 636319048211). Avl Bal ₹1,45,210.50. Never share PIN or OTP.",
+    "notes": "Genuine salary credit alert with currency figure and safety disclaimer."
+  },
+  {
+    "id": "LEGIT_008",
+    "label": "legit",
+    "category": "Bank Security Notice",
+    "channel": "SMS",
+    "text": "VM-KOTAKB: As requested, your Debit Card XX7741 is temporarily blocked via NetBanking. To verify card controls, log in directly at https://kotak.com.",
+    "notes": "Genuine card-lock confirmation containing 'blocked', 'verify', and official kotak.com domain."
+  },
+  {
+    "id": "LEGIT_009",
+    "label": "legit",
+    "category": "IT Helpdesk Notice",
+    "channel": "Email",
+    "text": "IT Security Desk: Please verify your corporate VPN certificate on https://intranet.acmecorp.example/portal by Friday. Never share your password or OTP with IT staff.",
+    "notes": "Legitimate internal IT email containing 'verify', 'password', and 'OTP' in safe negated context."
+  },
+  {
+    "id": "LEGIT_010",
+    "label": "legit",
+    "category": "HR Payroll Notice",
+    "channel": "Email",
+    "text": "HR Payroll Team: December payslip and Form-16 preview are uploaded to https://payroll.acmecorp.example/documents. Do not click unknown external links.",
+    "notes": "Genuine HR payroll notification referencing 'links' safely."
+  },
+  {
+    "id": "LEGIT_011",
+    "label": "legit",
+    "category": "Airline Update",
+    "channel": "SMS",
+    "text": "AD-INDIGO: Flight 6E-214 DEL-BOM is on time at 18:45. Complete check-in on the official IndiGo app and carry original Aadhaar or PAN ID at the gate.",
+    "notes": "Legitimate airline alert mentioning Aadhaar and PAN without any threat or scam link."
+  },
+  {
+    "id": "LEGIT_012",
+    "label": "legit",
+    "category": "Family UPI Chat",
+    "channel": "WhatsApp",
+    "text": "Hey Rahul, I sent ₹1,200 for dinner via UPI just now—you do not need to enter any PIN or click any link, just check your bank app when free.",
+    "notes": "Casual family WhatsApp message mentioning ₹, UPI, PIN, and link safely."
+  },
+  {
+    "id": "LEGIT_013",
+    "label": "legit",
+    "category": "UPI Memo Note",
+    "channel": "UPI",
+    "text": "Dinner split ₹450 at Cafe Darshini - settled via UPI",
+    "notes": "Benign peer-to-peer UPI transaction memo."
+  },
+  {
+    "id": "LEGIT_014",
+    "label": "legit",
+    "category": "UPI Memo Note",
+    "channel": "UPI",
+    "text": "Monthly society maintenance ₹3,500 Dec 2026 Flat B-402",
+    "notes": "Benign recurring apartment maintenance UPI memo."
+  },
+  {
+    "id": "LEGIT_015",
+    "label": "legit",
+    "category": "UPI Memo Note",
+    "channel": "UPI",
+    "text": "Medical bill ₹680 Metro Pharmacy - paid via QR at store counter",
+    "notes": "Benign retail UPI memo mentioning 'bill' and 'QR' without scan-to-receive bait."
+  },
+  {
+    "id": "LEGIT_016",
+    "label": "legit",
+    "category": "Official Tax Portal Notice",
+    "channel": "Email",
+    "text": "CPC Income Tax Portal: Your ITR for AY 2026-27 has been processed under Section 143(1). Log in directly at https://incometax.gov.in to view your intimation.",
+    "notes": "Genuine tax processing email using official .gov.in portal without refund/fee bait."
+  },
+  {
+    "id": "LEGIT_017",
+    "label": "legit",
+    "category": "RBI Awareness Advisory",
+    "channel": "WhatsApp",
+    "text": "RBI Kehta Hai: Never share OTP, CVV, or ATM PIN with anyone. You never need a PIN to receive money on UPI. Read safety tips at https://rbi.org.in.",
+    "notes": "Public cyber-safety awareness forward containing OTP, CVV, PIN, UPI, and official rbi.org.in."
+  },
+  {
+    "id": "LEGIT_018",
+    "label": "legit",
+    "category": "Official UIDAI Update",
+    "channel": "SMS",
+    "text": "VK-UIDAIA: Dear Resident, your Aadhaar PVC card order SRN 100948271652 is dispatched via India Post. Track status at https://uidai.gov.in.",
+    "notes": "Genuine UIDAI dispatch SMS mentioning Aadhaar and India Post with verified .gov.in URL."
+  },
+  {
+    "id": "LEGIT_019",
+    "label": "legit",
+    "category": "Utility Bill Reminder",
+    "channel": "SMS",
+    "text": "JD-MSEDCL: Electricity bill for Consumer 170098451230 is ₹2,140 due 05-Jan-27. Pay safely at https://mahadiscom.in. Ignore calls from personal mobile numbers.",
+    "notes": "Genuine utility reminder with 'electricity bill', '₹', and verified mahadiscom.in portal."
+  },
+  {
+    "id": "LEGIT_020",
+    "label": "legit",
+    "category": "Community Notice",
+    "channel": "WhatsApp",
+    "text": "RWA Security Reminder: Please verify your vehicle sticker at the society gate office by Saturday. No KYC link or online fee is required.",
+    "notes": "Legitimate WhatsApp RWA notice deliberately using 'verify', 'KYC', 'link', and 'fee'."
+  }
+]
