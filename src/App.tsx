@@ -37,3 +37,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
     {
       id: 'trap',
       step: 4,
+      title: 'Credential or UPI Trap',
