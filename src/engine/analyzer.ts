@@ -307,3 +307,4 @@ function collectRuleRegexMatches(
 
     const rawSlice = rawText.slice(mapped.start, mapped.end);
     matchedStrings.add(rawSlice);
+    ruleSpans.push({
