@@ -128,3 +128,4 @@ const SPOOFABLE_BRANDS = new Set([
   'airtel',
   'jio',
   'kyc',
+  'otp',
