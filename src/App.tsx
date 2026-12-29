@@ -76,3 +76,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
       : [],
     attackPath: createPlaceholderAttackPath(),
     summary: trimmed
+      ? `Phase 1 stub analyzed ${trimmed.length} characters locally with ${enabledCount} rules active.`
