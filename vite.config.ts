@@ -26,3 +26,4 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), devServerCspPlugin()],
   build: {
     outDir: 'dist',
+    sourcemap: false,
