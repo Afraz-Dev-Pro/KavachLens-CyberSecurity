@@ -187,3 +187,4 @@ export interface DatasetSample {
 export interface FailureCase {
   /** Unique failure case identifier. */
   id: string;
+  /** Short descriptive case title. */
