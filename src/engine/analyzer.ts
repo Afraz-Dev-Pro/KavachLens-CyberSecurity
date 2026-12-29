@@ -70,3 +70,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     category: 'authority',
     weight: 42,
     enabled: true,
+    description: 'Identifies fake CBI, ED, Mumbai Police, or NCB parcel coercion threats.',
