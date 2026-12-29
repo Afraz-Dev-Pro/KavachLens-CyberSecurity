@@ -193,3 +193,4 @@ const LURE_TOKENS = [
   'parcel',
   'customs',
   'otp',
+  'pin',
