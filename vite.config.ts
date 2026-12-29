@@ -37,6 +37,7 @@ export default defineConfig({
               test: /node_modules[\\/]three[\\/]/,
               priority: 20,
             },
+            {
   },
   test: {
     environment: 'node',
