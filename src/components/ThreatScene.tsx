@@ -204,6 +204,8 @@ class WebGLErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryStat
   componentDidCatch(_error: Error, _info: ErrorInfo): void {
     this.props.onError?.();
   }
+
+  render(): ReactNode {
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
