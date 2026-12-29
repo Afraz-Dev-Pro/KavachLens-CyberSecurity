@@ -775,3 +775,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
         ? 1.6
         : 1;
     const contribution = Math.round(item.rule.weight * scale * impactBoost);
+    ruleScore += contribution;
