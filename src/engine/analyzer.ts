@@ -650,3 +650,4 @@ function buildSummary(
   score: number,
   matchedRules: MatchedRule[],
   safeSignalCount: number
+): string {
