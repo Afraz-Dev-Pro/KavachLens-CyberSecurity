@@ -941,7 +941,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 </span>
               </div>
             </div>
-            <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200">
+            <pre
               {displayedSummary}
             </pre>
           </div>
