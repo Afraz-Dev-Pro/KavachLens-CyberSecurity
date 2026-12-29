@@ -59,3 +59,4 @@ describe('KavachLens Core Engine', () => {
     it('detects AnyDesk / malicious APK remote-access traps', () => {
       const msg =
         'Refund team: please install AnyDesk QuickSupport or download support-kyc.apk and share OTP to finish verification.';
+      const result = analyzeMessage(msg);
