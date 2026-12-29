@@ -663,6 +663,8 @@ export function ThreatScene({
     () => (activeResult?.attackPath.length ? activeResult.attackPath : createIdleAttackPath()),
     [activeResult]
   );
+
+  const webglAvailable = useMemo(() => detectWebGLSupport(), []);
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
