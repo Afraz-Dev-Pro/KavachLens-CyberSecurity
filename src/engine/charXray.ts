@@ -235,3 +235,4 @@ function buildTokenMap(text: string): TokenInfo[] {
       const homoglyph = lookupHomoglyph(cp);
       if (homoglyph) {
         normalized += homoglyph.looksLike;
+      } else {
