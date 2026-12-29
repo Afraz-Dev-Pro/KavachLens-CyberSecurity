@@ -230,3 +230,4 @@ describe('KavachLens Core Engine', () => {
 
       const customRules: ScamRule[] = [
         {
+          id: 'CUSTOM_UPI',
