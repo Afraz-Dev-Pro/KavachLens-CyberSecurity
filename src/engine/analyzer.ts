@@ -311,3 +311,4 @@ function collectRuleRegexMatches(
       start: mapped.start,
       end: mapped.end,
       text: rawSlice,
+      ruleId: rule.id,
