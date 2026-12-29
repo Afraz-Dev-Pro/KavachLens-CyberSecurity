@@ -212,3 +212,4 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 | `IN_UPI_COLLECT_TRAP` | UPI Collect / PIN-to-Receive Trap | `upi_payment` | `35` | Exploits PhonePe/GPay/Paytm collect approvals claiming PIN is needed to receive money |
 | `IN_KYC_URGENCY` | Fake KYC / Account & SIM Freeze Threat | `urgency` | `28` | Impersonates SBI YONO, HDFC, ICICI, Paytm, PAN, Aadhaar, Airtel, Jio, and Vi freeze threats |
 | `IN_DIGITAL_ARREST_COERCION` | Digital Arrest / Fake Police & CBI Coercion | `authority` | `40` | Fake CBI/ED/NCB/Mumbai Police Skype interrogation and RBI "safe account" escrow demands |
+| `IN_ELECTRICITY_DISCONNECT` | Utility / Electricity Bill Disconnection Notice | `urgency` | `52` | Late-night BESCOM, MSEDCL, BSES, Tata Power disconnection threats routing to personal numbers |
