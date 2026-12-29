@@ -2,3 +2,5 @@
 import type { DatasetSample, RulesEvalLabProps } from '../types';
 import datasetJson from '../data/dataset.json';
 import failureCases from '../data/failureCases';
+
+const dataset = datasetJson as DatasetSample[];
