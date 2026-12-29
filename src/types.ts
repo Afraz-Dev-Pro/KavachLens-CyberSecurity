@@ -45,3 +45,4 @@ export interface HighlightSpan {
 export interface UrlAnatomy {
   /** Original raw URL string as extracted from the input text. */
   raw: string;
+  /** Scheme such as `http:`, `https:`, or `upi:` (empty if schemeless). */
