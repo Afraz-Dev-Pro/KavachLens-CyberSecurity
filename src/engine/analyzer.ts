@@ -592,3 +592,4 @@ function buildAttackPath(
       description:
         stage1Rules.length > 0
           ? 'Psychological urgency, account-block threat, or reward lure detected in message hook.'
+          : 'No coercive urgency or reward hook detected.',
