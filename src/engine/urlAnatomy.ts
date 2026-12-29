@@ -115,3 +115,4 @@ const OFFICIAL_DOMAINS = new Set([
   'licindia.in',
   'airtel.in',
   'jio.com',
+  'bsnl.co.in',
