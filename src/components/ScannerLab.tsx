@@ -16,3 +16,4 @@ export function ScannerLab({
             Live Scam Scanner (Stub)
           </h2>
           <p className="text-sm text-slate-400">
+            Placeholder module owned by Member 3. Loaded rules: {rules.length} | Current score: {analysis.score}/100 ({analysis.level})
