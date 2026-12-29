@@ -841,6 +841,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                       active
                         ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
                         : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
+                    }`}
           </div>
 
           {/* Recessed Sample List */}
