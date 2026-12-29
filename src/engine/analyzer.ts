@@ -886,3 +886,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     falsePositiveRate,
     avgLatencyMs,
     confusionMatrix: { tp, fp, tn, fn },
+    perSampleResults,
