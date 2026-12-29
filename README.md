@@ -100,3 +100,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **Inline Citation Highlighting & Navigation:** Exact UTF-16 character-offset `<mark>` highlights with `Prev` / `Next` flag stepping (`Flag 1 of 2`) and expandable per-rule reasoning cards.
 - **Raw Character X-Ray ([src/engine/charXray.ts](src/engine/charXray.ts)):** Pinpoints Cyrillic/Greek/IPA homoglyphs (e.g., `і · U+0456 · pos 95 · spoofing 'i'`), Zero-Width Spaces (`U+200B`), Soft Hyphens (`U+00AD`), and BiDi overrides (`U+202E`) — while explicitly preserving valid Indic Devanagari `ZWJ`/`ZWNJ` conjuncts (`U+200C`/`U+200D`).
 - **"Why Safe?" Verification ([src/engine/safeSignals.ts](src/engine/safeSignals.ts)):** Prevents panic on legitimate alerts by surfacing verifiable positive signals (Indian TRAI DLT sender headers such as `VM-SBIINB`/`AX-HDFCBK`, verified `.gov.in` / official bank domains, masked account/PNR alert formats, non-negated anti-fraud disclaimers, and absence of coercion or APK lures).
+
+<div align="center">
