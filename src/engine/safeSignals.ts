@@ -62,3 +62,4 @@ function hasNonNegatedCredentialAsk(text: string): boolean {
     if (!NEGATION_BEFORE_ASK_PATTERN.test(prefix)) {
       return true;
     }
+  }
