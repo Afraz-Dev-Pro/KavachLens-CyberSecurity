@@ -802,6 +802,7 @@ export function ThreatScene({
                   status={higherSeverityStatus(stage.status, stages[index + 1].status)}
                   offsetSeed={index}
                 />
+              ))}
       </div>
     </section>
   );
