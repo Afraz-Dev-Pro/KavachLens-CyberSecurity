@@ -418,3 +418,4 @@ function buildCharAnomalyFindings(
     totalScore += contribution;
 
     const summaryTokens = Array.from(
+      new Set(
