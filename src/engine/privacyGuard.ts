@@ -92,3 +92,4 @@ export function getPrivacyGuardStatus(doc?: GuardableGlobal['document']): Privac
     cspEnforced: hasStrictConnectNoneCsp(doc),
     blockedAttempts,
     lastBlockedTarget,
+  };
