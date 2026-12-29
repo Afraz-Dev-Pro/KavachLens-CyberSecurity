@@ -224,3 +224,4 @@ function escapeRegExp(literal: string): string {
 }
 
 function severityFromWeight(weight: number): Severity {
+  if (weight >= 35) return 'critical';
