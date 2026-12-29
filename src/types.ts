@@ -283,3 +283,4 @@ export interface AnalysisResult {
   /** Positive legitimacy cues supporting safe verdicts and false-positive transparency. */
   safeSignals: SafeSignal[];
   /** Five-stage attack progression driving Tab 2's 3D Attack-Path Visualizer. */
+  attackPath: AttackStage[];
