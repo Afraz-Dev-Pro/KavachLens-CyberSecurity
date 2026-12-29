@@ -288,3 +288,4 @@ KavachLens/
 │   │       └── analyzer.test.ts   # Core unit test suite (scams, legit alerts, X-Ray, URLs, latency)
 │   ├── types.ts                   # Single source of truth for all TypeScript domain contracts
 │   ├── App.tsx                    # Responsive shell, tab navigation & unified live state
+│   ├── main.tsx                   # App entry & privacy guard initialization
