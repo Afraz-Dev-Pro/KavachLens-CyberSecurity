@@ -169,3 +169,5 @@ describe('KavachLens Core Engine', () => {
 
       const urls = analyzeUrls(sample);
       expect(urls).toHaveLength(5);
+
+      expect(urls[0].userinfo).toBe('sbi.co.in');
