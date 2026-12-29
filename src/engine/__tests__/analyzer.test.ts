@@ -198,3 +198,5 @@ describe('KavachLens Core Engine', () => {
       expect(urls).toHaveLength(0);
     });
   });
+
+  describe('Dataset evaluation, rule toggling, performance, and zero-network guarantee', () => {
