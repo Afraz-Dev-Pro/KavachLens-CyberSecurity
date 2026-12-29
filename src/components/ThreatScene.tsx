@@ -427,6 +427,7 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
     const mid = startVec.clone().add(endVec).multiplyScalar(0.5);
     mid.y += 0.35;
     const catmull = new THREE.CatmullRomCurve3([startVec, mid, endVec]);
+    const geometry = new THREE.TubeGeometry(catmull, 24, 0.035, 8, false);
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
