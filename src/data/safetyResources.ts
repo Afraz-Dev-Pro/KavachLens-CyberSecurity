@@ -4,3 +4,4 @@ import type { SafetyResource } from '../types';
 export const SAFETY_RESOURCES: SafetyResource[] = [];
 
 export const safetyResources: SafetyResource[] = SAFETY_RESOURCES;
+export default SAFETY_RESOURCES;
