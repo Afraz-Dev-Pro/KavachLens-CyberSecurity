@@ -192,7 +192,7 @@ export function App() {
 
         {activeTab === 'eval' && (
           <RulesEvalLab
-            rules={rules}
+            rules={activeRules}
             onToggleRule={handleToggleRule}
             onUpdateRuleWeight={handleUpdateRuleWeight}
             onResetRules={handleResetRules}
