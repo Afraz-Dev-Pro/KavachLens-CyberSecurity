@@ -327,3 +327,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   }
 
   const slashIdx = cleaned.indexOf('://');
+  const afterScheme = slashIdx >= 0 ? cleaned.slice(slashIdx + 3) : cleaned;
