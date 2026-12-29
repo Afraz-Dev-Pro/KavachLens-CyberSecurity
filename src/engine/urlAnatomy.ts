@@ -292,3 +292,5 @@ function isOfficialDomain(domain: string, tld: string): boolean {
   if (tld === 'gov.in' || tld === 'nic.in') return true;
   return false;
 }
+
+function detectBrandInText(haystack: string): string | undefined {
