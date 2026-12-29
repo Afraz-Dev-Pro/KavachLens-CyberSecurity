@@ -511,6 +511,7 @@ function resolveStageHighlights(
   const stageRuleIds = new Set(stage.matchedRules);
   return result.highlights.filter((span) => {
     if (stageRuleIds.has(span.ruleId)) return true;
+    if (stage.id === 'deception-layer' && span.category === 'obfuscation') return true;
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
