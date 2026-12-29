@@ -241,3 +241,4 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
     return new RegExp(pattern, 'gi');
   } catch {
     return null;
+  }
