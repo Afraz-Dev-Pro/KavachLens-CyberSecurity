@@ -272,3 +272,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
     if (cp === undefined) {
       utf16Index += ch.length;
       continue;
+    }
