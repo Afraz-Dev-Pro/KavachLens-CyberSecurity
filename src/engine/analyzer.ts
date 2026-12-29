@@ -672,3 +672,4 @@ function buildSummary(
 /**
  * Deterministic, zero-network, synchronous Indian scam & phishing analyzer.
  */
+export function analyzeMessage(text: string, customRules?: ScamRule[]): AnalysisResult {
