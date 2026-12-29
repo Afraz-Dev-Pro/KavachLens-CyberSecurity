@@ -826,6 +826,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                   className={`h-2 w-2 rounded-full ${ncrpSafe ? 'bg-emerald-400' : 'bg-amber-400'}`}
                   aria-hidden="true"
                 />
+                {ncrpSafe ? 'NCRP-Safe Redaction: ON' : 'Raw Unmasked View'}
           </div>
 
           {/* Structured Form Grid */}
