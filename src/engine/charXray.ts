@@ -231,3 +231,4 @@ function buildTokenMap(text: string): TokenInfo[] {
         hasAscii = true;
         normalized += ch;
         continue;
+      }
