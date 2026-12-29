@@ -211,6 +211,7 @@ export function App() {
 
       {/* Mobile Bottom Navigation Bar */}
       <nav
+        aria-label="Mobile Navigation"
     </div>
   );
 }
