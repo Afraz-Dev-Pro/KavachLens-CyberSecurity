@@ -353,3 +353,4 @@ function findEnclosingTokenBounds(text: string, index: number, charLen: number):
     end += 1;
   }
   return { start, end };
+}
