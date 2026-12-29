@@ -175,3 +175,4 @@ const LURE_TOKENS = [
   'update',
   'secure',
   'login',
+  'signin',
