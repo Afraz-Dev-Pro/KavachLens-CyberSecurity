@@ -711,23 +711,7 @@ export function ScannerLab({
           </section>
 
           {/* URL Anatomy Breakdown (strictly non-clickable defanged text) */}
-          {analysis.urls.length > 0 && (
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-base font-bold text-white">
-                  <Link2 className="h-4 w-4 text-amber-400" />
-                  URL Anatomy Breakdown (Defanged — Non-Clickable)
-                </h3>
-                <span className="rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
-                  Links neutralized
-                </span>
-              </div>
-
-              <div className="space-y-3" data-testid="url-breakdown-section">
-                {analysis.urls.map((u, idx) => (
-                  <div
-                    key={`${u.raw}-${idx}`}
-                    className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/80 p-4"
+          {analysis.urls.length > 0 && (() => {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="select-all break-all font-mono text-xs font-semibold text-amber-200 sm:text-sm">
