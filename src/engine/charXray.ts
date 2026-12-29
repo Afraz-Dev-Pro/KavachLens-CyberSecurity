@@ -165,3 +165,4 @@ function isControlCodePoint(cp: number): boolean {
 function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
   if (cp >= 0xff21 && cp <= 0xff3a) {
     const ascii = String.fromCharCode(cp - 0xff21 + 65);
+    return { looksLike: ascii, name: `Fullwidth Latin Capital Letter ${ascii}`, alwaysFlag: true };
