@@ -556,3 +556,4 @@ function buildAttackPath(
     ])
   );
   const stage4Rules = Array.from(
+    new Set([
