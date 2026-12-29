@@ -81,3 +81,4 @@ describe('KavachLens Core Engine', () => {
           expect(span.start).toBeGreaterThanOrEqual(result.highlights[i - 1].end);
         }
       }
+    });
