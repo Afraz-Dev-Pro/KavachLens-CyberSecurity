@@ -407,3 +407,4 @@ function buildCharAnomalyFindings(
       name: 'Unexpected Control Character Injection',
       base: 10,
       perItem: 4,
+      cap: 20,
