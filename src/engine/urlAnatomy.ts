@@ -233,3 +233,4 @@ function stripTrailingPunctuation(token: string): string {
       continue;
     }
     if (last === ']' && !result.includes('[')) {
+      result = result.slice(0, -1);
