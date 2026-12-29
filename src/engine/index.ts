@@ -15,3 +15,4 @@ export {
   type PrivacyGuardStatus,
 } from './privacyGuard';
 export {
+  assessLegitContext,
