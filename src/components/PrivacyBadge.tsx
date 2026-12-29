@@ -95,3 +95,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 0 calls · 0 B
               </dd>
             </div>
+            <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
