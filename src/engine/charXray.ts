@@ -354,3 +354,4 @@ export function normalizeObfuscatedText(text: string): string {
   let out = '';
 
   for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i];
