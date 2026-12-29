@@ -99,3 +99,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'electricity officer',
       'previous month bill not updated',
     ],
+    patterns: [
