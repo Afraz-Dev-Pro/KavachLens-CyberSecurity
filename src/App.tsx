@@ -40,6 +40,7 @@ const RISK_STYLES: Record<
     dot: 'bg-emerald-400',
     label: 'Safe',
   },
+  caution: {
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
