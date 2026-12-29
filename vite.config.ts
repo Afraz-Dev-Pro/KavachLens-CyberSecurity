@@ -34,6 +34,7 @@ export default defineConfig({
           groups: [
             {
               name: 'three-core',
+              test: /node_modules[\\/]three[\\/]/,
   },
   test: {
     environment: 'node',
