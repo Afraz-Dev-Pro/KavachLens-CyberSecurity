@@ -146,3 +146,4 @@ export function assessLegitContext(
       safeSignals.push({
         id: 'safe-official-domain',
         label: `Verified Official Domain (${officialDomains[0]})`,
+        detail: `Referenced domain (${officialDomains.join(', ')}) matches an authentic Indian bank, utility, or .gov.in/.nic.in registry without spoofing.`,
