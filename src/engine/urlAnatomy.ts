@@ -103,3 +103,4 @@ const OFFICIAL_DOMAINS = new Set([
   'phonepe.com',
   'pay.google.com',
   'irctc.co.in',
+  'indianrail.gov.in',
