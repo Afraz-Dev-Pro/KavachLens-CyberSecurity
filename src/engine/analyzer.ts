@@ -780,3 +780,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     matchedRules.push({
       ruleId: item.rule.id,
       name: item.rule.name,
+      category: item.rule.category,
