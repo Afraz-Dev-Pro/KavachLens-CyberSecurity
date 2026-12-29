@@ -795,3 +795,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const urlFindings = buildUrlFindings(text, extractedUrls);
 
   matchedRules.push(...urlFindings.matchedRules, ...charFindings.matchedRules);
+  candidateHighlights.push(...urlFindings.highlights, ...charFindings.highlights);
