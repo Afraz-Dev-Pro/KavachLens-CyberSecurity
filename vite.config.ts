@@ -31,6 +31,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
+          groups: [
   },
   test: {
     environment: 'node',
