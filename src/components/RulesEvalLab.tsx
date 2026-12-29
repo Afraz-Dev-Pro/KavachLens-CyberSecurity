@@ -861,6 +861,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 <X className="h-3 w-3 shrink-0 text-sky-400" aria-hidden="true" />
                 <span>Clear Filters</span>
               </button>
+            )}
           </div>
 
           {/* Recessed Sample List */}
