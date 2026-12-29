@@ -534,3 +534,4 @@ function buildAttackPath(
     new Set([
       ...byCategory(['authority', 'impersonation', 'obfuscation']),
       ...(charAnomalies.length > 0 ? ['TECH_CHAR_XRAY'] : []),
+      ...extractedUrls
