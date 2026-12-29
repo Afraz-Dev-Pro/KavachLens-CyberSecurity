@@ -184,3 +184,4 @@ const LURE_TOKENS = [
   'suspend',
   'reactivate',
   'support',
+  'care',
