@@ -798,6 +798,7 @@ export function ScannerLab({
                             <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                               Path / Query
                             </span>
+                            <span className="break-all font-mono text-slate-200">
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
