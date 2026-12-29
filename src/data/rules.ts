@@ -24,3 +24,4 @@ export const SCAM_RULES: ScamRule[] = [
     patterns: ['(?:enter|submit)\\s+upi\\s+pin.*(?:receive|credit|refund)'],
     indianContext: 'Exploits confusion between UPI Collect Requests and incoming payments.',
   },
+  {
