@@ -818,34 +818,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             </div>
           </div>
 
-          {/* Quadrant Pill Bar */}
-          <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter by confusion quadrant">
-            {(
-              [
-                { key: 'all', label: `All (${DATASET.length})` },
-                { key: 'tp', label: `TP (${liveEval.tp})` },
-                { key: 'fn', label: `FN (${liveEval.fn})` },
-                { key: 'fp', label: `FP (${liveEval.fp})` },
-                { key: 'tn', label: `TN (${liveEval.tn})` },
-              ] as { key: MatrixFilter; label: string }[]
-            ).map((pill) => {
-              const active = matrixFilter === pill.key;
-              return (
-                <button
-                  key={pill.key}
-                  type="button"
-                  onClick={() => setMatrixFilter(pill.key)}
-                  aria-pressed={active}
-                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 font-mono text-[11px] font-medium tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
-                    active
-                      ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
-                      : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
-                  }`}
-                >
-                  {pill.label}
-                </button>
-              );
-            })}
+          {/* Quadrant Pill Bar + Clear Filters */}
           </div>
 
           {/* Recessed Sample List */}
