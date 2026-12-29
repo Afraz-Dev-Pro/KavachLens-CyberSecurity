@@ -32,3 +32,4 @@ export function ScannerLab({
 
       <textarea
         value={inputText}
+        onChange={(event) => onInputChange(event.target.value)}
