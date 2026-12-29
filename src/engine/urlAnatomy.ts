@@ -260,3 +260,4 @@ function splitRegistrableDomain(host: string): {
   domain: string;
   tld: string;
 } {
+  const cleanHost = host.toLowerCase().replace(/\.+$/, '');
