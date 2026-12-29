@@ -490,3 +490,4 @@ function buildUrlFindings(
     {
       ruleId: 'TECH_URL_DECEPTION',
       name: 'Suspicious / Spoofed URL Anatomy',
+      category: 'link_deception',
