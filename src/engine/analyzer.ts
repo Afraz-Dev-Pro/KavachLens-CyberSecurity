@@ -804,3 +804,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     charFindings.totalScore > 0 ||
     matchedRules.some((r) =>
       ['upi_payment', 'credential_harvest', 'remote_access', 'authority'].includes(r.category)
+    );
