@@ -197,3 +197,4 @@ describe('KavachLens Core Engine', () => {
       const urls = analyzeUrls(text);
       expect(urls).toHaveLength(0);
     });
+  });
