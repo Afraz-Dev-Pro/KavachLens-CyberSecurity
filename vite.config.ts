@@ -23,3 +23,4 @@ function devServerCspPlugin(): Plugin {
 }
 
 export default defineConfig({
+  plugins: [react(), tailwindcss(), devServerCspPlugin()],
