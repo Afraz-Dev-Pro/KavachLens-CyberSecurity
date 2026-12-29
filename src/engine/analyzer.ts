@@ -620,3 +620,4 @@ function buildAttackPath(
     },
     {
       id: 'payload-action',
+      step: 4,
