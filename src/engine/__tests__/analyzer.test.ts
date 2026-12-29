@@ -111,3 +111,4 @@ describe('KavachLens Core Engine', () => {
 
     it('keeps genuine IRCTC PNR booking confirmation safe', () => {
       const msg =
+        'VK-IRCTCi: Ticket PNR 4521897612 confirmed for Train 12951. Check status at https://www.irctc.co.in. Never share OTP.';
