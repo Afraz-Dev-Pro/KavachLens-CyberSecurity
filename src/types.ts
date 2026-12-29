@@ -296,3 +296,4 @@ export interface ScannerLabProps {
   inputText: string;
   onInputChange: (value: string) => void;
   analysis: AnalysisResult;
+  rules: ScamRule[];
