@@ -539,3 +539,5 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
     const normStart = match.index;
     const normEnd = normStart + cleanedCandidate.length;
     if (normStart >= rawStartMap.length || normEnd - 1 >= rawEndMap.length) continue;
+
+    const rawStart = rawStartMap[normStart];
