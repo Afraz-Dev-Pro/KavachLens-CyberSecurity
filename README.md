@@ -39,3 +39,4 @@
 
 - [Why KavachLens?](#why-kavachlens)
 - [Privacy & Zero-Network Guarantee](#privacy--zero-network-guarantee)
+- [Feature Walkthrough & Live Screenshots](#feature-walkthrough--live-screenshots)
