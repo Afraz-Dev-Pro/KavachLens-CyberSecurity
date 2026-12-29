@@ -199,3 +199,4 @@ export interface FailureCase {
   whyItFailed: string;
   /** Implemented or recommended rule/engine mitigation. */
   mitigation: string;
+}
