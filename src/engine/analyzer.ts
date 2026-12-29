@@ -120,3 +120,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'download apk',
       'support.apk',
     ],
+    patterns: [
