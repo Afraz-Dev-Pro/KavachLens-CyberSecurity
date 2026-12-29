@@ -17,3 +17,4 @@ export interface LegitContextAssessment {
   hasTransactionalPattern: boolean;
   hasCoercionOrTrap: boolean;
   mitigationPoints: number;
+  safeSignals: SafeSignal[];
