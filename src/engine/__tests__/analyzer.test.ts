@@ -105,3 +105,4 @@ describe('KavachLens Core Engine', () => {
       expect(result.score).toBeLessThan(25);
       expect(result.level).toBe('safe');
       expect(result.urls).toHaveLength(1);
+      expect(result.urls[0].riskContribution).toBe(0);
