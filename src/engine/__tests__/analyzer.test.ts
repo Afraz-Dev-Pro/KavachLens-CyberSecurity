@@ -88,3 +88,4 @@ describe('KavachLens Core Engine', () => {
     it('keeps real HDFC OTP warning safe and explains trust signals', () => {
       const msg =
         'AX-HDFCBK: OTP 482910 for Rs.1,499 at Amazon. Valid 5 mins. NEVER share OTP with anyone including bank staff.';
+      const result = analyzeMessage(msg);
