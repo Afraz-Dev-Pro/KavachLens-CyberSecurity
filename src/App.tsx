@@ -224,6 +224,7 @@ export function App() {
               aria-current={isActive ? 'page' : undefined}
               className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition ${
                 isActive
+                  ? 'border-t-2 border-cyan-400 bg-cyan-500/10 text-cyan-200'
     </div>
   );
 }
