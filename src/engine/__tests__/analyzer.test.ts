@@ -123,3 +123,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'VM-SBIINB: KYC blocked. Never share OTP, click http://sbi-update.xyz/kyc to verify.';
       const signals = extractSafeSignals(msg);
+
+      expect(signals.every((s) => s.id === 'qualified-mimicry-warning')).toBe(true);
