@@ -368,3 +368,5 @@ B.Tech CSE (IoT, Cybersecurity & Blockchain), Heritage Institute of Technology, 
 ---
 
 ## Disclaimer
+
+KavachLens is an educational phishing-triage and incident-reporting preparation tool that operates strictly offline in your browser. It is not legal advice and does not submit complaints automatically to law enforcement. In any real financial fraud or emergency in India, immediately call **1930** and file directly at **[cybercrime.gov.in](https://cybercrime.gov.in/)** (or report suspicious non-loss scam calls/SMS at **[sancharsaathi.gov.in/sfc/](https://sancharsaathi.gov.in/sfc/)**).
