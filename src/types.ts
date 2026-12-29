@@ -204,3 +204,4 @@ export interface FailureCase {
 /** Standard 2x2 binary classification confusion matrix counts. */
 export interface ConfusionMatrix {
   tp: number;
+  fp: number;
