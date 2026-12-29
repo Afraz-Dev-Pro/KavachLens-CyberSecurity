@@ -386,3 +386,4 @@ export function normalizeObfuscatedText(text: string): string {
   }
 
   return out;
+}
