@@ -39,3 +39,4 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 ## Git Branch & PR Workflow
 
 - **Member 1 (Lead):** Initializes `main`, locks `src/types.ts` and stubs, builds the core engine + 3D visualizer, and merges teammate PRs in Phase 4.
+- **Member 2:** Works on branch **`member2-eval-lab`**, commits only to Member 2-owned files, pushes to `origin member2-eval-lab`, and opens a PR into `main`. Member 1 merges via Phase 4.
