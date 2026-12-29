@@ -23,3 +23,4 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 
 ### Member 2 — Detection Rules, Dataset & Evaluation Lab
 - `src/data/rules.ts` (Indian scam rule catalog implementing `ScamRule[]`)
+- `src/data/dataset.json` (Labeled evaluation dataset matching `DatasetSample[]`)
