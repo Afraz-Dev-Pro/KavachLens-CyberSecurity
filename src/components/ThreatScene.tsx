@@ -325,6 +325,7 @@ function StageNodeMesh({
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
+    const speedFactor = stage.status === 'critical' ? 1.8 : stage.status === 'triggered' ? 1.2 : 0.6;
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
