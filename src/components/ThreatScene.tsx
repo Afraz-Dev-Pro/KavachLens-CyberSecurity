@@ -449,6 +449,7 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
     <group>
       <mesh geometry={tubeGeo}>
         <meshBasicMaterial
+          color={theme.beam}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
