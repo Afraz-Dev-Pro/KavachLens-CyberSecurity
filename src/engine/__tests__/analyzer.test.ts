@@ -96,3 +96,5 @@ describe('KavachLens Core Engine', () => {
       expect(result.safeSignals.some((s) => s.id === 'safe-dlt-header')).toBe(true);
       expect(result.safeSignals.some((s) => s.id === 'safe-security-disclaimer')).toBe(true);
     });
+
+    it('keeps genuine SBI debit alert with official domain safe', () => {
