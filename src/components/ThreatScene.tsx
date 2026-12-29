@@ -38,6 +38,7 @@ export interface ThreatSceneComponentProps {
   analysis?: AnalysisResult;
   /** Optional raw text length indicator. */
   inputText?: string;
+}
 
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
