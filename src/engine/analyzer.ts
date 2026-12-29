@@ -25,3 +25,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     category: 'urgency',
     weight: 28,
     enabled: true,
+    description: 'Detects urgent bank, PAN, or SIM KYC suspension threats demanding immediate action.',
