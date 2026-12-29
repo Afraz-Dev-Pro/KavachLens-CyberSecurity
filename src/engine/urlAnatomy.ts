@@ -73,3 +73,4 @@ const URL_SHORTENERS = new Set([
   'bit.do',
   's.id',
   'short.io',
+  't.ly',
