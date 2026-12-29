@@ -314,3 +314,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
         name: `Control Character (0x${cp.toString(16).toUpperCase().padStart(2, '0')})`,
         type: 'control',
       });
+      utf16Index += ch.length;
