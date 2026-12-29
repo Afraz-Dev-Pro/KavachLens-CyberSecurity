@@ -109,3 +109,4 @@ export function App() {
   };
 
   const handleResetRules = () => {
+    setRules(defaultScamRules);
