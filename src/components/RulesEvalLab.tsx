@@ -1013,6 +1013,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                                       <span translate="no" className="font-mono text-[11px] font-semibold text-sky-300">
                                         {mr.ruleId} &middot; {mr.name}
                                       </span>
+                                      <span className="font-mono text-[11px] font-semibold text-emerald-300 tabular-nums">
                             </div>
                           )}
                         </div>
