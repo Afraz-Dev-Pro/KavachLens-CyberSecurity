@@ -163,3 +163,5 @@ export function App() {
             onNavigateTab={setActiveTab}
           />
         )}
+
+        {activeTab === 'visualizer' && (
