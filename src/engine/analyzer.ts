@@ -172,3 +172,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'illegal items in your parcel',
     ],
     patterns: [
+      '(?:fedex|dhl|bluedart|delhivery|india\\s+post|customs)\\b.*(?:seized|illegal|drugs|passport|clearance\\s+fee|returned)',
