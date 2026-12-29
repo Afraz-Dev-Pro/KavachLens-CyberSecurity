@@ -787,3 +787,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       reason: item.rule.description,
       indianContext: item.rule.indianContext,
     });
+
+    candidateHighlights.push(...item.spans);
