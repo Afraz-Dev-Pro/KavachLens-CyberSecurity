@@ -1120,6 +1120,7 @@ export const ScannerLab = memo(function ScannerLab({
         <div>
           <h3 className="text-base font-semibold tracking-tight text-zinc-50 sm:text-lg">
             Suspicious or already lost money? Prepare an official report in 60 seconds.
+          </h3>
     </div>
   );
 });
