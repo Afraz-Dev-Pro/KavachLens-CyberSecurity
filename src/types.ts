@@ -168,3 +168,4 @@ export type SampleChannel = 'SMS' | 'WhatsApp' | 'UPI' | 'Email' | 'Call';
 export type SampleLabel = 'scam' | 'legit';
 
 /** Labeled evaluation record maintained by Member 2 in `src/data/dataset.json`. */
+export interface DatasetSample {
