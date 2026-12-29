@@ -117,6 +117,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
     safeNote:
       'No demand for OTP, ATM/UPI PIN entry, or payment collect approval was found.',
   },
+  'impact-defense': {
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
