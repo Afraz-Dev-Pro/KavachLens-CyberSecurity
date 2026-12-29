@@ -30,3 +30,4 @@ const ANTI_FRAUD_DISCLAIMER_PATTERNS = [
   /\b(?:never|do\s+not|don't)\s+share\s+(?:your\s+)?(?:otp|pin|cvv|mpin|upi\s+pin|password)\b/i,
   /\b(?:bank|rbi|sbi|hdfc|icici|axis)\s+(?:never|does\s+not)\s+ask(?:s)?\s+for\s+(?:otp|pin|cvv|password)\b/i,
   /\bdo\s+not\s+click\s+(?:on\s+)?unknown\s+links\b/i,
+  /\bif\s+not\s+(?:done|initiated|authorized)\s+by\s+you\b/i,
