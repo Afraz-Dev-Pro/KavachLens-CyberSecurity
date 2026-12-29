@@ -39,3 +39,5 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
     </section>
   );
 }
+
+export default ThreatScene;
