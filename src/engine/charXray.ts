@@ -7,3 +7,4 @@ interface InvisibleCharSpec {
 }
 
 interface HomoglyphSpec {
+  looksLike: string;
