@@ -371,3 +371,4 @@ function buildCharAnomalyFindings(
   }
 
   const matchedRules: MatchedRule[] = [];
+  const highlights: HighlightSpan[] = [];
