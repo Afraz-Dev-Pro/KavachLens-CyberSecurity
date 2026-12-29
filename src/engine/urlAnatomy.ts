@@ -111,3 +111,4 @@ const OFFICIAL_DOMAINS = new Set([
   'gst.gov.in',
   'epfindia.gov.in',
   'digilocker.gov.in',
+  'indiapost.gov.in',
