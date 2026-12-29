@@ -274,3 +274,4 @@ function isNegatedCredentialMatch(
   matchStart: number
 ): boolean {
   if (rule.category !== 'credential_harvest') return false;
+  const prefix = normalizedText.slice(Math.max(0, matchStart - 28), matchStart);
