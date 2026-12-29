@@ -37,3 +37,5 @@ const CREDENTIAL_ASK_PATTERN =
   /\b(?:enter|type|submit|share|send|provide|confirm|tell)\s+(?:your\s+)?(?:upi\s+pin|mpin|otp|cvv|atm\s+pin)\b/gi;
 
 const NEGATION_BEFORE_ASK_PATTERN = /\b(?:never|not|don'?t|avoid|refuse)(?:\s+to)?\s+$/i;
+
+const COERCION_OR_TRAP_PATTERNS = [
