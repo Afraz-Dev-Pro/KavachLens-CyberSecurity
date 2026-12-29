@@ -197,3 +197,4 @@ export interface FailureCase {
   predicted: SampleLabel;
   /** Root cause analysis explaining why naive detection failed. */
   whyItFailed: string;
+  /** Implemented or recommended rule/engine mitigation. */
