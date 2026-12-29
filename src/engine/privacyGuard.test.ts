@@ -26,3 +26,4 @@ describe('privacyGuard', () => {
           getAttribute: () => "default-src 'self'; connect-src 'none';",
         }),
       },
+    };
