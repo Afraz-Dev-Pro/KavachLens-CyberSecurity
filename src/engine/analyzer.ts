@@ -136,3 +136,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'Detects explicit demands asking victims to share, submit, or enter OTP, CVV, ATM PIN, or netbanking passwords.',
     patterns: [
       '\\b(?:share|enter|send|submit|provide|confirm|tell)\\s+(?:your\\s+)?(?:otp|cvv|atm\\s+pin|upi\\s+pin|mpin|netbanking\\s+password)\\b',
+    ],
