@@ -122,3 +122,4 @@ export interface AttackStage {
 /** Single configurable detection rule authored by Member 2 and evaluated by the engine. */
 export interface ScamRule {
   /** Unique stable rule identifier (e.g., `IN_KYC_URGENCY`). */
+  id: string;
