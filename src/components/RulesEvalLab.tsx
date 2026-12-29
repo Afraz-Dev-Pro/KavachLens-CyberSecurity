@@ -994,9 +994,6 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                             </p>
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-300">
-                              Label: {sample.label.toUpperCase()}
-                            </span>
                             <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-300 tabular-nums">
                               Latency: {result.latencyMs.toFixed(2)} ms
                             </span>
