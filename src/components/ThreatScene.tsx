@@ -858,6 +858,7 @@ export function ThreatScene({
               <p className="mt-0.5 truncate font-medium text-slate-200">{stage.title}</p>
             </button>
           );
+        })}
       </div>
     </section>
   );
