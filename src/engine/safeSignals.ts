@@ -7,3 +7,5 @@ export interface SafeSignalContext {
   charAnomalies?: CharAnomaly[];
   hasHighRiskIndicators?: boolean;
 }
+
+export interface LegitContextAssessment {
