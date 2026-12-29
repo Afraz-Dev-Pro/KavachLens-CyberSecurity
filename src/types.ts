@@ -256,3 +256,4 @@ export interface SafetyResource {
   contact: string;
   /** Reference URL (displayed safely for user verification, never auto-fetched). */
   url?: string;
+  /** Concise description of when to use this resource. */
