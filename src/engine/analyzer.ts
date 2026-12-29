@@ -577,3 +577,4 @@ function buildAttackPath(
 
   const impactStatus: AttackStageStatus =
     score >= 75 || (score >= 50 && activeEarlyStages >= 2)
+      ? 'critical'
