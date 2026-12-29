@@ -138,3 +138,4 @@ export function assessLegitContext(
       safeSignals.push({
         id: 'safe-dlt-header',
         label: `Official DLT Header (${dltHeaderMatch})`,
+        detail: `Matches TRAI DLT registered sender format "${dltHeaderMatch}" with no suspicious links or Unicode anomalies.`,
