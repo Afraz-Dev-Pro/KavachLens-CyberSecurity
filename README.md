@@ -227,3 +227,5 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 ---
 
 ## Evaluation Benchmark & Honest Engineering Limits
+
+Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer.ts) across all **60 anonymized samples** ([src/data/dataset.json](src/data/dataset.json)) at the balanced cutoff threshold (`>= 50 / 100`):
