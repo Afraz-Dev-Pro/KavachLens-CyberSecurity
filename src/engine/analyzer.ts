@@ -31,3 +31,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'kyc expired',
       'account blocked',
       'account will be blocked',
+      'account suspended',
