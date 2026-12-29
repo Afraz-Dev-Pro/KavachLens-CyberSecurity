@@ -28,3 +28,4 @@ export interface HighlightSpan {
   /** Inclusive UTF-16 start offset in the analyzed message. */
   start: number;
   /** Exclusive UTF-16 end offset in the analyzed message. */
+  end: number;
