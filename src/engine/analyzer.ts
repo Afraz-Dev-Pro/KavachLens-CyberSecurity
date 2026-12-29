@@ -856,3 +856,5 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     else if (sample.label === 'scam' && predicted === 'legit') fn += 1;
 
     totalLatencyMs += result.latencyMs;
+
+    return {
