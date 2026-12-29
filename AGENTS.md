@@ -19,7 +19,7 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 - `src/components/ThreatScene.tsx` (Tab 2: 3D Attack-Path Visualizer powered by React Three Fiber)
 - `src/App.tsx` (Main shell, navigation tabs, state orchestration)
 - `AGENTS.md`
-- Root configs (`package.json`, `tsconfig.json`, `vite.config.ts`, `wrangler.jsonc`, `index.html`, `public/_redirects`, `.gitignore`)
+- Root configs (`package.json`, `tsconfig.json`, `vite.config.ts`, `wrangler.jsonc`, `index.html`, `.gitignore`)
 
 ### Member 2 — Detection Rules, Dataset & Evaluation Lab
 - `src/data/rules.ts` (Indian scam rule catalog implementing `ScamRule[]`)
