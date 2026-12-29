@@ -28,3 +28,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
     },
     {
       id: 'obfuscation',
+      step: 3,
