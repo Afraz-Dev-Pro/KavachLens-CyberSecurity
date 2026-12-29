@@ -268,3 +268,4 @@ export interface SafetyResource {
 export interface AnalysisResult {
   /** Normalized threat score in the inclusive range [0, 100]. */
   score: number;
+  /** Categorized threat verdict derived from `score`. */
