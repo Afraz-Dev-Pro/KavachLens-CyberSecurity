@@ -214,3 +214,4 @@ export interface EvalSampleResult {
   sampleId: string;
   expected: SampleLabel;
   predicted: SampleLabel;
+  score: number;
