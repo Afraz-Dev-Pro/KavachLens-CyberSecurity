@@ -236,3 +236,4 @@ describe('KavachLens Core Engine', () => {
           weight: 35,
           enabled: true,
           description: 'Detects UPI collect PIN lures',
+          keywords: ['enter upi pin to receive', 'approve collect request'],
