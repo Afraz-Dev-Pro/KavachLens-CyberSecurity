@@ -166,3 +166,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'mahavitaran',
   'echallan',
   'parivahan',
+  'cybercrime',
