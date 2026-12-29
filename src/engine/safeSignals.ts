@@ -59,3 +59,4 @@ function hasNonNegatedCredentialAsk(text: string): boolean {
   let match: RegExpExecArray | null;
   while ((match = CREDENTIAL_ASK_PATTERN.exec(text)) !== null) {
     const prefix = text.slice(Math.max(0, match.index - 28), match.index);
+    if (!NEGATION_BEFORE_ASK_PATTERN.test(prefix)) {
