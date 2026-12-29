@@ -539,7 +539,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-md border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-300">
-                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 INDIA ACTION KIT
               </span>
               <span className="rounded-md border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-zinc-300 tabular-nums">
