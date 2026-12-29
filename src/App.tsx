@@ -31,6 +31,7 @@ const TABS: TabConfig[] = [
   { id: 'action', label: 'India Action Kit', mobileLabel: 'Action Kit', icon: ShieldAlert },
 ];
 
+const RISK_STYLES: Record<
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
