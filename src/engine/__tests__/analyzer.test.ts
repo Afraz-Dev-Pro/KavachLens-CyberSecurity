@@ -259,3 +259,5 @@ describe('KavachLens Core Engine', () => {
       const globalRecord = globalThis as unknown as Record<string, unknown>;
       const originalFetch = globalThis.fetch;
       const originalXhr = globalRecord.XMLHttpRequest;
+
+      globalThis.fetch = fetchSpy as unknown as typeof fetch;
