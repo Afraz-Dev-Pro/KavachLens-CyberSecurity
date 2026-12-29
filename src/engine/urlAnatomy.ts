@@ -222,3 +222,4 @@ const KNOWN_BARE_TLDS = new Set([
 
 function stripTrailingPunctuation(token: string): string {
   let result = token;
+  while (result.length > 0) {
