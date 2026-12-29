@@ -127,3 +127,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   5. `05 · Impact & Defense` (financial/account takeover blocked locally)
 - **Color-Coded Telemetry & Stage Forensics HUD:** Dynamically colors nodes and beams emerald (`clear`), amber (`triggered`), or crimson (`critical`). Clicking any 3D node or stage card opens the **Stage Forensics** panel showing matched rules and highlighted text spans.
 - **Performance & Accessibility Guards:** Code-split via `React.lazy` (zero Three.js bytes downloaded until Tab 2 is opened), pauses/disposes WebGL resources safely on tab switches or hidden documents, respects `prefers-reduced-motion`, wraps the canvas in a `WebGLErrorBoundary`, and offers a one-click **`2D Lite Mode`** SVG vector fallback for low-power mobile devices.
+
+<div align="center">
