@@ -19,6 +19,8 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
       expect(rule.weight).toBeGreaterThan(0);
       expect(rule.enabled).toBe(true);
       expect(rule.indianContext.length).toBeGreaterThan(0);
+
+      for (const pattern of rule.patterns ?? []) {
     }
   });
 
