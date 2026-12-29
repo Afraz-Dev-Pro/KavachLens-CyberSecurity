@@ -33,3 +33,4 @@ export function ScannerLab({
       <textarea
         value={inputText}
         onChange={(event) => onInputChange(event.target.value)}
+        rows={5}
