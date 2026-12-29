@@ -3,3 +3,4 @@ import type { IndiaActionKitProps } from '../types';
 import defaultSafetyResources from '../data/safetyResources';
 
 export function IndiaActionKit({
+  analysis,
