@@ -50,3 +50,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     enabled: true,
     description:
       'Flags deceptive prompts asking users to enter their UPI PIN or approve a collect request to receive money.',
+    keywords: [
