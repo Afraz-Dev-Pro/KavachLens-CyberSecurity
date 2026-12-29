@@ -677,3 +677,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
   if (!text || !text.trim()) {
     return {
+      score: 0,
