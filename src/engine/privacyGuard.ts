@@ -49,3 +49,4 @@ export function hasStrictConnectNoneCsp(doc?: GuardableGlobal['document']): bool
 }
 
 /**
+ * Installs a client-side outbound network blocker confirming zero external API calls.
