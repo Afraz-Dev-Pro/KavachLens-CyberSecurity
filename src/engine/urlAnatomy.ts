@@ -55,3 +55,5 @@ const RISKY_TLDS = new Set([
   'info',
   'fun',
 ]);
+
+const URL_SHORTENERS = new Set([
