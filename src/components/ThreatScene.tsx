@@ -604,6 +604,7 @@ function AttackPath2DFlowchart({
                   onClick={() => onSelect(stage)}
                   onMouseEnter={() => onHover(stage)}
                   onMouseLeave={() => onHover(null)}
+                  className={`flex h-full flex-col justify-between rounded-xl border bg-slate-900/90 p-3.5 text-left backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
