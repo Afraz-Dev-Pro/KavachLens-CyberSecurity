@@ -791,6 +791,7 @@ export function ScannerLab({
                                 isCleanUrl ? 'text-emerald-100' : 'text-amber-100'
                               }`}
                             >
+                              {u.domain.replace(/\./g, '[.]')}
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
