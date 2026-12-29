@@ -844,3 +844,5 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
   let tn = 0;
   let fn = 0;
   let totalLatencyMs = 0;
+
+  const perSampleResults: EvalSampleResult[] = samples.map((sample) => {
