@@ -292,3 +292,4 @@ KavachLens/
 │   └── index.css                  # Obsidian instrument surface tokens & reduced-motion utilities
 ├── index.html                     # Strict CSP (connect-src 'none') SPA host
 ├── vite.config.ts                 # Manual vendor/Three.js chunk splitting & dev CSP transform
+├── wrangler.jsonc                 # Cloudflare Workers Static Assets & Observability config
