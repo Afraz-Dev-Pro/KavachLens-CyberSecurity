@@ -99,6 +99,7 @@ export function App() {
             <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10 shadow-[0_0_24px_rgba(34,211,238,0.2)]">
               <Shield className="h-5 w-5 text-cyan-300" />
               <ShieldCheck className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-slate-950 text-emerald-400" />
+            </div>
               </p>
             </div>
           </div>
