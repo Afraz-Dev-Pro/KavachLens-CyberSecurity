@@ -31,3 +31,4 @@ const RISKY_TLDS = new Set([
   'top',
   'click',
   'tk',
+  'online',
