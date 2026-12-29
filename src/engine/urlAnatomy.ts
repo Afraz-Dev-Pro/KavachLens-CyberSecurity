@@ -390,3 +390,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       return null;
     }
   }
+
+  const isShortener = URL_SHORTENERS.has(domain);
