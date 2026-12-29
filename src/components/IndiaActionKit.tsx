@@ -828,6 +828,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 />
                 {ncrpSafe ? 'NCRP-Safe Redaction: ON' : 'Raw Unmasked View'}
               </button>
+            </div>
           </div>
 
           {/* Structured Form Grid */}
