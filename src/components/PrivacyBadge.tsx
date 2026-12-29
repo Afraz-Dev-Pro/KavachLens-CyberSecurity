@@ -65,3 +65,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
       {open && (
         <div
           role="dialog"
+          aria-label="Local Execution & Zero-Network Telemetry"
