@@ -186,3 +186,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     patterns: [
       '(?:call|contact|whatsapp)\\s+(?:immediately\\s+|our\\s+officer\\s+)?(?:on\\s+|at\\s+)?(?:\\+91[-\\s]?)?[6-9]\\d{9}\\b',
     ],
+    indianContext: 'Legitimate Indian banks use 1800/shortcodes rather than 10-digit personal mobile numbers.',
