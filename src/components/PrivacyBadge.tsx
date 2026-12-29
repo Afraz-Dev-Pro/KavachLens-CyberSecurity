@@ -80,3 +80,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             </div>
             <button
               type="button"
+              onClick={() => setOpen(false)}
