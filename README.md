@@ -66,3 +66,5 @@ Uploading suspicious SMSs, bank debit alerts, UTR references, or OTP messages to
 - **Victim-First Action Kit:** Connects forensic verdicts directly into official **1930 / cybercrime.gov.in (NCRP) / Sanchar Saathi Chakshu** workflows and **English / हिन्दी / Hinglish** WhatsApp family warnings.
 
 ---
+
+## Privacy & Zero-Network Guarantee
