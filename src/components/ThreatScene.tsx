@@ -660,6 +660,7 @@ export function ThreatScene({
   onSelectStage,
   analysis,
   inputText = '',
+  onNavigateTab,
 }: ThreatSceneComponentProps) {
   const activeResult = result ?? analysis ?? null;
   const stages = useMemo(
