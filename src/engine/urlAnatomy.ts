@@ -422,3 +422,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('defanged_obfuscation');
     riskContribution += 14;
   }
+
+  if (isShortener) {
