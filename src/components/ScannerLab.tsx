@@ -755,6 +755,7 @@ export function ScannerLab({
                             className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-cyan-400/60"
                           >
                             <Copy className="h-3 w-3" />
+                            {copiedUrlIdx === idx ? 'Copied!' : 'Copy Defanged'}
 
                     <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                       <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
