@@ -100,3 +100,4 @@ export function App() {
     setRules((prev) =>
       prev.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule))
     );
+  };
