@@ -35,3 +35,4 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
           <ShieldCoreMesh score={analysis.score} />
           <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={0.8} />
         </Canvas>
+      </div>
