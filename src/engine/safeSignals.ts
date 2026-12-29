@@ -182,3 +182,4 @@ export function assessLegitContext(
       label: 'Qualified Cue: Overridden by High-Risk Indicators',
       detail:
         'Although a DLT-style prefix or standard bank disclaimer text is present, conflicting phishing/coercion signals override trust.',
+    });
