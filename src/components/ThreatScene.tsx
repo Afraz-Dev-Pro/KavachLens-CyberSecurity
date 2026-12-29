@@ -707,6 +707,7 @@ export function ThreatScene({
   const use2DMode = liteMode || webglCrashed || !webglAvailable;
 
   return (
+    <section className="space-y-4 rounded-2xl border border-slate-800/90 bg-slate-900/55 p-4 shadow-xl shadow-black/35 backdrop-blur-xl sm:p-6">
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
