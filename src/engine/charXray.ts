@@ -340,3 +340,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
   }
 
   return anomalies;
+}
