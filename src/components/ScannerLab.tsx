@@ -781,6 +781,7 @@ export function ScannerLab({
                           >
                             <span
                               className={`block text-[10px] font-semibold uppercase tracking-wider ${
+                                isCleanUrl ? 'text-emerald-300' : 'text-amber-300'
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
