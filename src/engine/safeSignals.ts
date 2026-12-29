@@ -129,3 +129,4 @@ export function assessLegitContext(
     if (hasOfficialDomain) mitigationPoints += 10;
     if (hasSecurityDisclaimer) mitigationPoints += 14;
     if (hasTransactionalPattern) mitigationPoints += 10;
+  }
