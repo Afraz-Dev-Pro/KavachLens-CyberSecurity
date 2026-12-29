@@ -248,3 +248,4 @@ function isValidIpv4(host: string): boolean {
     if (!/^\d{1,3}$/.test(part)) return false;
     const num = Number(part);
     return num >= 0 && num <= 255;
+  });
