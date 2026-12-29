@@ -220,3 +220,4 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
 }
 
 function escapeRegExp(literal: string): string {
+  return literal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
