@@ -148,6 +148,7 @@ function createIdleAttackPath(): AttackStage[] {
       step: 3,
       title: 'Delivery Vector',
       description: 'Dissects URLs, subdomains, shorteners, APKs, and fake callback numbers.',
+      status: 'clear',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
