@@ -129,3 +129,4 @@ export interface ScamRule {
   category: RuleCategory;
   /** Base point weight [0-100] contributed when this rule matches. */
   weight: number;
+  /** Whether this rule is currently active during analysis. */
