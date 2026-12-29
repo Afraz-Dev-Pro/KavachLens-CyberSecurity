@@ -235,3 +235,4 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
     if (pattern instanceof RegExp) {
       const flags = new Set(pattern.flags.split(''));
       flags.add('g');
+      flags.add('i');
