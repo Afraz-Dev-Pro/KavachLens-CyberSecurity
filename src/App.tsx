@@ -97,6 +97,7 @@ export function App() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10 shadow-[0_0_24px_rgba(34,211,238,0.2)]">
+              <Shield className="h-5 w-5 text-cyan-300" />
               </p>
             </div>
           </div>
