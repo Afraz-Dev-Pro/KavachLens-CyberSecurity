@@ -295,3 +295,4 @@ export type AppTab = 'scanner' | 'visualizer' | 'eval' | 'action';
 export interface ScannerLabProps {
   inputText: string;
   onInputChange: (value: string) => void;
+  analysis: AnalysisResult;
