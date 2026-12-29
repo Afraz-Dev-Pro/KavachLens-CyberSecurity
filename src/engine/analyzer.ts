@@ -425,3 +425,4 @@ function buildCharAnomalyFindings(
             : `${item.codePoint} (${item.name})`
         )
       )
+    );
