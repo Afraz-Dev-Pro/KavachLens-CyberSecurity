@@ -89,3 +89,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
           </div>
 
           <dl className="mt-3 grid grid-cols-2 gap-2.5 text-xs">
+            <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
