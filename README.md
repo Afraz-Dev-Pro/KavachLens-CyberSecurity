@@ -40,3 +40,4 @@
 - [Why KavachLens?](#why-kavachlens)
 - [Privacy & Zero-Network Guarantee](#privacy--zero-network-guarantee)
 - [Feature Walkthrough & Live Screenshots](#feature-walkthrough--live-screenshots)
+  - [Tab 1 — Threat Forensics Scanner (`ScannerLab`)](#tab-1--threat-forensics-scanner-scannerlab)
