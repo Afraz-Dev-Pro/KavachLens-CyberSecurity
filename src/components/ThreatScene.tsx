@@ -295,10 +295,7 @@ function StageSpriteLabel({
   if (!texture) return null;
 
   return (
-    <mesh rotation={[0.35, 0.6, 0]}>
-      <icosahedronGeometry args={[1.25, 1]} />
-      <meshStandardMaterial color={color} wireframe emissive={color} emissiveIntensity={0.45} />
-    </mesh>
+    <sprite position={[0, 1.08, 0]} scale={[2.15, 0.47, 1]}>
   );
 }
 
