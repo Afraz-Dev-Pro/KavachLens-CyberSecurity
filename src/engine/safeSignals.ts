@@ -97,3 +97,4 @@ export function assessLegitContext(
       hasSecurityDisclaimer: false,
       hasTransactionalPattern: false,
       hasCoercionOrTrap: false,
+      mitigationPoints: 0,
