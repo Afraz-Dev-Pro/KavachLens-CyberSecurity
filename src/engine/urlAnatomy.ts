@@ -516,3 +516,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     riskContribution: Math.min(100, riskContribution),
   };
 }
+
+/**
