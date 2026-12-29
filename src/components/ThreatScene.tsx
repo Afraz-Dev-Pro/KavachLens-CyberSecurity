@@ -466,6 +466,8 @@ interface CameraControllerProps {
   autoRotate: boolean;
   resetCounter: number;
 }
+
+function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
