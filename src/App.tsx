@@ -24,3 +24,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       title: 'Authority Impersonation',
       description: 'Checks RBI, SBI, TRAI, CBI, or NPCI impersonation cues.',
       status: 'clear',
+      matchedRules: [],
