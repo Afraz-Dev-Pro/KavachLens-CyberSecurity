@@ -303,3 +303,4 @@ function collectRuleRegexMatches(
       rawStartMap,
       rawEndMap
     );
+    if (!mapped) continue;
