@@ -213,3 +213,4 @@ describe('KavachLens Core Engine', () => {
         {
           id: 'S2',
           label: 'scam',
+          category: 'KYC',
