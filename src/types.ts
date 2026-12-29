@@ -207,3 +207,4 @@ export interface ConfusionMatrix {
   fp: number;
   tn: number;
   fn: number;
+}
