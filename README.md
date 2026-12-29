@@ -334,3 +334,4 @@ Vite's `rolldownOptions` in [vite.config.ts](vite.config.ts) splits `three-core`
 KavachLens is deployed on **Cloudflare Workers with Static Assets** (`kavachlens.cybersecuritytool.workers.dev`) using [wrangler.jsonc](wrangler.jsonc) and connected GitHub **Workers Builds**:
 
 - **Live Production URL:** **[https://kavachlens.cybersecuritytool.workers.dev/](https://kavachlens.cybersecuritytool.workers.dev/)**
+- **SPA Routing:** Native `not_found_handling: "single-page-application"` & `html_handling: "auto-trailing-slash"`.
