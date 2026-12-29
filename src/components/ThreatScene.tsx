@@ -815,6 +815,8 @@ export function ThreatScene({
                   onHover={setHoveredStage}
                 />
               ))}
+
+              <CameraController autoRotate={autoRotate} resetCounter={resetCounter} />
       </div>
     </section>
   );
