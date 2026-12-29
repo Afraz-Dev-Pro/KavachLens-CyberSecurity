@@ -716,6 +716,7 @@ export function ScannerLab({
             return (
               <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="flex items-center gap-2 text-base font-bold text-white">
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="select-all break-all font-mono text-xs font-semibold text-amber-200 sm:text-sm">
