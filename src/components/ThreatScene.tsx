@@ -16,6 +16,7 @@ import {
   Box,
   Layers,
   Pause,
+  Play,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
