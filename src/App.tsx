@@ -177,3 +177,4 @@ export function App() {
             evaluateText={(text) => createPlaceholderAnalysis(text, rules)}
             onLoadInScanner={(text) => {
               setInputText(text);
+              setActiveTab('scanner');
