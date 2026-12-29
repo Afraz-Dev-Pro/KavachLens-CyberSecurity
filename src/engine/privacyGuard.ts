@@ -84,3 +84,4 @@ export function installPrivacyGuard(
   }
 
   return getPrivacyGuardStatus(scope.document);
+}
