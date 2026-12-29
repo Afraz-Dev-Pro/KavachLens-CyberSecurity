@@ -913,6 +913,7 @@ export function ThreatScene({
                       <p className="mt-0.5 text-slate-400">{rule.indianContext}</p>
                     </li>
                   ))}
+                </ul>
     </section>
   );
 }
