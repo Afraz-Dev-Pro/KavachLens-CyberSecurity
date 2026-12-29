@@ -302,3 +302,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
           type: invisible.type,
         });
       }
+      utf16Index += ch.length;
