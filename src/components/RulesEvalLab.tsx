@@ -35,3 +35,4 @@ export function RulesEvalLab({
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {rules.map((rule) => (
           <button
+            key={rule.id}
