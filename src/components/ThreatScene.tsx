@@ -762,6 +762,7 @@ export function ThreatScene({
 
           {onNavigateTab && (
             <button
+              type="button"
         </div>
       </div>
 
