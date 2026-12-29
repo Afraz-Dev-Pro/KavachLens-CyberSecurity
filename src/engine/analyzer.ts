@@ -474,3 +474,4 @@ function buildUrlFindings(
   const riskySpans = extractedUrls.filter((entry) => entry.anatomy.riskContribution > 0);
   if (riskySpans.length === 0) {
     return { matchedRules: [], highlights: [], totalScore: 0 };
+  }
