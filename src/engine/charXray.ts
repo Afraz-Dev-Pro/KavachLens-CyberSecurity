@@ -201,3 +201,5 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
 
   return undefined;
 }
+
+export function lookupHomoglyph(cp: number): HomoglyphSpec | undefined {
