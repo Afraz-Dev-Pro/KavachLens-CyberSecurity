@@ -305,3 +305,4 @@ function detectBrandInText(haystack: string): string | undefined {
 
 function hasLureKeyword(haystack: string): boolean {
   const lower = haystack.toLowerCase();
+  return LURE_TOKENS.some((token) => lower.includes(token));
