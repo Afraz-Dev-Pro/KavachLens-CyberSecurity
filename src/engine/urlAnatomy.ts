@@ -151,3 +151,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'irctc',
   'epfo',
   'incometax',
+  'gst',
