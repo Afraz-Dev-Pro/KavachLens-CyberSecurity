@@ -935,6 +935,7 @@ export function ThreatScene({
                 Highlighted Evidence ({stageHighlights.length})
               </p>
               {stageHighlights.length > 0 ? (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
     </section>
   );
 }
