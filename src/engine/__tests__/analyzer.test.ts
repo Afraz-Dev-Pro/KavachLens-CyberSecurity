@@ -8,3 +8,5 @@ import {
   normalizeObfuscatedText,
 } from '../index';
 import type { DatasetSample, ScamRule } from '../../types';
+
+describe('KavachLens Core Engine', () => {
