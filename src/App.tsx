@@ -167,6 +167,7 @@ export function App() {
         >
           <span className={`h-2 w-2 rounded-full ${riskStyle.dot}`} />
           {riskStyle.label} ({analysisResult.score}/100)
+        </span>
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
