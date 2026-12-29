@@ -16,3 +16,4 @@ export function RulesEvalLab({
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             Rules &amp; Evaluation Lab (Stub)
+          </h2>
