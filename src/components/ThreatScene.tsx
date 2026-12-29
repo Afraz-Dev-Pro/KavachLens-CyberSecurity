@@ -869,6 +869,7 @@ export function ThreatScene({
               <ShieldCheck className="h-5 w-5 text-emerald-400" />
             ) : (
               <ShieldAlert
+                className={`h-5 w-5 ${
     </section>
   );
 }
