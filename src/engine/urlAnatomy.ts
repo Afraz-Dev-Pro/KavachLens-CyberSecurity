@@ -25,3 +25,5 @@ const MULTI_LEVEL_TLDS = new Set([
   'com.au',
   'co.jp',
 ]);
+
+const RISKY_TLDS = new Set([
