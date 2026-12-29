@@ -250,3 +250,5 @@ function buildTokenMap(text: string): TokenInfo[] {
 
   return tokens;
 }
+
+/**
