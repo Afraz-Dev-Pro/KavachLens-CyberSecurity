@@ -892,6 +892,7 @@ export function ThreatScene({
               {selectedStage.status === 'clear' ? explanation.safeNote : explanation.attackerGoal}
             </p>
             <p className="text-xs leading-relaxed text-slate-400">{selectedStage.description}</p>
+          </div>
     </section>
   );
 }
