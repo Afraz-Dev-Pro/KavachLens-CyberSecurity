@@ -873,3 +873,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
   const recall = tp + fn > 0 ? Number((tp / (tp + fn)).toFixed(4)) : 0;
   const f1 =
     precision + recall > 0
+      ? Number(((2 * precision * recall) / (precision + recall)).toFixed(4))
