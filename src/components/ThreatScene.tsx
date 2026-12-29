@@ -224,6 +224,7 @@ function createStageLabelTexture(
   canvas.width = 512;
   canvas.height = 112;
   const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
