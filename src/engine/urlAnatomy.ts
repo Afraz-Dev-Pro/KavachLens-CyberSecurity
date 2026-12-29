@@ -406,3 +406,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('raw_ip_address');
     riskContribution += 32;
   }
+
+  if (isPunycode) {
