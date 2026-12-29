@@ -37,3 +37,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'pan card blocked',
     ],
     patterns: [
+      'kyc\\s+(?:is\\s+|has\\s+)?(?:pending|expir\\w*|suspend\\w*|block\\w*|deactivat\\w*)',
