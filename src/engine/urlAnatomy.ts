@@ -250,3 +250,5 @@ function isValidIpv4(host: string): boolean {
     return num >= 0 && num <= 255;
   });
 }
+
+function isIpv6Host(host: string): boolean {
