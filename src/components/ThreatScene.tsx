@@ -809,6 +809,7 @@ export function ThreatScene({
                   key={stage.id}
                   stage={stage}
                   position={STAGE_POSITIONS[index]}
+                  isSelected={selectedStage.id === stage.id}
       </div>
     </section>
   );
