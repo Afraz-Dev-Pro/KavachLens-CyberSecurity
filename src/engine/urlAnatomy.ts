@@ -448,3 +448,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 
     const domainLabel = domain.slice(0, domain.length - (tld ? tld.length + 1 : 0));
     const domainBrand = detectBrandInText(domainLabel);
+    if (domainBrand && !isShortener) {
