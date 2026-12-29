@@ -512,3 +512,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags,
     isIpAddress,
     isPunycode,
+    isShortener,
