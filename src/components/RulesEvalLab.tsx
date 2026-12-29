@@ -833,6 +833,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 const active = matrixFilter === pill.key;
                 return (
                   <button
+                    key={pill.key}
           </div>
 
           {/* Recessed Sample List */}
