@@ -112,3 +112,4 @@ const OFFICIAL_DOMAINS = new Set([
   'epfindia.gov.in',
   'digilocker.gov.in',
   'indiapost.gov.in',
+  'licindia.in',
