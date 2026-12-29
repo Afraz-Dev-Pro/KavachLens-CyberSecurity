@@ -655,3 +655,4 @@ function buildSummary(
     const topNames = matchedRules
       .slice(0, 2)
       .map((r) => r.name)
+      .join(' + ');
