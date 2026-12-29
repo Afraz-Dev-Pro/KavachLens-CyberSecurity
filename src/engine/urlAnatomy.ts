@@ -396,3 +396,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 
   const flags: string[] = [];
   let riskContribution = 0;
+
+  if (userinfo) {
