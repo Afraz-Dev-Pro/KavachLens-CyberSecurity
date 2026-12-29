@@ -372,3 +372,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   }
 
   const isIpAddress = isValidIpv4(host) || isIpv6Host(host);
+  const isPunycode = host.split('.').some((label) => label.startsWith('xn--'));
