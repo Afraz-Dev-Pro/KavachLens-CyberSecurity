@@ -13,3 +13,4 @@ describe('shared Phase 1 contracts and stubs', () => {
       expect(rule.weight).toBeGreaterThan(0);
       expect(rule.enabled).toBe(true);
       expect(rule.indianContext.length).toBeGreaterThan(0);
+    }
