@@ -36,3 +36,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
     },
     {
       id: 'trap',
+      step: 4,
