@@ -122,3 +122,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     ],
     patterns: [
       '\\b(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid)\\b',
+      '\\b[\\w.-]+\\.apk\\b',
