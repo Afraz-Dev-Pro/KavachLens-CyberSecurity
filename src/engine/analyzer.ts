@@ -757,3 +757,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const categoryHits = new Map<RuleCategory, number>();
   const matchedRules: MatchedRule[] = [];
   const candidateHighlights: HighlightSpan[] = [];
+  let ruleScore = 0;
