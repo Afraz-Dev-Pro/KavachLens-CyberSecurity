@@ -542,3 +542,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
 
     const rawStart = rawStartMap[normStart];
     const rawEnd = rawEndMap[normEnd - 1];
+    const rangeKey = `${rawStart}:${rawEnd}`;
