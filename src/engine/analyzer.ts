@@ -765,3 +765,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     'credential_harvest',
     'authority',
   ]);
+
+  for (const item of sortedRuleMatches) {
