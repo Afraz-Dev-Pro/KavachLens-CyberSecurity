@@ -359,3 +359,4 @@ function buildCharAnomalyFindings(
   text: string,
   anomalies: CharAnomaly[]
 ): { matchedRules: MatchedRule[]; highlights: HighlightSpan[]; totalScore: number } {
+  if (anomalies.length === 0) {
