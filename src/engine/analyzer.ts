@@ -75,3 +75,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'digital arrest',
       'cbi officer',
       'narcotics parcel',
+      'aadhaar linked to crime',
