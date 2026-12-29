@@ -431,3 +431,4 @@ function buildCharAnomalyFindings(
       ruleId: cfg.ruleId,
       name: cfg.name,
       category: 'obfuscation',
+      weight: cfg.cap,
