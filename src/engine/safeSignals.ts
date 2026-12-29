@@ -111,3 +111,4 @@ export function assessLegitContext(
   const hasDltHeader = dltHeaderMatch !== null;
 
   const officialDomains = urls
+    .filter((u) => u.riskContribution === 0 && u.flags.includes('verified_official_domain'))
