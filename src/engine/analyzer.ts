@@ -396,3 +396,4 @@ function buildCharAnomalyFindings(
     },
     bidi: {
       ruleId: 'TECH_CHAR_BIDI',
+      name: 'BiDi Override Character Injection',
