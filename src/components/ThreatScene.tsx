@@ -284,6 +284,7 @@ function StageSpriteLabel({
   const texture = useMemo(
     () => createStageLabelTexture(step, title, status, isSelected),
     [step, title, status, isSelected]
+  );
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
