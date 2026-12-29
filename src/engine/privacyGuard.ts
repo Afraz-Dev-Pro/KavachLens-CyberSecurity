@@ -72,3 +72,5 @@ export function installPrivacyGuard(
         new Error(`KavachLens PrivacyGuard blocked outbound fetch: ${target}`)
       );
     }) as GuardableGlobal['fetch'];
+
+    if (scope.navigator && typeof scope.navigator.sendBeacon === 'function') {
