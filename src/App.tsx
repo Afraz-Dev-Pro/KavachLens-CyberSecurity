@@ -128,6 +128,7 @@ export function App() {
                 return (
                   <button
                     key={id}
+                    type="button"
               >
                 <Icon className="h-4 w-4" />
                 {label}
