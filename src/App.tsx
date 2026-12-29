@@ -17,3 +17,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       description: 'Phase 1 baseline stage awaiting full Member 1 engine wiring.',
       status: 'clear',
       matchedRules: [],
+    },
