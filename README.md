@@ -215,3 +215,4 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 | `IN_ELECTRICITY_DISCONNECT` | Utility / Electricity Bill Disconnection Notice | `urgency` | `52` | Late-night BESCOM, MSEDCL, BSES, Tata Power disconnection threats routing to personal numbers |
 | `IN_PARCEL_CUSTOMS_IMPERSONATION` | Courier / Parcel / Customs Fee Scam | `impersonation` | `32` | Fake FedEx, DHL, BlueDart, Delhivery, or India Post customs clearance & redelivery fee lures |
 | `IN_TASK_INVESTMENT_SCAM` | Telegram / WhatsApp Task & Investment Scam | `reward_lure` | `32` | Prepaid YouTube/Maps review tasks, VIP IPO groups, and guaranteed crypto/stock profit claims |
+| `IN_REMOTE_ACCESS_APK` | Remote-Access App / Malicious APK Lure | `remote_access` | `38` | Tricks targets into installing AnyDesk/TeamViewer QuickSupport or sideloaded `.apk` OTP stealers |
