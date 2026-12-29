@@ -834,6 +834,7 @@ export function ScannerLab({
                                   : 'border-rose-500/35 bg-rose-500/15 text-rose-200'
                               }`}
                             >
+                              {flag}
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
