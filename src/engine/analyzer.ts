@@ -526,3 +526,4 @@ function buildAttackPath(
   charAnomalies: CharAnomaly[],
   extractedUrls: ExtractedUrlSpan[]
 ): AttackStage[] {
+  const byCategory = (categories: RuleCategory[]): string[] =>
