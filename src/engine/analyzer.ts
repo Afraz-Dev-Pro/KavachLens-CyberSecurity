@@ -328,3 +328,5 @@ function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[
     if (sevDiff !== 0) return sevDiff;
     return b.end - b.start - (a.end - a.start);
   });
+
+  const resolved: HighlightSpan[] = [];
