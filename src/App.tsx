@@ -232,6 +232,7 @@ export function App() {
               <span className="truncate">{mobileLabel}</span>
             </button>
           );
+        })}
     </div>
   );
 }
