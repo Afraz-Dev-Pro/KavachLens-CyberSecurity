@@ -1132,6 +1132,7 @@ export const ScannerLab = memo(function ScannerLab({
             className="kl-pressable inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:w-auto"
           >
             <span>Open India Action Kit</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
     </div>
   );
 });
