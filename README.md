@@ -48,3 +48,4 @@
 - [Detection Engine & 14-Rule Catalog](#detection-engine--14-rule-catalog)
 - [Evaluation Benchmark & Honest Engineering Limits](#evaluation-benchmark--honest-engineering-limits)
 - [Architecture & Project Structure](#architecture--project-structure)
+- [Local Development & Verification](#local-development--verification)
