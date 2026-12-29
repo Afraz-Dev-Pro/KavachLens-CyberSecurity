@@ -232,3 +232,4 @@ function severityFromWeight(weight: number): Severity {
 
 function compilePatternRegex(pattern: string | RegExp): RegExp | null {
   try {
+    if (pattern instanceof RegExp) {
