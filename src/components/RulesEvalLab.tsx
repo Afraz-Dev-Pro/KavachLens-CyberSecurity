@@ -8,3 +8,4 @@ const dataset = datasetJson as DatasetSample[];
 export function RulesEvalLab({
   rules,
   onToggleRule,
+  onResetRules,
