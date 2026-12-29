@@ -129,3 +129,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **Performance & Accessibility Guards:** Code-split via `React.lazy` (zero Three.js bytes downloaded until Tab 2 is opened), pauses/disposes WebGL resources safely on tab switches or hidden documents, respects `prefers-reduced-motion`, wraps the canvas in a `WebGLErrorBoundary`, and offers a one-click **`2D Lite Mode`** SVG vector fallback for low-power mobile devices.
 
 <div align="center">
+  <img src="docs/screenshots/05-attack-path-3d.png" alt="Interactive 3D Attack-Path Forensics Visualizer rendered on dark #05070B canvas" width="95%" />
