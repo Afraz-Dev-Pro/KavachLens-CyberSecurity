@@ -270,3 +270,4 @@ function splitRegistrableDomain(host: string): {
   if (MULTI_LEVEL_TLDS.has(lastTwo) && labels.length >= 3) {
     return {
       subdomain: labels.slice(0, -3).join('.'),
+      domain: `${labels[labels.length - 3]}.${lastTwo}`,
