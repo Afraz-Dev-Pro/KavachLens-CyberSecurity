@@ -477,6 +477,7 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
     camera.position.set(...targetPos);
     if (controlsRef.current) {
       controlsRef.current.target.set(0, 0, 0);
+      controlsRef.current.update();
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
