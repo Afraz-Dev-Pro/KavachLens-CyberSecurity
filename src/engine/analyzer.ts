@@ -385,3 +385,4 @@ function buildCharAnomalyFindings(
       perItem: 6,
       cap: 34,
       severity: 'critical',
+    },
