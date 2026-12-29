@@ -68,3 +68,4 @@ export function installPrivacyGuard(
       }
       blockedAttempts += 1;
       lastBlockedTarget = target;
+      return Promise.reject(
