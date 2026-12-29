@@ -111,3 +111,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     category: 'remote_access',
     weight: 38,
     enabled: true,
+    description:
