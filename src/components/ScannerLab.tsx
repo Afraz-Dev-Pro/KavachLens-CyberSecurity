@@ -750,6 +750,7 @@ export function ScannerLab({
                           <button
                             type="button"
                             onClick={() => {
+                              void handleCopyDefanged(u.raw, idx);
 
                     <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                       <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
