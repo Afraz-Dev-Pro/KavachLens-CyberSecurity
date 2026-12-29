@@ -239,3 +239,5 @@ function buildTokenMap(text: string): TokenInfo[] {
         normalized += ch;
       }
     }
+
+    tokens.push({
