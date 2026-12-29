@@ -185,3 +185,4 @@ const LURE_TOKENS = [
   'reactivate',
   'support',
   'care',
+  'helpdesk',
