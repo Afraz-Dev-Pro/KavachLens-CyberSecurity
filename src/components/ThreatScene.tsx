@@ -760,6 +760,7 @@ export function ThreatScene({
       {use2DMode ? (
         <AttackPath2DFlowchart
           stages={stages}
+          selectedId={selectedStage.id}
       </div>
     </section>
   );
