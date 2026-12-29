@@ -906,6 +906,7 @@ export function ThreatScene({
                       key={rule.ruleId}
                       className="rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-2 text-xs"
                     >
+                      <div className="flex items-center justify-between gap-2">
     </section>
   );
 }
