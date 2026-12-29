@@ -44,3 +44,5 @@ describe('privacyGuard', () => {
     expect(updated.blockedAttempts).toBe(2);
     expect(updated.lastBlockedTarget).toBe('https://tracker.example/log');
   });
+
+  it('detects whether strict connect-src none CSP is present', () => {
