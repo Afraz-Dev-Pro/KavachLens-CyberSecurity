@@ -813,6 +813,7 @@ export function ThreatScene({
                   isHovered={hoveredStage?.id === stage.id}
                   onSelect={handleSelectStage}
                   onHover={setHoveredStage}
+                />
       </div>
     </section>
   );
