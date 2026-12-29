@@ -76,3 +76,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'cbi officer',
       'narcotics parcel',
       'aadhaar linked to crime',
+      'money laundering case',
