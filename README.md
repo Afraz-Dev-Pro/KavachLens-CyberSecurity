@@ -156,3 +156,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <br />
   <sub><em><b>Evaluation Studio:</b> Live KPI ribbon, Decision Cutoff calibration, clickable <code>2×2</code> Confusion Matrix, and expanded <code>SCAM_001</code> forensic drill-down.</em></sub>
 </div>
+
+<br />
