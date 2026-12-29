@@ -62,8 +62,7 @@ export function App() {
   const [inputText, setInputText] = useState<string>('');
   const [activeRules, setActiveRules] = useState<ScamRule[]>(defaultScamRules);
 
-  const analysis = useMemo(() => createPlaceholderAnalysis(inputText, rules), [inputText, rules]);
-  const privacy = getPrivacyGuardStatus();
+  const analysisResult = useMemo(
 
   const handleToggleRule = (ruleId: string) => {
     setRules((prev) =>
