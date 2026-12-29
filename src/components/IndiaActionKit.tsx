@@ -521,6 +521,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
     setDateTime('');
     setSuspectContact('');
     setAmountInr('');
+    setUtrNumber('');
   return (
     <div className="space-y-5">
       {/* Top Emergency Portals Strip */}
