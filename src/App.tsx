@@ -233,6 +233,7 @@ export function App() {
             </button>
           );
         })}
+      </nav>
     </div>
   );
 }
