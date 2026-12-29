@@ -790,6 +790,7 @@ export function ScannerLab({
                               className={`break-all font-mono font-bold ${
                                 isCleanUrl ? 'text-emerald-100' : 'text-amber-100'
                               }`}
+                            >
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
