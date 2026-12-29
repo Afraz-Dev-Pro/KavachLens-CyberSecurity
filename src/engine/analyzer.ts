@@ -877,3 +877,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
       : 0;
   const falsePositiveRate = fp + tn > 0 ? Number((fp / (fp + tn)).toFixed(4)) : 0;
   const avgLatencyMs =
+    samples.length > 0 ? Number((totalLatencyMs / samples.length).toFixed(3)) : 0;
