@@ -524,3 +524,4 @@ function buildAttackPath(
   score: number,
   matchedRules: MatchedRule[],
   charAnomalies: CharAnomaly[],
+  extractedUrls: ExtractedUrlSpan[]
