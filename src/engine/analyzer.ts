@@ -155,3 +155,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     ],
     patterns: [
       '(?:congratulations|winner|lottery|lucky\\s+draw)\\b.*(?:rs\\.?|inr|lakh|crore|prize|claim)',
+    ],
