@@ -335,3 +335,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   let userinfo = '';
   let hostPort = authority;
   const atIdx = authority.lastIndexOf('@');
+  if (atIdx >= 0) {
