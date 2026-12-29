@@ -165,3 +165,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'msedcl',
   'mahavitaran',
   'echallan',
+  'parivahan',
