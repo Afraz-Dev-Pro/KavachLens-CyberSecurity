@@ -818,3 +818,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const highlights = resolveNonOverlappingHighlights(candidateHighlights);
   const attackPath = buildAttackPath(score, matchedRules, charAnomalies, extractedUrls);
   const summary = buildSummary(level, score, matchedRules, legitContext.safeSignals.length);
+  const latencyMs = Number((performance.now() - startMs).toFixed(3));
