@@ -5,3 +5,5 @@ interface InvisibleCharSpec {
   type: CharAnomalyType;
   indicAware?: boolean;
 }
+
+interface HomoglyphSpec {
