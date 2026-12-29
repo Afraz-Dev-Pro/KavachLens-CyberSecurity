@@ -892,7 +892,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
                           translate="no"
-                          className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${qMeta.badge}`}
+                          className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${qMeta.badge}`}
                         >
                           {qMeta.code}
                         </span>
