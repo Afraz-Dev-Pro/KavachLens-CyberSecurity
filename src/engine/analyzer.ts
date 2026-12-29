@@ -398,3 +398,4 @@ function buildCharAnomalyFindings(
       ruleId: 'TECH_CHAR_BIDI',
       name: 'BiDi Override Character Injection',
       base: 22,
+      perItem: 12,
