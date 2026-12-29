@@ -47,3 +47,4 @@ export function RulesEvalLab({
               </span>
             </div>
             <p className="mt-1 text-sm font-medium text-slate-200">{rule.name}</p>
+          </button>
