@@ -951,6 +951,7 @@ export function ThreatScene({
               )}
             </div>
           </div>
+        </div>
     </section>
   );
 }
