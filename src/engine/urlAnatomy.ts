@@ -311,3 +311,4 @@ function hasLureKeyword(haystack: string): boolean {
 function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy | null {
   const defanged =
     /^hxxps?:\/\//i.test(normalizedCandidate) ||
+    /\[\.\]|\(\.\)|\[dot\]/i.test(normalizedCandidate);
