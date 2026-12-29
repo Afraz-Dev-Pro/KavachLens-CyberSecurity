@@ -284,3 +284,4 @@ export interface AnalysisResult {
   safeSignals: SafeSignal[];
   /** Five-stage attack progression driving Tab 2's 3D Attack-Path Visualizer. */
   attackPath: AttackStage[];
+  /** Concise human-readable verdict summary for cards and alert generators. */
