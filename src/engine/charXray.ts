@@ -229,3 +229,4 @@ function buildTokenMap(text: string): TokenInfo[] {
       if (INVISIBLE_CHARS[cp]) continue;
       if (isAsciiAlphaNum(cp)) {
         hasAscii = true;
+        normalized += ch;
