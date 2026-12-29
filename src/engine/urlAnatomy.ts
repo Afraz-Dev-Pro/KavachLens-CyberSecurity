@@ -183,3 +183,4 @@ const LURE_TOKENS = [
   'block',
   'suspend',
   'reactivate',
+  'support',
