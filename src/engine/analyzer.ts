@@ -798,3 +798,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   candidateHighlights.push(...urlFindings.highlights, ...charFindings.highlights);
 
   const preMitigationScore = ruleScore + urlFindings.totalScore + charFindings.totalScore;
+  const hasHighRiskIndicators =
