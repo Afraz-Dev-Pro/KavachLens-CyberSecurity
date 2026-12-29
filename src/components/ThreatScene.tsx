@@ -1,4 +1,4 @@
-import { Canvas } from '@react-three/fiber';
+import {
 import { OrbitControls } from '@react-three/drei';
 import type { ThreatSceneProps } from '../types';
 
