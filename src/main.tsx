@@ -7,3 +7,4 @@ import './index.css';
 installPrivacyGuard();
 
 createRoot(document.getElementById('root')!).render(
+  <StrictMode>
