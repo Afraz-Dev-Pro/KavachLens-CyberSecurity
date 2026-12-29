@@ -31,3 +31,4 @@ export interface HighlightSpan {
   end: number;
   /** Exact substring slice at [start, end). */
   text: string;
+  /** Identifier of the triggering ScamRule or technical detector. */
