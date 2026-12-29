@@ -638,3 +638,4 @@ function buildAttackPath(
           ? 'High financial/account takeover risk blocked locally by KavachLens.'
           : impactStatus === 'triggered'
             ? 'Moderate caution advised; verify independently via official channels.'
+            : 'No attack chain progression; message aligns with safe baseline.',
