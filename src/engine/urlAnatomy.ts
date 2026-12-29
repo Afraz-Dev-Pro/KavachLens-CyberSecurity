@@ -181,3 +181,4 @@ const LURE_TOKENS = [
   'reward',
   'cashback',
   'block',
+  'suspend',
