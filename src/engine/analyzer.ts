@@ -426,3 +426,5 @@ function buildCharAnomalyFindings(
         )
       )
     );
+
+    matchedRules.push({
