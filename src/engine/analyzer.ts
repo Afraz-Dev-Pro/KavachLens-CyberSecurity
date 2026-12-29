@@ -267,3 +267,5 @@ function mapNormalizedSpanToRaw(
     end: rawEndMap[normEnd - 1],
   };
 }
+
+function isNegatedCredentialMatch(
