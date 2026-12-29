@@ -585,3 +585,4 @@ function buildAttackPath(
   const impactRules = matchedRules.map((r) => r.ruleId);
 
   return [
+    {
