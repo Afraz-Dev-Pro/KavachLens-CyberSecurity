@@ -671,6 +671,8 @@ export function ThreatScene({
   const [resetCounter, setResetCounter] = useState(0);
   const [selectedStageId, setSelectedStageId] = useState<string>(stages[0].id);
   const [hoveredStage, setHoveredStage] = useState<AttackStage | null>(null);
+
+  // Auto-focus highest severity stage when a new analysis arrives
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
