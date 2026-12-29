@@ -715,6 +715,7 @@ export function ThreatScene({
             Attack-Path Forensics Visualizer
           </h2>
           <p className="text-xs text-slate-400 sm:text-sm">
+            {activeResult
           </p>
         </div>
       </div>
