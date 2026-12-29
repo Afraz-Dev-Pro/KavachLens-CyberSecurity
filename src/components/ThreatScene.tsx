@@ -774,6 +774,7 @@ export function ThreatScene({
       ) : (
         <WebGLErrorBoundary
           onError={() => setWebglCrashed(true)}
+          fallback={
       </div>
     </section>
   );
