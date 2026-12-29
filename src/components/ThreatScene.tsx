@@ -791,6 +791,8 @@ export function ThreatScene({
               <ambientLight intensity={0.65} />
               <pointLight position={[5, 6, 6]} intensity={1.6} color="#38bdf8" />
               <pointLight position={[-5, 3, -4]} intensity={1.1} color="#10b981" />
+
+              <gridHelper args={[16, 24, '#0e7490', '#0f172a']} position={[0, -1.25, 0]} />
       </div>
     </section>
   );
