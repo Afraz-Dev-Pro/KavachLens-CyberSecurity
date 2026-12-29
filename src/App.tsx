@@ -95,3 +95,5 @@ export function App() {
 
   const analysis = useMemo(() => createPlaceholderAnalysis(inputText, rules), [inputText, rules]);
   const privacy = getPrivacyGuardStatus();
+
+  const handleToggleRule = (ruleId: string) => {
