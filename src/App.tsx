@@ -12,3 +12,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
   return [
     {
       id: 'hook',
+      step: 1,
