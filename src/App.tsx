@@ -104,6 +104,7 @@ export function App() {
               <h1 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
                 KavachLens
               </h1>
+              <p className="truncate text-xs text-cyan-200/75">
               </p>
             </div>
           </div>
