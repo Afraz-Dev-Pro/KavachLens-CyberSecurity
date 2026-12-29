@@ -4,3 +4,4 @@ interface InvisibleCharSpec {
   name: string;
   type: CharAnomalyType;
   indicAware?: boolean;
+}
