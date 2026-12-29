@@ -58,3 +58,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
           0 Bytes Sent <span className="hidden sm:inline text-emerald-300/90">· 100% Local</span>
         </span>
         <ChevronDown
+          className={`h-3.5 w-3.5 text-emerald-300/80 transition-transform ${open ? 'rotate-180' : ''}`}
