@@ -296,3 +296,5 @@ function collectRuleRegexMatches(
       continue;
     }
     if (isNegatedCredentialMatch(rule, normalized, match.index)) continue;
+
+    const mapped = mapNormalizedSpanToRaw(
