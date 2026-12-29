@@ -64,3 +64,4 @@ export function installPrivacyGuard(
     scope.fetch = ((input: unknown, ...rest: unknown[]) => {
       const target = extractTarget(input);
       if (isAllowedDevLocalTarget(target, isDev) && typeof originalFetch === 'function') {
+        return originalFetch(input, ...rest);
