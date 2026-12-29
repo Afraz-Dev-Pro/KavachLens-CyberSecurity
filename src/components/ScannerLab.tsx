@@ -793,6 +793,7 @@ export function ScannerLab({
                             >
                               {u.domain.replace(/\./g, '[.]')}
                             </span>
+                          </div>
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
