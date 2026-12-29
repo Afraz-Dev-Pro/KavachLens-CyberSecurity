@@ -288,3 +288,4 @@ function collectRuleRegexMatches(
   severity: Severity,
   matchedStrings: Set<string>,
   ruleSpans: HighlightSpan[]
+): void {
