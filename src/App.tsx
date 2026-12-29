@@ -217,6 +217,7 @@ export function App() {
         {TABS.map(({ id, mobileLabel, icon: Icon }) => {
           const isActive = activeTab === id;
           return (
+            <button
     </div>
   );
 }
