@@ -283,3 +283,5 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       utf16Index < tokens[tokenCursor].end
         ? tokens[tokenCursor]
         : undefined;
+
+    const invisible = INVISIBLE_CHARS[cp];
