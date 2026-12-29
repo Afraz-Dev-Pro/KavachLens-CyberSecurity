@@ -175,3 +175,5 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
     const ascii = String.fromCharCode(cp - 0xff10 + 48);
     return { looksLike: ascii, name: `Fullwidth Digit ${ascii}`, alwaysFlag: true };
   }
+
+  // Mathematical Bold / Italic / Bold-Italic / Script / Fraktur / Sans-Serif / Monospace blocks
