@@ -550,6 +550,7 @@ function AttackPath2DFlowchart({
     <div className="kavach-grid-bg relative flex min-h-[21rem] flex-col justify-between rounded-xl border border-slate-800/90 bg-slate-950/90 p-4 sm:p-6">
       {reason && (
         <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-xs text-amber-200">
+          <AlertTriangle className="h-3.5 w-3.5" />
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
