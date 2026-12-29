@@ -58,3 +58,4 @@ export function installPrivacyGuard(
   const isDev = options?.isDev ?? Boolean(import.meta.env?.DEV);
 
   if (!installed) {
+    installed = true;
