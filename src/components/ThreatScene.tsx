@@ -911,6 +911,7 @@ export function ThreatScene({
                         <span className="font-mono text-cyan-300">+{rule.scoreContribution}</span>
                       </div>
                       <p className="mt-0.5 text-slate-400">{rule.indianContext}</p>
+                    </li>
     </section>
   );
 }
