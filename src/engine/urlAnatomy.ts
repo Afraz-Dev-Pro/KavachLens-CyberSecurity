@@ -424,3 +424,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   }
 
   if (isShortener) {
+    flags.push('url_shortener');
