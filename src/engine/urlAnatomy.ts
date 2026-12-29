@@ -211,3 +211,4 @@ const KNOWN_BARE_TLDS = new Set([
   'gy',
   'gd',
   'at',
+  'id',
