@@ -4,3 +4,4 @@ import defaultSafetyResources from '../data/safetyResources';
 
 export function IndiaActionKit({
   analysis,
+  inputText,
