@@ -272,3 +272,4 @@ describe('KavachLens Core Engine', () => {
         expect(xhrSpy).not.toHaveBeenCalled();
       } finally {
         globalThis.fetch = originalFetch;
+        if (originalXhr === undefined) {
