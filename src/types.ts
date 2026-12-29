@@ -182,3 +182,5 @@ export interface DatasetSample {
   /** Curator notes explaining tricky signals or expected behavior. */
   notes: string;
 }
+
+/** Documented edge-case or false-positive/false-negative study in `src/data/failureCases.ts`. */
