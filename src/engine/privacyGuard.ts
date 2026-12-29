@@ -39,3 +39,4 @@ function isAllowedDevLocalTarget(target: string, isDev: boolean): boolean {
 }
 
 /**
+ * Checks whether the active document declares a CSP meta policy with `connect-src 'none'`.
