@@ -139,3 +139,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 <p>
                   Every SMS, OTP alert, UPI link, and URL is inspected synchronously on your device
                   via deterministic rule matching, Unicode homoglyph X-Ray, and URL anatomy slicing.
+                </p>
