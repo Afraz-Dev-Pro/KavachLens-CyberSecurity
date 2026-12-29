@@ -405,3 +405,4 @@ function buildCharAnomalyFindings(
     control: {
       ruleId: 'TECH_CHAR_CONTROL',
       name: 'Unexpected Control Character Injection',
+      base: 10,
