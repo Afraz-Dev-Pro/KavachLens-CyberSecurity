@@ -572,3 +572,4 @@ function buildAttackPath(
   };
 
   const activeEarlyStages = [stage1Rules, stage2Rules, stage3Rules, stage4Rules].filter(
+    (arr) => arr.length > 0
