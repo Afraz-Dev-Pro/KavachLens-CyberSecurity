@@ -80,3 +80,4 @@ export interface CharAnomaly {
   index: number;
   /** The exact raw character found at `index`. */
   char: string;
+  /** Formatted Unicode code point (e.g., `U+0430`, `U+200B`, `U+202E`). */
