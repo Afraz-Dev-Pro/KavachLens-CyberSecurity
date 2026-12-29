@@ -988,6 +988,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                               <strong className="font-medium text-zinc-100">Curator Note:</strong>{' '}
                               {sample.notes}
                             </p>
+                            <p className="text-zinc-300">
                           <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                             <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-300">
                               Label: {sample.label.toUpperCase()}
