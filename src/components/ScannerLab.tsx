@@ -319,6 +319,7 @@ export function ScannerLab({
     const timer = window.setTimeout(() => {
       const shortLabel = trimmed.length > 28 ? `${trimmed.slice(0, 26)}…` : trimmed;
       setHistory((prev) => {
+        const next = prev.filter((item) => item.text !== inputText);
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
