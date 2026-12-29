@@ -10,3 +10,4 @@ import type {
   HighlightSpan,
   MatchedRule,
   RiskLevel,
+  RuleCategory,
