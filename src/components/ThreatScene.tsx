@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import type {
   AnalysisResult,
+  AppTab,
   AttackStage,
   AttackStageStatus,
   HighlightSpan,
