@@ -219,3 +219,4 @@ export interface EvalSampleResult {
   latencyMs: number;
   correct: boolean;
   matchedRuleIds: string[];
+}
