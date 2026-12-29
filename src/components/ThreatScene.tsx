@@ -639,6 +639,7 @@ function AttackPath2DFlowchart({
                     style={{ backgroundColor: STATUS_THEME[higherSeverityStatus(stage.status, stages[index + 1].status)].beam }}
                   />
                 )}
+              </div>
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
