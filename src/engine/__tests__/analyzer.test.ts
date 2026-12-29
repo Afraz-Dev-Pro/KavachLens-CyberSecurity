@@ -245,3 +245,4 @@ describe('KavachLens Core Engine', () => {
       expect(metrics.confusionMatrix).toEqual({ tp: 2, fp: 0, tn: 1, fn: 0 });
       expect(metrics.precision).toBe(1);
       expect(metrics.recall).toBe(1);
+      expect(metrics.f1).toBe(1);
