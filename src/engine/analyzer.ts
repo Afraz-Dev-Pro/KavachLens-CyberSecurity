@@ -424,3 +424,4 @@ function buildCharAnomalyFindings(
             ? `${item.codePoint} (looks like '${item.looksLike}')`
             : `${item.codePoint} (${item.name})`
         )
+      )
