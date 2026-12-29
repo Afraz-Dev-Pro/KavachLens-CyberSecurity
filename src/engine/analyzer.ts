@@ -275,3 +275,4 @@ function isNegatedCredentialMatch(
 ): boolean {
   if (rule.category !== 'credential_harvest') return false;
   const prefix = normalizedText.slice(Math.max(0, matchStart - 28), matchStart);
+  return NEGATION_PREFIX_REGEX.test(prefix);
