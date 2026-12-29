@@ -463,3 +463,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('insecure_http');
     riskContribution += 8;
   }
+
+  if (port && port !== '80' && port !== '443') {
