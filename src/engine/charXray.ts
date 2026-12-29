@@ -247,3 +247,5 @@ function buildTokenMap(text: string): TokenInfo[] {
       normalizedAscii: normalized.toLowerCase().replace(/[^a-z0-9]/g, ''),
     });
   }
+
+  return tokens;
