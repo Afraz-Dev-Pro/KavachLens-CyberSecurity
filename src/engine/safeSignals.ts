@@ -194,3 +194,4 @@ export function assessLegitContext(
     hasTransactionalPattern,
     hasCoercionOrTrap,
     mitigationPoints,
+    safeSignals,
