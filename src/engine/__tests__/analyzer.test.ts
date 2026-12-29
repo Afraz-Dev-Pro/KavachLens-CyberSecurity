@@ -209,3 +209,4 @@ describe('KavachLens Core Engine', () => {
           channel: 'SMS',
           text: 'Approve collect request and enter UPI PIN to receive Rs.5000 cashback.',
           notes: 'UPI collect trap',
+        },
