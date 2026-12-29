@@ -98,3 +98,4 @@ export interface SafeSignal {
   label: string;
   /** Detailed explanation shown in the "Why Safe?" forensics panel. */
   detail: string;
+}
