@@ -365,3 +365,4 @@ export function normalizeObfuscatedText(text: string): string {
       if (
         invisible.indicAware &&
         ((isIndicCodePoint(prevCp) && isIndicCodePoint(nextCp)) ||
+          isEmojiJoinContext(prevCp, nextCp))
