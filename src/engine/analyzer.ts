@@ -598,3 +598,4 @@ function buildAttackPath(
     },
     {
       id: 'deception-layer',
+      step: 2,
