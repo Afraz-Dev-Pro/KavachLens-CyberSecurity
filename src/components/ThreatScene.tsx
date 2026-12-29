@@ -805,6 +805,7 @@ export function ThreatScene({
               ))}
 
               {stages.map((stage, index) => (
+                <StageNodeMesh
       </div>
     </section>
   );
