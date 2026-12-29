@@ -862,6 +862,7 @@ export function ThreatScene({
       </div>
 
       {/* Synchronized Stage Forensics HUD Detail Card */}
+      <div className="rounded-xl border border-slate-800/90 bg-slate-950/85 p-4 backdrop-blur-md sm:p-5">
     </section>
   );
 }
