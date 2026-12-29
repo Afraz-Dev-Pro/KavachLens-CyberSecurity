@@ -45,3 +45,4 @@ export function hasStrictConnectNoneCsp(doc?: GuardableGlobal['document']): bool
   const targetDoc = doc ?? (typeof document !== 'undefined' ? document : undefined);
   const meta = targetDoc?.querySelector?.('meta[http-equiv="Content-Security-Policy"]');
   const content = meta?.getAttribute?.('content') ?? '';
+  return /connect-src\s+'none'/i.test(content);
