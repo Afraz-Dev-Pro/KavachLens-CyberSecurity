@@ -495,3 +495,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       flags: ['verified_official_domain'],
       isIpAddress: false,
       isPunycode: false,
+      isShortener: false,
