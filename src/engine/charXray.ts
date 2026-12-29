@@ -124,3 +124,4 @@ const SPOOFABLE_BRANDS = new Set([
   'irctc',
   'uidai',
   'aadhaar',
+  'trai',
