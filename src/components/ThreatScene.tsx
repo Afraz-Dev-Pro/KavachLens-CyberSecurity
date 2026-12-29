@@ -918,6 +918,7 @@ export function ThreatScene({
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {selectedStage.matchedRules.map((ruleId) => (
                     <span
+                      key={ruleId}
     </section>
   );
 }
