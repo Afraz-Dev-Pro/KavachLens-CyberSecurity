@@ -764,3 +764,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     'remote_access',
     'credential_harvest',
     'authority',
+  ]);
