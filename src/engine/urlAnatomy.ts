@@ -561,3 +561,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
 }
 
 /**
+ * Extracts and slices all URLs found in the input message into `UrlAnatomy[]`.
