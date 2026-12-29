@@ -432,3 +432,4 @@ function buildCharAnomalyFindings(
       name: cfg.name,
       category: 'obfuscation',
       weight: cfg.cap,
+      scoreContribution: contribution,
