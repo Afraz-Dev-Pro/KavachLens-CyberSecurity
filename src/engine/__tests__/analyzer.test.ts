@@ -207,3 +207,4 @@ describe('KavachLens Core Engine', () => {
           label: 'scam',
           category: 'UPI',
           channel: 'SMS',
+          text: 'Approve collect request and enter UPI PIN to receive Rs.5000 cashback.',
