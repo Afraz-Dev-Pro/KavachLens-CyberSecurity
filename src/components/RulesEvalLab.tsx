@@ -43,3 +43,4 @@ export function RulesEvalLab({
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs text-cyan-400">{rule.id}</span>
               <span className="text-xs text-slate-400">
+                {rule.enabled ? 'ON' : 'OFF'} ({rule.weight})
