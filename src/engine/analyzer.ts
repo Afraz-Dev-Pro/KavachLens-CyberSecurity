@@ -251,3 +251,4 @@ function findKeywordRegex(keyword: string): RegExp | null {
   const startBoundary = /^[a-z0-9]/i.test(trimmed) ? '(?<![a-z0-9])' : '';
   const endBoundary = /[a-z0-9]$/i.test(trimmed) ? '(?![a-z0-9])' : '';
   return new RegExp(`${startBoundary}${escaped}${endBoundary}`, 'gi');
+}
