@@ -20,3 +20,4 @@ export {
   type LegitContextAssessment,
   type SafeSignalContext,
 } from './safeSignals';
+export { analyzeUrls, extractUrlsWithSpans, type ExtractedUrlSpan } from './urlAnatomy';
