@@ -11,3 +11,4 @@ import type { AnalysisResult, AppTab, AttackStage, ScamRule } from './types';
 function createPlaceholderAttackPath(): AttackStage[] {
   return [
     {
+      id: 'hook',
