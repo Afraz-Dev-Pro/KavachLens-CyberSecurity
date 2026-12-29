@@ -884,6 +884,8 @@ export function ThreatScene({
             {selectedTheme.label}
           </span>
         </div>
+
+        <div className="mt-3 grid gap-4 md:grid-cols-2">
     </section>
   );
 }
