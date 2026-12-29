@@ -530,3 +530,4 @@ function buildAttackPath(
     matchedRules.filter((r) => categories.includes(r.category)).map((r) => r.ruleId);
 
   const stage1Rules = byCategory(['urgency', 'reward_lure']);
+  const stage2Rules = Array.from(
