@@ -757,6 +757,7 @@ export function ThreatScene({
       </div>
 
       {/* 3D Canvas OR Interactive 2D Flowchart */}
+      {use2DMode ? (
       </div>
     </section>
   );
