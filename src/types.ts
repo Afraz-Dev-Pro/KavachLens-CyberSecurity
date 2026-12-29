@@ -246,3 +246,4 @@ export type SafetyResourceCategory =
 
 /** Verified Indian cybercrime reporting channel or rapid-response playbook item. */
 export interface SafetyResource {
+  /** Unique resource identifier (e.g., `cybercrime-1930`, `sanchar-saathi-chakshu`). */
