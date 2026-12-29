@@ -828,6 +828,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                   { key: 'fn', label: `FN (${liveEval.fn})` },
                   { key: 'fp', label: `FP (${liveEval.fp})` },
                   { key: 'tn', label: `TN (${liveEval.tn})` },
+                ] as { key: MatrixFilter; label: string }[]
           </div>
 
           {/* Recessed Sample List */}
