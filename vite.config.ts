@@ -19,3 +19,4 @@ function devServerCspPlugin(): Plugin {
         "connect-src 'self' ws://localhost:* ws://127.0.0.1:*;"
       );
     },
+  };
