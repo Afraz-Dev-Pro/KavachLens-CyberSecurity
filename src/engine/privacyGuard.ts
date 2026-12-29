@@ -11,3 +11,4 @@ export interface GuardableGlobal {
     sendBeacon?: (url: string | URL, data?: unknown) => boolean;
   };
   document?: {
+    querySelector?: (selector: string) => { getAttribute?: (name: string) => string | null } | null;
