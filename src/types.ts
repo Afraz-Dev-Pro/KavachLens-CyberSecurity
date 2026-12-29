@@ -75,3 +75,4 @@ export interface UrlAnatomy {
 export type CharAnomalyType = 'homoglyph' | 'zwsp' | 'bidi' | 'control';
 
 /** Single suspicious character anomaly discovered during Unicode forensic scanning. */
+export interface CharAnomaly {
