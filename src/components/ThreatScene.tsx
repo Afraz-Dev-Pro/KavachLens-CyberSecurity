@@ -732,6 +732,8 @@ export function ThreatScene({
                 {autoRotate ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                 {autoRotate ? 'Pause Orbit' : 'Auto-Rotate'}
               </button>
+
+              <button
       </div>
 
       <div className="h-80 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950/90">
