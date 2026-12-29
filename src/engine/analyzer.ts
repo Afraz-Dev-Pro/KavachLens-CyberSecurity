@@ -416,3 +416,5 @@ function buildCharAnomalyFindings(
     const cfg = configs[type];
     const contribution = Math.min(cfg.cap, cfg.base + (list.length - 1) * cfg.perItem);
     totalScore += contribution;
+
+    const summaryTokens = Array.from(
