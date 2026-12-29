@@ -8,3 +8,4 @@ import type {
   EvalMetrics,
   EvalSampleResult,
   HighlightSpan,
+  MatchedRule,
