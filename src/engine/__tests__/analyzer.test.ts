@@ -237,3 +237,4 @@ describe('KavachLens Core Engine', () => {
           enabled: true,
           description: 'Detects UPI collect PIN lures',
           keywords: ['enter upi pin to receive', 'approve collect request'],
+          indianContext: 'UPI Collect fraud',
