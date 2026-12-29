@@ -18,3 +18,4 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 - `src/engine/*` (Deterministic scam analyzer, URL anatomy parser, Unicode/homoglyph detector, privacy guard, tests)
 - `src/components/ThreatScene.tsx` (Tab 2: 3D Attack-Path Visualizer powered by React Three Fiber)
 - `src/App.tsx` (Main shell, navigation tabs, state orchestration)
+- `AGENTS.md`
