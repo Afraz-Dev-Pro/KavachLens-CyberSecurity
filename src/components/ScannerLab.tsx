@@ -322,6 +322,7 @@ export function ScannerLab({
         const next = prev.filter((item) => item.text !== inputText);
         return [
           {
+            id: `${analysis.score}-${trimmed.slice(0, 20)}`,
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
