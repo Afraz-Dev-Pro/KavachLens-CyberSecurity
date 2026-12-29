@@ -192,3 +192,4 @@ const LURE_TOKENS = [
   'disconnect',
   'parcel',
   'customs',
+  'otp',
