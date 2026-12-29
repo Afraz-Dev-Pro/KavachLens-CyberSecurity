@@ -168,3 +168,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 ---
 
 ### Tab 4 — India Cyber-Response Action Kit (`IndiaActionKit`)
+
+- **Verified Indian Official Response Channels:** Direct links to **Dial 1930** (I4C Golden-Hour Helpline), **cybercrime.gov.in** (National Cyber Crime Reporting Portal / NCRP), **Sanchar Saathi Chakshu** (DoT fraud reporting when no money is lost), and **sancharsaathi.gov.in** (TAFCOP & CEIR).
