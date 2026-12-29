@@ -163,3 +163,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <img src="docs/screenshots/08-eval-lab-failures-rules.png" alt="Configurable Rule Catalog sliders and Documented Failure Cases FC_001 to FC_005" width="95%" />
   <br />
   <sub><em><b>Rule Tuning & Engineering Transparency:</b> Interactive weight sliders/toggles alongside all 5 documented edge and failure cases (<code>FC_001</code>–<code>FC_005</code>).</em></sub>
+</div>
