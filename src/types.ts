@@ -315,3 +315,5 @@ export interface RulesEvalLabProps {
   evaluateText?: (text: string) => AnalysisResult;
   onLoadInScanner?: (text: string) => void;
 }
+
+/** Shared component props contract for Member 3's Tab 4 India Action Kit. */
