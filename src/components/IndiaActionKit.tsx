@@ -920,7 +920,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             </div>
           </div>
 
-          {/* Recessed Complaint Draft Preview */}
+          {/* Recessed Complaint Draft Preview + NCRP 200-char Readiness */}
           <div className="rounded-lg border border-[#171D2B] bg-[#05070B] p-3.5">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[11px] font-semibold text-zinc-400">
