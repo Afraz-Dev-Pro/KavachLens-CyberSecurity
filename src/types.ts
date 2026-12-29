@@ -89,3 +89,5 @@ export interface CharAnomaly {
   /** Expected ASCII lookalike character when `type === 'homoglyph'`. */
   looksLike?: string;
 }
+
+/** Positive legitimacy indicator explaining why a benign message avoids false-positive flagging. */
