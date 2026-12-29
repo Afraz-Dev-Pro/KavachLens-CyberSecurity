@@ -17,3 +17,4 @@ export type RuleCategory =
   | 'obfuscation'
   | 'remote_access'
   | 'impersonation'
+  | 'safe_context'
