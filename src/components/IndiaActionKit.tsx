@@ -814,6 +814,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <button
                 type="button"
                 role="switch"
+                aria-checked={ncrpSafe}
           </div>
 
           {/* Structured Form Grid */}
