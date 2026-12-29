@@ -47,3 +47,5 @@ export function hasStrictConnectNoneCsp(doc?: GuardableGlobal['document']): bool
   const content = meta?.getAttribute?.('content') ?? '';
   return /connect-src\s+'none'/i.test(content);
 }
+
+/**
