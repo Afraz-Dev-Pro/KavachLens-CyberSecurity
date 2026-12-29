@@ -250,3 +250,4 @@ export interface SafetyResource {
   id: string;
   /** Official helpline, portal, or action title. */
   title: string;
+  /** Functional grouping for filtering and action cards. */
