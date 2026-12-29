@@ -165,3 +165,4 @@ export interface MatchedRule {
 export type SampleChannel = 'SMS' | 'WhatsApp' | 'UPI' | 'Email' | 'Call';
 
 /** Ground-truth binary classification label for dataset samples and failure cases. */
+export type SampleLabel = 'scam' | 'legit';
