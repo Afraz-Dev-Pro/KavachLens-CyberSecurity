@@ -219,3 +219,5 @@ const KNOWN_BARE_TLDS = new Set([
   'biz',
   ...RISKY_TLDS,
 ]);
+
+function stripTrailingPunctuation(token: string): string {
