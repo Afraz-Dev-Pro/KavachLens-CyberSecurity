@@ -9,3 +9,4 @@ export interface SafeSignalContext {
 }
 
 export interface LegitContextAssessment {
+  hasDltHeader: boolean;
