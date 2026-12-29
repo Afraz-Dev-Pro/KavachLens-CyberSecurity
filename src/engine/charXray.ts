@@ -257,3 +257,5 @@ function buildTokenMap(text: string): TokenInfo[] {
  */
 export function inspectCharAnomalies(text: string): CharAnomaly[] {
   if (!text) return [];
+
+  const anomalies: CharAnomaly[] = [];
