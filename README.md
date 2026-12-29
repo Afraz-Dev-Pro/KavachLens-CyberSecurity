@@ -277,3 +277,4 @@ KavachLens/
 │   │   └── safetyResources.ts     # Verified 1930 / NCRP / Chakshu resources & EN/HI/Hinglish templates
 │   ├── engine/
 │   │   ├── analyzer.ts            # Scoring pipeline, 5-stage attack-path mapper & dataset evaluator
+│   │   ├── charXray.ts            # Cyrillic/Greek homoglyph, ZWSP, Indic ZWNJ/ZWJ & BiDi inspector
