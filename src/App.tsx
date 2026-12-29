@@ -7,6 +7,7 @@ import {
   Shield,
   ShieldAlert,
   ShieldCheck,
+} from 'lucide-react';
 import { IndiaActionKit } from './components/IndiaActionKit';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
