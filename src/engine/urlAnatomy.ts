@@ -380,3 +380,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   let tld = '';
 
   if (!isIpAddress && !isUpiDeepLink) {
+    const sliced = splitRegistrableDomain(host);
