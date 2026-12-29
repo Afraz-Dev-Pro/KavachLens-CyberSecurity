@@ -9,3 +9,4 @@ export {
 export {
   getPrivacyGuardStatus,
   hasStrictConnectNoneCsp,
+  installPrivacyGuard,
