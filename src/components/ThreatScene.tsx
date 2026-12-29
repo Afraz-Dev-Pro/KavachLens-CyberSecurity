@@ -122,6 +122,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
       'Completes unauthorized debit or account takeover unless intercepted prior to link click or PIN entry.',
     safeNote:
       'Attack chain halted or absent; message aligns with safe local baseline checks.',
+  },
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
