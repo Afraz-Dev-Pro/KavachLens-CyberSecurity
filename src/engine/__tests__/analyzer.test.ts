@@ -73,3 +73,4 @@ describe('KavachLens Core Engine', () => {
 
       expect(result.highlights.length).toBeGreaterThanOrEqual(2);
       for (let i = 0; i < result.highlights.length; i += 1) {
+        const span = result.highlights[i];
