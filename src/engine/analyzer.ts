@@ -634,3 +634,4 @@ function buildAttackPath(
       step: 5,
       title: 'Impact & Defense',
       description:
+        impactStatus === 'critical'
