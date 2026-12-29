@@ -312,3 +312,4 @@ export interface RulesEvalLabProps {
   onToggleRule: (ruleId: string) => void;
   onUpdateRuleWeight?: (ruleId: string, weight: number) => void;
   onResetRules?: () => void;
+  evaluateText?: (text: string) => AnalysisResult;
