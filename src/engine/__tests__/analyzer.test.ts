@@ -160,3 +160,4 @@ describe('KavachLens Core Engine', () => {
   describe('URL anatomy slicer', () => {
     it('slices subdomain brand spoofs, @ userinfo traps, IP URLs, Punycode, and shorteners', () => {
       const sample = [
+        '1) https://sbi.co.in@evil-kit.top/auth?step=2',
