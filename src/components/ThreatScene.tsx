@@ -881,6 +881,7 @@ export function ThreatScene({
           </div>
 
           <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${selectedTheme.badge}`}>
+            {selectedTheme.label}
     </section>
   );
 }
