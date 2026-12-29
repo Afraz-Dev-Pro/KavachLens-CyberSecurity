@@ -628,3 +628,4 @@ function buildAttackPath(
           : 'No credential harvesting or UPI PIN trap detected.',
       status: stageStatus(stage4Rules, 60),
       matchedRules: stage4Rules,
+    },
