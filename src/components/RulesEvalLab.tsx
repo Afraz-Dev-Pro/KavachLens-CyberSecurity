@@ -31,3 +31,5 @@ export function RulesEvalLab({
           </button>
         )}
       </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
