@@ -45,3 +45,5 @@ describe('KavachLens Core Engine', () => {
       expect(['suspicious', 'critical']).toContain(result.level);
       expect(result.matchedRules.some((r) => r.ruleId === 'IN_ELECTRICITY_DISCONNECT')).toBe(true);
     });
+
+    it('detects Digital Arrest / CBI narcotics parcel coercion scam', () => {
