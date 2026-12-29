@@ -350,3 +350,4 @@ export function normalizeObfuscatedText(text: string): string {
   if (!text) return '';
 
   const chars = Array.from(text);
+  const codePoints = chars.map((ch) => ch.codePointAt(0));
