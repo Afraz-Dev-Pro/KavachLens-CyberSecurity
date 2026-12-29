@@ -110,3 +110,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     name: 'Remote Access App / Malicious APK Lure',
     category: 'remote_access',
     weight: 38,
+    enabled: true,
