@@ -30,3 +30,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       id: 'obfuscation',
       step: 3,
       title: 'Link & Unicode Obfuscation',
+      description: 'Checks Punycode, shorteners, homoglyphs, and invisible characters.',
