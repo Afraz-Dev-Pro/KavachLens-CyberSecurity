@@ -57,3 +57,4 @@ const RISKY_TLDS = new Set([
 ]);
 
 const URL_SHORTENERS = new Set([
+  'bit.ly',
