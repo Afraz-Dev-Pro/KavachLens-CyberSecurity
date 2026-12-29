@@ -180,3 +180,4 @@ export function assessLegitContext(
     safeSignals.push({
       id: 'qualified-mimicry-warning',
       label: 'Qualified Cue: Overridden by High-Risk Indicators',
+      detail:
