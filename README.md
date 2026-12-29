@@ -75,3 +75,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
    ```text
    default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
    img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:;
+   connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';
