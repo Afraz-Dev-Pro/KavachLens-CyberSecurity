@@ -14,3 +14,4 @@ describe('KavachLens Core Engine', () => {
     it('flags urgent SBI KYC phishing SMS with spoofed subdomain as critical', () => {
       const msg =
         'URGENT: Dear SBI user, your KYC has expired and account will be blocked today. Update immediately at http://sbi.verify-kyc.xyz/login';
+      const result = analyzeMessage(msg);
