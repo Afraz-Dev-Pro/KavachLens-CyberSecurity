@@ -821,3 +821,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const latencyMs = Number((performance.now() - startMs).toFixed(3));
 
   return {
+    score,
