@@ -827,6 +827,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                   { key: 'tp', label: `TP (${liveEval.tp})` },
                   { key: 'fn', label: `FN (${liveEval.fn})` },
                   { key: 'fp', label: `FP (${liveEval.fp})` },
+                  { key: 'tn', label: `TN (${liveEval.tn})` },
           </div>
 
           {/* Recessed Sample List */}
