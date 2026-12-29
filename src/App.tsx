@@ -42,6 +42,7 @@ const RISK_STYLES: Record<
   },
   caution: {
     badge: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-200',
+    dot: 'bg-yellow-400',
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
