@@ -139,3 +139,4 @@ export interface ScamRule {
   patterns?: (string | RegExp)[];
   /** India-specific fraud context (e.g., TRAI, RBI, NPCI, UPI collect, Aadhaar, Digital Arrest). */
   indianContext: string;
+}
