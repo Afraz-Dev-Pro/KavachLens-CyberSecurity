@@ -37,3 +37,5 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 ---
 
 ## Git Branch & PR Workflow
+
+- **Member 1 (Lead):** Initializes `main`, locks `src/types.ts` and stubs, builds the core engine + 3D visualizer, and merges teammate PRs in Phase 4.
