@@ -166,3 +166,5 @@ export type SampleChannel = 'SMS' | 'WhatsApp' | 'UPI' | 'Email' | 'Call';
 
 /** Ground-truth binary classification label for dataset samples and failure cases. */
 export type SampleLabel = 'scam' | 'legit';
+
+/** Labeled evaluation record maintained by Member 2 in `src/data/dataset.json`. */
