@@ -275,3 +275,4 @@ KavachLens/
 │   │   ├── dataset.json           # 60 anonymized Indian scam & legit test messages
 │   │   ├── failureCases.ts        # 5 honest failure & near-miss engineering studies
 │   │   └── safetyResources.ts     # Verified 1930 / NCRP / Chakshu resources & EN/HI/Hinglish templates
+│   ├── engine/
