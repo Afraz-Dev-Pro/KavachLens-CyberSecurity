@@ -759,36 +759,7 @@ export function ScannerLab({
                           </button>
                         </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-                      <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
-                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                          Protocol
-                        </span>
-                        <span className="break-all font-mono text-cyan-300">{u.protocol || '(none)'}</span>
-                      </div>
-                      <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
-                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                          Subdomain
-                        </span>
-                        <span className="break-all font-mono text-slate-200">{u.subdomain || '(none)'}</span>
-                      </div>
-                      <div className="min-w-0 rounded-lg border border-amber-500/35 bg-amber-500/10 p-2">
-                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-300">
-                          Domain / Host
-                        </span>
-                        <span className="break-all font-mono font-bold text-amber-100">
-                          {u.domain.replace(/\./g, '[.]')}
-                        </span>
-                      </div>
-                      <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
-                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                          Path / Query
-                        </span>
-                        <span className="break-all font-mono text-slate-200">
-                          {u.path || '/'}{u.query}
-                        </span>
-                      </div>
-                    </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
