@@ -76,3 +76,5 @@ const URL_SHORTENERS = new Set([
   't.ly',
   'clk.sh',
 ]);
+
+const OFFICIAL_DOMAINS = new Set([
