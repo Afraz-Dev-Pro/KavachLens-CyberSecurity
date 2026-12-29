@@ -171,3 +171,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
     const ascii = String.fromCharCode(cp - 0xff41 + 97);
     return { looksLike: ascii, name: `Fullwidth Latin Small Letter ${ascii}`, alwaysFlag: true };
   }
+  if (cp >= 0xff10 && cp <= 0xff19) {
