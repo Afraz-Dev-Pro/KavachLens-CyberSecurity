@@ -12,6 +12,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import {
+  AlertTriangle,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
