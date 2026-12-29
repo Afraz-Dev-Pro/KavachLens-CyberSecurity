@@ -258,3 +258,4 @@ describe('KavachLens Core Engine', () => {
       const xhrSpy = vi.fn();
       const globalRecord = globalThis as unknown as Record<string, unknown>;
       const originalFetch = globalThis.fetch;
+      const originalXhr = globalRecord.XMLHttpRequest;
