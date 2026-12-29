@@ -999,16 +999,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                             </span>
                           </div>
                           {result.matchedRules.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 pt-1">
-                              {result.matchedRules.map((mr) => (
-                                <span
-                                  key={mr.ruleId}
-                                  translate="no"
-                                  className="rounded border border-[#283249] bg-[#121826] px-2 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums"
-                                >
-                                  {mr.ruleId} (+{mr.scoreContribution})
-                                </span>
-                              ))}
+                            <div className="space-y-1.5 pt-0.5">
                             </div>
                           )}
                         </div>
