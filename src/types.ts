@@ -48,3 +48,4 @@ export interface UrlAnatomy {
   /** Scheme such as `http:`, `https:`, or `upi:` (empty if schemeless). */
   protocol: string;
   /** Optional `@` userinfo credential trap segment (e.g., `sbi.co.in@`). */
+  userinfo: string;
