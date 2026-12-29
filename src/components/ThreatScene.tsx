@@ -759,6 +759,7 @@ export function ThreatScene({
       {/* 3D Canvas OR Interactive 2D Flowchart */}
       {use2DMode ? (
         <AttackPath2DFlowchart
+          stages={stages}
       </div>
     </section>
   );
