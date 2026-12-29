@@ -815,6 +815,7 @@ export function ScannerLab({
                               IP Host
                             </span>
                           )}
+                          {u.isPunycode && (
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
