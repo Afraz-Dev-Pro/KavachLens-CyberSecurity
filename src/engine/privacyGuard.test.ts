@@ -41,3 +41,4 @@ describe('privacyGuard', () => {
     expect(beaconAllowed).toBe(false);
 
     const updated = getPrivacyGuardStatus(fakeGlobal.document);
+    expect(updated.blockedAttempts).toBe(2);
