@@ -480,3 +480,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     !userinfo &&
     !isPunycode &&
     !defanged &&
+    rawAnomalies.length === 0 &&
