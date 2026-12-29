@@ -230,3 +230,4 @@ export interface EvalMetrics {
   avgLatencyMs: number;
   confusionMatrix: ConfusionMatrix;
   perSampleResults: EvalSampleResult[];
+}
