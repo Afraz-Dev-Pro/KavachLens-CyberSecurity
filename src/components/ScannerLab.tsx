@@ -816,6 +816,7 @@ export function ScannerLab({
                             </span>
                           )}
                           {u.isPunycode && (
+                            <span className="rounded-full border border-rose-500/45 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
