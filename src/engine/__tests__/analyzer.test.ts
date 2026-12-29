@@ -162,3 +162,4 @@ describe('KavachLens Core Engine', () => {
       const sample = [
         '1) https://sbi.co.in@evil-kit.top/auth?step=2',
         '2) http://192.168.1.45:8080/update.apk',
+        '3) bit.ly/3xKyc',
