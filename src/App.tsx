@@ -100,6 +100,7 @@ export function App() {
               <Shield className="h-5 w-5 text-cyan-300" />
               <ShieldCheck className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-slate-950 text-emerald-400" />
             </div>
+            <div className="min-w-0">
               </p>
             </div>
           </div>
