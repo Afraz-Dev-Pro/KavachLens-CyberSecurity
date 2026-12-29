@@ -54,3 +54,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
 }
 
 function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): AnalysisResult {
+  const trimmed = text.trim();
