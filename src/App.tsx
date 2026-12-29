@@ -88,6 +88,7 @@ export function App() {
     setActiveRules(defaultScamRules);
   };
 
+  const evaluateWithActiveRules = useCallback(
   const riskStyle = RISK_STYLES[analysisResult.level];
 
   return (
