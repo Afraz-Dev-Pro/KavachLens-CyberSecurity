@@ -36,3 +36,4 @@ const RISKY_TLDS = new Set([
   'ml',
   'ga',
   'cf',
+  'gq',
