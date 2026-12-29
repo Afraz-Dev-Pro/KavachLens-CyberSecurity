@@ -717,6 +717,7 @@ export function ThreatScene({
           <p className="text-xs text-slate-400 sm:text-sm">
             {activeResult
               ? `Score ${activeResult.score}/100 (${activeResult.level}) · Click or hover any stage node to inspect attacker tactics`
+              : `Baseline idle shield · ${inputText.length} characters queued`}
           </p>
         </div>
       </div>
