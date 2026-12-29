@@ -156,3 +156,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'jio',
   'airtel',
   'bsnl',
+  'lic',
