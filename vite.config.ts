@@ -48,6 +48,7 @@ export default defineConfig({
               priority: 10,
             },
           ],
+        },
   },
   test: {
     environment: 'node',
