@@ -428,3 +428,4 @@ function buildCharAnomalyFindings(
     );
 
     matchedRules.push({
+      ruleId: cfg.ruleId,
