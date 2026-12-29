@@ -894,6 +894,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                           translate="no"
                           className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${qMeta.badge}`}
                         >
+                          {isCorrect ? (
                           {qMeta.code}
                         </span>
                         <span translate="no" className="font-mono text-xs font-semibold text-zinc-100">
