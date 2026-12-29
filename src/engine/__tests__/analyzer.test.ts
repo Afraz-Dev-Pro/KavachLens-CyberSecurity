@@ -29,3 +29,4 @@ describe('KavachLens Core Engine', () => {
     it('detects UPI Collect / QR receive money PIN trap even without a URL', () => {
       const msg =
         'Cashback approved Rs.2,500! Approve the UPI collect request and enter your UPI PIN to receive money into your account.';
+      const result = analyzeMessage(msg);
