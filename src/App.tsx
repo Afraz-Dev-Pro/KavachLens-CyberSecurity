@@ -129,6 +129,7 @@ export function App() {
                   <button
                     key={id}
                     type="button"
+                    onClick={() => setActiveTab(id)}
               >
                 <Icon className="h-4 w-4" />
                 {label}
