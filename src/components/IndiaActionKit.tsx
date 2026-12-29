@@ -547,6 +547,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               </span>
               {primaryUrl && (
                 <span
+                  translate="no"
                   {defangPreview(primaryUrl)}
                 </span>
               )}
