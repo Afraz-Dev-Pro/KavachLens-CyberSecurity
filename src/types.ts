@@ -175,3 +175,4 @@ export interface DatasetSample {
   label: SampleLabel;
   /** Scenario or typology label (e.g., `KYC Expiry`, `Legitimate Bank Alert`). */
   category: string;
+  /** Originating delivery channel. */
