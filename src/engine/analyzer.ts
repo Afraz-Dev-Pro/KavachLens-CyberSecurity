@@ -786,3 +786,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       matchedText: item.matchedText,
       reason: item.rule.description,
       indianContext: item.rule.indianContext,
+    });
