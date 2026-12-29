@@ -546,3 +546,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
     if (seenRanges.has(rangeKey)) continue;
 
     const rawSlice = text.slice(rawStart, rawEnd);
+    const anatomy = parseUrlAnatomy(rawSlice, cleanedCandidate);
