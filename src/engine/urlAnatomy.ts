@@ -264,3 +264,4 @@ function splitRegistrableDomain(host: string): {
   const labels = cleanHost.split('.').filter(Boolean);
   if (labels.length <= 1) {
     return { subdomain: '', domain: cleanHost, tld: '' };
+  }
