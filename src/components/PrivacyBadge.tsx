@@ -42,3 +42,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
   return (
     <div className="relative" ref={containerRef}>
       <button
+        type="button"
