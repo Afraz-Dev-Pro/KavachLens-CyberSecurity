@@ -546,7 +546,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 Active Threat: {category} ({analysis.score}/100)
               </span>
               {primaryUrl && (
-                <span className="max-w-xs truncate rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-200">
+                <span
                   {defangPreview(primaryUrl)}
                 </span>
               )}
