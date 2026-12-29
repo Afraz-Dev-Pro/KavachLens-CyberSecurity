@@ -81,3 +81,4 @@ export function installPrivacyGuard(
         return false;
       };
     }
+  }
