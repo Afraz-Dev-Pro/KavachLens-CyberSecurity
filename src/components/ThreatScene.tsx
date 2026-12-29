@@ -838,6 +838,7 @@ export function ThreatScene({
       {/* Keyboard / Touch Quick Stage Selector */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
         {stages.map((stage) => {
+          const theme = STATUS_THEME[stage.status];
       </div>
     </section>
   );
