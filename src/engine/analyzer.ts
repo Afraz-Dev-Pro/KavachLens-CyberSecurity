@@ -318,3 +318,5 @@ function collectRuleRegexMatches(
     });
   }
 }
+
+function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[] {
