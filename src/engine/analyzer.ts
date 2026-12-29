@@ -864,3 +864,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
       score: result.score,
       level: result.level,
       latencyMs: result.latencyMs,
+      correct,
