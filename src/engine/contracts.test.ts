@@ -2,3 +2,4 @@ import { describe, it, expect } from 'vitest';
 import datasetJson from '../data/dataset.json';
 import { FAILURE_CASES } from '../data/failureCases';
 import { SCAM_RULES } from '../data/rules';
+import { SAFETY_RESOURCES } from '../data/safetyResources';
