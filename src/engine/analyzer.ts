@@ -96,3 +96,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     keywords: [
       'electricity power will be disconnected',
       'power supply will be disconnected',
+      'electricity officer',
