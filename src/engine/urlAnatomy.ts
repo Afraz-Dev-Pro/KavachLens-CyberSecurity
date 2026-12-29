@@ -194,3 +194,4 @@ const LURE_TOKENS = [
   'customs',
   'otp',
   'pin',
+];
