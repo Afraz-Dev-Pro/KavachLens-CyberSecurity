@@ -122,3 +122,4 @@ describe('KavachLens Core Engine', () => {
     it('qualifies fake DLT header mimicry when paired with phishing indicators', () => {
       const msg =
         'VM-SBIINB: KYC blocked. Never share OTP, click http://sbi-update.xyz/kyc to verify.';
+      const signals = extractSafeSignals(msg);
