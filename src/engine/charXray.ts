@@ -342,19 +342,34 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
   return anomalies;
 }
 
+export interface NormalizedOffsetMap {
+  normalized: string;
+  rawStartMap: number[];
+  rawEndMap: number[];
+}
+
 /**
- * Strips invisible/BiDi characters and folds confusable homoglyphs to plain ASCII
- * equivalents so downstream URL and keyword detectors resist obfuscation.
+ * Strips invisible/BiDi/control characters and folds confusable homoglyphs to plain ASCII
+ * equivalents while preserving exact UTF-16 start/end offset maps into the original text.
  */
-export function normalizeObfuscatedText(text: string): string {
-  if (!text) return '';
+export function normalizeTextWithOffsetMap(text: string): NormalizedOffsetMap {
+  if (!text) {
+    return { normalized: '', rawStartMap: [], rawEndMap: [] };
+  }
 
   const chars = Array.from(text);
   const codePoints = chars.map((ch) => ch.codePointAt(0));
-  let out = '';
+  let normalized = '';
+  const rawStartMap: number[] = [];
+  const rawEndMap: number[] = [];
+  let utf16Pos = 0;
 
   for (let i = 0; i < chars.length; i += 1) {
     const ch = chars[i];
+    const start = utf16Pos;
+    const end = utf16Pos + ch.length;
+    utf16Pos = end;
+
     const cp = codePoints[i];
     if (cp === undefined) continue;
 
@@ -367,7 +382,11 @@ export function normalizeObfuscatedText(text: string): string {
         ((isIndicCodePoint(prevCp) && isIndicCodePoint(nextCp)) ||
           isEmojiJoinContext(prevCp, nextCp))
       ) {
-        out += ch;
+        for (let j = 0; j < ch.length; j += 1) {
+          normalized += ch[j];
+          rawStartMap.push(start);
+          rawEndMap.push(end);
+        }
       }
       continue;
     }
@@ -377,13 +396,21 @@ export function normalizeObfuscatedText(text: string): string {
     }
 
     const homoglyph = lookupHomoglyph(cp);
-    if (homoglyph) {
-      out += homoglyph.looksLike;
-      continue;
+    const outChar = homoglyph ? homoglyph.looksLike : ch;
+    for (let j = 0; j < outChar.length; j += 1) {
+      normalized += outChar[j];
+      rawStartMap.push(start);
+      rawEndMap.push(end);
     }
-
-    out += ch;
   }
 
-  return out;
+  return { normalized, rawStartMap, rawEndMap };
+}
+
+/**
+ * Strips invisible/BiDi characters and folds confusable homoglyphs to plain ASCII
+ * equivalents so downstream URL and keyword detectors resist obfuscation.
+ */
+export function normalizeObfuscatedText(text: string): string {
+  return normalizeTextWithOffsetMap(text).normalized;
 }
