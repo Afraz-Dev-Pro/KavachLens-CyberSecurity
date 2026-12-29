@@ -296,3 +296,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       if (!skipIndic) {
         anomalies.push({
           index: utf16Index,
+          char: ch,
