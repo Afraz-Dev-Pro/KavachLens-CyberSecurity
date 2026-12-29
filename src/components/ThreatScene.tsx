@@ -872,6 +872,7 @@ export function ThreatScene({
                 className={`h-5 w-5 ${
                   selectedStage.status === 'critical' ? 'text-rose-400' : 'text-amber-400'
                 }`}
+              />
     </section>
   );
 }
