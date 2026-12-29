@@ -842,6 +842,7 @@ export function ThreatScene({
           const active = stage.id === selectedStage.id;
           return (
             <button
+              key={stage.id}
       </div>
     </section>
   );
