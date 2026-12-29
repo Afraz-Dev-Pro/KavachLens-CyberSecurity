@@ -43,5 +43,6 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
     }
 
     expect(FAILURE_CASES.length).toBeGreaterThanOrEqual(4);
+    expect(SAFETY_RESOURCES.length).toBeGreaterThanOrEqual(5);
   });
 });
