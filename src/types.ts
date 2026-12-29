@@ -29,3 +29,4 @@ export interface HighlightSpan {
   start: number;
   /** Exclusive UTF-16 end offset in the analyzed message. */
   end: number;
+  /** Exact substring slice at [start, end). */
