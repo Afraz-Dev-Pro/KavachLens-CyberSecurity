@@ -648,6 +648,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <span className="inline-flex items-center gap-1.5 rounded border border-[#2C3752] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-200">
                 TAFCOP &amp; CEIR
               </span>
+              <ExternalLink className="h-4 w-4 shrink-0 text-zinc-300" aria-hidden="true" />
         </div>
       </section>
 
