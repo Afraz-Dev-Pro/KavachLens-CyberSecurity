@@ -216,3 +216,4 @@ export interface EvalSampleResult {
   predicted: SampleLabel;
   score: number;
   level: RiskLevel;
+  latencyMs: number;
