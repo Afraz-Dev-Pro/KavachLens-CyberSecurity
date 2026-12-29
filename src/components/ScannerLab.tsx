@@ -14,3 +14,4 @@ export function ScannerLab({
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             Live Scam Scanner (Stub)
+          </h2>
