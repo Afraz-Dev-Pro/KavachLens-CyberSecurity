@@ -247,3 +247,5 @@ describe('KavachLens Core Engine', () => {
       expect(metrics.recall).toBe(1);
       expect(metrics.f1).toBe(1);
       expect(metrics.falsePositiveRate).toBe(0);
+
+      const disabledRules = customRules.map((r) => ({ ...r, enabled: false }));
