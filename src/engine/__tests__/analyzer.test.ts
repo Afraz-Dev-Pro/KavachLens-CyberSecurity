@@ -264,3 +264,4 @@ describe('KavachLens Core Engine', () => {
       globalRecord.XMLHttpRequest = xhrSpy;
 
       try {
+        const result = analyzeMessage(
