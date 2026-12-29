@@ -21,3 +21,4 @@ export const SCAM_RULES: ScamRule[] = [
     enabled: true,
     description: 'Flags deceptive prompts asking users to enter their UPI PIN or approve a collect request to receive money.',
     keywords: ['enter upi pin to receive', 'approve collect request', 'scan qr to receive'],
+    patterns: ['(?:enter|submit)\\s+upi\\s+pin.*(?:receive|credit|refund)'],
