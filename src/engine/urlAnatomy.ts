@@ -462,3 +462,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if ((protocol === 'http:' || protocol === 'hxxp:') && !official) {
     flags.push('insecure_http');
     riskContribution += 8;
+  }
