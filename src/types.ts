@@ -169,3 +169,4 @@ export type SampleLabel = 'scam' | 'legit';
 
 /** Labeled evaluation record maintained by Member 2 in `src/data/dataset.json`. */
 export interface DatasetSample {
+  /** Unique sample ID (e.g., `SCAM_001`, `LEGIT_001`). */
