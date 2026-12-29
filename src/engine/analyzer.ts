@@ -209,7 +209,17 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
     return defaultCatalogRules;
   }
 
-  const merged = [...defaultCatalogRules];
+  const fallbackById = new Map(FALLBACK_INDIAN_SCAM_RULES.map((rule) => [rule.id, rule]));
+  const merged = defaultCatalogRules.map((rule) => {
+    const fallback = fallbackById.get(rule.id);
+    if (!fallback) return rule;
+    return {
+      ...rule,
+      keywords: Array.from(new Set([...(rule.keywords ?? []), ...(fallback.keywords ?? [])])),
+      patterns: Array.from(new Set([...(rule.patterns ?? []), ...(fallback.patterns ?? [])])),
+    };
+  });
+
   const existingIds = new Set(merged.map((r) => r.id));
   for (const fallback of FALLBACK_INDIAN_SCAM_RULES) {
     if (!existingIds.has(fallback.id)) {
