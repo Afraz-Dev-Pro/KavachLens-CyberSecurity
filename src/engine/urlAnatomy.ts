@@ -269,3 +269,4 @@ function splitRegistrableDomain(host: string): {
   const lastTwo = `${labels[labels.length - 2]}.${labels[labels.length - 1]}`;
   if (MULTI_LEVEL_TLDS.has(lastTwo) && labels.length >= 3) {
     return {
+      subdomain: labels.slice(0, -3).join('.'),
