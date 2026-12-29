@@ -93,6 +93,7 @@ export function IndiaActionKit({
   const category = analysis.matchedRules[0]?.name ?? 'Suspected Online Fraud';
   const summaryLine = inputText.trim()
     ? analysis.summary
+    : 'No message scanned yet — manual incident details recorded locally.';
 
   const complaintInput = useMemo(
     () => ({
