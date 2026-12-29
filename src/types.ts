@@ -289,3 +289,4 @@ export interface AnalysisResult {
 }
 
 /** Top-level workspace navigation tabs across the 4 KavachLens modules. */
+export type AppTab = 'scanner' | 'visualizer' | 'eval' | 'action';
