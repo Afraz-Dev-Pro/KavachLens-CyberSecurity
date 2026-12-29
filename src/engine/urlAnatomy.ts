@@ -120,3 +120,4 @@ const OFFICIAL_DOMAINS = new Set([
   'trai.gov.in',
   'bescom.karnataka.gov.in',
   'mahadiscom.in',
+  'amazon.in',
