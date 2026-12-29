@@ -104,6 +104,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
       'Disguises identity using RBI/SBI/CBI authority claims, lookalike subdomains, or invisible Unicode homoglyphs to bypass filters.',
     safeNote:
       'No fake government/bank impersonation or hidden Cyrillic/zero-width obfuscation characters were detected.',
+  },
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
