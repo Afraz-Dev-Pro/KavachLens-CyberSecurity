@@ -214,3 +214,4 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 | `IN_DIGITAL_ARREST_COERCION` | Digital Arrest / Fake Police & CBI Coercion | `authority` | `40` | Fake CBI/ED/NCB/Mumbai Police Skype interrogation and RBI "safe account" escrow demands |
 | `IN_ELECTRICITY_DISCONNECT` | Utility / Electricity Bill Disconnection Notice | `urgency` | `52` | Late-night BESCOM, MSEDCL, BSES, Tata Power disconnection threats routing to personal numbers |
 | `IN_PARCEL_CUSTOMS_IMPERSONATION` | Courier / Parcel / Customs Fee Scam | `impersonation` | `32` | Fake FedEx, DHL, BlueDart, Delhivery, or India Post customs clearance & redelivery fee lures |
+| `IN_TASK_INVESTMENT_SCAM` | Telegram / WhatsApp Task & Investment Scam | `reward_lure` | `32` | Prepaid YouTube/Maps review tasks, VIP IPO groups, and guaranteed crypto/stock profit claims |
