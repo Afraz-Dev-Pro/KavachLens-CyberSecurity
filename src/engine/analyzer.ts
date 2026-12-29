@@ -335,3 +335,4 @@ function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[
     const prev = resolved[resolved.length - 1];
     if (!prev || span.start >= prev.end) {
       resolved.push(span);
+    }
