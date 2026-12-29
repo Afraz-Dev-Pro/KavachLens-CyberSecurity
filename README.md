@@ -82,3 +82,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 
 <div align="center">
   <img src="docs/screenshots/04-privacy-telemetry-popover.png" alt="0 Bytes Sent Security Telemetry Inspector Popover showing connect-src none and zero outbound calls" width="92%" />
+  <br />
