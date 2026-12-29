@@ -173,3 +173,4 @@ export function App() {
             rules={rules}
             onToggleRule={handleToggleRule}
             onUpdateRuleWeight={handleUpdateRuleWeight}
+            onResetRules={handleResetRules}
