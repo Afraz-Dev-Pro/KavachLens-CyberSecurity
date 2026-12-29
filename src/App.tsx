@@ -228,6 +228,7 @@ export function App() {
                   : 'border-t-2 border-transparent text-slate-400 hover:text-slate-200'
               }`}
             >
+              <Icon className="h-4 w-4" />
     </div>
   );
 }
