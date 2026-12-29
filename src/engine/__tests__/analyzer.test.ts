@@ -277,3 +277,4 @@ describe('KavachLens Core Engine', () => {
         } else {
           globalRecord.XMLHttpRequest = originalXhr;
         }
+      }
