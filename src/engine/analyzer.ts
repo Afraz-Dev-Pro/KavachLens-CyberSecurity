@@ -539,3 +539,4 @@ function buildAttackPath(
           u.anatomy.flags.some(
             (f) =>
               f.startsWith('brand_in_subdomain') ||
+              f.startsWith('brand_lookalike_domain') ||
