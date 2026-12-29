@@ -252,3 +252,4 @@ function buildTokenMap(text: string): TokenInfo[] {
 }
 
 /**
+ * Inspects message text for invisible characters (ZWSP/ZWNJ/ZWJ/BOM/SHY),
