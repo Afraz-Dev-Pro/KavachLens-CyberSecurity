@@ -25,3 +25,4 @@ export const SCAM_RULES: ScamRule[] = [
     indianContext: 'Exploits confusion between UPI Collect Requests and incoming payments.',
   },
   {
+    id: 'IN_DIGITAL_ARREST_COERCION',
