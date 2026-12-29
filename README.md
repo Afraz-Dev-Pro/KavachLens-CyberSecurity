@@ -272,3 +272,4 @@ KavachLens/
 │   │   └── PrivacyBadge.tsx       # Header "0 Bytes Sent · 100% Local" telemetry inspector
 │   ├── data/
 │   │   ├── rules.ts               # 14 explainable Indian scam detection rules (ScamRule[])
+│   │   ├── dataset.json           # 60 anonymized Indian scam & legit test messages
