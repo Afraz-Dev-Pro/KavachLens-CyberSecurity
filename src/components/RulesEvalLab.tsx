@@ -445,6 +445,7 @@ export function RulesEvalLab({
             <div className="space-y-2">
               {/* Row 1: Actual Scam */}
               <div className="grid grid-cols-[3.75rem_1fr_1fr] items-stretch gap-2 sm:grid-cols-[5.5rem_1fr_1fr]">
+                <div className="flex items-center justify-end pr-1.5 text-right text-[10px] font-medium uppercase tracking-wider text-slate-400 sm:pr-2 sm:text-[11px]">
                   Actual Scam
                 </div>
                 {(['tp', 'fn'] as MatrixQuadrant[]).map((quad) => {
