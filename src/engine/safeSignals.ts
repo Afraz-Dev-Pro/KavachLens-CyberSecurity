@@ -32,3 +32,5 @@ const ANTI_FRAUD_DISCLAIMER_PATTERNS = [
   /\bdo\s+not\s+click\s+(?:on\s+)?unknown\s+links\b/i,
   /\bif\s+not\s+(?:done|initiated|authorized)\s+by\s+you\b/i,
 ];
+
+const CREDENTIAL_ASK_PATTERN =
