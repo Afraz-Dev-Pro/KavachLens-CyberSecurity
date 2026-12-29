@@ -765,6 +765,7 @@ export function ThreatScene({
               type="button"
               onClick={() => onNavigateTab(activeResult && activeResult.score >= 25 ? 'action' : 'scanner')}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
+            >
         </div>
       </div>
 
