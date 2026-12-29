@@ -452,3 +452,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       flags.push(`brand_lookalike_domain:${domainBrand}`);
       riskContribution += 28;
     }
+
+    if (hasLureKeyword(`${subdomain}.${domainLabel}${path}${query}`)) {
