@@ -249,3 +249,4 @@ function findKeywordRegex(keyword: string): RegExp | null {
   if (!trimmed) return null;
   const escaped = escapeRegExp(trimmed);
   const startBoundary = /^[a-z0-9]/i.test(trimmed) ? '(?<![a-z0-9])' : '';
+  const endBoundary = /[a-z0-9]$/i.test(trimmed) ? '(?![a-z0-9])' : '';
