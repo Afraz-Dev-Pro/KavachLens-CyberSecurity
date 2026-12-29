@@ -304,6 +304,7 @@ function StageSpriteLabel({
 interface StageNodeMeshProps {
   stage: AttackStage;
   position: [number, number, number];
+  isSelected: boolean;
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
