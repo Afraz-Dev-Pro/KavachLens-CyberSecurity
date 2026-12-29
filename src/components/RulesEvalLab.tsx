@@ -822,6 +822,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by confusion quadrant">
               {(
+                [
           </div>
 
           {/* Recessed Sample List */}
