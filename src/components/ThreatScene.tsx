@@ -615,6 +615,7 @@ function AttackPath2DFlowchart({
                       <span className="font-mono text-[11px] text-slate-400">0{stage.step}</span>
                       <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${theme.badge}`}>
                         {theme.label}
+                      </span>
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
