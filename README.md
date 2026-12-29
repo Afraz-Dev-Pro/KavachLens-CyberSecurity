@@ -93,3 +93,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 > **Explore Live:** **[https://kavachlens.cybersecuritytool.workers.dev/](https://kavachlens.cybersecuritytool.workers.dev/)**
 
 ### Tab 1 — Threat Forensics Scanner (`ScannerLab`)
+
+- **Real-Time Risk Telemetry (`0–100`):** Classifies messages into `safe` (`0–24`), `caution` (`25–49`), `suspicious` (`50–74`), and `critical` (`75–100`) with animated SVG risk gauge, primary attack vector badge, rule count, URL count, X-Ray anomaly count, and execution time in milliseconds.
