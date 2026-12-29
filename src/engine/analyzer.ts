@@ -464,3 +464,4 @@ function buildCharAnomalyFindings(
     matchedRules,
     highlights,
     totalScore: Math.min(45, totalScore),
+  };
