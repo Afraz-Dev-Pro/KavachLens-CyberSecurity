@@ -808,6 +808,7 @@ export function ThreatScene({
                 <StageNodeMesh
                   key={stage.id}
                   stage={stage}
+                  position={STAGE_POSITIONS[index]}
       </div>
     </section>
   );
