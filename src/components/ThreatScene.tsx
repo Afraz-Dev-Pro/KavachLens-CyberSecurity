@@ -625,6 +625,7 @@ function AttackPath2DFlowchart({
 
                   <div className="mt-3 flex items-center justify-between border-t border-slate-800/80 pt-2 text-[11px]">
                     <span className={theme.text}>
+                      {stage.matchedRules.length} signal{stage.matchedRules.length === 1 ? '' : 's'}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
