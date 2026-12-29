@@ -510,6 +510,7 @@ function resolveStageHighlights(
   if (!result) return [];
   const stageRuleIds = new Set(stage.matchedRules);
   return result.highlights.filter((span) => {
+    if (stageRuleIds.has(span.ruleId)) return true;
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
