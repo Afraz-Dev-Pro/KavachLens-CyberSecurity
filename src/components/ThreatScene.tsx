@@ -764,6 +764,7 @@ export function ThreatScene({
           onSelect={handleSelectStage}
           onHover={setHoveredStage}
           reason={
+            !webglAvailable
       </div>
     </section>
   );
