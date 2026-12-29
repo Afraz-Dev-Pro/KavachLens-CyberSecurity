@@ -248,3 +248,4 @@ export type SafetyResourceCategory =
 export interface SafetyResource {
   /** Unique resource identifier (e.g., `cybercrime-1930`, `sanchar-saathi-chakshu`). */
   id: string;
+  /** Official helpline, portal, or action title. */
