@@ -909,6 +909,7 @@ export function ThreatScene({
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-slate-100">{rule.name}</span>
                         <span className="font-mono text-cyan-300">+{rule.scoreContribution}</span>
+                      </div>
     </section>
   );
 }
