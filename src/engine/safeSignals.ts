@@ -39,3 +39,4 @@ const CREDENTIAL_ASK_PATTERN =
 const NEGATION_BEFORE_ASK_PATTERN = /\b(?:never|not|don'?t|avoid|refuse)(?:\s+to)?\s+$/i;
 
 const COERCION_OR_TRAP_PATTERNS = [
+  /\b(?:approve|accept)\s+(?:the\s+)?(?:collect\s+request|payment\s+request)\b/i,
