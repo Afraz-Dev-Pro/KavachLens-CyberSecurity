@@ -155,3 +155,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'trai',
   'jio',
   'airtel',
+  'bsnl',
