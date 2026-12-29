@@ -756,13 +756,7 @@ export function ThreatScene({
         </div>
       </div>
 
-      <div className="h-80 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950/90">
-        <Canvas camera={{ position: [0, 0, 4.2], fov: 45 }} dpr={[1, 2]}>
-          <ambientLight intensity={0.6} />
-          <pointLight position={[4, 4, 4]} intensity={1.4} color="#38bdf8" />
-          <ShieldCoreMesh score={analysis.score} />
-          <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={0.8} />
-        </Canvas>
+      {/* 3D Canvas OR Interactive 2D Flowchart */}
       </div>
     </section>
   );
