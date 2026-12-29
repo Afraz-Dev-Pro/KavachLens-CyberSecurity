@@ -11,3 +11,5 @@ interface HomoglyphSpec {
   name: string;
   alwaysFlag?: boolean;
 }
+
+const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
