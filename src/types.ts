@@ -259,3 +259,4 @@ export interface SafetyResource {
   /** Concise description of when to use this resource. */
   description: string;
   /** Ordered immediate response steps for victims or targets. */
+  steps: string[];
