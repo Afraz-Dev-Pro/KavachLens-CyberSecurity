@@ -704,3 +704,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     const severity = severityFromWeight(rule.weight);
 
     if (rule.keywords) {
+      for (const kw of rule.keywords) {
