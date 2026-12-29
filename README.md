@@ -32,3 +32,5 @@
 <img src="docs/screenshots/01-scanner-overview.png" alt="KavachLens Scanner Lab Overview showing 100/100 CRITICAL Risk Gauge and URL Anatomy Dissector" width="100%" />
 
 </div>
+
+---
