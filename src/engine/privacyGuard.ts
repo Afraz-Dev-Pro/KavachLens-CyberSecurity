@@ -10,3 +10,4 @@ export interface GuardableGlobal {
   navigator?: {
     sendBeacon?: (url: string | URL, data?: unknown) => boolean;
   };
+  document?: {
