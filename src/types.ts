@@ -240,3 +240,4 @@ export type SafetyResourceCategory =
   | 'helpline'
   | 'portal'
   | 'upi_freeze'
+  | 'bank_action'
