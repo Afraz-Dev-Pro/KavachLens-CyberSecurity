@@ -175,3 +175,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       '(?:fedex|dhl|bluedart|delhivery|india\\s+post|customs)\\b.*(?:seized|illegal|drugs|passport|clearance\\s+fee|returned)',
     ],
     indianContext: 'Pretext often used to escalate into fake police/cyber-cell extortion calls.',
+  },
