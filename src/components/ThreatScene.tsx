@@ -621,6 +621,7 @@ function AttackPath2DFlowchart({
                     <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-400">
                       {stage.description}
                     </p>
+                  </div>
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
