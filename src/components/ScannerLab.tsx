@@ -13,3 +13,4 @@ export function ScannerLab({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
+            Live Scam Scanner (Stub)
