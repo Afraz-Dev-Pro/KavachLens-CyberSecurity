@@ -1005,6 +1005,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                               </p>
                               <ul className="space-y-1.5">
                                 {result.matchedRules.map((mr) => (
+                                  <li
                             </div>
                           )}
                         </div>
