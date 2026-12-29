@@ -5,3 +5,4 @@ export {
   normalizeObfuscatedText,
   normalizeTextWithOffsetMap,
   type NormalizedOffsetMap,
+} from './charXray';
