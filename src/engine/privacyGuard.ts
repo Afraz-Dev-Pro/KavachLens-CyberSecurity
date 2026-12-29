@@ -62,3 +62,4 @@ export function installPrivacyGuard(
     const originalFetch = scope.fetch;
 
     scope.fetch = ((input: unknown, ...rest: unknown[]) => {
+      const target = extractTarget(input);
