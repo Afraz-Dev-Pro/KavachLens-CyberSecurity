@@ -804,6 +804,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               {(dateTime || suspectContact || amountInr || utrNumber || bankOrApp) && (
                 <button
                   type="button"
+                  onClick={handleClearDetails}
           </div>
 
           {/* Structured Form Grid */}
