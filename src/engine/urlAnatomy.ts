@@ -20,3 +20,4 @@ const MULTI_LEVEL_TLDS = new Set([
   'firm.in',
   'ind.in',
   'in.net',
+  'co.uk',
