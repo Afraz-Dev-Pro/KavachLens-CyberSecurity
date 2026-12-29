@@ -243,3 +243,5 @@ export type SafetyResourceCategory =
   | 'bank_action'
   | 'telecom'
   | 'guideline';
+
+/** Verified Indian cybercrime reporting channel or rapid-response playbook item. */
