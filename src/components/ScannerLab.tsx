@@ -724,6 +724,7 @@ export function ScannerLab({
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                       hasRiskyUrl
                         ? 'border-amber-500/35 bg-amber-500/15 text-amber-200'
+                        : 'border-emerald-500/35 bg-emerald-500/15 text-emerald-200'
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="select-all break-all font-mono text-xs font-semibold text-amber-200 sm:text-sm">
