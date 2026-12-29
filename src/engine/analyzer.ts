@@ -662,3 +662,4 @@ function buildSummary(
     return `Suspicious message (${score}/100) matching ${matchedRules.length} threat indicator(s). Verify strictly via official bank/1930 channels before acting.`;
   }
   if (level === 'caution') {
+    return `Caution (${score}/100): partial risk signals detected (${matchedRules.length} rule match). Double-check sender authenticity.`;
