@@ -116,19 +116,7 @@ export function App() {
           />
         </div>
 
-        <nav className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-2" aria-label="Workspace Tabs">
-          {TABS.map(({ id, label, icon: Icon }) => {
-            const active = activeTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActiveTab(id)}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
-                  active
-                    ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-200'
-                    : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-                }`}
+        {/* Desktop / Tablet Segmented Tab Bar */}
               >
                 <Icon className="h-4 w-4" />
                 {label}
