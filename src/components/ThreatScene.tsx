@@ -766,6 +766,7 @@ export function ThreatScene({
           reason={
             !webglAvailable
               ? 'WebGL unavailable on this browser — displaying 2D Attack-Path Flowchart'
+              : webglCrashed
       </div>
     </section>
   );
