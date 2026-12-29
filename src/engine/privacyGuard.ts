@@ -42,3 +42,4 @@ function isAllowedDevLocalTarget(target: string, isDev: boolean): boolean {
  * Checks whether the active document declares a CSP meta policy with `connect-src 'none'`.
  */
 export function hasStrictConnectNoneCsp(doc?: GuardableGlobal['document']): boolean {
+  const targetDoc = doc ?? (typeof document !== 'undefined' ? document : undefined);
