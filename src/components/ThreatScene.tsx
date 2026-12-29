@@ -699,6 +699,7 @@ export function ThreatScene({
   const selectedTheme = STATUS_THEME[selectedStage.status];
   const stageMatchedRules = resolveStageMatchedRules(selectedStage, activeResult);
   const stageHighlights = resolveStageHighlights(selectedStage, activeResult);
+  const explanation = STAGE_PLAIN_EXPLANATIONS[selectedStage.id] ?? {
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
