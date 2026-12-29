@@ -739,10 +739,7 @@ export function ScannerLab({
                         key={`${u.raw}-${idx}`}
                         className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/80 p-4"
                       >
-                        <Copy className="h-3 w-3" />
-                        {copiedUrlIdx === idx ? 'Copied!' : 'Copy Defanged'}
-                      </button>
-                    </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
 
                     <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                       <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
