@@ -20,3 +20,4 @@ export function ScannerLab({
           </p>
         </div>
         {onNavigateTab && (
+          <button
