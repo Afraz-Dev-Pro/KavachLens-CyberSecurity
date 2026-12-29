@@ -414,3 +414,4 @@ function buildCharAnomalyFindings(
 
   for (const [type, list] of byType.entries()) {
     const cfg = configs[type];
+    const contribution = Math.min(cfg.cap, cfg.base + (list.length - 1) * cfg.perItem);
