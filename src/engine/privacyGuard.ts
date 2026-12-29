@@ -66,3 +66,4 @@ export function installPrivacyGuard(
       if (isAllowedDevLocalTarget(target, isDev) && typeof originalFetch === 'function') {
         return originalFetch(input, ...rest);
       }
+      blockedAttempts += 1;
