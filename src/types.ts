@@ -239,3 +239,4 @@ export type AlertLanguage = 'en' | 'hi' | 'hinglish';
 export type SafetyResourceCategory =
   | 'helpline'
   | 'portal'
+  | 'upi_freeze'
