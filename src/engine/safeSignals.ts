@@ -201,3 +201,4 @@ export function assessLegitContext(
 /**
  * Extracts transparent "Why Safe?" signals explaining legitimate trust cues.
  */
+export function extractSafeSignals(
