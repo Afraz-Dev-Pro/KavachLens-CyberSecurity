@@ -686,3 +686,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       charAnomalies: [],
       safeSignals: [],
       attackPath: buildAttackPath(0, [], [], []),
+      summary: 'Enter an SMS, WhatsApp forward, UPI prompt, or URL to inspect it locally.',
