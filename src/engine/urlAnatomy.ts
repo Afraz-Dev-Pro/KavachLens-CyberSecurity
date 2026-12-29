@@ -445,3 +445,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       flags.push(`brand_in_subdomain:${subBrand}`);
       riskContribution += 30;
     }
+
+    const domainLabel = domain.slice(0, domain.length - (tld ? tld.length + 1 : 0));
