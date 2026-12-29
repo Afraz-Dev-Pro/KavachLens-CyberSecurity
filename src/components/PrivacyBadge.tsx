@@ -56,3 +56,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         <Lock className="h-3.5 w-3.5 text-emerald-300" />
         <span className="whitespace-nowrap">
           0 Bytes Sent <span className="hidden sm:inline text-emerald-300/90">· 100% Local</span>
+        </span>
