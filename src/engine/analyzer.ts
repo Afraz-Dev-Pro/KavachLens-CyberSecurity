@@ -95,3 +95,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'Flags fake late-night power disconnection threats impersonating BESCOM, MSEDCL, Tata Power, or state discoms.',
     keywords: [
       'electricity power will be disconnected',
+      'power supply will be disconnected',
