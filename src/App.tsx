@@ -51,3 +51,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       matchedRules: [],
     },
   ];
+}
