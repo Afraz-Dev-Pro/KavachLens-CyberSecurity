@@ -96,3 +96,4 @@ const OFFICIAL_DOMAINS = new Set([
   'canarabank.com',
   'unionbankofindia.co.in',
   'rbi.org.in',
+  'npci.org.in',
