@@ -125,3 +125,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
 
           <div className="mt-3">
             <button
+              type="button"
