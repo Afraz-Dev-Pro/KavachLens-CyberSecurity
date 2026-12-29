@@ -124,3 +124,4 @@ export interface ScamRule {
   /** Unique stable rule identifier (e.g., `IN_KYC_URGENCY`). */
   id: string;
   /** Human-friendly rule name shown in Scanner Lab and Rules & Eval Lab. */
+  name: string;
