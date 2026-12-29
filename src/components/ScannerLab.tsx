@@ -19,3 +19,4 @@ export function ScannerLab({
             Placeholder module owned by Member 3. Loaded rules: {rules.length} | Current score: {analysis.score}/100 ({analysis.level})
           </p>
         </div>
+        {onNavigateTab && (
