@@ -12,3 +12,4 @@ export function IndiaActionKit({
       <h2 className="text-lg font-semibold text-slate-100">
         India Action Kit (Stub)
       </h2>
+      <p className="mt-1 text-sm text-slate-400">
