@@ -38,3 +38,4 @@ describe('privacyGuard', () => {
     );
 
     const beaconAllowed = fakeGlobal.navigator.sendBeacon('https://tracker.example/log');
+    expect(beaconAllowed).toBe(false);
