@@ -198,3 +198,5 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
       return { looksLike: ascii, name: `${style} Small ${ascii}`, alwaysFlag: true };
     }
   }
+
+  return undefined;
