@@ -163,3 +163,4 @@ export function assessLegitContext(
       safeSignals.push({
         id: 'safe-transactional-context',
         label: 'Standard Masked Transactional Format',
+        detail:
