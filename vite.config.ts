@@ -29,3 +29,4 @@ export default defineConfig({
     sourcemap: false,
   },
   test: {
+    environment: 'node',
