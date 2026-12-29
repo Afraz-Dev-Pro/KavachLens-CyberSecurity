@@ -15,6 +15,7 @@ import {
   AlertTriangle,
   Box,
   Layers,
+  Pause,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
