@@ -115,3 +115,4 @@ const SPOOFABLE_BRANDS = new Set([
   'pnb',
   'bob',
   'paytm',
+  'phonepe',
