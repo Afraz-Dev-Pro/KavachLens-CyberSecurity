@@ -169,6 +169,7 @@ export function App() {
           {riskStyle.label} ({analysisResult.score}/100)
         </span>
         <span className="inline-flex items-center gap-1 font-mono text-slate-400">
+          <Gauge className="h-3.5 w-3.5 text-cyan-400" />
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
