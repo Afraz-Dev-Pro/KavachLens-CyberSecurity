@@ -90,3 +90,4 @@ export function assessLegitContext(
 ): LegitContextAssessment {
   if (!text.trim()) {
     return {
+      hasDltHeader: false,
