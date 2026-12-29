@@ -128,6 +128,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
 function createIdleAttackPath(): AttackStage[] {
   return [
     {
+      id: 'lure-channel',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
