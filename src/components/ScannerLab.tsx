@@ -712,6 +712,7 @@ export function ScannerLab({
 
           {/* URL Anatomy Breakdown (strictly non-clickable defanged text) */}
           {analysis.urls.length > 0 && (() => {
+            const hasRiskyUrl = analysis.urls.some((item) => item.riskContribution > 0);
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="select-all break-all font-mono text-xs font-semibold text-amber-200 sm:text-sm">
