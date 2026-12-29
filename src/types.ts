@@ -16,3 +16,4 @@ export type RuleCategory =
   | 'reward_lure'
   | 'obfuscation'
   | 'remote_access'
+  | 'impersonation'
