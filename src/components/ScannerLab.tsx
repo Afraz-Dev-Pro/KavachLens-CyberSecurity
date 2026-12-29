@@ -2,3 +2,4 @@
 import type { ScannerLabProps } from '../types';
 
 export function ScannerLab({
+  inputText,
