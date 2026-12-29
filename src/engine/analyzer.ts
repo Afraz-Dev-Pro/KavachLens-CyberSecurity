@@ -447,3 +447,4 @@ function buildCharAnomalyFindings(
       seenSpanKeys.add(key);
 
       highlights.push({
+        start: bounds.start,
