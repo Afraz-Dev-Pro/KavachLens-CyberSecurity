@@ -243,3 +243,5 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
     return null;
   }
 }
+
+function findKeywordRegex(keyword: string): RegExp | null {
