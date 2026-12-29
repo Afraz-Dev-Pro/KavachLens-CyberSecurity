@@ -37,3 +37,5 @@ function isAllowedDevLocalTarget(target: string, isDev: boolean): boolean {
     target.startsWith('http://127.0.0.1:')
   );
 }
+
+/**
