@@ -145,3 +145,4 @@ describe('KavachLens Core Engine', () => {
       expect(normalizeObfuscatedText('S\u0412I p\u0430ytm')).toBe('SBI paytm');
 
       const analysis = analyzeMessage(msg);
+      expect(analysis.score).toBeGreaterThanOrEqual(75);
