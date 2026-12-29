@@ -230,3 +230,4 @@ function stripTrailingPunctuation(token: string): string {
     }
     if (last === ')' && !result.includes('(')) {
       result = result.slice(0, -1);
+      continue;
