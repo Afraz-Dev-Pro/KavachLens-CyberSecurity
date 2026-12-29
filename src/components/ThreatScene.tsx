@@ -34,6 +34,7 @@ export interface ThreatSceneComponentProps {
   result: AnalysisResult | null;
   /** Optional callback fired when a user selects a node in 3D or 2D mode. */
   onSelectStage?: (stage: AttackStage) => void;
+  /** Compatibility alias if caller passes `analysis` instead of `result`. */
 
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
