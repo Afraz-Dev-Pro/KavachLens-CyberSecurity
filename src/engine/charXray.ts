@@ -348,3 +348,5 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
  */
 export function normalizeObfuscatedText(text: string): string {
   if (!text) return '';
+
+  const chars = Array.from(text);
