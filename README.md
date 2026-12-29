@@ -222,3 +222,4 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 | `IN_URGENCY_PENALTY_PRESSURE` | High-Pressure Urgency & Penalty Wording | `urgency` | `24` | Countdown warnings (`within 2 hours`, `aaj raat`), heavy penalties, and legal threat coercion |
 | `IN_CREDENTIAL_HARVEST` | OTP / CVV / Card PIN / Password Harvesting | `credential_harvest` | `34` | Explicit English & Hinglish asks for OTP, CVV, MPIN, ATM/UPI PIN (negated safety notes skipped) |
 | `IN_QR_RECEIVE_DECEPTION` | QR Code Scan-to-Receive-Money Scam | `upi_payment` | `36` | Marketplace (OLX/Facebook) traps urging sellers to scan a debit QR code to receive advances |
+| `IN_PRIZE_LOTTERY_LOAN_BAIT` | Prize, Lottery & Pre-Approved Loan Bait | `reward_lure` | `28` | KBC/WhatsApp lottery claims, upfront processing fees, and predatory no-CIBIL instant loan pitches |
