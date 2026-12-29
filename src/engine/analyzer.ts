@@ -596,3 +596,4 @@ function buildAttackPath(
       status: stageStatus(stage1Rules, 70),
       matchedRules: stage1Rules,
     },
+    {
