@@ -65,3 +65,4 @@ export function installPrivacyGuard(
       const target = extractTarget(input);
       if (isAllowedDevLocalTarget(target, isDev) && typeof originalFetch === 'function') {
         return originalFetch(input, ...rest);
+      }
