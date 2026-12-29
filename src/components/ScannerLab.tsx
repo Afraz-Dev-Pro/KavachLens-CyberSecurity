@@ -332,6 +332,7 @@ export function ScannerLab({
         ].slice(0, 4);
       });
     }, delayMs);
+    return () => window.clearTimeout(timer);
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
