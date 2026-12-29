@@ -560,3 +560,4 @@ function buildAttackPath(
       ...byCategory(['upi_payment', 'credential_harvest', 'remote_access']),
       ...extractedUrls
         .filter((u) =>
+          u.anatomy.flags.some((f) => f === 'apk_malware_download' || f === 'upi_intent_link')
