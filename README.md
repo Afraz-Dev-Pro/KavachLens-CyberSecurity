@@ -141,3 +141,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <br />
   <sub><em><b>2D Lite Mode Fallback:</b> Zero-WebGL interactive SVG attack-path flowchart with full stage forensics drill-down.</em></sub>
 </div>
+
+---
