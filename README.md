@@ -180,3 +180,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <br />
   <sub><em><b>Rapid Response Channels & Triage:</b> Direct 1930, NCRP, Chakshu, and TAFCOP/CEIR portal cards with guided post-incident triage.</em></sub>
 </div>
+
+<br />
