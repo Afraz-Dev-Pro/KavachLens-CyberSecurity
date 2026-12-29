@@ -469,3 +469,4 @@ function buildCharAnomalyFindings(
 
 function buildUrlFindings(
   text: string,
+  extractedUrls: ExtractedUrlSpan[]
