@@ -944,6 +944,7 @@ export function ThreatScene({
                     >
                       {span.text}
                     </span>
+                  ))}
     </section>
   );
 }
