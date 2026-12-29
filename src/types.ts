@@ -34,3 +34,4 @@ export interface HighlightSpan {
   /** Identifier of the triggering ScamRule or technical detector. */
   ruleId: string;
   /** Rule category used for color-coding highlights in Tab 1. */
+  category: RuleCategory;
