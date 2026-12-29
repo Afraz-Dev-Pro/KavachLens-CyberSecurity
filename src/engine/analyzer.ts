@@ -153,3 +153,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'lottery winner',
       'processing fee to claim',
     ],
+    patterns: [
