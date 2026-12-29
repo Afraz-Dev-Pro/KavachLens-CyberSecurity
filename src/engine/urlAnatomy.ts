@@ -145,3 +145,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'npci',
   'rbi',
   'uidai',
+  'aadhaar',
