@@ -77,3 +77,4 @@ export function installPrivacyGuard(
       scope.navigator.sendBeacon = (url: string | URL) => {
         const target = extractTarget(url);
         blockedAttempts += 1;
+        lastBlockedTarget = target;
