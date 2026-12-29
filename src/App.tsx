@@ -84,3 +84,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
 const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
   { id: 'scanner', label: 'Scanner Lab', icon: Activity },
   { id: 'visualizer', label: '3D Attack Path', icon: Box },
+  { id: 'eval', label: 'Rules & Eval Lab', icon: FlaskConical },
