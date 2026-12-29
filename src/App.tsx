@@ -173,6 +173,8 @@ export function App() {
           {analysisResult.latencyMs.toFixed(2)} ms · {enabledRuleCount} rules
         </span>
       </div>
+
+      {/* Active Tab Content */}
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
