@@ -45,6 +45,7 @@ const RISK_STYLES: Record<
     dot: 'bg-yellow-400',
     label: 'Caution',
   },
+  suspicious: {
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
