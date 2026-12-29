@@ -204,3 +204,4 @@ describe('KavachLens Core Engine', () => {
       const samples: DatasetSample[] = [
         {
           id: 'S1',
+          label: 'scam',
