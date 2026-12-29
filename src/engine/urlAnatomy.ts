@@ -257,3 +257,4 @@ function isIpv6Host(host: string): boolean {
 
 function splitRegistrableDomain(host: string): {
   subdomain: string;
+  domain: string;
