@@ -37,3 +37,5 @@ export function ScannerLab({
         placeholder="Paste suspicious Indian SMS, WhatsApp forward, UPI prompt, or URL here..."
         className="mt-4 w-full rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
       />
+
+      <p className="mt-3 text-xs text-slate-400">{analysis.summary}</p>
