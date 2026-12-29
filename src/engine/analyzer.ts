@@ -642,3 +642,4 @@ function buildAttackPath(
       status: impactStatus,
       matchedRules: impactRules,
     },
+  ];
