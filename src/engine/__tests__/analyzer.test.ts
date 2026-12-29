@@ -203,3 +203,4 @@ describe('KavachLens Core Engine', () => {
     it('evaluates dataset samples and respects custom rule toggles', () => {
       const samples: DatasetSample[] = [
         {
+          id: 'S1',
