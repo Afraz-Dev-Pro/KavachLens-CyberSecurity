@@ -607,6 +607,7 @@ function AttackPath2DFlowchart({
                   className={`flex h-full flex-col justify-between rounded-xl border bg-slate-900/90 p-3.5 text-left backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                     isSelected
                       ? 'border-cyan-300/80 ring-1 ring-cyan-400/50 shadow-[0_0_24px_rgba(34,211,238,0.18)]'
+                      : theme.border
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
