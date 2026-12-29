@@ -511,3 +511,4 @@ function buildUrlFindings(
   }));
 
   return { matchedRules, highlights, totalScore };
+}
