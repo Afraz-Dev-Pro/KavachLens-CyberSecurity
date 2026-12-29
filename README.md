@@ -62,3 +62,4 @@ Scam messages targeting Indian banking, UPI, and telecom users rarely look like 
 Uploading suspicious SMSs, bank debit alerts, UTR references, or OTP messages to cloud LLM APIs introduces unnecessary privacy risk and latency. **KavachLens** eliminates both:
 
 - **100% Deterministic & Synchronous:** Pure TypeScript heuristic pipeline executes in-browser in milliseconds with repeatable scores (`0–100`), span-level citations, and clear plain-English explanations.
+- **Zero Cloud Dependencies:** Runs completely offline after initial static asset load — no telemetry scripts, no third-party CDNs, no remote fonts, and no backend API calls.
