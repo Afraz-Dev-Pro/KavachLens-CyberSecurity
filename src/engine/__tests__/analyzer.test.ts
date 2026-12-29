@@ -118,3 +118,5 @@ describe('KavachLens Core Engine', () => {
       expect(result.level).toBe('safe');
       expect(result.safeSignals.some((s) => s.id === 'safe-transactional-context')).toBe(true);
     });
+
+    it('qualifies fake DLT header mimicry when paired with phishing indicators', () => {
