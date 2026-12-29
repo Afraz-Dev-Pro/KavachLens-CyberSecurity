@@ -158,3 +158,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'bsnl',
   'lic',
   'indiapost',
+  'bluedart',
