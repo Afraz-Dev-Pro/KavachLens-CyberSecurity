@@ -889,6 +889,7 @@ export function ThreatScene({
           <div className="space-y-2">
             <p className="text-xs font-medium text-slate-400">Forensic Interpretation</p>
             <p className="text-sm leading-relaxed text-slate-200">
+              {selectedStage.status === 'clear' ? explanation.safeNote : explanation.attackerGoal}
     </section>
   );
 }
