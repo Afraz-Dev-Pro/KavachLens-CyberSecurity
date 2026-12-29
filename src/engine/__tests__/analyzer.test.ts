@@ -65,3 +65,5 @@ describe('KavachLens Core Engine', () => {
       expect(result.level).toBe('critical');
       expect(result.matchedRules.some((r) => r.category === 'remote_access')).toBe(true);
     });
+
+    it('produces strictly non-overlapping highlight spans with accurate offsets', () => {
