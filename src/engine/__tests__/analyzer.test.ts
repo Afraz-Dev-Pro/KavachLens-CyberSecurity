@@ -234,3 +234,4 @@ describe('KavachLens Core Engine', () => {
           name: 'UPI Trap',
           category: 'upi_payment',
           weight: 35,
+          enabled: true,
