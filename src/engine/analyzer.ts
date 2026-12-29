@@ -614,3 +614,4 @@ function buildAttackPath(
       description:
         stage3Rules.length > 0
           ? 'Suspicious link anatomy, shortener, APK drop, or remote-access channel detected.'
+          : 'No risky delivery link or remote-access vector detected.',
