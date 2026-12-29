@@ -766,6 +766,7 @@ export function ScannerLab({
                             </span>
                             <span className="break-all font-mono text-cyan-300">{u.protocol || '(none)'}</span>
                           </div>
+                          <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
