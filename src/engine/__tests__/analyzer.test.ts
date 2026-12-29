@@ -50,3 +50,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'Mumbai Cyber Cell CBI officer notice: narcotics parcel linked to your Aadhaar. You are under digital arrest; join Skype video verification immediately.';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeGreaterThanOrEqual(50);
