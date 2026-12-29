@@ -382,3 +382,4 @@ function buildCharAnomalyFindings(
       ruleId: 'TECH_CHAR_HOMOGLYPH',
       name: 'Cross-Script Homoglyph Spoofing',
       base: 16,
+      perItem: 6,
