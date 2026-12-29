@@ -110,9 +110,7 @@ export function App() {
             </div>
           </div>
 
-          <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-            Offline Lock: {privacy.cspEnforced ? 'CSP + Guard Active' : 'Guard Active'}
-          </span>
+          <PrivacyBadge
         </div>
 
         <nav className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-2" aria-label="Workspace Tabs">
