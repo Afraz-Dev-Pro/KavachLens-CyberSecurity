@@ -147,3 +147,4 @@ function isEmojiJoinContext(prevCp: number | undefined, nextCp: number | undefin
 }
 
 function isAsciiAlphaNum(cp: number): boolean {
+  return (
