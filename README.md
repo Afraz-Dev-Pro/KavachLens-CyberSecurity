@@ -310,3 +310,5 @@ cd KavachLens-CyberSecurity
 
 # 2. Install dependencies
 npm install
+
+# 3. Start local dev server (HMR + dev CSP)
