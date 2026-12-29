@@ -120,3 +120,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 ### Tab 2 — 3D Attack-Path Visualizer & 2D Lite Mode (`ThreatScene`)
 
 - **Interactive 5-Stage Kill-Chain Graph:** Translates any scan into five linked stages rendered with Three.js + React Three Fiber (`@react-three/fiber` + `@react-three/drei`):
+  1. `01 · Lure & Channel` (psychological urgency / reward hook)
