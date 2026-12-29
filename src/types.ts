@@ -12,3 +12,4 @@ export type RuleCategory =
   | 'authority'
   | 'upi_payment'
   | 'link_deception'
+  | 'credential_harvest'
