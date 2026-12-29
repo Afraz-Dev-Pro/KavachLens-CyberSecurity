@@ -286,3 +286,4 @@ export interface AnalysisResult {
   attackPath: AttackStage[];
   /** Concise human-readable verdict summary for cards and alert generators. */
   summary: string;
+}
