@@ -47,4 +47,5 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
   });
 
   it('achieves strong evaluation metrics across the 60-sample dataset', () => {
+    const dataset = datasetJson as DatasetSample[];
 });
