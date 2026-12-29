@@ -31,3 +31,4 @@ describe('privacyGuard', () => {
     const status = installPrivacyGuard(fakeGlobal, { isDev: false });
     expect(status.installed).toBe(true);
     expect(status.cspEnforced).toBe(true);
+    expect(status.blockedAttempts).toBe(0);
