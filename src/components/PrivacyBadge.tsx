@@ -30,3 +30,5 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         setOpen(false);
       }
     };
+
+    document.addEventListener('mousedown', handlePointerDown);
