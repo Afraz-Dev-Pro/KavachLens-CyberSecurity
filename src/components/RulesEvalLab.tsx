@@ -819,6 +819,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
           </div>
 
           {/* Quadrant Pill Bar + Clear Filters */}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           </div>
 
           {/* Recessed Sample List */}
