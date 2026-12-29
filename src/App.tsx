@@ -90,3 +90,4 @@ const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
 
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
+  const [inputText, setInputText] = useState<string>('');
