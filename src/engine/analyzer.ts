@@ -685,3 +685,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       urls: [],
       charAnomalies: [],
       safeSignals: [],
+      attackPath: buildAttackPath(0, [], [], []),
