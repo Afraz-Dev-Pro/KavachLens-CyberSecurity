@@ -15,3 +15,4 @@ interface HomoglyphSpec {
 const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
   0x00ad: { name: 'Soft Hyphen (SHY)', type: 'zwsp' },
   0x034f: { name: 'Combining Grapheme Joiner', type: 'zwsp' },
+  0x061c: { name: 'Arabic Letter Mark (BiDi)', type: 'bidi' },
