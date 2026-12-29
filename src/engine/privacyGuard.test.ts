@@ -24,3 +24,4 @@ describe('privacyGuard', () => {
       document: {
         querySelector: () => ({
           getAttribute: () => "default-src 'self'; connect-src 'none';",
+        }),
