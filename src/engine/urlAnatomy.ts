@@ -91,3 +91,4 @@ const OFFICIAL_DOMAINS = new Set([
   'kotak.com',
   'kotakbank.com',
   'kotakbank.co.in',
+  'pnbindia.in',
