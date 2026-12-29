@@ -40,3 +40,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'Dear Consumer, your electricity power supply will be disconnected tonight at 9:30 PM because previous month bill not updated. Call electricity officer 9876543210.';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeGreaterThanOrEqual(50);
