@@ -98,3 +98,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
               <dt className="text-slate-400">Last Scan Latency</dt>
               <dd className="mt-1 font-mono text-sm font-semibold text-cyan-300">
+                {lastLatencyMs.toFixed(2)} ms
