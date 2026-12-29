@@ -51,3 +51,5 @@ npx tsc --noEmit
 npm run build
 npm test
 ```
+
+Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`) and ensure `git status` is clean before opening a PR.
