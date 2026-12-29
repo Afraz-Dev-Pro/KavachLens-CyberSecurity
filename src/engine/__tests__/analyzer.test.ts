@@ -149,3 +149,5 @@ describe('KavachLens Core Engine', () => {
       expect(analysis.urls).toHaveLength(1);
       expect(analysis.urls[0].flags).toContain('homoglyph_or_invisible_in_url');
     });
+
+    it('avoids false positives on legitimate Devanagari ZWJ/ZWNJ script text', () => {
