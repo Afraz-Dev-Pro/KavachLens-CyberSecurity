@@ -333,3 +333,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const rest = authorityEndIdx >= 0 ? afterScheme.slice(authorityEndIdx) : '';
 
   let userinfo = '';
+  let hostPort = authority;
