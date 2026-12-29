@@ -319,3 +319,4 @@ export interface RulesEvalLabProps {
 /** Shared component props contract for Member 3's Tab 4 India Action Kit. */
 export interface IndiaActionKitProps {
   analysis: AnalysisResult;
+  inputText: string;
