@@ -313,3 +313,4 @@ function collectRuleRegexMatches(
       text: rawSlice,
       ruleId: rule.id,
       category: rule.category,
+      severity,
