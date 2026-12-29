@@ -123,3 +123,5 @@ const OFFICIAL_DOMAINS = new Set([
   'amazon.in',
   'flipkart.com',
 ]);
+
+const INDIAN_BRAND_KEYWORDS = [
