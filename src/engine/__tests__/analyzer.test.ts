@@ -187,3 +187,4 @@ describe('KavachLens Core Engine', () => {
       expect(urls[3].flags).toContain('punycode_idn');
 
       expect(urls[4].subdomain).toBe('hdfc');
+      expect(urls[4].tld).toBe('xyz');
