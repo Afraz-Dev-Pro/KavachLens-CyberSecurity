@@ -325,3 +325,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (!explicitProtocolMatch) {
     cleaned = `http://${cleaned}`;
   }
+
+  const slashIdx = cleaned.indexOf('://');
