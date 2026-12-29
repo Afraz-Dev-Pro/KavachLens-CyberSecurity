@@ -25,3 +25,4 @@ export type Severity = 'low' | 'medium' | 'high' | 'critical';
 
 /** Character-offset span within the raw input text explaining why a substring triggered a rule. */
 export interface HighlightSpan {
+  /** Inclusive UTF-16 start offset in the analyzed message. */
