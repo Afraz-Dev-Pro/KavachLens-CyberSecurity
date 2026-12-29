@@ -831,3 +831,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     safeSignals: legitContext.safeSignals,
     attackPath,
     summary,
+  };
