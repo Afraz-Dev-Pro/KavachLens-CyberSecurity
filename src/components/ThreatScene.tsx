@@ -490,6 +490,7 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
       minDistance={5.5}
       maxDistance={20}
       minPolarAngle={Math.PI * 0.18}
+      maxPolarAngle={Math.PI * 0.64}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
