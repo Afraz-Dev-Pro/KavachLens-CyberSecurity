@@ -16,3 +16,4 @@ export {
 } from './privacyGuard';
 export {
   assessLegitContext,
+  extractSafeSignals,
