@@ -579,3 +579,4 @@ function buildAttackPath(
     score >= 75 || (score >= 50 && activeEarlyStages >= 2)
       ? 'critical'
       : score >= 25
+        ? 'triggered'
