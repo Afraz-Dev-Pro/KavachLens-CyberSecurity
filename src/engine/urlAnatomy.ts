@@ -159,3 +159,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'lic',
   'indiapost',
   'bluedart',
+  'delhivery',
