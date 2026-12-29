@@ -458,3 +458,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       riskContribution += 10;
     }
   }
+
+  if ((protocol === 'http:' || protocol === 'hxxp:') && !official) {
