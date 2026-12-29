@@ -525,6 +525,7 @@ function resolveStageMatchedRules(
   const stageRuleIds = new Set(stage.matchedRules);
   return result.matchedRules.filter((rule) => {
     if (stageRuleIds.has(rule.ruleId)) return true;
+    if (stage.id === 'deception-layer' && rule.category === 'obfuscation') return true;
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
