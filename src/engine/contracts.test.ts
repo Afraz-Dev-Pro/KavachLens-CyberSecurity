@@ -19,3 +19,4 @@ describe('shared Phase 1 contracts and stubs', () => {
   it('initializes empty Member 2 and Member 3 data stubs cleanly', () => {
     const dataset = datasetJson as DatasetSample[];
     expect(Array.isArray(dataset)).toBe(true);
+    expect(dataset).toHaveLength(0);
