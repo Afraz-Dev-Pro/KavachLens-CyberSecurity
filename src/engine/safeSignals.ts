@@ -28,3 +28,4 @@ const DLT_CASE_INSENSITIVE_ENTITY_REGEX =
 
 const ANTI_FRAUD_DISCLAIMER_PATTERNS = [
   /\b(?:never|do\s+not|don't)\s+share\s+(?:your\s+)?(?:otp|pin|cvv|mpin|upi\s+pin|password)\b/i,
+  /\b(?:bank|rbi|sbi|hdfc|icici|axis)\s+(?:never|does\s+not)\s+ask(?:s)?\s+for\s+(?:otp|pin|cvv|password)\b/i,
