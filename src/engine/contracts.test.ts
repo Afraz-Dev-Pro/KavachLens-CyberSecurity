@@ -31,5 +31,6 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
   it('validates the 60-sample anonymized dataset, failure cases, and safety resources', () => {
     const dataset = datasetJson as DatasetSample[];
     expect(dataset).toHaveLength(60);
+    expect(dataset.filter((s) => s.label === 'scam')).toHaveLength(40);
   });
 });
