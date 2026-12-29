@@ -274,3 +274,4 @@ export interface AnalysisResult {
   latencyMs: number;
   /** Triggered rules and technical findings with score breakdown. */
   matchedRules: MatchedRule[];
+  /** Exact non-overlapping or ordered character spans for inline text highlighting. */
