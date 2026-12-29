@@ -697,3 +697,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
   const activeRules = getEffectiveRules(customRules).filter((rule) => rule.enabled);
   const rawRuleMatches: Array<{ rule: ScamRule; matchedText: string[]; spans: HighlightSpan[] }> = [];
+
+  for (const rule of activeRules) {
