@@ -401,3 +401,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('userinfo_credential_trap');
     riskContribution += 32;
   }
+
+  if (isIpAddress) {
