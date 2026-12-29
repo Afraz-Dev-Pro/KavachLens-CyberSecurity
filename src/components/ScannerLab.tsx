@@ -6,3 +6,4 @@ export function ScannerLab({
   onInputChange,
   analysis,
   rules,
+  onNavigateTab,
