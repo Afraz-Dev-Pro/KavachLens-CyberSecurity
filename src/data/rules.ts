@@ -36,3 +36,5 @@ export const SCAM_RULES: ScamRule[] = [
     indianContext: 'Targets Indian citizens with fake Skype/video interrogation and escrow transfer demands.',
   },
 ];
+
+export const rules: ScamRule[] = SCAM_RULES;
