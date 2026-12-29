@@ -208,6 +208,8 @@ export function App() {
           <IndiaActionKit analysis={analysisResult} inputText={inputText} />
         )}
       </main>
+
+      {/* Mobile Bottom Navigation Bar */}
     </div>
   );
 }
