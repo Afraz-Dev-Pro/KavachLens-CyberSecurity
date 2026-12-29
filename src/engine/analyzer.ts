@@ -814,3 +814,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
   const rawFinalScore = preMitigationScore - legitContext.mitigationPoints;
   const score = Math.max(0, Math.min(100, Math.round(rawFinalScore)));
+  const level = classifyRiskLevel(score);
