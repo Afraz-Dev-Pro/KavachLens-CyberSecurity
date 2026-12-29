@@ -611,3 +611,4 @@ function buildAttackPath(
       id: 'delivery-vector',
       step: 3,
       title: 'Delivery Vector',
+      description:
