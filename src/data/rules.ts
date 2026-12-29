@@ -8,3 +8,4 @@ export const SCAM_RULES: ScamRule[] = [
     category: 'urgency',
     weight: 28,
     enabled: true,
+    description: 'Detects urgent bank or SIM KYC suspension threats demanding immediate action.',
