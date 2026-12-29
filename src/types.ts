@@ -40,3 +40,5 @@ export interface HighlightSpan {
   /** Human-readable forensic explanation for this highlighted phrase or token. */
   reason: string;
 }
+
+/** Structural breakdown and risk flags for an extracted URL or domain token. */
