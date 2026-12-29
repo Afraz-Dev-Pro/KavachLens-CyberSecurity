@@ -371,3 +371,5 @@ export function normalizeObfuscatedText(text: string): string {
       }
       continue;
     }
+
+    if (isControlCodePoint(cp)) {
