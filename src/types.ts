@@ -192,3 +192,4 @@ export interface FailureCase {
   /** Exact input text demonstrating the edge case. */
   sampleText: string;
   /** Ground-truth label expected by human reviewers. */
+  expected: SampleLabel;
