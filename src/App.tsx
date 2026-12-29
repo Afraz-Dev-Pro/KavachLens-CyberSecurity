@@ -94,6 +94,7 @@ export function App() {
     <div className="min-h-screen bg-slate-950 pb-20 text-slate-100 md:pb-10">
       {/* Global Sticky Cyber-Glassmorphic Header */}
       <header className="sticky top-0 z-40 border-b border-cyan-500/15 bg-slate-950/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
               </p>
             </div>
           </div>
