@@ -799,6 +799,7 @@ export function ThreatScene({
                   key={`${stage.id}-beam`}
                   from={STAGE_POSITIONS[index]}
                   to={STAGE_POSITIONS[index + 1]}
+                  status={higherSeverityStatus(stage.status, stages[index + 1].status)}
       </div>
     </section>
   );
