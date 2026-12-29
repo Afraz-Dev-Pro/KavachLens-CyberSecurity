@@ -343,3 +343,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
 }
 
 /**
+ * Strips invisible/BiDi characters and folds confusable homoglyphs to plain ASCII
