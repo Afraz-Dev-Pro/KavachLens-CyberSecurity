@@ -7,3 +7,4 @@ export {
   type NormalizedOffsetMap,
 } from './charXray';
 export {
+  getPrivacyGuardStatus,
