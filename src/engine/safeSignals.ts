@@ -135,3 +135,4 @@ export function assessLegitContext(
 
   if (!conflictingHighRisk) {
     if (hasDltHeader && dltHeaderMatch) {
+      safeSignals.push({
