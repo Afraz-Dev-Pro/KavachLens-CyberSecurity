@@ -96,3 +96,4 @@ export interface SafeSignal {
   id: string;
   /** Short UI badge label (e.g., `Official RBI / Bank Domain`, `No Credential Ask`). */
   label: string;
+  /** Detailed explanation shown in the "Why Safe?" forensics panel. */
