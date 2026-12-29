@@ -880,3 +880,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     samples.length > 0 ? Number((totalLatencyMs / samples.length).toFixed(3)) : 0;
 
   return {
+    precision,
