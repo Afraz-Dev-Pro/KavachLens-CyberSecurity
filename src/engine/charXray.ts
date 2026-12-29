@@ -19,3 +19,4 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
   0x200b: { name: 'Zero-Width Space (ZWSP)', type: 'zwsp' },
   0x200c: { name: 'Zero-Width Non-Joiner (ZWNJ)', type: 'zwsp', indicAware: true },
   0x200d: { name: 'Zero-Width Joiner (ZWJ)', type: 'zwsp', indicAware: true },
+  0x200e: { name: 'Left-to-Right Mark (LRM)', type: 'bidi' },
