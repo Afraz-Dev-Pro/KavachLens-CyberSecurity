@@ -150,7 +150,7 @@ export function IndiaActionKit({
         category,
         riskScore: analysis.score,
         riskLevel: analysis.level,
-        summaryLine: analysis.summary,
+        summaryLine,
         primaryUrl,
       }),
     [alertLang, category, analysis.score, analysis.level, analysis.summary, primaryUrl]
