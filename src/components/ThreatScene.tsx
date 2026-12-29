@@ -440,6 +440,7 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
   useFrame((state) => {
     if (!pulseRef.current) return;
     const speed = status === 'critical' ? 0.65 : status === 'triggered' ? 0.45 : 0.25;
+    const progress = (state.clock.elapsedTime * speed + offsetSeed * 0.22) % 1;
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
