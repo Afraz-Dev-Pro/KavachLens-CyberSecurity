@@ -170,3 +170,4 @@ export function assessLegitContext(
 
     if (!hasRiskyUrl && !hasCharAnomaly && !hasCoercionOrTrap) {
       safeSignals.push({
+        id: 'safe-no-trap',
