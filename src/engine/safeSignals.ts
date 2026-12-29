@@ -61,3 +61,4 @@ function hasNonNegatedCredentialAsk(text: string): boolean {
     const prefix = text.slice(Math.max(0, match.index - 28), match.index);
     if (!NEGATION_BEFORE_ASK_PATTERN.test(prefix)) {
       return true;
+    }
