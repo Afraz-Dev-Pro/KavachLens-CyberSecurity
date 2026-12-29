@@ -54,3 +54,5 @@ describe('privacyGuard', () => {
     const withoutCsp = {
       querySelector: () => null,
     };
+
+    expect(hasStrictConnectNoneCsp(withCsp)).toBe(true);
