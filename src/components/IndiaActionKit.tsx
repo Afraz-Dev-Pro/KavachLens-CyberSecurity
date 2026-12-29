@@ -818,6 +818,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 onClick={() => setNcrpSafe((prev) => !prev)}
                 className={`kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-3 ${
                   ncrpSafe
+                    ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
           </div>
 
           {/* Structured Form Grid */}
