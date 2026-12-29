@@ -79,3 +79,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
    ```
 2. **Runtime Privacy Guard ([src/engine/privacyGuard.ts](src/engine/privacyGuard.ts)):** Intercepts and blocks accidental `fetch()` and `navigator.sendBeacon()` calls in production while tracking `blockedAttempts` for auditability.
 3. **Interactive Telemetry Inspector ([src/components/PrivacyBadge.tsx](src/components/PrivacyBadge.tsx)):** Always-accessible header badge (`0 Bytes Sent · 100% Local`) letting any user verify live outbound call count (`0 calls · 0 B`), active CSP (`connect-src 'none'`), last scan latency, and active rule count.
+
+<div align="center">
