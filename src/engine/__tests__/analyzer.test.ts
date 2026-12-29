@@ -7,3 +7,4 @@ import {
   inspectCharAnomalies,
   normalizeObfuscatedText,
 } from '../index';
+import type { DatasetSample, ScamRule } from '../../types';
