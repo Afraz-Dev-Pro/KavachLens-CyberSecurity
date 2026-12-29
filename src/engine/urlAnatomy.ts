@@ -122,3 +122,4 @@ const OFFICIAL_DOMAINS = new Set([
   'mahadiscom.in',
   'amazon.in',
   'flipkart.com',
+]);
