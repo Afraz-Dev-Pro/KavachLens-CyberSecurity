@@ -868,3 +868,5 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
       matchedRuleIds: result.matchedRules.map((r) => r.ruleId),
     };
   });
+
+  const precision = tp + fp > 0 ? Number((tp / (tp + fp)).toFixed(4)) : 0;
