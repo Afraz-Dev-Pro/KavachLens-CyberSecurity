@@ -17,3 +17,4 @@ export interface GuardableGlobal {
 
 let installed = false;
 let blockedAttempts = 0;
+let lastBlockedTarget: string | null = null;
