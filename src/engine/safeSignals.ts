@@ -117,3 +117,4 @@ export function assessLegitContext(
 
   const hasSecurityDisclaimer = ANTI_FRAUD_DISCLAIMER_PATTERNS.some((re) => re.test(text));
   const hasTransactionalPattern = TRANSACTIONAL_LEGIT_PATTERNS.some((re) => re.test(text));
+  const hasCoercionOrTrap =
