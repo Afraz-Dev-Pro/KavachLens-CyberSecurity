@@ -294,3 +294,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
           isEmojiJoinContext(prevCp, nextCp));
 
       if (!skipIndic) {
+        anomalies.push({
