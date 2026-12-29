@@ -298,3 +298,4 @@ function collectRuleRegexMatches(
     if (isNegatedCredentialMatch(rule, normalized, match.index)) continue;
 
     const mapped = mapNormalizedSpanToRaw(
+      match.index,
