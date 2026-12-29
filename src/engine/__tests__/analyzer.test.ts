@@ -184,3 +184,4 @@ describe('KavachLens Core Engine', () => {
       expect(urls[2].domain).toBe('bit.ly');
 
       expect(urls[3].isPunycode).toBe(true);
+      expect(urls[3].flags).toContain('punycode_idn');
