@@ -772,6 +772,7 @@ export function ScannerLab({
                             </span>
                             <span className="break-all font-mono text-slate-200">{u.subdomain || '(none)'}</span>
                           </div>
+                          <div
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
