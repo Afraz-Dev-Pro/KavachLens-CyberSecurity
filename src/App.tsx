@@ -156,6 +156,7 @@ export function App() {
                 {analysisResult.latencyMs.toFixed(2)} ms
               </span>
             </div>
+          </nav>
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-8">
