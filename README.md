@@ -68,3 +68,5 @@ Uploading suspicious SMSs, bank debit alerts, UTR references, or OTP messages to
 ---
 
 ## Privacy & Zero-Network Guarantee
+
+KavachLens enforces an air-gapped client-side boundary across three layers:
