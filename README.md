@@ -132,3 +132,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <img src="docs/screenshots/05-attack-path-3d.png" alt="Interactive 3D Attack-Path Forensics Visualizer rendered on dark #05070B canvas" width="95%" />
   <br />
   <sub><em><b>3D Attack-Path Visualizer:</b> Lazy-loaded React Three Fiber / Three.js WebGL kill-chain with orbit controls, Reset Camera, and Stage Forensics HUD.</em></sub>
+</div>
