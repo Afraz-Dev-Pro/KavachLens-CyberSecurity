@@ -7,3 +7,4 @@ import tailwindcss from '@tailwindcss/vite';
  * while preserving the strict `connect-src 'none'` CSP in `index.html` and `dist/`.
  */
 function devServerCspPlugin(): Plugin {
+  return {
