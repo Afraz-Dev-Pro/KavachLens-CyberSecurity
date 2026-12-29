@@ -709,3 +709,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
         if (kwRegex) {
           collectRuleRegexMatches(
             kwRegex,
+            rule,
