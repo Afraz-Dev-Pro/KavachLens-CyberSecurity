@@ -775,6 +775,7 @@ export function ThreatScene({
         <WebGLErrorBoundary
           onError={() => setWebglCrashed(true)}
           fallback={
+            <AttackPath2DFlowchart
       </div>
     </section>
   );
