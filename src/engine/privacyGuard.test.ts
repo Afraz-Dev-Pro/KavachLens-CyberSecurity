@@ -6,3 +6,5 @@ import {
   resetPrivacyGuardState,
   type GuardableGlobal,
 } from './privacyGuard';
+
+describe('privacyGuard', () => {
