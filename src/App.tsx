@@ -67,6 +67,7 @@ export function App() {
     [inputText, activeRules]
   );
 
+  const enabledRuleCount = useMemo(
   const handleToggleRule = (ruleId: string) => {
     setRules((prev) =>
       prev.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule))
