@@ -489,3 +489,4 @@ function buildUrlFindings(
   const matchedRules: MatchedRule[] = [
     {
       ruleId: 'TECH_URL_DECEPTION',
+      name: 'Suspicious / Spoofed URL Anatomy',
