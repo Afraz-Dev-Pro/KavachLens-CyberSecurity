@@ -677,6 +677,7 @@ export function ThreatScene({
     const highest =
       stages.find((s) => s.status === 'critical') ??
       stages.find((s) => s.status === 'triggered') ??
+      stages[0];
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
