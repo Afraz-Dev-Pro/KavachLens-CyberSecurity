@@ -914,6 +914,7 @@ export function ThreatScene({
                     </li>
                   ))}
                 </ul>
+              ) : selectedStage.matchedRules.length > 0 ? (
     </section>
   );
 }
