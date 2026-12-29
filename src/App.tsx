@@ -97,3 +97,4 @@ export function App() {
   const privacy = getPrivacyGuardStatus();
 
   const handleToggleRule = (ruleId: string) => {
+    setRules((prev) =>
