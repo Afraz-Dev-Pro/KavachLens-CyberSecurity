@@ -813,6 +813,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
 
               <button
                 type="button"
+                role="switch"
           </div>
 
           {/* Structured Form Grid */}
