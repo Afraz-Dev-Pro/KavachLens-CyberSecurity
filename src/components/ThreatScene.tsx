@@ -7,3 +7,4 @@ function ShieldCoreMesh({ score }: { score: number }) {
     score >= 70 ? '#ef4444' : score >= 45 ? '#f59e0b' : score >= 20 ? '#eab308' : '#22d3ee';
 
   return (
+    <mesh rotation={[0.35, 0.6, 0]}>
