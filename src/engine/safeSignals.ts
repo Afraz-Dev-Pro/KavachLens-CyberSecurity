@@ -45,3 +45,4 @@ const COERCION_OR_TRAP_PATTERNS = [
   /\.apk\b/i,
   /\b(?:digital\s+arrest|cbi\s+officer|narcotics\s+parcel|mumbai\s+crime\s+branch)\b/i,
   /\b(?:account|sim|aadhaar|pan|electricity|power)\s+(?:will\s+be\s+)?(?:blocked|suspended|deactivated|disconnected)\s+(?:today|tonight|within|in\s+\d+\s+(?:hr|hrs|hour|hours|min|mins))\b/i,
+];
