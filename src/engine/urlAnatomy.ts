@@ -102,3 +102,4 @@ const OFFICIAL_DOMAINS = new Set([
   'paytmbank.com',
   'phonepe.com',
   'pay.google.com',
+  'irctc.co.in',
