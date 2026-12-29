@@ -553,3 +553,4 @@ function buildAttackPath(
       ...extractedUrls
         .filter((u) => u.anatomy.riskContribution > 0)
         .map(() => 'TECH_URL_DECEPTION'),
+    ])
