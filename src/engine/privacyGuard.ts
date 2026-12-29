@@ -98,3 +98,4 @@ export function getPrivacyGuardStatus(doc?: GuardableGlobal['document']): Privac
 export function resetPrivacyGuardState(): void {
   installed = false;
   blockedAttempts = 0;
+  lastBlockedTarget = null;
