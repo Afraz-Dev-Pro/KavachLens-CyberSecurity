@@ -321,3 +321,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const explicitProtocolMatch = /^([a-z][a-z0-9+.-]*:)\/\//i.exec(cleaned);
   const rawProtocolMatch = /^([a-z][a-z0-9+.-]*:)\/\//i.exec(normalizedCandidate);
   const protocol = rawProtocolMatch ? rawProtocolMatch[1].toLowerCase() : '';
+
+  if (!explicitProtocolMatch) {
