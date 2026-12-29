@@ -548,6 +548,7 @@ function AttackPath2DFlowchart({
 }: Fallback2DFlowProps) {
   return (
     <div className="kavach-grid-bg relative flex min-h-[21rem] flex-col justify-between rounded-xl border border-slate-800/90 bg-slate-950/90 p-4 sm:p-6">
+      {reason && (
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
