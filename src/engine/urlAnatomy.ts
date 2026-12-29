@@ -154,3 +154,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'gst',
   'trai',
   'jio',
+  'airtel',
