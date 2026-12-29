@@ -284,3 +284,4 @@ function collectRuleRegexMatches(
   normalized: string,
   rawStartMap: number[],
   rawEndMap: number[],
+  rawText: string,
