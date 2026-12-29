@@ -162,3 +162,4 @@ export interface MatchedRule {
 }
 
 /** Communication medium where an Indian scam or legitimate message typically appears. */
+export type SampleChannel = 'SMS' | 'WhatsApp' | 'UPI' | 'Email' | 'Call';
