@@ -55,6 +55,8 @@ const RISK_STYLES: Record<
     dot: 'bg-rose-500',
     label: 'Critical Threat',
   },
+};
+
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
