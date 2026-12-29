@@ -384,3 +384,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     subdomain = sliced.subdomain;
     domain = sliced.domain;
     tld = sliced.tld;
+
+    // Guard against bogus bare non-domain strings like "Rs.500" or "v2.0"
