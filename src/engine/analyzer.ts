@@ -176,3 +176,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     ],
     indianContext: 'Pretext often used to escalate into fake police/cyber-cell extortion calls.',
   },
+  {
