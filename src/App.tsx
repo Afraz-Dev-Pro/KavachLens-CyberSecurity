@@ -196,7 +196,7 @@ export function App() {
             onToggleRule={handleToggleRule}
             onUpdateRuleWeight={handleUpdateRuleWeight}
             onResetRules={handleResetRules}
-            evaluateText={(text) => createPlaceholderAnalysis(text, rules)}
+            evaluateText={(text) => analyzeMessage(text, activeRules)}
             onLoadInScanner={(text) => {
               setInputText(text);
               setActiveTab('scanner');
