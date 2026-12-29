@@ -220,6 +220,7 @@ export function App() {
             <button
               key={id}
               type="button"
+              onClick={() => setActiveTab(id)}
     </div>
   );
 }
