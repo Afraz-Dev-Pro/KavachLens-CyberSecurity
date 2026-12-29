@@ -565,3 +565,5 @@ function buildAttackPath(
         .map(() => 'TECH_MALICIOUS_PAYLOAD'),
     ])
   );
+
+  const stageStatus = (rulesForStage: string[], criticalThreshold: number): AttackStageStatus => {
