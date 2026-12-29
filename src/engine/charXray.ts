@@ -109,3 +109,4 @@ const SPOOFABLE_BRANDS = new Set([
   'hdfcbank',
   'icici',
   'icicibank',
+  'axis',
