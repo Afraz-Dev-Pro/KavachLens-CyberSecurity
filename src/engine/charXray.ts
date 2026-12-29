@@ -134,3 +134,5 @@ const SPOOFABLE_BRANDS = new Set([
 function formatCodePoint(cp: number): string {
   return `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`;
 }
+
+function isIndicCodePoint(cp: number | undefined): boolean {
