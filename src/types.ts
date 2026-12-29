@@ -70,3 +70,5 @@ export interface UrlAnatomy {
   /** Numeric risk score points [0-100] contributed by this URL. */
   riskContribution: number;
 }
+
+/** Category of suspicious Unicode or invisible character obfuscation. */
