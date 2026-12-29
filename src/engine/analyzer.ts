@@ -33,3 +33,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'account will be blocked',
       'account suspended',
       'sim will be deactivated',
+      'update kyc immediately',
