@@ -12,3 +12,4 @@ export {
   installPrivacyGuard,
   resetPrivacyGuardState,
   type GuardableGlobal,
+  type PrivacyGuardStatus,
