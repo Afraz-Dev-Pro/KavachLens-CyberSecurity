@@ -150,6 +150,7 @@ export function App() {
               >
                 <span className={`h-2 w-2 rounded-full ${riskStyle.dot}`} />
                 {riskStyle.label}: {analysisResult.score}/100
+              </span>
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-8">
