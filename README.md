@@ -152,3 +152,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **Transparent Failure Disclosure:** Documents **5 honest False Negative & Near-Miss Case Studies (`FC_001`–`FC_005`)** explaining exact heuristic limits and future mitigations (`Test Live ↗`).
 
 <div align="center">
+  <img src="docs/screenshots/07-eval-lab-matrix.png" alt="Rules & Evaluation Lab displaying 100% Precision, 92.5% Recall, 0% FPR, 96.1% F1, interactive 2x2 Confusion Matrix, and expanded SCAM_001 reasoning" width="95%" />
