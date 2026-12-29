@@ -528,3 +528,5 @@ function buildAttackPath(
 ): AttackStage[] {
   const byCategory = (categories: RuleCategory[]): string[] =>
     matchedRules.filter((r) => categories.includes(r.category)).map((r) => r.ruleId);
+
+  const stage1Rules = byCategory(['urgency', 'reward_lure']);
