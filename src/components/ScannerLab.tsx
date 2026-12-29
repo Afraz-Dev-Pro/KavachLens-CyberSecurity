@@ -323,6 +323,7 @@ export function ScannerLab({
         return [
           {
             id: `${analysis.score}-${trimmed.slice(0, 20)}`,
+            label: shortLabel,
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
