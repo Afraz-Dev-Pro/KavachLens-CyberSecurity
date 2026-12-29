@@ -522,3 +522,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
  * defanged links (`hxxp`, `[.]`), `@` credential traps, and obfuscated Unicode links.
  */
 export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
+  if (!text) return [];
