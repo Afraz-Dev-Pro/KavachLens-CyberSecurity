@@ -138,6 +138,7 @@ export function App() {
                     }`}
                   >
                     <Icon className="h-4 w-4" />
+                    <span>{label}</span>
               >
                 <Icon className="h-4 w-4" />
                 {label}
