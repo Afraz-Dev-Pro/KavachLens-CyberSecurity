@@ -509,3 +509,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     tld,
     path,
     query,
+    flags,
