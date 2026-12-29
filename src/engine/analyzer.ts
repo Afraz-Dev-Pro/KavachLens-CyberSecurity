@@ -242,3 +242,4 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
   } catch {
     return null;
   }
+}
