@@ -9,3 +9,4 @@ export const SCAM_RULES: ScamRule[] = [
     weight: 28,
     enabled: true,
     description: 'Detects urgent bank or SIM KYC suspension threats demanding immediate action.',
+    keywords: ['kyc expire', 'account blocked', 'sim will be deactivated', 'update kyc immediately'],
