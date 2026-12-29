@@ -74,3 +74,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
           },
         ]
       : [],
+    attackPath: createPlaceholderAttackPath(),
