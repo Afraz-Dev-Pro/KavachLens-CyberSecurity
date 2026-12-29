@@ -60,7 +60,7 @@ const RISK_STYLES: Record<
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
-  const [rules, setRules] = useState<ScamRule[]>(defaultScamRules);
+  const [activeRules, setActiveRules] = useState<ScamRule[]>(defaultScamRules);
 
   const analysis = useMemo(() => createPlaceholderAnalysis(inputText, rules), [inputText, rules]);
   const privacy = getPrivacyGuardStatus();
