@@ -1074,8 +1074,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                         onChange={() => toggleChecklist(item.id)}
                         className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-emerald-400"
                       />
-                      <span>
-                        <strong className="font-medium text-zinc-100">{item.label}</strong>
+                      <span className="min-w-0 flex-1">
                         {item.detail ? (
                           <span className="mt-0.5 block text-[11px] text-zinc-400">
                             {item.detail}
