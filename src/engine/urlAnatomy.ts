@@ -510,3 +510,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     path,
     query,
     flags,
+    isIpAddress,
