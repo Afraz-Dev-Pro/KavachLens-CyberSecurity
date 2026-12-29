@@ -50,3 +50,4 @@
 - [Architecture & Project Structure](#architecture--project-structure)
 - [Local Development & Verification](#local-development--verification)
 - [Cloudflare Workers Deployment & CI/CD](#cloudflare-workers-deployment--cicd)
+- [Author, Socials & Contributors](#author-socials--contributors)
