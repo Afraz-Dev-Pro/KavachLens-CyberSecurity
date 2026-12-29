@@ -49,3 +49,4 @@ Before every commit or PR push, run:
 ```bash
 npx tsc --noEmit
 npm run build
+npm test
