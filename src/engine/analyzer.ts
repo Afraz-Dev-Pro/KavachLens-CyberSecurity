@@ -552,3 +552,4 @@ function buildAttackPath(
       ...byCategory(['link_deception', 'remote_access']),
       ...extractedUrls
         .filter((u) => u.anatomy.riskContribution > 0)
+        .map(() => 'TECH_URL_DECEPTION'),
