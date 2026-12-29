@@ -130,3 +130,5 @@ export function App() {
             Offline Lock: {privacy.cspEnforced ? 'CSP + Guard Active' : 'Guard Active'}
           </span>
         </div>
+
+        <nav className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-2" aria-label="Workspace Tabs">
