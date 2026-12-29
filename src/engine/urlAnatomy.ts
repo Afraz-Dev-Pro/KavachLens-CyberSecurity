@@ -81,3 +81,4 @@ const OFFICIAL_DOMAINS = new Set([
   'sbi.co.in',
   'onlinesbi.sbi',
   'sbi.bank.in',
+  'hdfcbank.com',
