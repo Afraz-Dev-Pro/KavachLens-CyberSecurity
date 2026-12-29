@@ -276,3 +276,4 @@ export interface AnalysisResult {
   matchedRules: MatchedRule[];
   /** Exact non-overlapping or ordered character spans for inline text highlighting. */
   highlights: HighlightSpan[];
+  /** Extracted and dissected URLs/links found in the message. */
