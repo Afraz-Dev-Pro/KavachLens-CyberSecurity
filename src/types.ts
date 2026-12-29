@@ -215,3 +215,4 @@ export interface EvalSampleResult {
   expected: SampleLabel;
   predicted: SampleLabel;
   score: number;
+  level: RiskLevel;
