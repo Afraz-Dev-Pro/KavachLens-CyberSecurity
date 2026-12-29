@@ -217,3 +217,4 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
     }
   }
   return merged;
+}
