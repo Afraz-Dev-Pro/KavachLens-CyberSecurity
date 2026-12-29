@@ -57,3 +57,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'upi pin to claim',
       'cashback approved',
     ],
+    patterns: [
