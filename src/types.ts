@@ -263,3 +263,5 @@ export interface SafetyResource {
   /** Whether the helpline operates 24x7. */
   available24x7?: boolean;
 }
+
+/** Complete forensic output returned by the zero-latency local analysis engine. */
