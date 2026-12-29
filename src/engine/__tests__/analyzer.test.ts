@@ -223,3 +223,4 @@ describe('KavachLens Core Engine', () => {
           label: 'legit',
           category: 'OTP',
           channel: 'SMS',
+          text: 'AX-HDFCBK: OTP 619204 for Rs.899 at Flipkart. Valid 5 mins. Never share OTP with anyone.',
