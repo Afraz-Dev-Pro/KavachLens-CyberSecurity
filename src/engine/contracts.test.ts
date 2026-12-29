@@ -51,4 +51,5 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
     const metrics = evaluateDataset(dataset, SCAM_RULES);
 
     expect(metrics.confusionMatrix.tp).toBeGreaterThanOrEqual(35);
+    expect(metrics.confusionMatrix.fp).toBe(0);
 });
