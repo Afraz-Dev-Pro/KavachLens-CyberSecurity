@@ -309,3 +309,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
     if (isControlCodePoint(cp)) {
       anomalies.push({
         index: utf16Index,
+        char: ch,
