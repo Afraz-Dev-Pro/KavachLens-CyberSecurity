@@ -157,3 +157,4 @@ export interface MatchedRule {
   matchedText: string[];
   /** Clear explanation of why this rule fired on the current text. */
   reason: string;
+  /** Indian threat context associated with this match. */
