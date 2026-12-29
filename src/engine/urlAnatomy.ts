@@ -499,3 +499,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       riskContribution: 0,
     };
   }
+
+  return {
