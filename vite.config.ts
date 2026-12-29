@@ -13,3 +13,4 @@ function devServerCspPlugin(): Plugin {
     transformIndexHtml(html) {
       return html.replace(
         "script-src 'self';",
+        "script-src 'self' 'unsafe-inline';"
