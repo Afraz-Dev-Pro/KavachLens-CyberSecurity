@@ -280,3 +280,4 @@ function isNegatedCredentialMatch(
 
 function collectRuleRegexMatches(
   regex: RegExp,
+  rule: ScamRule,
