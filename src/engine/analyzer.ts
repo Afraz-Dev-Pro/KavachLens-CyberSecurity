@@ -568,3 +568,4 @@ function buildAttackPath(
 
   const stageStatus = (rulesForStage: string[], criticalThreshold: number): AttackStageStatus => {
     if (rulesForStage.length === 0) return 'clear';
+    return score >= criticalThreshold || rulesForStage.length >= 2 ? 'critical' : 'triggered';
