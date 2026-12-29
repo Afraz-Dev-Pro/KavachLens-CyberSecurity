@@ -222,3 +222,4 @@ export interface EvalSampleResult {
 }
 
 /** Aggregate evaluation metrics rendered in Tab 3 (Rules & Evaluation Lab). */
+export interface EvalMetrics {
