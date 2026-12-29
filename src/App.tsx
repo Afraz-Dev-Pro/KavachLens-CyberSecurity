@@ -131,6 +131,7 @@ export function App() {
                     type="button"
                     onClick={() => setActiveTab(id)}
                     aria-current={isActive ? 'page' : undefined}
+                    className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
               >
                 <Icon className="h-4 w-4" />
                 {label}
