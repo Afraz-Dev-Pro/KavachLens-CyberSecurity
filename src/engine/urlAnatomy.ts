@@ -356,3 +356,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       port = hostPort.slice(colonIdx + 1);
     }
   }
+
+  host = host.toLowerCase().replace(/\.+$/, '');
