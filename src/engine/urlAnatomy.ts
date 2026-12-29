@@ -416,3 +416,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (rawAnomalies.length > 0) {
     flags.push('homoglyph_or_invisible_in_url');
     riskContribution += 26;
+  }
