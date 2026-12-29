@@ -19,3 +19,5 @@ export type RuleCategory =
   | 'impersonation'
   | 'safe_context'
   | (string & {});
+
+/** Severity tier for matched evidence highlights and UI callouts. */
