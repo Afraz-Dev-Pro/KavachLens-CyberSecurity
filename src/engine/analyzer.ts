@@ -434,3 +434,4 @@ function buildCharAnomalyFindings(
       weight: cfg.cap,
       scoreContribution: contribution,
       matchedText: summaryTokens.slice(0, 5),
+      reason: `Detected ${list.length} ${type} anomaly character(s): ${summaryTokens.slice(0, 3).join(', ')}.`,
