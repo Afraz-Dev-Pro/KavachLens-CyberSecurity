@@ -129,3 +129,4 @@ const SPOOFABLE_BRANDS = new Set([
   'jio',
   'kyc',
   'otp',
+]);
