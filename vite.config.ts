@@ -42,6 +42,7 @@ export default defineConfig({
               test: /node_modules[\\/]@react-three[\\/]/,
               priority: 15,
             },
+            {
   },
   test: {
     environment: 'node',
