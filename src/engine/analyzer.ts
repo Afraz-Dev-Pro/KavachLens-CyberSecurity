@@ -570,3 +570,5 @@ function buildAttackPath(
     if (rulesForStage.length === 0) return 'clear';
     return score >= criticalThreshold || rulesForStage.length >= 2 ? 'critical' : 'triggered';
   };
+
+  const activeEarlyStages = [stage1Rules, stage2Rules, stage3Rules, stage4Rules].filter(
