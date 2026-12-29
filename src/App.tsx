@@ -227,6 +227,7 @@ export function App() {
                   ? 'border-t-2 border-cyan-400 bg-cyan-500/10 text-cyan-200'
                   : 'border-t-2 border-transparent text-slate-400 hover:text-slate-200'
               }`}
+            >
     </div>
   );
 }
