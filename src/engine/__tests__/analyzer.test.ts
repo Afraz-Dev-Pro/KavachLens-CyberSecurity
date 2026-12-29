@@ -155,3 +155,4 @@ describe('KavachLens Core Engine', () => {
       const anomalies = inspectCharAnomalies(hindi);
       expect(anomalies).toHaveLength(0);
     });
+  });
