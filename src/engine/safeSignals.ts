@@ -101,3 +101,5 @@ export function assessLegitContext(
       safeSignals: [],
     };
   }
+
+  const urls = context.urls ?? analyzeUrls(text);
