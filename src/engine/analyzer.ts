@@ -383,3 +383,4 @@ function buildCharAnomalyFindings(
       name: 'Cross-Script Homoglyph Spoofing',
       base: 16,
       perItem: 6,
+      cap: 34,
