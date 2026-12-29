@@ -386,6 +386,7 @@ function StageNodeMesh({
           emissiveIntensity={isSelected ? 1.1 : 0.5}
           roughness={0.2}
           metalness={0.8}
+        />
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
