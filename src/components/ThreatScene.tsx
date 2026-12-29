@@ -561,6 +561,7 @@ function AttackPath2DFlowchart({
           aria-hidden="true"
           viewBox="0 0 1000 80"
           preserveAspectRatio="none"
+          className="pointer-events-none absolute top-1/2 hidden h-16 w-full -translate-y-1/2 md:block"
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
