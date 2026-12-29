@@ -44,3 +44,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
     },
     {
       id: 'impact',
+      step: 5,
