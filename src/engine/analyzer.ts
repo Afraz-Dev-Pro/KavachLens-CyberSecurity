@@ -595,3 +595,4 @@ function buildAttackPath(
           : 'No coercive urgency or reward hook detected.',
       status: stageStatus(stage1Rules, 70),
       matchedRules: stage1Rules,
+    },
