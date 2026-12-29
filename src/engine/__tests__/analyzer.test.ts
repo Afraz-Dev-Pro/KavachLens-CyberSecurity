@@ -189,3 +189,4 @@ describe('KavachLens Core Engine', () => {
       expect(urls[4].subdomain).toBe('hdfc');
       expect(urls[4].tld).toBe('xyz');
       expect(urls[4].flags).toContain('defanged_obfuscation');
+      expect(urls[4].flags).toContain('brand_in_subdomain:hdfc');
