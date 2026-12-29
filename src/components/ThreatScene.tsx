@@ -82,6 +82,7 @@ const STATUS_THEME: Record<
     label: 'Triggered',
   },
   critical: {
+    primary: '#f43f5e',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
