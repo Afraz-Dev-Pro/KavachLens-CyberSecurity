@@ -152,3 +152,4 @@ export interface MatchedRule {
   /** Configured weight of the rule at evaluation time. */
   weight: number;
   /** Actual points added to the final risk score after capping/diminishing rules. */
+  scoreContribution: number;
