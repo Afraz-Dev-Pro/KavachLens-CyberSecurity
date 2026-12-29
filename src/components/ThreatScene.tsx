@@ -364,6 +364,7 @@ function StageNodeMesh({
       <mesh ref={coreRef}>
         {stage.step === 5 ? (
           <dodecahedronGeometry args={[0.48, 0]} />
+        ) : stage.step % 2 === 0 ? (
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
