@@ -214,3 +214,4 @@ interface TokenInfo {
 }
 
 function buildTokenMap(text: string): TokenInfo[] {
+  const tokens: TokenInfo[] = [];
