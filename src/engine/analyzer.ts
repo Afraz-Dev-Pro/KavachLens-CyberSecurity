@@ -475,3 +475,5 @@ function buildUrlFindings(
   if (riskySpans.length === 0) {
     return { matchedRules: [], highlights: [], totalScore: 0 };
   }
+
+  const sortedByRisk = [...riskySpans].sort(
