@@ -312,3 +312,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const defanged =
     /^hxxps?:\/\//i.test(normalizedCandidate) ||
     /\[\.\]|\(\.\)|\[dot\]/i.test(normalizedCandidate);
+
+  let cleaned = normalizedCandidate
