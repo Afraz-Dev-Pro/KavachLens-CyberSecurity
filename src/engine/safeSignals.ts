@@ -187,3 +187,4 @@ export function assessLegitContext(
 
   return {
     hasDltHeader,
+    dltHeaderMatch,
