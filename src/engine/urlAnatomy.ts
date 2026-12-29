@@ -515,3 +515,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     isShortener,
     riskContribution: Math.min(100, riskContribution),
   };
+}
