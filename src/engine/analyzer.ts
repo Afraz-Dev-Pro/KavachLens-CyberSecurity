@@ -796,3 +796,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
   matchedRules.push(...urlFindings.matchedRules, ...charFindings.matchedRules);
   candidateHighlights.push(...urlFindings.highlights, ...charFindings.highlights);
+
+  const preMitigationScore = ruleScore + urlFindings.totalScore + charFindings.totalScore;
