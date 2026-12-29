@@ -364,3 +364,5 @@ B.Tech CSE (IoT, Cybersecurity & Blockchain), Heritage Institute of Technology, 
 | **Afraz Ahamed** | **[`@Afraz-Dev-Pro`](https://github.com/Afraz-Dev-Pro)** · [LinkedIn](https://www.linkedin.com/in/afraz-ahamed-94601442b/) | Lead Architect — Core deterministic engine (`charXray`, `urlAnatomy`, `safeSignals`, `analyzer`, `privacyGuard`), shared contracts (`src/types.ts`), Tab 2 3D Attack-Path Visualizer, UI/UX redesign & Cloudflare Workers CI/CD |
 | **`@tejashdarknorth-creator`** | **[`github.com/tejashdarknorth-creator`](https://github.com/tejashdarknorth-creator)** | Scanner Workbench UI (`ScannerLab.tsx`), India Cyber-Response Action Kit (`IndiaActionKit.tsx`) & verified Indian helpline/playbook directory (`safetyResources.ts`) |
 | **`@danishhossain12345-pixel`** | **[`github.com/danishhossain12345-pixel`](https://github.com/danishhossain12345-pixel)** | 14-Rule Indian scam catalog (`rules.ts`), 60-sample anonymized evaluation dataset (`dataset.json`), honest failure studies (`failureCases.ts`) & Rules Evaluation Lab (`RulesEvalLab.tsx`) |
+
+---
