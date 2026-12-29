@@ -604,6 +604,7 @@ export function ScannerLab({
               {safeHighlights.length === 0 ? (
                 <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
                   0 suspicious spans
+                </span>
                 <div className="flex flex-wrap gap-1.5">
                   {(['all', 'critical', 'high', 'medium', 'low'] as const).map((sev) => {
                     if (sev !== 'all' && severityCounts[sev] === 0) return null;
