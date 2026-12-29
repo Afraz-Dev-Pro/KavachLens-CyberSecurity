@@ -293,3 +293,4 @@ export type AppTab = 'scanner' | 'visualizer' | 'eval' | 'action';
 
 /** Shared component props contract for Member 3's Tab 1 Scanner Lab. */
 export interface ScannerLabProps {
+  inputText: string;
