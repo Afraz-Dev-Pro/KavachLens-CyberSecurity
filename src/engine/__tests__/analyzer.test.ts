@@ -127,3 +127,5 @@ describe('KavachLens Core Engine', () => {
       expect(signals.every((s) => s.id === 'qualified-mimicry-warning')).toBe(true);
     });
   });
+
+  describe('Homoglyph, ZWSP, and BiDi character X-Ray', () => {
