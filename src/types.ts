@@ -238,3 +238,4 @@ export type AlertLanguage = 'en' | 'hi' | 'hinglish';
 /** Resource category for Member 3's verified Indian cyber-safety directory. */
 export type SafetyResourceCategory =
   | 'helpline'
+  | 'portal'
