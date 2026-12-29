@@ -67,3 +67,4 @@ export function installPrivacyGuard(
         return originalFetch(input, ...rest);
       }
       blockedAttempts += 1;
+      lastBlockedTarget = target;
