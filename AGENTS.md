@@ -10,3 +10,5 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 4. **100% Offline-First Privacy Guarantee:** Never add `fetch()`, `XMLHttpRequest`, `WebSocket`, analytics, external fonts, CDN scripts, or remote HDRI/texture assets. `index.html` enforces `connect-src 'none';` via Content-Security-Policy.
 
 ---
+
+## Strict 3-Member File Ownership Boundaries
