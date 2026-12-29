@@ -271,3 +271,4 @@ KavachLens/
 │   │   ├── IndiaActionKit.tsx     # Tab 4: 1930/NCRP Action Kit & Multilingual Alert Generator
 │   │   └── PrivacyBadge.tsx       # Header "0 Bytes Sent · 100% Local" telemetry inspector
 │   ├── data/
+│   │   ├── rules.ts               # 14 explainable Indian scam detection rules (ScamRule[])
