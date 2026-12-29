@@ -38,3 +38,4 @@ export function RulesEvalLab({
             key={rule.id}
             type="button"
             onClick={() => onToggleRule(rule.id)}
+            className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 text-left transition hover:border-cyan-500/40"
