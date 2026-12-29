@@ -76,6 +76,7 @@ const STATUS_THEME: Record<
     primary: '#f59e0b',
     emissive: '#d97706',
     beam: '#fbbf24',
+    badge: 'border-amber-400/50 bg-amber-500/15 text-amber-200',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
