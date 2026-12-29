@@ -23,3 +23,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setOpen(false);
       }
+    };
