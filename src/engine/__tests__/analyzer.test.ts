@@ -55,3 +55,5 @@ describe('KavachLens Core Engine', () => {
       expect(['suspicious', 'critical']).toContain(result.level);
       expect(result.matchedRules.some((r) => r.ruleId === 'IN_DIGITAL_ARREST_COERCION')).toBe(true);
     });
+
+    it('detects AnyDesk / malicious APK remote-access traps', () => {
