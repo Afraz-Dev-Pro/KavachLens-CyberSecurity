@@ -47,3 +47,4 @@ describe('privacyGuard', () => {
 
   it('detects whether strict connect-src none CSP is present', () => {
     const withCsp = {
+      querySelector: () => ({
