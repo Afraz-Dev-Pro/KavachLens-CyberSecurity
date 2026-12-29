@@ -330,6 +330,7 @@ export function ScannerLab({
           },
           ...next,
         ].slice(0, 4);
+      });
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
