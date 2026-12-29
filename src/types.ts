@@ -35,3 +35,4 @@ export interface HighlightSpan {
   ruleId: string;
   /** Rule category used for color-coding highlights in Tab 1. */
   category: RuleCategory;
+  /** Visual and analytical severity of this span. */
