@@ -1,2 +1,3 @@
 import type { CharAnomaly, SafeSignal, UrlAnatomy } from '../types';
 import { inspectCharAnomalies } from './charXray';
+import { analyzeUrls } from './urlAnatomy';
