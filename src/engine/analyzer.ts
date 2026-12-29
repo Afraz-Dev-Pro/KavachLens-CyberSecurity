@@ -179,3 +179,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
   {
     id: 'IN_FAKE_CALLBACK_NUMBER',
     name: 'Urgent Personal Mobile Callback Pressure',
+    category: 'impersonation',
