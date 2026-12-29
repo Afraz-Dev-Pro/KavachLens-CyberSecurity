@@ -633,3 +633,4 @@ function buildAttackPath(
       id: 'impact-defense',
       step: 5,
       title: 'Impact & Defense',
+      description:
