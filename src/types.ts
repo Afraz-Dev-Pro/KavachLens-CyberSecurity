@@ -196,3 +196,4 @@ export interface FailureCase {
   /** Label predicted by naive or earlier heuristics. */
   predicted: SampleLabel;
   /** Root cause analysis explaining why naive detection failed. */
+  whyItFailed: string;
