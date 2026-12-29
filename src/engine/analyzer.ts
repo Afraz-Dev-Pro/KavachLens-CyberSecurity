@@ -69,3 +69,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     name: 'Digital Arrest / Law Enforcement Impersonation',
     category: 'authority',
     weight: 42,
+    enabled: true,
