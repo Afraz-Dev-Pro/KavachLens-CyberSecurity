@@ -160,3 +160,4 @@ export function App() {
             onInputChange={setInputText}
             analysis={analysis}
             rules={rules}
+            onNavigateTab={setActiveTab}
