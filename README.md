@@ -361,3 +361,4 @@ B.Tech CSE (IoT, Cybersecurity & Blockchain), Heritage Institute of Technology, 
 
 | Contributor | GitHub Profile | Ownership & Contributions |
 |---|---|---|
+| **Afraz Ahamed** | **[`@Afraz-Dev-Pro`](https://github.com/Afraz-Dev-Pro)** · [LinkedIn](https://www.linkedin.com/in/afraz-ahamed-94601442b/) | Lead Architect — Core deterministic engine (`charXray`, `urlAnatomy`, `safeSignals`, `analyzer`, `privacyGuard`), shared contracts (`src/types.ts`), Tab 2 3D Attack-Path Visualizer, UI/UX redesign & Cloudflare Workers CI/CD |
