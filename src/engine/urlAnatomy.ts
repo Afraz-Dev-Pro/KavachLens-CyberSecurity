@@ -12,3 +12,4 @@ const MULTI_LEVEL_TLDS = new Set([
   'gov.in',
   'nic.in',
   'ac.in',
+  'net.in',
