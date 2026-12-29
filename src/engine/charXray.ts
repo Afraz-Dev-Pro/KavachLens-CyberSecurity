@@ -143,3 +143,4 @@ function isEmojiJoinContext(prevCp: number | undefined, nextCp: number | undefin
   if (prevCp === undefined || nextCp === undefined) return false;
   const isEmoji = (cp: number) =>
     (cp >= 0x1f300 && cp <= 0x1faff) || (cp >= 0x2600 && cp <= 0x27bf);
+  return isEmoji(prevCp) && isEmoji(nextCp);
