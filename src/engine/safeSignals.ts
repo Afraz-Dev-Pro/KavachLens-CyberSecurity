@@ -65,3 +65,5 @@ function hasNonNegatedCredentialAsk(text: string): boolean {
   }
   return false;
 }
+
+function extractDltHeader(text: string): string | null {
