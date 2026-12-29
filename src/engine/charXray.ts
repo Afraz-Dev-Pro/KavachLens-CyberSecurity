@@ -273,3 +273,5 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       utf16Index += ch.length;
       continue;
     }
+
+    while (tokenCursor < tokens.length && tokens[tokenCursor].end <= utf16Index) {
