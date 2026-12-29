@@ -60,3 +60,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'Refund team: please install AnyDesk QuickSupport or download support-kyc.apk and share OTP to finish verification.';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeGreaterThanOrEqual(75);
