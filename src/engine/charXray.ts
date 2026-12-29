@@ -157,3 +157,4 @@ function isAsciiAlphaNum(cp: number): boolean {
 function isControlCodePoint(cp: number): boolean {
   if (cp === 0x09 || cp === 0x0a || cp === 0x0d) return false;
   return (cp >= 0x00 && cp <= 0x1f) || cp === 0x7f || (cp >= 0x80 && cp <= 0x9f);
+}
