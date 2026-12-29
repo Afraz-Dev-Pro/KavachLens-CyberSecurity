@@ -364,3 +364,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   let query = '';
   const hashSplit = rest.split('#')[0];
   const queryIdx = hashSplit.indexOf('?');
+  if (queryIdx >= 0) {
