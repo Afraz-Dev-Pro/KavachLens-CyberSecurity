@@ -1014,6 +1014,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                                         {mr.ruleId} &middot; {mr.name}
                                       </span>
                                       <span className="font-mono text-[11px] font-semibold text-emerald-300 tabular-nums">
+                                        +{mr.scoreContribution} pts
                             </div>
                           )}
                         </div>
