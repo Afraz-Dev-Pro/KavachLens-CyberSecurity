@@ -145,3 +145,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 ---
 
 ### Tab 3 — Rules & Evaluation Lab (`RulesEvalLab`)
+
+- **Interactive ML Benchmark Studio:** Evaluates the rule engine live across all **60 curated Indian corpus samples** (`40` scams + `20` tricky legitimate alerts across `SMS`, `WhatsApp`, `UPI`, `Email`, and `Call`).
