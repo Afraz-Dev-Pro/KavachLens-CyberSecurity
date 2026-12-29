@@ -44,3 +44,4 @@ function isAllowedDevLocalTarget(target: string, isDev: boolean): boolean {
 export function hasStrictConnectNoneCsp(doc?: GuardableGlobal['document']): boolean {
   const targetDoc = doc ?? (typeof document !== 'undefined' ? document : undefined);
   const meta = targetDoc?.querySelector?.('meta[http-equiv="Content-Security-Policy"]');
+  const content = meta?.getAttribute?.('content') ?? '';
