@@ -133,3 +133,5 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 ? 'Hide how local execution works'
                 : 'How local execution protects your data'}
             </button>
+
+            {showExecutionDetails && (
