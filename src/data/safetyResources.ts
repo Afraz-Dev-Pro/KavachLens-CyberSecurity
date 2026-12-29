@@ -69,8 +69,7 @@ export const SAFETY_RESOURCES: SafetyResource[] = [
     id: 'sanchar-saathi-chakshu',
     title: 'Chakshu (DoT) — Report Suspected Fraud',
     category: 'telecom',
-    contact: 'sancharsaathi.gov.in/sfc',
-    url: 'https://sancharsaathi.gov.in/sfc',
+    contact: 'sancharsaathi.gov.in/sfc/',
     description:
       'Department of Telecommunications facility to report suspected scam calls, SMS, or WhatsApp messages when NO money was lost yet.',
     steps: [
