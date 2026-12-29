@@ -511,3 +511,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     query,
     flags,
     isIpAddress,
+    isPunycode,
