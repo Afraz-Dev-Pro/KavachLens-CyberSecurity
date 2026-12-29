@@ -34,3 +34,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       status: 'clear',
       matchedRules: [],
     },
+    {
