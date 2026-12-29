@@ -557,3 +557,4 @@ function buildAttackPath(
   );
   const stage4Rules = Array.from(
     new Set([
+      ...byCategory(['upi_payment', 'credential_harvest', 'remote_access']),
