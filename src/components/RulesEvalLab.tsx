@@ -1011,6 +1011,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                                   >
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                       <span translate="no" className="font-mono text-[11px] font-semibold text-sky-300">
+                                        {mr.ruleId} &middot; {mr.name}
                             </div>
                           )}
                         </div>
