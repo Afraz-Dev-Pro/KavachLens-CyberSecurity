@@ -395,3 +395,4 @@ function buildCharAnomalyFindings(
       severity: 'high',
     },
     bidi: {
+      ruleId: 'TECH_CHAR_BIDI',
