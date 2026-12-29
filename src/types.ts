@@ -220,3 +220,5 @@ export interface EvalSampleResult {
   correct: boolean;
   matchedRuleIds: string[];
 }
+
+/** Aggregate evaluation metrics rendered in Tab 3 (Rules & Evaluation Lab). */
