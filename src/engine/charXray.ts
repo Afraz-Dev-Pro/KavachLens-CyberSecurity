@@ -212,3 +212,5 @@ interface TokenInfo {
   hasAscii: boolean;
   normalizedAscii: string;
 }
+
+function buildTokenMap(text: string): TokenInfo[] {
