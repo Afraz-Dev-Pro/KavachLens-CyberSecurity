@@ -658,6 +658,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 Audit SIM cards issued in your name (TAFCOP) or block stolen phones via CEIR.
               </p>
             </div>
+          </a>
         </div>
       </section>
 
