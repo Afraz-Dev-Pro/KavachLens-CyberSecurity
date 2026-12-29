@@ -612,3 +612,4 @@ function buildAttackPath(
       step: 3,
       title: 'Delivery Vector',
       description:
+        stage3Rules.length > 0
