@@ -399,3 +399,4 @@ function buildCharAnomalyFindings(
       name: 'BiDi Override Character Injection',
       base: 22,
       perItem: 12,
+      cap: 40,
