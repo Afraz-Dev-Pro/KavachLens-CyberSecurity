@@ -1135,6 +1135,7 @@ export const ScannerLab = memo(function ScannerLab({
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </button>
         )}
+      </section>
     </div>
   );
 });
