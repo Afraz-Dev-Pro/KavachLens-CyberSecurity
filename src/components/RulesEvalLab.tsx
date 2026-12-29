@@ -881,6 +881,8 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 const qMeta = QUADRANT_META[quadrant];
                 const isExpanded = Boolean(expandedSampleIds[sample.id]);
                 const predictedLabel = predictedScam ? 'scam' : 'legit';
+                const isCorrect = predictedLabel === sample.label;
+
                 return (
                   <div
                     key={sample.id}
