@@ -307,3 +307,5 @@ KavachLens/
 # 1. Clone the repository
 git clone https://github.com/Afraz-Dev-Pro/KavachLens-CyberSecurity.git
 cd KavachLens-CyberSecurity
+
+# 2. Install dependencies
