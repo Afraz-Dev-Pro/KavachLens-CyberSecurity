@@ -109,3 +109,5 @@ export function assessLegitContext(
 
   const dltHeaderMatch = extractDltHeader(text);
   const hasDltHeader = dltHeaderMatch !== null;
+
+  const officialDomains = urls
