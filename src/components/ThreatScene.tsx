@@ -777,6 +777,7 @@ export function ThreatScene({
           fallback={
             <AttackPath2DFlowchart
               stages={stages}
+              selectedId={selectedStage.id}
       </div>
     </section>
   );
