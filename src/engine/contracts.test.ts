@@ -21,6 +21,7 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
       expect(rule.indianContext.length).toBeGreaterThan(0);
 
       for (const pattern of rule.patterns ?? []) {
+        expect(() =>
     }
   });
 
