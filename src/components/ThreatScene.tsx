@@ -248,6 +248,8 @@ function createStageLabelTexture(
   ctx.lineWidth = isSelected ? 4 : 2.5;
   ctx.strokeStyle = isSelected ? '#e2e8f0' : theme.beam;
   ctx.stroke();
+
+  // Status indicator dot
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
