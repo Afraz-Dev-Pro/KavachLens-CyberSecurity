@@ -178,3 +178,4 @@ export function assessLegitContext(
     }
   } else if (hasDltHeader || hasSecurityDisclaimer) {
     safeSignals.push({
+      id: 'qualified-mimicry-warning',
