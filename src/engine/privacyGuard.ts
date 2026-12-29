@@ -55,3 +55,4 @@ export function installPrivacyGuard(
   scope: GuardableGlobal = globalThis as unknown as GuardableGlobal,
   options?: { isDev?: boolean }
 ): PrivacyGuardStatus {
+  const isDev = options?.isDev ?? Boolean(import.meta.env?.DEV);
