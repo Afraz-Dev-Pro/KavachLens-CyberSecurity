@@ -160,7 +160,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-8">
+      {/* Mobile Compact Live Verdict Strip */}
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
