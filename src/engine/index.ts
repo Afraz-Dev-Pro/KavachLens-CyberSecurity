@@ -11,3 +11,4 @@ export {
   hasStrictConnectNoneCsp,
   installPrivacyGuard,
   resetPrivacyGuardState,
+  type GuardableGlobal,
