@@ -201,3 +201,4 @@ const NEGATION_PREFIX_REGEX = /\b(?:never|not|don'?t|do\s+not|avoid|refuse)(?:\s
 
 function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   if (customRules !== undefined) {
+    return customRules;
