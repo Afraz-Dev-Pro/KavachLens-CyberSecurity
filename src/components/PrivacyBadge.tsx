@@ -103,3 +103,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             </div>
             <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
               <dt className="text-slate-400">Offline Policy</dt>
+              <dd className="mt-1 inline-flex items-center gap-1 font-medium text-emerald-200">
