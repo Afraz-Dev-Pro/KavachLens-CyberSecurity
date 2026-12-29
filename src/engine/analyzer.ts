@@ -309,3 +309,4 @@ function collectRuleRegexMatches(
     matchedStrings.add(rawSlice);
     ruleSpans.push({
       start: mapped.start,
+      end: mapped.end,
