@@ -141,3 +141,4 @@ function isIndicCodePoint(cp: number | undefined): boolean {
 
 function isEmojiJoinContext(prevCp: number | undefined, nextCp: number | undefined): boolean {
   if (prevCp === undefined || nextCp === undefined) return false;
+  const isEmoji = (cp: number) =>
