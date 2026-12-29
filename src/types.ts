@@ -137,3 +137,4 @@ export interface ScamRule {
   keywords?: string[];
   /** Regular expression strings or RegExp literals matched against message text. */
   patterns?: (string | RegExp)[];
+  /** India-specific fraud context (e.g., TRAI, RBI, NPCI, UPI collect, Aadhaar, Digital Arrest). */
