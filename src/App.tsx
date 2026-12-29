@@ -158,3 +158,4 @@ export function App() {
           <ScannerLab
             inputText={inputText}
             onInputChange={setInputText}
+            analysis={analysis}
