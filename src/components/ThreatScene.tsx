@@ -818,6 +818,8 @@ export function ThreatScene({
 
               <CameraController autoRotate={autoRotate} resetCounter={resetCounter} />
             </Canvas>
+
+            <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-800/80 bg-slate-950/80 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-md">
       </div>
     </section>
   );
