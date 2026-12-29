@@ -206,3 +206,4 @@ export function extractSafeSignals(
   context: SafeSignalContext = {}
 ): SafeSignal[] {
   return assessLegitContext(text, context).safeSignals;
+}
