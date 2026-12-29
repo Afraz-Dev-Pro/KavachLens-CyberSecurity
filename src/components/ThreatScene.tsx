@@ -420,6 +420,8 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
   const pulseRef = useRef<THREE.Mesh>(null);
   const scratchPoint = useRef(new THREE.Vector3());
   const theme = STATUS_THEME[status];
+
+  const { curve, tubeGeo } = useMemo(() => {
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
