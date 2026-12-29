@@ -39,3 +39,4 @@ export interface HighlightSpan {
   severity: Severity;
   /** Human-readable forensic explanation for this highlighted phrase or token. */
   reason: string;
+}
