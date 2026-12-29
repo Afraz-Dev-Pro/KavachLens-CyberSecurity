@@ -669,6 +669,7 @@ export function ThreatScene({
   const [webglCrashed, setWebglCrashed] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
   const [resetCounter, setResetCounter] = useState(0);
+  const [selectedStageId, setSelectedStageId] = useState<string>(stages[0].id);
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
