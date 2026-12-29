@@ -218,3 +218,4 @@ const KNOWN_BARE_TLDS = new Set([
   'ai',
   'biz',
   ...RISKY_TLDS,
+]);
