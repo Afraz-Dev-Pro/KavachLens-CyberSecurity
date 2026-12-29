@@ -233,3 +233,4 @@ export interface EvalMetrics {
 }
 
 /** Supported language options for Member 3's shareable family & community alert drafts. */
+export type AlertLanguage = 'en' | 'hi' | 'hinglish';
