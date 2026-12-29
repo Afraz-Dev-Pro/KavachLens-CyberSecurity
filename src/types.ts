@@ -110,3 +110,4 @@ export interface AttackStage {
   /** 1-based sequence index along the attack path. */
   step: number;
   /** Concise stage title for HUD cards and 3D node tooltips. */
+  title: string;
