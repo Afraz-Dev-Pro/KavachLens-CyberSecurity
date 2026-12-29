@@ -307,3 +307,4 @@ export interface ThreatSceneProps {
 }
 
 /** Shared component props contract for Member 2's Tab 3 Rules & Evaluation Lab. */
+export interface RulesEvalLabProps {
