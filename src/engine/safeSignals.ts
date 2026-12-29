@@ -100,3 +100,4 @@ export function assessLegitContext(
       mitigationPoints: 0,
       safeSignals: [],
     };
+  }
