@@ -35,3 +35,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       matchedRules: [],
     },
     {
+      id: 'trap',
