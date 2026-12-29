@@ -565,3 +565,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
  */
 export function analyzeUrls(text: string): UrlAnatomy[] {
   return extractUrlsWithSpans(text).map((entry) => entry.anatomy);
+}
