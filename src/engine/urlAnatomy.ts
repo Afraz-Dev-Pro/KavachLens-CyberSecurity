@@ -518,3 +518,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 }
 
 /**
+ * Extracts URLs and their character spans from raw text, catching bare domains,
