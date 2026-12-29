@@ -120,3 +120,4 @@ describe('KavachLens Core Engine', () => {
     });
 
     it('qualifies fake DLT header mimicry when paired with phishing indicators', () => {
+      const msg =
