@@ -166,3 +166,5 @@ describe('KavachLens Core Engine', () => {
         '4) https://xn--sbi-kyc-9ta.com/login',
         '5) hxxps://hdfc.secure-kyc[.]xyz/verify',
       ].join(' ');
+
+      const urls = analyzeUrls(sample);
