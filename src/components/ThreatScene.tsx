@@ -488,6 +488,7 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
       enableDamping
       dampingFactor={0.07}
       minDistance={5.5}
+      maxDistance={20}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
