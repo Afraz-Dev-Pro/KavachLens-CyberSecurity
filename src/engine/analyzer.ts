@@ -623,3 +623,4 @@ function buildAttackPath(
       step: 4,
       title: 'Payload / Action',
       description:
+        stage4Rules.length > 0
