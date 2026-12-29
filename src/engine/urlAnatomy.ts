@@ -336,3 +336,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   let hostPort = authority;
   const atIdx = authority.lastIndexOf('@');
   if (atIdx >= 0) {
+    userinfo = authority.slice(0, atIdx);
