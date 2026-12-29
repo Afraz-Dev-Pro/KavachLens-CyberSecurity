@@ -316,3 +316,4 @@ function collectRuleRegexMatches(
       severity,
       reason: `${rule.name}: ${rule.description}`,
     });
+  }
