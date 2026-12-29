@@ -341,3 +341,5 @@ KavachLens is deployed on **Cloudflare Workers with Static Assets** (`kavachlens
 ---
 
 ## Author, Socials & Contributors
+
+### Lead Developer & Security Architect
