@@ -125,6 +125,7 @@ export function App() {
             <div className="flex items-center gap-2">
               {TABS.map(({ id, label, icon: Icon }) => {
                 const isActive = activeTab === id;
+                return (
               >
                 <Icon className="h-4 w-4" />
                 {label}
