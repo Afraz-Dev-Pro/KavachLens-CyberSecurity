@@ -32,6 +32,7 @@ import type {
 export interface ThreatSceneComponentProps {
   /** Deterministic analysis output driving the 5-stage 3D & 2D attack path. */
   result: AnalysisResult | null;
+  /** Optional callback fired when a user selects a node in 3D or 2D mode. */
 
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
