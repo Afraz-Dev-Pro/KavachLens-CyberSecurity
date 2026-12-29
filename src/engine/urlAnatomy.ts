@@ -410,3 +410,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (isPunycode) {
     flags.push('punycode_idn');
     riskContribution += 28;
+  }
