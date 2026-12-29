@@ -35,3 +35,4 @@ describe('privacyGuard', () => {
 
     await expect(fakeGlobal.fetch('https://evil.example.com/collect')).rejects.toThrow(
       /KavachLens PrivacyGuard blocked outbound fetch/
+    );
