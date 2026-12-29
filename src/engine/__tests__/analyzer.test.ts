@@ -99,3 +99,4 @@ describe('KavachLens Core Engine', () => {
 
     it('keeps genuine SBI debit alert with official domain safe', () => {
       const msg =
+        'VM-SBIINB: Dear Customer, A/c XX4321 debited by Rs.2,500 on 29Dec. UPI Ref 436120984512. If not done by you, visit https://sbi.co.in.';
