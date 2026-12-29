@@ -49,3 +49,4 @@ describe('privacyGuard', () => {
     const withCsp = {
       querySelector: () => ({
         getAttribute: () => "default-src 'self'; connect-src 'none';",
+      }),
