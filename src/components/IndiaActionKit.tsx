@@ -933,6 +933,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 <span
                   className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                     meetsNcrpMin
+                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
             </div>
             <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200">
               {displayedSummary}
