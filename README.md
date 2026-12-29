@@ -155,3 +155,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <img src="docs/screenshots/07-eval-lab-matrix.png" alt="Rules & Evaluation Lab displaying 100% Precision, 92.5% Recall, 0% FPR, 96.1% F1, interactive 2x2 Confusion Matrix, and expanded SCAM_001 reasoning" width="95%" />
   <br />
   <sub><em><b>Evaluation Studio:</b> Live KPI ribbon, Decision Cutoff calibration, clickable <code>2×2</code> Confusion Matrix, and expanded <code>SCAM_001</code> forensic drill-down.</em></sub>
+</div>
