@@ -68,3 +68,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
     safeSignals: trimmed
       ? [
           {
+            id: 'stub-baseline',
