@@ -689,3 +689,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       summary: 'Enter an SMS, WhatsApp forward, UPI prompt, or URL to inspect it locally.',
     };
   }
+
+  const charAnomalies = inspectCharAnomalies(text);
