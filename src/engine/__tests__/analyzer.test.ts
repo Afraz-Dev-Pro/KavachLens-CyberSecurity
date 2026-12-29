@@ -10,3 +10,4 @@ import {
 import type { DatasetSample, ScamRule } from '../../types';
 
 describe('KavachLens Core Engine', () => {
+  describe('Indian scam detection', () => {
