@@ -20,6 +20,7 @@ import {
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
+} from 'lucide-react';
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
