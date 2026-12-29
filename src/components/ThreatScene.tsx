@@ -873,6 +873,7 @@ export function ThreatScene({
                   selectedStage.status === 'critical' ? 'text-rose-400' : 'text-amber-400'
                 }`}
               />
+            )}
     </section>
   );
 }
