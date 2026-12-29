@@ -23,3 +23,4 @@ function extractTarget(input: unknown): string {
   if (typeof input === 'string') return input;
   if (input instanceof URL) return input.toString();
   if (typeof input === 'object' && input !== null && 'url' in input) {
+    const maybeUrl = (input as { url?: unknown }).url;
