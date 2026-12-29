@@ -119,3 +119,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'teamviewer quicksupport',
       'download apk',
       'support.apk',
+    ],
