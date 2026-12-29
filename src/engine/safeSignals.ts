@@ -79,3 +79,5 @@ function extractDltHeader(text: string): string | null {
   const letterCount = (entityPart.match(/[A-Z]/g) ?? []).length;
   return letterCount >= 4 ? candidate : null;
 }
+
+/**
