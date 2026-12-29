@@ -39,6 +39,7 @@ export interface ThreatSceneComponentProps {
   analysis?: AnalysisResult;
   /** Optional raw text length indicator. */
   inputText?: string;
+  /** Optional callback to navigate between top-level tabs. */
 }
 
 const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.3, 9.6];
