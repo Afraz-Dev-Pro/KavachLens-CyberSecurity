@@ -222,3 +222,4 @@ describe('KavachLens Core Engine', () => {
           id: 'L1',
           label: 'legit',
           category: 'OTP',
+          channel: 'SMS',
