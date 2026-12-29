@@ -607,6 +607,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 cybercrime.gov.in
               </p>
               <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
+                Upload ID (.jpg/.png &le; 5 MB) &amp; 200+ char summary without #$@^* symbols.
               </p>
             </div>
           </a>
