@@ -143,6 +143,8 @@ export function App() {
                 );
               })}
             </div>
+
+            <div className="flex items-center gap-2.5 text-xs">
               >
                 <Icon className="h-4 w-4" />
                 {label}
