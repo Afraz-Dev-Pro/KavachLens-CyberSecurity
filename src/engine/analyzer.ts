@@ -11,3 +11,4 @@ import type {
   MatchedRule,
   RiskLevel,
   RuleCategory,
+  ScamRule,
