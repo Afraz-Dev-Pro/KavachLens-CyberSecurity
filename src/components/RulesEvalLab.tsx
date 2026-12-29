@@ -436,7 +436,7 @@ export function RulesEvalLab({
           </div>
 
           <div className="mt-4">
-            <div className="mb-2 grid grid-cols-[5.5rem_1fr_1fr] gap-2 text-center text-[11px] font-medium uppercase tracking-wider text-slate-400">
+            <div className="mb-2 grid grid-cols-[3.75rem_1fr_1fr] gap-2 text-center text-[10px] font-medium uppercase tracking-wider text-slate-400 sm:grid-cols-[5.5rem_1fr_1fr] sm:text-[11px]">
               <div />
               <div>Predicted Scam</div>
               <div>Predicted Legit</div>
