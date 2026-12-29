@@ -509,3 +509,5 @@ function buildUrlFindings(
     severity: entry.anatomy.riskContribution >= 40 ? 'critical' : 'high',
     reason: `URL deception flags: ${entry.anatomy.flags.join(', ')}`,
   }));
+
+  return { matchedRules, highlights, totalScore };
