@@ -205,7 +205,7 @@ export function App() {
         )}
 
         {activeTab === 'action' && (
-          <IndiaActionKit analysis={analysis} inputText={inputText} />
+          <IndiaActionKit analysis={analysisResult} inputText={inputText} />
         )}
       </main>
     </div>
