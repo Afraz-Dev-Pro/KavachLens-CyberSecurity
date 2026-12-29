@@ -32,3 +32,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'account blocked',
       'account will be blocked',
       'account suspended',
+      'sim will be deactivated',
