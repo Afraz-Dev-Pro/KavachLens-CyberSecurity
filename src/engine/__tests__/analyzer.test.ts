@@ -154,3 +154,4 @@ describe('KavachLens Core Engine', () => {
       const hindi = 'आपका संदेश सुरक्षित है: क्ष\u200Dत्रिय सेवा।';
       const anomalies = inspectCharAnomalies(hindi);
       expect(anomalies).toHaveLength(0);
+    });
