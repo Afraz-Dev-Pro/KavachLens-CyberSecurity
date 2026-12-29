@@ -835,3 +835,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 }
 
 /**
+ * Evaluates a labeled dataset of Indian scam/legitimate messages against the
