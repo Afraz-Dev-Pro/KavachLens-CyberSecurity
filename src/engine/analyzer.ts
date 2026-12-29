@@ -721,3 +721,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
         }
       }
     }
+
+    if (rule.patterns) {
