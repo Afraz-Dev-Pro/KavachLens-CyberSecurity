@@ -146,3 +146,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                   or beacon transmissions so sensitive messages never leave your browser.
                 </p>
               </div>
+            )}
