@@ -273,3 +273,4 @@ KavachLens/
 │   ├── data/
 │   │   ├── rules.ts               # 14 explainable Indian scam detection rules (ScamRule[])
 │   │   ├── dataset.json           # 60 anonymized Indian scam & legit test messages
+│   │   ├── failureCases.ts        # 5 honest failure & near-miss engineering studies
