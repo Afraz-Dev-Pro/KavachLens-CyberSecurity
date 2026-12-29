@@ -550,3 +550,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
     if (!anatomy) continue;
 
     seenRanges.add(rangeKey);
+    results.push({
