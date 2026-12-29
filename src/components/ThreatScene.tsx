@@ -661,6 +661,7 @@ export function ThreatScene({
   const activeResult = result ?? analysis ?? null;
   const stages = useMemo(
     () => (activeResult?.attackPath.length ? activeResult.attackPath : createIdleAttackPath()),
+    [activeResult]
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
