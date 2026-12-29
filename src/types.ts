@@ -195,3 +195,4 @@ export interface FailureCase {
   expected: SampleLabel;
   /** Label predicted by naive or earlier heuristics. */
   predicted: SampleLabel;
+  /** Root cause analysis explaining why naive detection failed. */
