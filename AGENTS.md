@@ -33,3 +33,5 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 - `src/data/safetyResources.ts` (Verified Indian cybercrime helplines, UPI freeze steps, and reporting portals matching `SafetyResource[]`)
 
 > If you need a new shared field or helper interface, coordinate with Member 1 to extend `src/types.ts` rather than redefining duplicate types inside member-owned files.
+
+---
