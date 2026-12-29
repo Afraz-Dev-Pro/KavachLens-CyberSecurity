@@ -543,3 +543,4 @@ function buildAttackPath(
               f === 'punycode_idn' ||
               f === 'userinfo_credential_trap'
           )
+        )
