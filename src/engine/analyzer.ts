@@ -504,3 +504,4 @@ function buildUrlFindings(
     start: entry.start,
     end: entry.end,
     text: text.slice(entry.start, entry.end),
+    ruleId: 'TECH_URL_DECEPTION',
