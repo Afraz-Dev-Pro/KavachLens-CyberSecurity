@@ -117,6 +117,7 @@ export function App() {
         </div>
 
         {/* Desktop / Tablet Segmented Tab Bar */}
+        <div className="hidden border-t border-slate-800/70 md:block">
               >
                 <Icon className="h-4 w-4" />
                 {label}
