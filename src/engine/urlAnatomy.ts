@@ -467,3 +467,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (port && port !== '80' && port !== '443') {
     flags.push(`non_standard_port:${port}`);
     riskContribution += 12;
+  }
