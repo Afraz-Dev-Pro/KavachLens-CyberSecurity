@@ -92,6 +92,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 pb-20 text-slate-100 md:pb-10">
+      {/* Global Sticky Cyber-Glassmorphic Header */}
               </p>
             </div>
           </div>
