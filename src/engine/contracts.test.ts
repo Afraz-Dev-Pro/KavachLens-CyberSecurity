@@ -6,3 +6,4 @@ import { SAFETY_RESOURCES } from '../data/safetyResources';
 import type { DatasetSample } from '../types';
 
 describe('shared Phase 1 contracts and stubs', () => {
+  it('provides 3 valid ScamRule stubs matching src/types.ts', () => {
