@@ -773,3 +773,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     const impactBoost =
       hits === 0 && HIGH_IMPACT_CATEGORIES.has(item.rule.category) && item.rule.weight >= 20
         ? 1.6
+        : 1;
