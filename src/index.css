@@ -62,3 +62,4 @@ pre,
 }
 
 .kavach-flow-line {
+  stroke-dasharray: 6 6;
