@@ -21,3 +21,4 @@ export function RulesEvalLab({
             Placeholder module owned by Member 2. Active rules: {rules.filter((r) => r.enabled).length}/{rules.length} | Dataset samples: {dataset.length} | Failure cases: {failureCases.length}
           </p>
         </div>
+        {onResetRules && (
