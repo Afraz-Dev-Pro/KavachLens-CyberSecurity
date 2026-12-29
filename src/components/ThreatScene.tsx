@@ -154,6 +154,7 @@ function createIdleAttackPath(): AttackStage[] {
     {
       id: 'payload-action',
       step: 4,
+      title: 'Payload / Action',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
