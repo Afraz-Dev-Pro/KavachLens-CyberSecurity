@@ -4,3 +4,4 @@ import {
   hasStrictConnectNoneCsp,
   installPrivacyGuard,
   resetPrivacyGuardState,
+  type GuardableGlobal,
