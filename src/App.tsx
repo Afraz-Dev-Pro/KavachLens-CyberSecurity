@@ -135,6 +135,7 @@ export function App() {
                       isActive
                         ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-100 shadow-[0_0_18px_rgba(34,211,238,0.16)]'
                         : 'border-slate-800/90 bg-slate-900/50 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    }`}
               >
                 <Icon className="h-4 w-4" />
                 {label}
