@@ -35,3 +35,5 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 > If you need a new shared field or helper interface, coordinate with Member 1 to extend `src/types.ts` rather than redefining duplicate types inside member-owned files.
 
 ---
+
+## Git Branch & PR Workflow
