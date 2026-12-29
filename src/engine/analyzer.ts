@@ -168,3 +168,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     keywords: [
       'customs seized',
       'parcel returned',
+      'fedex parcel',
