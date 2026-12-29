@@ -96,3 +96,4 @@ export function getPrivacyGuardStatus(doc?: GuardableGlobal['document']): Privac
 }
 
 export function resetPrivacyGuardState(): void {
+  installed = false;
