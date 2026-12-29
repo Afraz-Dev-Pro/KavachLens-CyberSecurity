@@ -495,7 +495,7 @@ export function RulesEvalLab({
                       type="button"
                       onClick={() => handleToggleQuadrant(quad)}
                       aria-pressed={isActive}
-                      className={`rounded-xl border p-3.5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                      className={`rounded-xl border p-2.5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:p-3.5 ${
                         isActive ? meta.activeStyle : meta.cardStyle
                       }`}
                     >
