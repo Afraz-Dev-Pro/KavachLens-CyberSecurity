@@ -34,3 +34,4 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
           <pointLight position={[4, 4, 4]} intensity={1.4} color="#38bdf8" />
           <ShieldCoreMesh score={analysis.score} />
           <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={0.8} />
+        </Canvas>
