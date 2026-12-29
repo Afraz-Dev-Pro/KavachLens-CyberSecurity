@@ -656,3 +656,4 @@ function buildSummary(
       .slice(0, 2)
       .map((r) => r.name)
       .join(' + ');
+    return `Critical scam threat (${score}/100): ${topNames || 'multiple high-risk indicators'}. Do not click links, share OTP/PIN, or approve payments.`;
