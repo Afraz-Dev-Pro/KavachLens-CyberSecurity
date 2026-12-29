@@ -143,3 +143,4 @@ export interface ScamRule {
 
 /** Runtime match record produced for each ScamRule or technical detector that fired. */
 export interface MatchedRule {
+  /** Triggered rule identifier. */
