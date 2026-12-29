@@ -60,3 +60,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     patterns: [
       '(?:enter|submit|put|type)\\s+(?:your\\s+)?upi\\s+pin\\s+(?:to|for)\\s+(?:receive|credit|refund|claim|cashback)',
       '(?:approve|accept)\\s+(?:the\\s+)?(?:upi\\s+)?(?:collect|payment)\\s+request',
+      'scan\\s+(?:this\\s+)?qr\\s+(?:code\\s+)?to\\s+receive',
