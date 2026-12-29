@@ -736,6 +736,7 @@ export function ScannerLab({
                     const isCleanUrl = u.riskContribution === 0;
                     return (
                       <div
+                        key={`${u.raw}-${idx}`}
                       >
                         <Copy className="h-3 w-3" />
                         {copiedUrlIdx === idx ? 'Copied!' : 'Copy Defanged'}
