@@ -501,6 +501,7 @@ function higherSeverityStatus(a: AttackStageStatus, b: AttackStageStatus): Attac
   if (a === 'critical' || b === 'critical') return 'critical';
   if (a === 'triggered' || b === 'triggered') return 'triggered';
   return 'clear';
+}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
