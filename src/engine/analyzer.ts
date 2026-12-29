@@ -541,3 +541,4 @@ function buildAttackPath(
               f.startsWith('brand_in_subdomain') ||
               f.startsWith('brand_lookalike_domain') ||
               f === 'punycode_idn' ||
+              f === 'userinfo_credential_trap'
