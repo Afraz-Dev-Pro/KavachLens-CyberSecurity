@@ -226,3 +226,4 @@ export interface EvalMetrics {
   precision: number;
   recall: number;
   f1: number;
+  falsePositiveRate: number;
