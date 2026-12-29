@@ -763,6 +763,7 @@ export function ThreatScene({
           {onNavigateTab && (
             <button
               type="button"
+              onClick={() => onNavigateTab(activeResult && activeResult.score >= 25 ? 'action' : 'scanner')}
         </div>
       </div>
 
