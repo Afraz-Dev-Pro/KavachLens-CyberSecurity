@@ -69,6 +69,7 @@ export function App() {
 
   const enabledRuleCount = useMemo(
     () => activeRules.filter((rule) => rule.enabled).length,
+    [activeRules]
   const handleToggleRule = (ruleId: string) => {
     setRules((prev) =>
       prev.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule))
