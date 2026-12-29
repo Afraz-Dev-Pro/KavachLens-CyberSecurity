@@ -155,3 +155,4 @@ export interface MatchedRule {
   scoreContribution: number;
   /** Matched substrings or tokens extracted from the message. */
   matchedText: string[];
+  /** Clear explanation of why this rule fired on the current text. */
