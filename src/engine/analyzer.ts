@@ -12,3 +12,4 @@ import type {
   RiskLevel,
   RuleCategory,
   ScamRule,
+  Severity,
