@@ -18,3 +18,4 @@ describe('KavachLens Core Engine', () => {
 
       expect(result.score).toBeGreaterThanOrEqual(75);
       expect(result.level).toBe('critical');
+      expect(result.urls).toHaveLength(1);
