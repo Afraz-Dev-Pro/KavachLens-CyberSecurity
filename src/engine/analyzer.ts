@@ -430,3 +430,4 @@ function buildCharAnomalyFindings(
     matchedRules.push({
       ruleId: cfg.ruleId,
       name: cfg.name,
+      category: 'obfuscation',
