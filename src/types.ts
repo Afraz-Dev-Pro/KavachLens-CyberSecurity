@@ -63,3 +63,4 @@ export interface UrlAnatomy {
   flags: string[];
   /** True when the host is a raw IPv4/IPv6 address literal. */
   isIpAddress: boolean;
+  /** True when any hostname label uses `xn--` Punycode / IDN encoding. */
