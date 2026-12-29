@@ -113,3 +113,4 @@ export interface AttackStage {
   title: string;
   /** Forensic summary of how this stage operates or why it remained clear. */
   description: string;
+  /** Visual state mapped to 3D node color, pulse intensity, and beam flow. */
