@@ -333,3 +333,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
           type: 'homoglyph',
           looksLike: homoglyph.looksLike,
         });
+      }
