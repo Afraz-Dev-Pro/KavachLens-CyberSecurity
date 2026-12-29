@@ -140,6 +140,7 @@ function createIdleAttackPath(): AttackStage[] {
       step: 2,
       title: 'Deception Layer',
       description: 'Checks brand impersonation, authority claims, and Unicode homoglyphs.',
+      status: 'clear',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
