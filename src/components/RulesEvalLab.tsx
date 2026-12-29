@@ -706,7 +706,7 @@ export function RulesEvalLab({
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search ID, text, or rule..."
                 aria-label="Search evaluation samples"
-                className="w-56 rounded-xl border border-slate-800 bg-slate-950 py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+                className="w-full rounded-xl border border-slate-800 bg-slate-950 py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
               />
             </div>
 
