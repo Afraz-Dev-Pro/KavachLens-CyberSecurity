@@ -790,3 +790,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
     candidateHighlights.push(...item.spans);
   }
+
+  const charFindings = buildCharAnomalyFindings(text, charAnomalies);
