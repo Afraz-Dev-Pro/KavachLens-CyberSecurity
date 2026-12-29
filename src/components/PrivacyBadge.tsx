@@ -150,3 +150,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
           </div>
         </div>
       )}
+    </div>
