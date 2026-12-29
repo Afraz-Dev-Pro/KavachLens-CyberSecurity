@@ -22,3 +22,4 @@ describe('KavachLens Core Engine', () => {
       expect(result.urls[0].subdomain).toBe('sbi');
       expect(result.urls[0].domain).toBe('verify-kyc.xyz');
       expect(result.attackPath).toHaveLength(5);
+      expect(result.attackPath[4].status).toBe('critical');
