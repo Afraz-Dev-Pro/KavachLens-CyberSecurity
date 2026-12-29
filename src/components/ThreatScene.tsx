@@ -722,6 +722,7 @@ export function ThreatScene({
             {!inputText.trim()
               ? 'No message scanned yet — showing baseline idle shield (paste text in Scanner Lab to trace an attack)'
               : activeResult
+                ? `Score ${activeResult.score}/100 (${activeResult.level}) · Click or hover any stage node to inspect attacker tactics`
           </p>
         </div>
 
