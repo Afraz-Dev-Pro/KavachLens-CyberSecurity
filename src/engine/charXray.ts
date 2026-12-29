@@ -224,3 +224,4 @@ function buildTokenMap(text: string): TokenInfo[] {
     let normalized = '';
 
     for (const ch of raw) {
+      const cp = ch.codePointAt(0);
