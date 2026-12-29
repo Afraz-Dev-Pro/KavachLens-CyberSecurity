@@ -255,3 +255,4 @@ describe('KavachLens Core Engine', () => {
 
     it('runs well under 50ms and makes zero outbound network calls', () => {
       const fetchSpy = vi.fn();
+      const xhrSpy = vi.fn();
