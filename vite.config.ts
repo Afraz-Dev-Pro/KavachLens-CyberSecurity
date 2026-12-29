@@ -8,3 +8,4 @@ import tailwindcss from '@tailwindcss/vite';
  */
 function devServerCspPlugin(): Plugin {
   return {
+    name: 'kavachlens-dev-csp',
