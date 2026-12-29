@@ -179,3 +179,4 @@ const LURE_TOKENS = [
   'refund',
   'claim',
   'reward',
+  'cashback',
