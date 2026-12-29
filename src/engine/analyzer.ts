@@ -150,3 +150,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'congratulations you won',
       'kbc lottery',
       'claim your reward',
+      'lottery winner',
