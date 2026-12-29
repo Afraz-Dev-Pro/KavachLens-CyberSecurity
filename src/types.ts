@@ -241,3 +241,4 @@ export type SafetyResourceCategory =
   | 'portal'
   | 'upi_freeze'
   | 'bank_action'
+  | 'telecom'
