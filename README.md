@@ -200,3 +200,5 @@ Built with a responsive bottom navigation dock, `>= 44 px` touch targets across 
   <br />
   <sub><em><b>Mobile View (<code>375×812</code>):</b> Sticky <code>0 Bytes Sent</code> header, compact verdict pill, and thumb-friendly bottom navigation dock.</em></sub>
 </div>
+
+---
