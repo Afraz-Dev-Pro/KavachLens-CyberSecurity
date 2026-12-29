@@ -303,3 +303,4 @@ export interface ScannerLabProps {
 /** Shared component props contract for Member 1's Tab 2 3D Attack-Path Visualizer. */
 export interface ThreatSceneProps {
   analysis: AnalysisResult;
+  inputText?: string;
