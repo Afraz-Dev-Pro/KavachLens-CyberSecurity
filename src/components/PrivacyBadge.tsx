@@ -38,3 +38,5 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [open]);
+
+  return (
