@@ -521,3 +521,4 @@ function classifyRiskLevel(score: number): RiskLevel {
 }
 
 function buildAttackPath(
+  score: number,
