@@ -137,3 +137,4 @@ export function assessLegitContext(
     if (hasDltHeader && dltHeaderMatch) {
       safeSignals.push({
         id: 'safe-dlt-header',
+        label: `Official DLT Header (${dltHeaderMatch})`,
