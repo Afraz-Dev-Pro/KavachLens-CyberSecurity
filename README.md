@@ -237,3 +237,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
   - **False Positive Rate:** `0.0%` (`0 / 20` legit alerts misfired)
   - **F1 Score:** `96.1%` (`TP: 37` · `FN: 3` · `FP: 0` · `TN: 20`)
 - **Known Limitations ([src/data/failureCases.ts](src/data/failureCases.ts)):**
+  - `FC_001` (`SCAM_016`) & `FC_002` (`SCAM_018`): Single-turn zero-link polite Telegram task / IPO lures score `32/100` (`caution`) because explicit payment traps occur in follow-up messages.
