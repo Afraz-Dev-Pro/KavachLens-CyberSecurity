@@ -191,3 +191,4 @@ export interface FailureCase {
   title: string;
   /** Exact input text demonstrating the edge case. */
   sampleText: string;
+  /** Ground-truth label expected by human reviewers. */
