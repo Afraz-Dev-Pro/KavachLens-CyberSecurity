@@ -282,3 +282,4 @@ KavachLens/
 │   │   ├── safeSignals.ts         # TRAI DLT header & legitimate bank-disclaimer trust signals
 │   │   ├── privacyGuard.ts        # Production fetch() / navigator.sendBeacon() blocker
 │   │   ├── index.ts               # Public engine exports
+│   │   ├── contracts.test.ts      # Integration tests for 14 rules, 60-sample corpus & safety data
