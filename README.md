@@ -251,3 +251,4 @@ flowchart LR
   Input --> Url["urlAnatomy.ts (Slicing · Lookalikes · Shorteners)"]
   XRay --> Analyzer["analyzer.ts (14 ScamRules + Diminishing Scoring)"]
   Url --> Analyzer
+  Input --> Safe["safeSignals.ts (DLT Headers · Official .gov.in · Disclaimers)"]
