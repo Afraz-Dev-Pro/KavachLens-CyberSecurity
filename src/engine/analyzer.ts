@@ -197,7 +197,7 @@ const SEVERITY_RANK: Record<Severity, number> = {
   critical: 4,
 };
 
-const NEGATION_PREFIX_REGEX = /\b(?:never|not|don'?t|do\s+not|avoid|refuse)(?:\s+to)?\s+$/i;
+const NEGATION_PREFIX_REGEX =
 
 function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   if (customRules !== undefined) {
