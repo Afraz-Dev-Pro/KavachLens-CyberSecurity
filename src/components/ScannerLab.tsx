@@ -1134,6 +1134,7 @@ export const ScannerLab = memo(function ScannerLab({
             <span>Open India Action Kit</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </button>
+        )}
     </div>
   );
 });
