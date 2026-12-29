@@ -259,3 +259,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
   if (!text) return [];
 
   const anomalies: CharAnomaly[] = [];
+  const tokens = buildTokenMap(text);
