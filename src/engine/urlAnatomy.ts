@@ -54,3 +54,4 @@ const RISKY_TLDS = new Set([
   'club',
   'info',
   'fun',
+]);
