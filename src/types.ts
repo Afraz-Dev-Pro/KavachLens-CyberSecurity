@@ -105,3 +105,4 @@ export type AttackStageStatus = 'clear' | 'triggered' | 'critical';
 
 /** Node in the 5-stage social-engineering & technical kill-chain rendered in Tab 2. */
 export interface AttackStage {
+  /** Stage identifier (e.g., `hook`, `authority`, `obfuscation`, `trap`, `impact`). */
