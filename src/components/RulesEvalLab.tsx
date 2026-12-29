@@ -24,3 +24,4 @@ export function RulesEvalLab({
         {onResetRules && (
           <button
             type="button"
+            onClick={onResetRules}
