@@ -17,28 +17,7 @@ import defaultScamRules from './data/rules';
 import { analyzeMessage } from './engine/index';
 import type { AppTab, RiskLevel, ScamRule } from './types';
 
-  return {
-    score: 0,
-    level: 'safe',
-    latencyMs: 0,
-    matchedRules: [],
-    highlights: [],
-    urls: [],
-    charAnomalies: [],
-    safeSignals: trimmed
-      ? [
-          {
-            id: 'stub-baseline',
-            label: 'Phase 1 Stub Baseline',
-            detail: `${enabledCount} rules loaded. Full zero-latency analyzer engine is scheduled for Phase 2.`,
-          },
-        ]
-      : [],
-    attackPath: createPlaceholderAttackPath(),
-    summary: trimmed
-      ? `Phase 1 stub analyzed ${trimmed.length} characters locally with ${enabledCount} rules active.`
-      : 'Paste a suspicious SMS, WhatsApp forward, UPI request, or URL to inspect it locally.',
-  };
+interface TabConfig {
 }
 
 const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
