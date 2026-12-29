@@ -30,3 +30,4 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
   0x2066: { name: 'Left-to-Right Isolate (LRI)', type: 'bidi' },
   0x2067: { name: 'Right-to-Left Isolate (RLI)', type: 'bidi' },
   0x2068: { name: 'First Strong Isolate (FSI)', type: 'bidi' },
+  0x2069: { name: 'Pop Directional Isolate (PDI)', type: 'bidi' },
