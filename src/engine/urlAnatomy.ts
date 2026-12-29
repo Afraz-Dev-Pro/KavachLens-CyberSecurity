@@ -215,3 +215,4 @@ const KNOWN_BARE_TLDS = new Set([
   'sbi',
   'app',
   'dev',
+  'ai',
