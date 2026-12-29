@@ -227,3 +227,4 @@ function stripTrailingPunctuation(token: string): string {
     if (last === '.' || last === ',' || last === ';' || last === '!' || last === '?' || last === '"' || last === "'" || last === '>') {
       result = result.slice(0, -1);
       continue;
+    }
