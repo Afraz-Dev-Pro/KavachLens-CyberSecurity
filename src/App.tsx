@@ -117,3 +117,4 @@ export function App() {
       <header className="border-b border-slate-800/80 bg-slate-900/70 px-6 py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
+            <ShieldCheck className="h-6 w-6 text-cyan-400" />
