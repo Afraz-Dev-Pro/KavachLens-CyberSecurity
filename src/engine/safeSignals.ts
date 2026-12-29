@@ -144,3 +144,4 @@ export function assessLegitContext(
 
     if (hasOfficialDomain) {
       safeSignals.push({
+        id: 'safe-official-domain',
