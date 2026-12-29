@@ -15,3 +15,4 @@ function ShieldCoreMesh({ score }: { score: number }) {
 }
 
 export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
+  return (
