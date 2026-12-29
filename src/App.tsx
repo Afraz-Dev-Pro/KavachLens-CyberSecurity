@@ -146,6 +146,7 @@ export function App() {
 
             <div className="flex items-center gap-2.5 text-xs">
               <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${riskStyle.badge}`}
               >
                 <Icon className="h-4 w-4" />
                 {label}
