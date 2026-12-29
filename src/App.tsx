@@ -221,6 +221,7 @@ export function App() {
               key={id}
               type="button"
               onClick={() => setActiveTab(id)}
+              aria-current={isActive ? 'page' : undefined}
     </div>
   );
 }
