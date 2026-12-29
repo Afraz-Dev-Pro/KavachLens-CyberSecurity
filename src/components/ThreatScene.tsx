@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import {
   AlertTriangle,
   Box,
+  Layers,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
