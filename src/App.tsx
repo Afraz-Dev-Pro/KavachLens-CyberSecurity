@@ -210,6 +210,7 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
+      <nav
     </div>
   );
 }
