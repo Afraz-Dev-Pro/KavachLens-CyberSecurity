@@ -1108,6 +1108,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
       <VerifiedResourcesPanel resources={resources} />
 
       <footer className="text-center text-xs text-zinc-400">
+        KavachLens is an educational triage and reporting-prep tool &mdash; not legal advice, and it
     </div>
   );
 });
