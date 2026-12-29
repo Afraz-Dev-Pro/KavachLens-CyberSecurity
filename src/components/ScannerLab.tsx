@@ -35,3 +35,4 @@ export function ScannerLab({
         onChange={(event) => onInputChange(event.target.value)}
         rows={5}
         placeholder="Paste suspicious Indian SMS, WhatsApp forward, UPI prompt, or URL here..."
+        className="mt-4 w-full rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
