@@ -14,3 +14,4 @@ function devServerCspPlugin(): Plugin {
       return html.replace(
         "script-src 'self';",
         "script-src 'self' 'unsafe-inline';"
+      ).replace(
