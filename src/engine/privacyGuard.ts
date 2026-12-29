@@ -80,3 +80,4 @@ export function installPrivacyGuard(
         lastBlockedTarget = target;
         return false;
       };
+    }
