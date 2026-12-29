@@ -19,3 +19,4 @@ export function RulesEvalLab({
           </h2>
           <p className="text-sm text-slate-400">
             Placeholder module owned by Member 2. Active rules: {rules.filter((r) => r.enabled).length}/{rules.length} | Dataset samples: {dataset.length} | Failure cases: {failureCases.length}
+          </p>
