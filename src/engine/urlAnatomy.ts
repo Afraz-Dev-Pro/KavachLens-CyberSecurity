@@ -162,3 +162,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'delhivery',
   'fedex',
   'bescom',
+  'msedcl',
