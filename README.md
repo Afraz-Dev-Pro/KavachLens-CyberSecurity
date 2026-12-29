@@ -300,3 +300,5 @@ KavachLens/
 ---
 
 ## Local Development & Verification
+
+**Prerequisites:** Node.js `>= 22` and `npm`.
