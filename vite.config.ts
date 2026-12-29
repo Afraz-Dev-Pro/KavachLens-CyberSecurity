@@ -45,6 +45,7 @@ export default defineConfig({
             {
               name: 'react-vendor',
               test: /node_modules[\\/](react|react-dom|scheduler|lucide-react)[\\/]/,
+              priority: 10,
   },
   test: {
     environment: 'node',
