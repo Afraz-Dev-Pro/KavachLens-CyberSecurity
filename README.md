@@ -286,3 +286,4 @@ KavachLens/
 │   │   ├── privacyGuard.test.ts   # Unit tests for outbound blocker & CSP meta check
 │   │   └── __tests__/
 │   │       └── analyzer.test.ts   # Core unit test suite (scams, legit alerts, X-Ray, URLs, latency)
+│   ├── types.ts                   # Single source of truth for all TypeScript domain contracts
