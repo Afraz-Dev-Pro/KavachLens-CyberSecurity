@@ -781,6 +781,7 @@ export function ThreatScene({
               onSelect={handleSelectStage}
               onHover={setHoveredStage}
               reason="3D renderer switched cleanly to 2D fallback"
+            />
       </div>
     </section>
   );
