@@ -46,3 +46,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="dialog"
+        aria-label="Inspect 0 Bytes Sent local privacy telemetry"
