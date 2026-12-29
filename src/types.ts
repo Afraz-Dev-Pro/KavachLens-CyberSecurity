@@ -211,3 +211,4 @@ export interface ConfusionMatrix {
 
 /** Per-sample evaluation telemetry produced when running the dataset benchmark. */
 export interface EvalSampleResult {
+  sampleId: string;
