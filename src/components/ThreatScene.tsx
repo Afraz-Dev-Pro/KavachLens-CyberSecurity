@@ -12,3 +12,4 @@ function ShieldCoreMesh({ score }: { score: number }) {
       <meshStandardMaterial color={color} wireframe emissive={color} emissiveIntensity={0.45} />
     </mesh>
   );
+}
