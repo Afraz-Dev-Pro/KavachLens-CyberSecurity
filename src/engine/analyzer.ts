@@ -183,3 +183,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     weight: 22,
     enabled: true,
     description: 'Detects official-impersonating alerts urging calls to unverified 10-digit mobile numbers.',
+    patterns: [
