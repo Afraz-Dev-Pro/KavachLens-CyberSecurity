@@ -208,3 +208,4 @@ Built with a responsive bottom navigation dock, `>= 44 px` touch targets across 
 All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongside structural URL inspection (`TECH_URL_DECEPTION`) and character-level Unicode telemetry (`charXray.ts`):
 
 | Rule ID | Name | Category | Default Weight | Indian Fraud Context |
+|---|---|---|---:|---|
