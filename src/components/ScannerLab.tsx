@@ -27,3 +27,4 @@ export function ScannerLab({
           >
             Inspect 3D Attack Path
           </button>
+        )}
