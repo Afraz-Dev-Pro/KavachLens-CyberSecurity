@@ -59,4 +59,5 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
 
     const legit1 = analyzeMessage(dataset.find((s) => s.id === 'LEGIT_002')!.text, SCAM_RULES);
     expect(legit1.level).toBe('safe');
+  });
 });
