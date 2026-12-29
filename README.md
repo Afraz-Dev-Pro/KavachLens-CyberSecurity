@@ -335,3 +335,4 @@ KavachLens is deployed on **Cloudflare Workers with Static Assets** (`kavachlens
 
 - **Live Production URL:** **[https://kavachlens.cybersecuritytool.workers.dev/](https://kavachlens.cybersecuritytool.workers.dev/)**
 - **SPA Routing:** Native `not_found_handling: "single-page-application"` & `html_handling: "auto-trailing-slash"`.
+- **Observability:** Workers Logs (`invocation_logs: true`, `persist: true`) and Traces (`enabled: true`) enabled at `100%` sampling.
