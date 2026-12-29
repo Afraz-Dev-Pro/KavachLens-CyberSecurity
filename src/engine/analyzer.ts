@@ -320,3 +320,4 @@ function collectRuleRegexMatches(
 }
 
 function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[] {
+  if (spans.length <= 1) return spans;
