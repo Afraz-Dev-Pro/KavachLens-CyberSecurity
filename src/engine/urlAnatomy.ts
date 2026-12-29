@@ -265,3 +265,5 @@ function splitRegistrableDomain(host: string): {
   if (labels.length <= 1) {
     return { subdomain: '', domain: cleanHost, tld: '' };
   }
+
+  const lastTwo = `${labels[labels.length - 2]}.${labels[labels.length - 1]}`;
