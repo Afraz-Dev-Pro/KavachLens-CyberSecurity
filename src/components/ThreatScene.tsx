@@ -2,6 +2,7 @@ import {
   Component,
   useEffect,
   useMemo,
+  useRef,
 import { OrbitControls } from '@react-three/drei';
 import type { ThreatSceneProps } from '../types';
 
