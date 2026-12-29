@@ -149,3 +149,4 @@ export interface MatchedRule {
   name: string;
   /** Category of the triggered rule. */
   category: RuleCategory;
+  /** Configured weight of the rule at evaluation time. */
