@@ -254,3 +254,4 @@ function findKeywordRegex(keyword: string): RegExp | null {
 }
 
 function mapNormalizedSpanToRaw(
+  normStart: number,
