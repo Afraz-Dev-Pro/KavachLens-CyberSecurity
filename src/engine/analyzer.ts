@@ -617,3 +617,4 @@ function buildAttackPath(
           : 'No risky delivery link or remote-access vector detected.',
       status: stageStatus(stage3Rules, 65),
       matchedRules: stage3Rules,
+    },
