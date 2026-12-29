@@ -108,3 +108,5 @@ describe('KavachLens Core Engine', () => {
       expect(result.urls[0].riskContribution).toBe(0);
       expect(result.safeSignals.some((s) => s.id === 'safe-official-domain')).toBe(true);
     });
+
+    it('keeps genuine IRCTC PNR booking confirmation safe', () => {
