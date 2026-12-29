@@ -403,3 +403,4 @@ function buildCharAnomalyFindings(
       severity: 'critical',
     },
     control: {
+      ruleId: 'TECH_CHAR_CONTROL',
