@@ -887,3 +887,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     avgLatencyMs,
     confusionMatrix: { tp, fp, tn, fn },
     perSampleResults,
+  };
