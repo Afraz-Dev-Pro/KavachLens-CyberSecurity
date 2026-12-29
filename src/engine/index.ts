@@ -18,3 +18,4 @@ export {
   assessLegitContext,
   extractSafeSignals,
   type LegitContextAssessment,
+  type SafeSignalContext,
