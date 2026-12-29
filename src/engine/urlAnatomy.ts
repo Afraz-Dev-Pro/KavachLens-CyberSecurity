@@ -24,3 +24,4 @@ const MULTI_LEVEL_TLDS = new Set([
   'org.uk',
   'com.au',
   'co.jp',
+]);
