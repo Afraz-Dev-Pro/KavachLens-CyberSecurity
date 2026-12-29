@@ -89,3 +89,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'AX-HDFCBK: OTP 482910 for Rs.1,499 at Amazon. Valid 5 mins. NEVER share OTP with anyone including bank staff.';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeLessThan(25);
