@@ -381,3 +381,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 
   if (!isIpAddress && !isUpiDeepLink) {
     const sliced = splitRegistrableDomain(host);
+    subdomain = sliced.subdomain;
