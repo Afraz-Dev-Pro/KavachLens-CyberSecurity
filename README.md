@@ -253,3 +253,4 @@ flowchart LR
   Url --> Analyzer
   Input --> Safe["safeSignals.ts (DLT Headers · Official .gov.in · Disclaimers)"]
   Safe --> Analyzer
+  Analyzer --> Tab1["ScannerLab.tsx (Risk Gauge · URL Bar · Highlights · Why Safe?)"]
