@@ -50,3 +50,4 @@ export function RulesEvalLab({
           </button>
         ))}
       </div>
+    </section>
