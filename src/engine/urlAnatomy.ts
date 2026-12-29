@@ -143,3 +143,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'bhim',
   'upi',
   'npci',
+  'rbi',
