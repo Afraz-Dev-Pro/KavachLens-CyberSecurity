@@ -405,3 +405,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (isIpAddress) {
     flags.push('raw_ip_address');
     riskContribution += 32;
+  }
