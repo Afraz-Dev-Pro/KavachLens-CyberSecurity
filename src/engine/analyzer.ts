@@ -366,3 +366,4 @@ function buildCharAnomalyFindings(
   const byType = new Map<CharAnomaly['type'], CharAnomaly[]>();
   for (const anomaly of anomalies) {
     const bucket = byType.get(anomaly.type) ?? [];
+    bucket.push(anomaly);
