@@ -130,3 +130,5 @@ export function assessLegitContext(
     if (hasSecurityDisclaimer) mitigationPoints += 14;
     if (hasTransactionalPattern) mitigationPoints += 10;
   }
+
+  const safeSignals: SafeSignal[] = [];
