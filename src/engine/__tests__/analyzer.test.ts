@@ -151,3 +151,4 @@ describe('KavachLens Core Engine', () => {
     });
 
     it('avoids false positives on legitimate Devanagari ZWJ/ZWNJ script text', () => {
+      const hindi = 'आपका संदेश सुरक्षित है: क्ष\u200Dत्रिय सेवा।';
