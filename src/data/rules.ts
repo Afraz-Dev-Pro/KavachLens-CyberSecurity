@@ -12,3 +12,4 @@ export const SCAM_RULES: ScamRule[] = [
     keywords: ['kyc expire', 'account blocked', 'sim will be deactivated', 'update kyc immediately'],
     patterns: ['kyc.*(?:suspend|block|expire|deactivat)'],
     indianContext: 'Common SBI/HDFC/ICICI and TRAI SIM deactivation phishing lure in India.',
+  },
