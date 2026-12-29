@@ -15,3 +15,4 @@ function devServerCspPlugin(): Plugin {
         "script-src 'self';",
         "script-src 'self' 'unsafe-inline';"
       ).replace(
+        "connect-src 'none';",
