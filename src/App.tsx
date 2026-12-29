@@ -91,6 +91,8 @@ export function App() {
   const evaluateWithActiveRules = useCallback(
     (text: string) => analyzeMessage(text, activeRules),
     [activeRules]
+  );
+
   const riskStyle = RISK_STYLES[analysisResult.level];
 
   return (
