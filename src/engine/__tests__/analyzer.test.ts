@@ -147,3 +147,4 @@ describe('KavachLens Core Engine', () => {
       const analysis = analyzeMessage(msg);
       expect(analysis.score).toBeGreaterThanOrEqual(75);
       expect(analysis.urls).toHaveLength(1);
+      expect(analysis.urls[0].flags).toContain('homoglyph_or_invisible_in_url');
