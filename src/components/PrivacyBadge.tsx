@@ -4,3 +4,4 @@ import { getPrivacyGuardStatus } from '../engine/index';
 
 export interface PrivacyBadgeProps {
   /** Synchronous analysis latency in milliseconds for the latest scan. */
+  lastLatencyMs: number;
