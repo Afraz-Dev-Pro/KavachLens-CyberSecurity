@@ -10,3 +10,4 @@ export type RiskLevel = 'safe' | 'caution' | 'suspicious' | 'critical';
 export type RuleCategory =
   | 'urgency'
   | 'authority'
+  | 'upi_payment'
