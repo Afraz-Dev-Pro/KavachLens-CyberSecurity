@@ -195,3 +195,4 @@ const SEVERITY_RANK: Record<Severity, number> = {
   medium: 2,
   high: 3,
   critical: 4,
+};
