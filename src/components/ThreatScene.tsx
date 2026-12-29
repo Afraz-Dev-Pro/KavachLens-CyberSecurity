@@ -166,6 +166,7 @@ function createIdleAttackPath(): AttackStage[] {
       description: 'Evaluates net financial loss exposure versus local KavachLens block.',
       status: 'clear',
       matchedRules: [],
+    },
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
