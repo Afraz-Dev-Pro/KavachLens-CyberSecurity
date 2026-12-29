@@ -228,3 +228,4 @@ function severityFromWeight(weight: number): Severity {
   if (weight >= 25) return 'high';
   if (weight >= 15) return 'medium';
   return 'low';
+}
