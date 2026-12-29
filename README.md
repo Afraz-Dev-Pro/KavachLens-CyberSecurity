@@ -242,3 +242,5 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
   - Borderline cases `FC_004` (`SCAM_006`, `52/100`) and `FC_005` (`LEGIT_009`, `10/100`) are documented directly inside Tab 3 with concrete mitigation proposals.
 
 ---
+
+## Architecture & Project Structure
