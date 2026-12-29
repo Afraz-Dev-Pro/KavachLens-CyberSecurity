@@ -290,3 +290,4 @@ KavachLens/
 │   ├── App.tsx                    # Responsive shell, tab navigation & unified live state
 │   ├── main.tsx                   # App entry & privacy guard initialization
 │   └── index.css                  # Obsidian instrument surface tokens & reduced-motion utilities
+├── index.html                     # Strict CSP (connect-src 'none') SPA host
