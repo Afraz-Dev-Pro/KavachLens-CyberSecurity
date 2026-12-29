@@ -737,6 +737,7 @@ export function ScannerLab({
                     return (
                       <div
                         key={`${u.raw}-${idx}`}
+                        className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/80 p-4"
                       >
                         <Copy className="h-3 w-3" />
                         {copiedUrlIdx === idx ? 'Copied!' : 'Copy Defanged'}
