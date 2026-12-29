@@ -563,6 +563,7 @@ function AttackPath2DFlowchart({
           preserveAspectRatio="none"
           className="pointer-events-none absolute top-1/2 hidden h-16 w-full -translate-y-1/2 md:block"
         >
+          {stages.slice(0, -1).map((stage, idx) => {
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
