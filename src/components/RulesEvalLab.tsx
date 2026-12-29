@@ -46,3 +46,4 @@ export function RulesEvalLab({
                 {rule.enabled ? 'ON' : 'OFF'} ({rule.weight})
               </span>
             </div>
+            <p className="mt-1 text-sm font-medium text-slate-200">{rule.name}</p>
