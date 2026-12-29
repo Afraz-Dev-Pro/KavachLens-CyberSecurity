@@ -54,3 +54,4 @@ describe('KavachLens Core Engine', () => {
       expect(result.score).toBeGreaterThanOrEqual(50);
       expect(['suspicious', 'critical']).toContain(result.level);
       expect(result.matchedRules.some((r) => r.ruleId === 'IN_DIGITAL_ARREST_COERCION')).toBe(true);
+    });
