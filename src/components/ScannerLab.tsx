@@ -314,20 +314,7 @@ export function ScannerLab({
     const trimmed = inputText.trim();
     if (!trimmed) return;
     setSeverityFilter('all');
-    const shortLabel = trimmed.length > 28 ? `${trimmed.slice(0, 26)}…` : trimmed;
-    setHistory((prev) => {
-      const next = prev.filter((item) => item.text !== inputText);
-      return [
-        {
-          id: `${analysis.score}-${trimmed.slice(0, 20)}`,
-          label: shortLabel,
-          score: analysis.score,
-          level: analysis.level,
-          text: inputText,
-        },
-        ...next,
-      ].slice(0, 4);
-    });
+    const isDemoPreset = DEMO_SAMPLES.some((sample) => sample.text === inputText);
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
