@@ -387,3 +387,4 @@ function buildCharAnomalyFindings(
       severity: 'critical',
     },
     zwsp: {
+      ruleId: 'TECH_CHAR_INVISIBLE',
