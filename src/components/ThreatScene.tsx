@@ -36,6 +36,7 @@ export interface ThreatSceneComponentProps {
   onSelectStage?: (stage: AttackStage) => void;
   /** Compatibility alias if caller passes `analysis` instead of `result`. */
   analysis?: AnalysisResult;
+  /** Optional raw text length indicator. */
 
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
