@@ -754,3 +754,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const sortedRuleMatches = [...rawRuleMatches].sort(
     (a, b) => b.rule.weight - a.rule.weight
   );
+  const categoryHits = new Map<RuleCategory, number>();
