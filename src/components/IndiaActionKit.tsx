@@ -153,7 +153,7 @@ export function IndiaActionKit({
         summaryLine,
         primaryUrl,
       }),
-    [alertLang, category, analysis.score, analysis.level, analysis.summary, primaryUrl]
+    [alertLang, category, analysis.score, analysis.level, summaryLine, primaryUrl]
   );
 
   const checkedCount = useMemo(
