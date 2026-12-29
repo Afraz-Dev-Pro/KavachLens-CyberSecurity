@@ -49,3 +49,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       description: 'Summarizes overall risk level and action urgency.',
       status: 'clear',
       matchedRules: [],
+    },
