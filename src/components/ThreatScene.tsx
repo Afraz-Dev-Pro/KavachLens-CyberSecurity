@@ -720,6 +720,7 @@ export function ThreatScene({
           </h2>
           <p className="text-xs text-slate-400 sm:text-sm">
             {!inputText.trim()
+              ? 'No message scanned yet — showing baseline idle shield (paste text in Scanner Lab to trace an attack)'
           </p>
         </div>
 
