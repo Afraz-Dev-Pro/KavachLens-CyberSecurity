@@ -753,6 +753,7 @@ export function ThreatScene({
             {use2DMode ? <Box className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}
             {use2DMode ? 'Switch to 3D View' : '2D Lite Mode'}
           </button>
+        </div>
       </div>
 
       <div className="h-80 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950/90">
