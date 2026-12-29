@@ -179,3 +179,4 @@ export interface DatasetSample {
   channel: SampleChannel;
   /** Raw message text fed directly into the analyzer. */
   text: string;
+  /** Curator notes explaining tricky signals or expected behavior. */
