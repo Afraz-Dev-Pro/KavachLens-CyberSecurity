@@ -137,3 +137,4 @@ function formatCodePoint(cp: number): string {
 
 function isIndicCodePoint(cp: number | undefined): boolean {
   return cp !== undefined && cp >= 0x0900 && cp <= 0x0d7f;
+}
