@@ -118,3 +118,4 @@ const OFFICIAL_DOMAINS = new Set([
   'bsnl.co.in',
   'myvi.in',
   'trai.gov.in',
+  'bescom.karnataka.gov.in',
