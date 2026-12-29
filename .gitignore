@@ -16,3 +16,4 @@ coverage
 *.local
 
 # Environment files
+.env
