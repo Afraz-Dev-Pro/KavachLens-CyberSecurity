@@ -803,6 +803,8 @@ export function ThreatScene({
                   offsetSeed={index}
                 />
               ))}
+
+              {stages.map((stage, index) => (
       </div>
     </section>
   );
