@@ -27,3 +27,4 @@ export const SCAM_RULES: ScamRule[] = [
   {
     id: 'IN_DIGITAL_ARREST_COERCION',
     name: 'Digital Arrest / Law Enforcement Impersonation',
+    category: 'authority',
