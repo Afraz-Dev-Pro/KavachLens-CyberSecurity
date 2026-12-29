@@ -822,6 +822,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                     : 'border-amber-500/45 bg-amber-500/15 text-amber-200'
                 }`}
               >
+                <span
           </div>
 
           {/* Structured Form Grid */}
