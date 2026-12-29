@@ -48,3 +48,4 @@ const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
   0x0422: { looksLike: 'T', name: 'Cyrillic Capital Letter Te' },
   0x0423: { looksLike: 'Y', name: 'Cyrillic Capital Letter U' },
   0x0425: { looksLike: 'X', name: 'Cyrillic Capital Letter Ha' },
+  0x0405: { looksLike: 'S', name: 'Cyrillic Capital Letter Dze' },
