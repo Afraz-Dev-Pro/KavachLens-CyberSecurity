@@ -179,6 +179,7 @@ function detectWebGLSupport(): boolean {
     const loseExt = (gl as WebGLRenderingContext).getExtension?.('WEBGL_lose_context');
     loseExt?.loseContext();
     return true;
+  } catch {
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
