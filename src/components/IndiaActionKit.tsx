@@ -18,3 +18,5 @@ export function IndiaActionKit({
     </section>
   );
 }
+
+export default IndiaActionKit;
