@@ -456,3 +456,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     if (hasLureKeyword(`${subdomain}.${domainLabel}${path}${query}`)) {
       flags.push('phishing_lure_tokens');
       riskContribution += 10;
+    }
