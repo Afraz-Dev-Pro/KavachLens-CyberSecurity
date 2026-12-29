@@ -784,6 +784,7 @@ export function ThreatScene({
             />
           }
         >
+          <div className="relative h-80 w-full overflow-hidden rounded-xl border border-slate-800/90 bg-slate-950/95 sm:h-96">
       </div>
     </section>
   );
