@@ -839,3 +839,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
  * supplied ScamRule[] configuration and returns confusion-matrix telemetry.
  */
 export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): EvalMetrics {
+  let tp = 0;
