@@ -6,3 +6,4 @@ export interface PrivacyGuardStatus {
 }
 
 export interface GuardableGlobal {
+  fetch?: (...args: unknown[]) => unknown;
