@@ -331,3 +331,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const authorityEndIdx = afterScheme.search(/[/?#]/);
   const authority = authorityEndIdx >= 0 ? afterScheme.slice(0, authorityEndIdx) : afterScheme;
   const rest = authorityEndIdx >= 0 ? afterScheme.slice(authorityEndIdx) : '';
+
+  let userinfo = '';
