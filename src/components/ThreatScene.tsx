@@ -923,6 +923,7 @@ export function ThreatScene({
                     >
                       {ruleId}
                     </span>
+                  ))}
     </section>
   );
 }
