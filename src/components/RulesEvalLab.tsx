@@ -480,8 +480,7 @@ export function RulesEvalLab({
               </div>
 
               {/* Row 2: Actual Legit */}
-              <div className="grid grid-cols-[5.5rem_1fr_1fr] items-stretch gap-2">
-                <div className="flex items-center justify-end pr-2 text-right text-[11px] font-medium uppercase tracking-wider text-slate-400">
+              <div className="grid grid-cols-[3.75rem_1fr_1fr] items-stretch gap-2 sm:grid-cols-[5.5rem_1fr_1fr]">
                   Actual Legit
                 </div>
                 {(['fp', 'tn'] as MatrixQuadrant[]).map((quad) => {
