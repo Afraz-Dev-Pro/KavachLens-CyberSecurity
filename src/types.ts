@@ -73,3 +73,5 @@ export interface UrlAnatomy {
 
 /** Category of suspicious Unicode or invisible character obfuscation. */
 export type CharAnomalyType = 'homoglyph' | 'zwsp' | 'bidi' | 'control';
+
+/** Single suspicious character anomaly discovered during Unicode forensic scanning. */
