@@ -837,6 +837,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                     type="button"
                     onClick={() => setMatrixFilter(pill.key)}
                     aria-pressed={active}
+                    className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 font-mono text-[11px] font-medium tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
           </div>
 
           {/* Recessed Sample List */}
