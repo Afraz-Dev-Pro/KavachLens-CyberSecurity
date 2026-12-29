@@ -121,3 +121,4 @@ export function App() {
             <div>
               <h1 className="text-lg font-semibold tracking-tight">KavachLens</h1>
               <p className="text-xs text-slate-400">
+                Offline-First Zero-Latency Indian Scam &amp; Phishing Forensics
