@@ -239,3 +239,4 @@ describe('KavachLens Core Engine', () => {
           keywords: ['enter upi pin to receive', 'approve collect request'],
           indianContext: 'UPI Collect fraud',
         },
+      ];
