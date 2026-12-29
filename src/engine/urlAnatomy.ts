@@ -440,3 +440,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   }
 
   if (!official && !isIpAddress && !isUpiDeepLink) {
+    const subBrand = subdomain ? detectBrandInText(subdomain) : undefined;
