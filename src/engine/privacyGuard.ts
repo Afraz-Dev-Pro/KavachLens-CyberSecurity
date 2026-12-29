@@ -3,3 +3,4 @@ export interface PrivacyGuardStatus {
   cspEnforced: boolean;
   blockedAttempts: number;
   lastBlockedTarget: string | null;
+}
