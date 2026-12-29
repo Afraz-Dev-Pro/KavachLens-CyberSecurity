@@ -903,6 +903,7 @@ export function ThreatScene({
                 <ul className="mt-1.5 space-y-1.5">
                   {stageMatchedRules.map((rule) => (
                     <li
+                      key={rule.ruleId}
     </section>
   );
 }
