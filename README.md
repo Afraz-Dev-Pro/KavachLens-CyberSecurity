@@ -289,3 +289,4 @@ KavachLens/
 │   ├── types.ts                   # Single source of truth for all TypeScript domain contracts
 │   ├── App.tsx                    # Responsive shell, tab navigation & unified live state
 │   ├── main.tsx                   # App entry & privacy guard initialization
+│   └── index.css                  # Obsidian instrument surface tokens & reduced-motion utilities
