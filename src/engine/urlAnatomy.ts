@@ -530,3 +530,5 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
 
   const urlRegex =
     /(?:(?:hxxps?|https?|ftp|upi):\/\/[^\s<>"{}|\\^`]+|(?<![@\w.])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\[\.\]|\(\.\)|\[dot\]|\.))+(?:[a-z]{2,15})(?::\d{2,5})?(?:\/[^\s<>"{}|\\^`]*)?|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?::\d{2,5})?(?:\/[^\s<>"{}|\\^`]*)?)/gi;
+
+  let match: RegExpExecArray | null;
