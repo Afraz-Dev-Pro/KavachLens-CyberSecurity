@@ -833,6 +833,7 @@ export function ThreatScene({
             </div>
           </div>
         </WebGLErrorBoundary>
+      )}
       </div>
     </section>
   );
