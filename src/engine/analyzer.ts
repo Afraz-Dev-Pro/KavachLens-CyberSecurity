@@ -162,3 +162,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     id: 'IN_PARCEL_CUSTOMS_IMPERSONATION',
     name: 'Courier / Customs Seized Parcel Threat',
     category: 'impersonation',
+    weight: 32,
