@@ -40,6 +40,7 @@ export default defineConfig({
             {
               name: 'r3f-drei',
               test: /node_modules[\\/]@react-three[\\/]/,
+              priority: 15,
   },
   test: {
     environment: 'node',
