@@ -45,3 +45,5 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 ### Pre-Commit Verification Gate
 
 Before every commit or PR push, run:
+
+```bash
