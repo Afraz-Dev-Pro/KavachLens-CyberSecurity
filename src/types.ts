@@ -273,3 +273,4 @@ export interface AnalysisResult {
   /** Client-side synchronous execution time in milliseconds. */
   latencyMs: number;
   /** Triggered rules and technical findings with score breakdown. */
+  matchedRules: MatchedRule[];
