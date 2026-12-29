@@ -840,3 +840,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
  */
 export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): EvalMetrics {
   let tp = 0;
+  let fp = 0;
