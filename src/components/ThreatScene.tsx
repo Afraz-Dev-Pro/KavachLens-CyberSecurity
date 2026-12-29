@@ -40,6 +40,7 @@ export interface ThreatSceneComponentProps {
   inputText?: string;
 }
 
+const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.3, 9.6];
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
