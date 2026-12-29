@@ -20,3 +20,4 @@ describe('shared Phase 1 contracts and stubs', () => {
     const dataset = datasetJson as DatasetSample[];
     expect(Array.isArray(dataset)).toBe(true);
     expect(dataset).toHaveLength(0);
+    expect(FAILURE_CASES).toHaveLength(0);
