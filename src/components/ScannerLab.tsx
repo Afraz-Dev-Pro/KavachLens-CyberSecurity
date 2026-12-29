@@ -601,7 +601,7 @@ export function ScannerLab({
                   Hover or tap any highlighted phrase to cross-highlight its forensic evidence card.
                 </p>
               </div>
-              {safeHighlights.length > 1 && (
+              {safeHighlights.length === 0 ? (
                 <div className="flex flex-wrap gap-1.5">
                   {(['all', 'critical', 'high', 'medium', 'low'] as const).map((sev) => {
                     if (sev !== 'all' && severityCounts[sev] === 0) return null;
