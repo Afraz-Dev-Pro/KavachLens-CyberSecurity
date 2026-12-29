@@ -111,6 +111,7 @@ export function App() {
           </div>
 
           <PrivacyBadge
+            lastLatencyMs={analysisResult.latencyMs}
         </div>
 
         <nav className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-2" aria-label="Workspace Tabs">
