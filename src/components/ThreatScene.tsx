@@ -489,6 +489,7 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
       dampingFactor={0.07}
       minDistance={5.5}
       maxDistance={20}
+      minPolarAngle={Math.PI * 0.18}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
