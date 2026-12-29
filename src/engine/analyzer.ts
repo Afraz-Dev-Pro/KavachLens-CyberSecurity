@@ -443,3 +443,4 @@ function buildCharAnomalyFindings(
     for (const item of list) {
       const bounds = findEnclosingTokenBounds(text, item.index, item.char.length);
       const key = `${bounds.start}:${bounds.end}`;
+      if (seenSpanKeys.has(key)) continue;
