@@ -14,3 +14,4 @@ export const SCAM_RULES: ScamRule[] = [
     indianContext: 'Common SBI/HDFC/ICICI and TRAI SIM deactivation phishing lure in India.',
   },
   {
+    id: 'IN_UPI_COLLECT_TRAP',
