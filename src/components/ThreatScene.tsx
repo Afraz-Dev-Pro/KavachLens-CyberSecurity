@@ -768,6 +768,7 @@ export function ThreatScene({
             >
               {activeResult && activeResult.score >= 25 ? 'Open Action Kit' : 'Scan Message'}
             </button>
+          )}
         </div>
       </div>
 
