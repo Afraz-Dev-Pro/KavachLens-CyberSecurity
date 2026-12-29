@@ -383,6 +383,7 @@ function StageNodeMesh({
         <meshStandardMaterial
           color={theme.beam}
           emissive={theme.emissive}
+          emissiveIntensity={isSelected ? 1.1 : 0.5}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
