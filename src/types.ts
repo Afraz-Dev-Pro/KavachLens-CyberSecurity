@@ -208,3 +208,5 @@ export interface ConfusionMatrix {
   tn: number;
   fn: number;
 }
+
+/** Per-sample evaluation telemetry produced when running the dataset benchmark. */
