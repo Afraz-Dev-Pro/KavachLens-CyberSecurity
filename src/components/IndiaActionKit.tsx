@@ -530,7 +530,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
 
   return (
     <div className="space-y-5">
-      {/* Top Emergency Portals Strip */}
+      {/* Top Emergency Portals Strip (All 4 Official Indian Channels) */}
       <section
         aria-label="Official Indian Cyber Response Channels"
         className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
