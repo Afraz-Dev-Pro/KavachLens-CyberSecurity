@@ -107,3 +107,4 @@ export type AttackStageStatus = 'clear' | 'triggered' | 'critical';
 export interface AttackStage {
   /** Stage identifier (e.g., `hook`, `authority`, `obfuscation`, `trap`, `impact`). */
   id: string;
+  /** 1-based sequence index along the attack path. */
