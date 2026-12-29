@@ -24,6 +24,7 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
         expect(() =>
           pattern instanceof RegExp ? pattern : new RegExp(pattern, 'gi')
         ).not.toThrow();
+      }
     }
   });
 
