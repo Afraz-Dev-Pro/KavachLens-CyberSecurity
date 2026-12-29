@@ -937,6 +937,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                       : 'border-amber-500/35 bg-amber-500/10 text-amber-200'
                   }`}
                 >
+                  {meetsNcrpMin ? 'Ready for Portal' : 'Add more detail'}
             </div>
             <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200">
               {displayedSummary}
