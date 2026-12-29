@@ -6,9 +6,7 @@ import { SAFETY_RESOURCES } from '../data/safetyResources';
 import { analyzeMessage, evaluateDataset } from './analyzer';
 import type { DatasetSample } from '../types';
 
-describe('shared Phase 1 contracts and stubs', () => {
-  it('provides 3 valid ScamRule stubs matching src/types.ts', () => {
-    expect(SCAM_RULES).toHaveLength(3);
+describe('integrated Phase 4 contracts and dataset evaluation', () => {
     for (const rule of SCAM_RULES) {
       expect(rule.id.length).toBeGreaterThan(0);
       expect(rule.weight).toBeGreaterThan(0);
