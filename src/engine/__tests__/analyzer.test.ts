@@ -139,3 +139,4 @@ describe('KavachLens Core Engine', () => {
       expect(anomalies.some((a) => a.type === 'bidi' && a.codePoint === 'U+202E')).toBe(true);
 
       for (const anomaly of anomalies) {
+        expect(msg.slice(anomaly.index, anomaly.index + anomaly.char.length)).toBe(anomaly.char);
