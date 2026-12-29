@@ -72,3 +72,4 @@ describe('KavachLens Core Engine', () => {
       const result = analyzeMessage(msg);
 
       expect(result.highlights.length).toBeGreaterThanOrEqual(2);
+      for (let i = 0; i < result.highlights.length; i += 1) {
