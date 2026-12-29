@@ -641,3 +641,4 @@ function buildAttackPath(
             : 'No attack chain progression; message aligns with safe baseline.',
       status: impactStatus,
       matchedRules: impactRules,
+    },
