@@ -19,3 +19,4 @@ describe('privacyGuard', () => {
     } = {
       fetch: async () => ({ ok: true }),
       navigator: {
+        sendBeacon: () => true,
