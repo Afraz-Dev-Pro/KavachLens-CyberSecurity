@@ -5,3 +5,5 @@
 
 /** Overall threat verdict tier derived from the 0-100 deterministic risk score. */
 export type RiskLevel = 'safe' | 'caution' | 'suspicious' | 'critical';
+
+/** Rule taxonomy categories spanning Indian social-engineering and technical vectors. */
