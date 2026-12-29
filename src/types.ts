@@ -132,3 +132,4 @@ export interface ScamRule {
   /** Whether this rule is currently active during analysis. */
   enabled: boolean;
   /** Technical explanation of what this rule detects. */
+  description: string;
