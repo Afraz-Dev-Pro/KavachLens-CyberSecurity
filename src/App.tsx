@@ -27,3 +27,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       matchedRules: [],
     },
     {
+      id: 'obfuscation',
