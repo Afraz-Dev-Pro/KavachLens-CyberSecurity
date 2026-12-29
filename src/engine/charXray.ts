@@ -303,3 +303,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
         });
       }
       utf16Index += ch.length;
+      continue;
