@@ -280,3 +280,4 @@ export interface AnalysisResult {
   urls: UrlAnatomy[];
   /** Unicode homoglyph, zero-width, bidi, and control character anomalies. */
   charAnomalies: CharAnomaly[];
+  /** Positive legitimacy cues supporting safe verdicts and false-positive transparency. */
