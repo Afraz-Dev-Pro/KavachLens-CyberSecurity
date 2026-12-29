@@ -564,3 +564,4 @@ function buildAttackPath(
         )
         .map(() => 'TECH_MALICIOUS_PAYLOAD'),
     ])
+  );
