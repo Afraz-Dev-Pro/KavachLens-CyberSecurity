@@ -218,3 +218,4 @@ export interface EvalSampleResult {
   level: RiskLevel;
   latencyMs: number;
   correct: boolean;
+  matchedRuleIds: string[];
