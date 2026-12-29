@@ -190,3 +190,4 @@ export function assessLegitContext(
     dltHeaderMatch,
     hasOfficialDomain,
     officialDomains,
+    hasSecurityDisclaimer,
