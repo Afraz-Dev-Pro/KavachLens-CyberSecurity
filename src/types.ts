@@ -95,3 +95,4 @@ export interface SafeSignal {
   /** Unique identifier of the legitimacy check. */
   id: string;
   /** Short UI badge label (e.g., `Official RBI / Bank Domain`, `No Credential Ask`). */
+  label: string;
