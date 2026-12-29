@@ -247,3 +247,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
 
 ```mermaid
 flowchart LR
+  Input["User Input / Sample Chip (SMS · WhatsApp · UPI · URL)"] --> XRay["charXray.ts (Homoglyphs · ZWSP · BiDi)"]
