@@ -171,3 +171,4 @@ const INDIAN_BRAND_KEYWORDS = [
 
 const LURE_TOKENS = [
   'kyc',
+  'verify',
