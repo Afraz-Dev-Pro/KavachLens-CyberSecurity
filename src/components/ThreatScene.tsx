@@ -31,6 +31,7 @@ import type {
 
 export interface ThreatSceneComponentProps {
   /** Deterministic analysis output driving the 5-stage 3D & 2D attack path. */
+  result: AnalysisResult | null;
 
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
