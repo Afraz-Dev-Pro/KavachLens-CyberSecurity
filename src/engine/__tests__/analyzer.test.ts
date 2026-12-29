@@ -202,3 +202,4 @@ describe('KavachLens Core Engine', () => {
   describe('Dataset evaluation, rule toggling, performance, and zero-network guarantee', () => {
     it('evaluates dataset samples and respects custom rule toggles', () => {
       const samples: DatasetSample[] = [
+        {
