@@ -452,3 +452,4 @@ function buildCharAnomalyFindings(
         text: text.slice(bounds.start, bounds.end),
         ruleId: cfg.ruleId,
         category: 'obfuscation',
+        severity: cfg.severity,
