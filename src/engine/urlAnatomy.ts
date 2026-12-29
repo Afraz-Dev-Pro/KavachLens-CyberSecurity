@@ -392,3 +392,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   }
 
   const isShortener = URL_SHORTENERS.has(domain);
+  const official = !isIpAddress && !isUpiDeepLink && isOfficialDomain(domain, tld);
