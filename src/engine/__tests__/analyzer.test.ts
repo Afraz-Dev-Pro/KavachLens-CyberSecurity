@@ -229,3 +229,4 @@ describe('KavachLens Core Engine', () => {
       ];
 
       const customRules: ScamRule[] = [
+        {
