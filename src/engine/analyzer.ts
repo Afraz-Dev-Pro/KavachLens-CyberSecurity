@@ -505,3 +505,4 @@ function buildUrlFindings(
     end: entry.end,
     text: text.slice(entry.start, entry.end),
     ruleId: 'TECH_URL_DECEPTION',
+    category: 'link_deception',
