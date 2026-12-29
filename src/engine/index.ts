@@ -8,3 +8,4 @@ export {
 } from './charXray';
 export {
   getPrivacyGuardStatus,
+  hasStrictConnectNoneCsp,
