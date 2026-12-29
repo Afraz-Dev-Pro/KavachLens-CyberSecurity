@@ -27,3 +27,4 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
   0x202d: { name: 'Left-to-Right Override (LRO)', type: 'bidi' },
   0x202e: { name: 'Right-to-Left Override (RLO)', type: 'bidi' },
   0x2060: { name: 'Word Joiner (WJ)', type: 'zwsp' },
+  0x2066: { name: 'Left-to-Right Isolate (LRI)', type: 'bidi' },
