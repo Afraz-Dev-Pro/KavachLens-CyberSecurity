@@ -102,6 +102,7 @@ export function App() {
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
+                KavachLens
               </p>
             </div>
           </div>
