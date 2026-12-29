@@ -779,6 +779,7 @@ export function ScannerLab({
                                 : 'border-amber-500/35 bg-amber-500/10'
                             }`}
                           >
+                            <span
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
