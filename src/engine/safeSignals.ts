@@ -116,3 +116,4 @@ export function assessLegitContext(
   const hasOfficialDomain = officialDomains.length > 0;
 
   const hasSecurityDisclaimer = ANTI_FRAUD_DISCLAIMER_PATTERNS.some((re) => re.test(text));
+  const hasTransactionalPattern = TRANSACTIONAL_LEGIT_PATTERNS.some((re) => re.test(text));
