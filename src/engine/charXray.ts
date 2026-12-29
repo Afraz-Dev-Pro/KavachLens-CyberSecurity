@@ -323,3 +323,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       const tokenMixedWithAscii = Boolean(activeToken?.hasAscii);
       const tokenMatchesBrand = Boolean(
         activeToken && SPOOFABLE_BRANDS.has(activeToken.normalizedAscii)
+      );
