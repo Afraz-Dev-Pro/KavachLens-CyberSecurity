@@ -23,3 +23,4 @@ export const SCAM_RULES: ScamRule[] = [
     keywords: ['enter upi pin to receive', 'approve collect request', 'scan qr to receive'],
     patterns: ['(?:enter|submit)\\s+upi\\s+pin.*(?:receive|credit|refund)'],
     indianContext: 'Exploits confusion between UPI Collect Requests and incoming payments.',
+  },
