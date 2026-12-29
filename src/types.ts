@@ -112,3 +112,4 @@ export interface AttackStage {
   /** Concise stage title for HUD cards and 3D node tooltips. */
   title: string;
   /** Forensic summary of how this stage operates or why it remained clear. */
+  description: string;
