@@ -1077,6 +1077,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center justify-between gap-2">
                           <strong
+                            className={`font-medium ${
                         {item.detail ? (
                           <span className="mt-0.5 block text-[11px] text-zinc-400">
                             {item.detail}
