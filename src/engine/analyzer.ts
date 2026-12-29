@@ -802,3 +802,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     preMitigationScore >= 40 ||
     urlFindings.totalScore > 0 ||
     charFindings.totalScore > 0 ||
+    matchedRules.some((r) =>
