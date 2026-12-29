@@ -624,3 +624,4 @@ function buildAttackPath(
       title: 'Payload / Action',
       description:
         stage4Rules.length > 0
+          ? 'Targets sensitive OTP/PIN/CVV theft, UPI collect approval, or device takeover.'
