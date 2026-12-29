@@ -16,3 +16,4 @@ const MULTI_LEVEL_TLDS = new Set([
   'org.in',
   'edu.in',
   'res.in',
+  'gen.in',
