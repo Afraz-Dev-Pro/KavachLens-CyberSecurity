@@ -369,3 +369,5 @@ function buildCharAnomalyFindings(
     bucket.push(anomaly);
     byType.set(anomaly.type, bucket);
   }
+
+  const matchedRules: MatchedRule[] = [];
