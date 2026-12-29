@@ -85,3 +85,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <br />
   <sub><em>Global header <b>"0 Bytes Sent · 100% Local"</b> inspector confirming <code>connect-src 'none'</code> enforcement and zero network egress.</em></sub>
 </div>
+
+---
