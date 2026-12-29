@@ -78,3 +78,4 @@ function extractDltHeader(text: string): string | null {
   // Ensure at least 4 letters so date/code patterns like "AB-12345" don't false-match
   const letterCount = (entityPart.match(/[A-Z]/g) ?? []).length;
   return letterCount >= 4 ? candidate : null;
+}
