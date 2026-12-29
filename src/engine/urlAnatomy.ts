@@ -106,3 +106,4 @@ const OFFICIAL_DOMAINS = new Set([
   'indianrail.gov.in',
   'uidai.gov.in',
   'cybercrime.gov.in',
+  'sancharsaathi.gov.in',
