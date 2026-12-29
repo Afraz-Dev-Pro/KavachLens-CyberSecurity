@@ -6,6 +6,7 @@ import {
   useState,
   type ComponentRef,
   type ErrorInfo,
+  type ReactNode,
 import { OrbitControls } from '@react-three/drei';
 import type { ThreatSceneProps } from '../types';
 
