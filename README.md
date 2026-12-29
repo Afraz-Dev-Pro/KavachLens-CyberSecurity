@@ -285,3 +285,4 @@ KavachLens/
 │   │   ├── contracts.test.ts      # Integration tests for 14 rules, 60-sample corpus & safety data
 │   │   ├── privacyGuard.test.ts   # Unit tests for outbound blocker & CSP meta check
 │   │   └── __tests__/
+│   │       └── analyzer.test.ts   # Core unit test suite (scams, legit alerts, X-Ray, URLs, latency)
