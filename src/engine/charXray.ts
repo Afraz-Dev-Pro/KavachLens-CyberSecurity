@@ -151,3 +151,4 @@ function isAsciiAlphaNum(cp: number): boolean {
     (cp >= 0x30 && cp <= 0x39) ||
     (cp >= 0x41 && cp <= 0x5a) ||
     (cp >= 0x61 && cp <= 0x7a)
+  );
