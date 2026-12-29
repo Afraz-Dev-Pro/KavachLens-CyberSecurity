@@ -651,3 +651,4 @@ function buildSummary(
   matchedRules: MatchedRule[],
   safeSignalCount: number
 ): string {
+  if (level === 'critical') {
