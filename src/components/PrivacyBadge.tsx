@@ -18,3 +18,5 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
 
   useEffect(() => {
     if (!open) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
