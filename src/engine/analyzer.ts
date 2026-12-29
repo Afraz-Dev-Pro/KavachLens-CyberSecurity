@@ -639,3 +639,4 @@ function buildAttackPath(
           : impactStatus === 'triggered'
             ? 'Moderate caution advised; verify independently via official channels.'
             : 'No attack chain progression; message aligns with safe baseline.',
+      status: impactStatus,
