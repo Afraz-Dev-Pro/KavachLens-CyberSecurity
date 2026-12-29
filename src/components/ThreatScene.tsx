@@ -32,3 +32,4 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
         <Canvas camera={{ position: [0, 0, 4.2], fov: 45 }} dpr={[1, 2]}>
           <ambientLight intensity={0.6} />
           <pointLight position={[4, 4, 4]} intensity={1.4} color="#38bdf8" />
+          <ShieldCoreMesh score={analysis.score} />
