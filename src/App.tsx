@@ -19,6 +19,7 @@ import type { AppTab, RiskLevel, ScamRule } from './types';
 
 interface TabConfig {
   id: AppTab;
+  label: string;
 }
 
 const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
