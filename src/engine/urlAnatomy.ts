@@ -417,3 +417,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('homoglyph_or_invisible_in_url');
     riskContribution += 26;
   }
+
+  if (defanged) {
