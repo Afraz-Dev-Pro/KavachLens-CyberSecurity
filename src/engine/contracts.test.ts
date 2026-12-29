@@ -15,6 +15,7 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
     for (const rule of SCAM_RULES) {
       expect(rule.id.length).toBeGreaterThan(0);
       expect(seenIds.has(rule.id)).toBe(false);
+      seenIds.add(rule.id);
       expect(rule.weight).toBeGreaterThan(0);
       expect(rule.enabled).toBe(true);
       expect(rule.indianContext.length).toBeGreaterThan(0);
