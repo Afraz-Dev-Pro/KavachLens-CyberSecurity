@@ -178,3 +178,4 @@ export function App() {
             onLoadInScanner={(text) => {
               setInputText(text);
               setActiveTab('scanner');
+            }}
