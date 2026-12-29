@@ -365,3 +365,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const hashSplit = rest.split('#')[0];
   const queryIdx = hashSplit.indexOf('?');
   if (queryIdx >= 0) {
+    path = hashSplit.slice(0, queryIdx);
