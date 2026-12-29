@@ -121,3 +121,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             <p className="mt-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200">
               Runtime guard intercepted {guardStatus.blockedAttempts} blocked call attempt(s).
             </p>
+          )}
