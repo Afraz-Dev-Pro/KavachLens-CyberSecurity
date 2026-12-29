@@ -506,3 +506,4 @@ function buildUrlFindings(
     text: text.slice(entry.start, entry.end),
     ruleId: 'TECH_URL_DECEPTION',
     category: 'link_deception',
+    severity: entry.anatomy.riskContribution >= 40 ? 'critical' : 'high',
