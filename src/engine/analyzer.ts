@@ -483,3 +483,4 @@ function buildUrlFindings(
   const secondarySum = sortedByRisk
     .slice(1)
     .reduce((acc, item) => acc + item.anatomy.riskContribution, 0);
+  const totalScore = Math.min(70, Math.round(strongest + secondarySum * 0.3));
