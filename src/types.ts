@@ -172,3 +172,4 @@ export interface DatasetSample {
   /** Unique sample ID (e.g., `SCAM_001`, `LEGIT_001`). */
   id: string;
   /** Ground-truth label (`'scam'` or `'legit'`). */
+  label: SampleLabel;
