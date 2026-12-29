@@ -195,6 +195,7 @@ export function App() {
           <ThreatScene
             result={analysisResult}
             inputText={inputText}
+            onNavigateTab={setActiveTab}
         )}
 
         {activeTab === 'eval' && (
