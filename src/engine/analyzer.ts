@@ -544,3 +544,4 @@ function buildAttackPath(
               f === 'userinfo_credential_trap'
           )
         )
+        .map(() => 'TECH_URL_BRAND_SPOOF'),
