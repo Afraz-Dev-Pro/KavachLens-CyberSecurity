@@ -35,3 +35,4 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
 };
 
 const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
+  // Cyrillic uppercase
