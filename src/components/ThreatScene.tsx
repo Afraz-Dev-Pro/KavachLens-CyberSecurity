@@ -86,6 +86,7 @@ const STATUS_THEME: Record<
     emissive: '#e11d48',
     beam: '#fb7185',
     badge: 'border-rose-400/55 bg-rose-500/20 text-rose-200',
+    border: 'border-rose-500/55 hover:border-rose-300/80',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
