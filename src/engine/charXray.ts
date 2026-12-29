@@ -285,3 +285,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
         : undefined;
 
     const invisible = INVISIBLE_CHARS[cp];
+    if (invisible) {
