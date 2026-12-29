@@ -254,6 +254,8 @@ function createStageLabelTexture(
   ctx.arc(54, 56, 10, 0, Math.PI * 2);
   ctx.fillStyle = theme.primary;
   ctx.fill();
+
+  // Crisp offline system font label
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
