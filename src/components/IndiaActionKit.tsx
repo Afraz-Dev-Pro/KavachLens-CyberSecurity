@@ -7,3 +7,4 @@ export function IndiaActionKit({
   inputText,
   resources = defaultSafetyResources,
 }: IndiaActionKitProps) {
+  return (
