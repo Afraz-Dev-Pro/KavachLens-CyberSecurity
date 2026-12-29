@@ -6,6 +6,7 @@ import {
   Gauge,
   Shield,
   ShieldAlert,
+  ShieldCheck,
 import { IndiaActionKit } from './components/IndiaActionKit';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
