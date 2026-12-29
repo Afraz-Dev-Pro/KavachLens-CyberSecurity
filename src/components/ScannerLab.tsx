@@ -1126,6 +1126,7 @@ export const ScannerLab = memo(function ScannerLab({
           </p>
         </div>
         {onNavigateTab && (
+          <button
     </div>
   );
 });
