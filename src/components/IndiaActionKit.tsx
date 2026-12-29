@@ -930,6 +930,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
                   {summaryCharCount} / 200 min chars for NCRP
                 </span>
+                <span
             </div>
             <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200">
               {displayedSummary}
