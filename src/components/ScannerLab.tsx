@@ -828,6 +828,7 @@ export function ScannerLab({
                           {u.flags.map((flag) => (
                             <span
                               key={flag}
+                              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
