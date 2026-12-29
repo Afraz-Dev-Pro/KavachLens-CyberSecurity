@@ -246,3 +246,4 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
 
 function findKeywordRegex(keyword: string): RegExp | null {
   const trimmed = keyword.trim();
+  if (!trimmed) return null;
