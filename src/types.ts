@@ -91,3 +91,4 @@ export interface CharAnomaly {
 }
 
 /** Positive legitimacy indicator explaining why a benign message avoids false-positive flagging. */
+export interface SafeSignal {
