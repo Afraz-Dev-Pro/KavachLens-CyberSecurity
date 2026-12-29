@@ -121,3 +121,4 @@ export function assessLegitContext(
     hasNonNegatedCredentialAsk(text) || COERCION_OR_TRAP_PATTERNS.some((re) => re.test(text));
 
   const conflictingHighRisk =
+    Boolean(context.hasHighRiskIndicators) || hasRiskyUrl || hasCharAnomaly || hasCoercionOrTrap;
