@@ -245,3 +245,4 @@ function isValidIpv4(host: string): boolean {
   const parts = host.split('.');
   if (parts.length !== 4) return false;
   return parts.every((part) => {
+    if (!/^\d{1,3}$/.test(part)) return false;
