@@ -411,3 +411,5 @@ function buildCharAnomalyFindings(
       severity: 'medium',
     },
   };
+
+  for (const [type, list] of byType.entries()) {
