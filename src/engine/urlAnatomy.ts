@@ -457,3 +457,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       flags.push('phishing_lure_tokens');
       riskContribution += 10;
     }
+  }
