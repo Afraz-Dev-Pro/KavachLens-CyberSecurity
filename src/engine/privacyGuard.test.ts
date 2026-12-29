@@ -27,3 +27,5 @@ describe('privacyGuard', () => {
         }),
       },
     };
+
+    const status = installPrivacyGuard(fakeGlobal, { isDev: false });
