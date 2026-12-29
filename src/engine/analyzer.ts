@@ -549,3 +549,4 @@ function buildAttackPath(
   );
   const stage3Rules = Array.from(
     new Set([
+      ...byCategory(['link_deception', 'remote_access']),
