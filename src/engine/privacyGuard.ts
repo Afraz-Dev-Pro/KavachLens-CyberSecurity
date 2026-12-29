@@ -28,3 +28,5 @@ function extractTarget(input: unknown): string {
   }
   return 'unknown-target';
 }
+
+function isAllowedDevLocalTarget(target: string, isDev: boolean): boolean {
