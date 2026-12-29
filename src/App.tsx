@@ -14,3 +14,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       id: 'hook',
       step: 1,
       title: 'Urgency & Pretext Hook',
+      description: 'Phase 1 baseline stage awaiting full Member 1 engine wiring.',
