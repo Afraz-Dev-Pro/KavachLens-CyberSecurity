@@ -52,3 +52,4 @@ const TRANSACTIONAL_LEGIT_PATTERNS = [
   /\ba\/c\s*[x*]{2,}\d{3,4}\b.*\b(?:debited|credited)\b/i,
   /\bpnr\s*[:#-]?\s*\d{8,10}\b.*\b(?:confirmed|booked|train|irctc)\b/i,
   /\bupi\s+ref(?:erence)?\s*(?:no\.?|#|:)?\s*\d{9,14}\b/i,
+];
