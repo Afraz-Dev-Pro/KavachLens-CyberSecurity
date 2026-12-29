@@ -171,3 +171,4 @@ describe('KavachLens Core Engine', () => {
       expect(urls).toHaveLength(5);
 
       expect(urls[0].userinfo).toBe('sbi.co.in');
+      expect(urls[0].domain).toBe('evil-kit.top');
