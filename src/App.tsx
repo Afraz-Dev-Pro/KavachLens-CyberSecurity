@@ -91,15 +91,7 @@ export function App() {
   const riskStyle = RISK_STYLES[analysisResult.level];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="border-b border-slate-800/80 bg-slate-900/70 px-6 py-4">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="h-6 w-6 text-cyan-400" />
-            <div>
-              <h1 className="text-lg font-semibold tracking-tight">KavachLens</h1>
-              <p className="text-xs text-slate-400">
-                Offline-First Zero-Latency Indian Scam &amp; Phishing Forensics
+    <div className="min-h-screen bg-slate-950 pb-20 text-slate-100 md:pb-10">
               </p>
             </div>
           </div>
