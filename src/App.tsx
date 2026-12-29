@@ -94,3 +94,4 @@ export function App() {
   const [rules, setRules] = useState<ScamRule[]>(defaultScamRules);
 
   const analysis = useMemo(() => createPlaceholderAnalysis(inputText, rules), [inputText, rules]);
+  const privacy = getPrivacyGuardStatus();
