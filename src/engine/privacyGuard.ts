@@ -14,3 +14,5 @@ export interface GuardableGlobal {
     querySelector?: (selector: string) => { getAttribute?: (name: string) => string | null } | null;
   };
 }
+
+let installed = false;
