@@ -413,3 +413,4 @@ function buildCharAnomalyFindings(
   };
 
   for (const [type, list] of byType.entries()) {
+    const cfg = configs[type];
