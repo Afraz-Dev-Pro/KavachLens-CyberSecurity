@@ -686,6 +686,7 @@ export function ThreatScene({
     document.body.style.cursor = hoveredStage ? 'pointer' : 'auto';
     return () => {
       document.body.style.cursor = 'auto';
+    };
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
