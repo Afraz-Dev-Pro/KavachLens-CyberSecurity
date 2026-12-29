@@ -204,3 +204,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
 
 export function lookupHomoglyph(cp: number): HomoglyphSpec | undefined {
   return HOMOGLYPHS[cp] ?? lookupMathematicalOrFullwidth(cp);
+}
