@@ -284,3 +284,4 @@ function splitRegistrableDomain(host: string): {
     domain: lastTwo,
     tld: labels[labels.length - 1],
   };
+}
