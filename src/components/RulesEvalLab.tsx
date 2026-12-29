@@ -855,6 +855,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 onClick={() => {
                   setMatrixFilter('all');
                   setSearchQuery('');
+                }}
           </div>
 
           {/* Recessed Sample List */}
