@@ -388,3 +388,4 @@ function buildCharAnomalyFindings(
     },
     zwsp: {
       ruleId: 'TECH_CHAR_INVISIBLE',
+      name: 'Zero-Width / Invisible Character Evasion',
