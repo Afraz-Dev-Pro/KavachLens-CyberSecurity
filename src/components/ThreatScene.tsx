@@ -674,6 +674,7 @@ export function ThreatScene({
 
   // Auto-focus highest severity stage when a new analysis arrives
   useEffect(() => {
+    const highest =
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
