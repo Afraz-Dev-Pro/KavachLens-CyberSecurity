@@ -826,6 +826,7 @@ export function ThreatScene({
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-amber-400" /> Triggered
               </span>
+              <span className="inline-flex items-center gap-1.5">
       </div>
     </section>
   );
