@@ -267,3 +267,4 @@ export interface SafetyResource {
 /** Complete forensic output returned by the zero-latency local analysis engine. */
 export interface AnalysisResult {
   /** Normalized threat score in the inclusive range [0, 100]. */
+  score: number;
