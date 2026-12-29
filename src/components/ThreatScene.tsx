@@ -868,6 +868,7 @@ export function ThreatScene({
             {selectedStage.status === 'clear' ? (
               <ShieldCheck className="h-5 w-5 text-emerald-400" />
             ) : (
+              <ShieldAlert
     </section>
   );
 }
