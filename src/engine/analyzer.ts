@@ -559,3 +559,4 @@ function buildAttackPath(
     new Set([
       ...byCategory(['upi_payment', 'credential_harvest', 'remote_access']),
       ...extractedUrls
+        .filter((u) =>
