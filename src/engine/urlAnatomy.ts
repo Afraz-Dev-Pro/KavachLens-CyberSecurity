@@ -431,3 +431,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const baseTld = tld.split('.').pop() ?? '';
   if (RISKY_TLDS.has(tld) || RISKY_TLDS.has(baseTld)) {
     flags.push('risky_tld');
+    riskContribution += 18;
