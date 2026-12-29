@@ -131,3 +131,4 @@ describe('KavachLens Core Engine', () => {
   describe('Homoglyph, ZWSP, and BiDi character X-Ray', () => {
     it('detects Cyrillic lookalikes, ZWSP, and BiDi override with exact indices', () => {
       // Cyrillic 'В' (U+0412) in SВI, ZWSP inside URL, and RLO U+202E
+      const msg = 'S\u0412I alert: visit https://s\u200Bbi-kyc.xyz/\u202Egpj.exe';
