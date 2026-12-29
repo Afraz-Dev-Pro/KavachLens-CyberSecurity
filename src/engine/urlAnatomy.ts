@@ -138,3 +138,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'canara',
   'paytm',
   'phonepe',
+  'gpay',
