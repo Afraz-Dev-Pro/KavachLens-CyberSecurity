@@ -275,3 +275,4 @@ describe('KavachLens Core Engine', () => {
         if (originalXhr === undefined) {
           delete globalRecord.XMLHttpRequest;
         } else {
+          globalRecord.XMLHttpRequest = originalXhr;
