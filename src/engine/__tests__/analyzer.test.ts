@@ -205,3 +205,4 @@ describe('KavachLens Core Engine', () => {
         {
           id: 'S1',
           label: 'scam',
+          category: 'UPI',
