@@ -651,6 +651,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <ExternalLink className="h-4 w-4 shrink-0 text-zinc-300" aria-hidden="true" />
             </div>
             <div className="mt-3">
+              <p translate="no" className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
         </div>
       </section>
 
