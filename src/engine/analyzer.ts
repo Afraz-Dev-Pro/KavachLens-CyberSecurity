@@ -826,3 +826,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     latencyMs,
     matchedRules,
     highlights,
+    urls,
