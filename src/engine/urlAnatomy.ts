@@ -71,3 +71,4 @@ const URL_SHORTENERS = new Set([
   'buff.ly',
   'v.gd',
   'bit.do',
+  's.id',
