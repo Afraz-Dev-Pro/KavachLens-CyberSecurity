@@ -35,3 +35,4 @@ export const SCAM_RULES: ScamRule[] = [
     patterns: ['(?:cbi|ed|ncb|cyber\\s+cell).*(?:arrest|warrant|parcel)'],
     indianContext: 'Targets Indian citizens with fake Skype/video interrogation and escrow transfer demands.',
   },
+];
