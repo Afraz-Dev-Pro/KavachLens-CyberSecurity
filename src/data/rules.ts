@@ -32,3 +32,4 @@ export const SCAM_RULES: ScamRule[] = [
     enabled: true,
     description: 'Identifies fake CBI, ED, Mumbai Police, or NCB parcel coercion threats.',
     keywords: ['digital arrest', 'cbi officer', 'narcotics parcel', 'aadhaar linked to crime'],
+    patterns: ['(?:cbi|ed|ncb|cyber\\s+cell).*(?:arrest|warrant|parcel)'],
