@@ -1022,6 +1022,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                                     </p>
                                   </li>
                                 ))}
+                              </ul>
                             </div>
                           )}
                         </div>
