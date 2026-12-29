@@ -222,3 +222,5 @@ function buildTokenMap(text: string): TokenInfo[] {
     const raw = match[0];
     let hasAscii = false;
     let normalized = '';
+
+    for (const ch of raw) {
