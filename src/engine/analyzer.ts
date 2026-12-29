@@ -270,3 +270,4 @@ function mapNormalizedSpanToRaw(
 
 function isNegatedCredentialMatch(
   rule: ScamRule,
+  normalizedText: string,
