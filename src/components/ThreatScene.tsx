@@ -937,6 +937,7 @@ export function ThreatScene({
               {stageHighlights.length > 0 ? (
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {stageHighlights.map((span) => (
+                    <span
     </section>
   );
 }
