@@ -52,3 +52,4 @@ describe('privacyGuard', () => {
       }),
     };
     const withoutCsp = {
+      querySelector: () => null,
