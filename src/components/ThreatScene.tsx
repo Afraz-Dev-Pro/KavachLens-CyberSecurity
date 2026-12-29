@@ -17,6 +17,7 @@ import {
   Layers,
   Pause,
   Play,
+  RotateCcw,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
