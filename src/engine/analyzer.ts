@@ -2,3 +2,4 @@ import defaultCatalogRules from '../data/rules';
 import type {
   AnalysisResult,
   AttackStage,
+  AttackStageStatus,
