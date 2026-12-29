@@ -144,3 +144,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'upi',
   'npci',
   'rbi',
+  'uidai',
