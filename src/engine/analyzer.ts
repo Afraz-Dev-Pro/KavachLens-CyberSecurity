@@ -368,3 +368,4 @@ function buildCharAnomalyFindings(
     const bucket = byType.get(anomaly.type) ?? [];
     bucket.push(anomaly);
     byType.set(anomaly.type, bucket);
+  }
