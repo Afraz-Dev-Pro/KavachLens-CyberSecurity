@@ -168,3 +168,4 @@ describe('KavachLens Core Engine', () => {
       ].join(' ');
 
       const urls = analyzeUrls(sample);
+      expect(urls).toHaveLength(5);
