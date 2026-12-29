@@ -125,3 +125,4 @@ export interface ScamRule {
   id: string;
   /** Human-friendly rule name shown in Scanner Lab and Rules & Eval Lab. */
   name: string;
+  /** Functional category used for scoring balance and UI grouping. */
