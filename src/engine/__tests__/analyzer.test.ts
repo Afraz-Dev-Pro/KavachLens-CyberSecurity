@@ -216,3 +216,4 @@ describe('KavachLens Core Engine', () => {
           category: 'KYC',
           channel: 'SMS',
           text: 'SBI account blocked today. Update KYC at http://sbi.kyc-check.xyz/login',
+          notes: 'KYC phishing link',
