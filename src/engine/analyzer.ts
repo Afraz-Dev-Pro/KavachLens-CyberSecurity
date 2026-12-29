@@ -644,3 +644,5 @@ function buildAttackPath(
     },
   ];
 }
+
+function buildSummary(
