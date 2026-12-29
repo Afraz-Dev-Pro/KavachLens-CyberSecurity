@@ -21,3 +21,4 @@ export interface LegitContextAssessment {
 }
 
 const DLT_HEADER_REGEX =
+  /(?:^|[\s([\]])([A-Z]{2}-[A-Z0-9]{4,9}(?:-[STGP])?)(?=$|[\s:,.\])\-])/;
