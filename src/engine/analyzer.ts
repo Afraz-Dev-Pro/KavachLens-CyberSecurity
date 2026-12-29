@@ -391,3 +391,4 @@ function buildCharAnomalyFindings(
       name: 'Zero-Width / Invisible Character Evasion',
       base: 16,
       perItem: 5,
+      cap: 30,
