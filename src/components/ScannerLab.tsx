@@ -7,3 +7,4 @@ export function ScannerLab({
   analysis,
   rules,
   onNavigateTab,
+}: ScannerLabProps) {
