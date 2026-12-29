@@ -71,3 +71,4 @@ export function installPrivacyGuard(
       return Promise.reject(
         new Error(`KavachLens PrivacyGuard blocked outbound fetch: ${target}`)
       );
+    }) as GuardableGlobal['fetch'];
