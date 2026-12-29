@@ -301,3 +301,4 @@ function detectBrandInText(haystack: string): string | undefined {
     if (brand.length >= 4 && lower.includes(brand)) return brand;
   }
   return undefined;
+}
