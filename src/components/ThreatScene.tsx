@@ -789,6 +789,7 @@ export function ThreatScene({
               <color attach="background" args={['#020617']} />
               <fog attach="fog" args={['#020617', 11, 22]} />
               <ambientLight intensity={0.65} />
+              <pointLight position={[5, 6, 6]} intensity={1.6} color="#38bdf8" />
       </div>
     </section>
   );
