@@ -163,3 +163,4 @@ function isControlCodePoint(cp: number): boolean {
  * Resolves Mathematical Alphanumeric Symbols and Fullwidth ASCII variants to plain ASCII.
  */
 function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
+  if (cp >= 0xff21 && cp <= 0xff3a) {
