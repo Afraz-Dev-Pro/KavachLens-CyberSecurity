@@ -197,3 +197,4 @@ Built with a responsive bottom navigation dock, `>= 44 px` touch targets across 
 
 <div align="center">
   <img src="docs/screenshots/11-mobile-scanner.png" alt="KavachLens Mobile Responsive View at 375x812 showing zero overflow and bottom navigation bar" width="340" />
+  <br />
