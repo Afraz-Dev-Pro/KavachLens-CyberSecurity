@@ -210,3 +210,4 @@ interface TokenInfo {
   start: number;
   end: number;
   hasAscii: boolean;
+  normalizedAscii: string;
