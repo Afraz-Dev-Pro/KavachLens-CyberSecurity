@@ -62,3 +62,4 @@ export interface UrlAnatomy {
   /** Specific deception indicators detected on this URL (brand lookalike, @-trap, risky TLD, etc.). */
   flags: string[];
   /** True when the host is a raw IPv4/IPv6 address literal. */
+  isIpAddress: boolean;
