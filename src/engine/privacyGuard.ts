@@ -87,3 +87,4 @@ export function installPrivacyGuard(
 }
 
 export function getPrivacyGuardStatus(doc?: GuardableGlobal['document']): PrivacyGuardStatus {
+  return {
