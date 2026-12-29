@@ -532,3 +532,4 @@ function buildAttackPath(
   const stage1Rules = byCategory(['urgency', 'reward_lure']);
   const stage2Rules = Array.from(
     new Set([
+      ...byCategory(['authority', 'impersonation', 'obfuscation']),
