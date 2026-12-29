@@ -3,6 +3,7 @@ import {
   Activity,
   AlertTriangle,
   ArrowUpRight,
+  CheckCircle2,
   ChevronDown,
   Filter,
   FlaskConical,
