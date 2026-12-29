@@ -708,3 +708,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
         const kwRegex = findKeywordRegex(kw);
         if (kwRegex) {
           collectRuleRegexMatches(
+            kwRegex,
