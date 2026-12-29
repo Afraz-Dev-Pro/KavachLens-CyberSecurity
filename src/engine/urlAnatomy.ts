@@ -44,3 +44,4 @@ const RISKY_TLDS = new Set([
   'cam',
   'loan',
   'win',
+  'cfd',
