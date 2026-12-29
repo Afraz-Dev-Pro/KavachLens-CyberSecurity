@@ -7,3 +7,4 @@ import type {
   DatasetSample,
   EvalMetrics,
   EvalSampleResult,
+  HighlightSpan,
