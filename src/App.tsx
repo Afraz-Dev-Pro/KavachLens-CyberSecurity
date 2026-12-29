@@ -86,3 +86,4 @@ const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
   { id: 'visualizer', label: '3D Attack Path', icon: Box },
   { id: 'eval', label: 'Rules & Eval Lab', icon: FlaskConical },
   { id: 'action', label: 'India Action Kit', icon: ShieldAlert },
+];
