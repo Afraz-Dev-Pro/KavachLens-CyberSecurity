@@ -843,6 +843,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                         : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
                     }`}
                   >
+                    {pill.label}
           </div>
 
           {/* Recessed Sample List */}
