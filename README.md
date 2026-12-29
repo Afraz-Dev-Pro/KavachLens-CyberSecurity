@@ -64,3 +64,5 @@ Uploading suspicious SMSs, bank debit alerts, UTR references, or OTP messages to
 - **100% Deterministic & Synchronous:** Pure TypeScript heuristic pipeline executes in-browser in milliseconds with repeatable scores (`0–100`), span-level citations, and clear plain-English explanations.
 - **Zero Cloud Dependencies:** Runs completely offline after initial static asset load — no telemetry scripts, no third-party CDNs, no remote fonts, and no backend API calls.
 - **Victim-First Action Kit:** Connects forensic verdicts directly into official **1930 / cybercrime.gov.in (NCRP) / Sanchar Saathi Chakshu** workflows and **English / हिन्दी / Hinglish** WhatsApp family warnings.
+
+---
