@@ -27,3 +27,4 @@ function extractTarget(input: unknown): string {
     if (typeof maybeUrl === 'string') return maybeUrl;
   }
   return 'unknown-target';
+}
