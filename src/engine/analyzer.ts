@@ -484,3 +484,5 @@ function buildUrlFindings(
     .slice(1)
     .reduce((acc, item) => acc + item.anatomy.riskContribution, 0);
   const totalScore = Math.min(70, Math.round(strongest + secondarySum * 0.3));
+
+  const allFlags = Array.from(new Set(riskySpans.flatMap((entry) => entry.anatomy.flags)));
