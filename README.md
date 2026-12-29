@@ -56,3 +56,5 @@
 ---
 
 ## Why KavachLens?
+
+Scam messages targeting Indian banking, UPI, and telecom users rarely look like generic western phishing emails. Attackers exploit **SBI YONO / HDFC / ICICI KYC deadlines**, **UPI Collect / PIN-to-receive cashback traps**, **fake BESCOM/MSEDCL night-time electricity disconnection SMSs**, **CBI/ED "Digital Arrest" coercion**, **AnyDesk/APK OTP stealers**, and **Cyrillic/Greek Unicode lookalike URLs** (`sbі-kyc-update[.]top` where `і` is Cyrillic `U+0456`).
