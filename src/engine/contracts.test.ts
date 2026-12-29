@@ -4,3 +4,5 @@ import { FAILURE_CASES } from '../data/failureCases';
 import { SCAM_RULES } from '../data/rules';
 import { SAFETY_RESOURCES } from '../data/safetyResources';
 import type { DatasetSample } from '../types';
+
+describe('shared Phase 1 contracts and stubs', () => {
