@@ -346,3 +346,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     const closeBracket = hostPort.indexOf(']');
     if (closeBracket >= 0) {
       host = hostPort.slice(0, closeBracket + 1);
+      const portPart = hostPort.slice(closeBracket + 1);
