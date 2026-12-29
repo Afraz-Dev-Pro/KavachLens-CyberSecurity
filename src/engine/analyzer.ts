@@ -55,3 +55,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'approve collect request',
       'scan qr to receive',
       'upi pin to claim',
+      'cashback approved',
