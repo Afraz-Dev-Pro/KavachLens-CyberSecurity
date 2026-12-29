@@ -45,3 +45,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
     {
       id: 'impact',
       step: 5,
+      title: 'Financial Impact Vector',
