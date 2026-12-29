@@ -36,3 +36,5 @@ describe('privacyGuard', () => {
     await expect(fakeGlobal.fetch('https://evil.example.com/collect')).rejects.toThrow(
       /KavachLens PrivacyGuard blocked outbound fetch/
     );
+
+    const beaconAllowed = fakeGlobal.navigator.sendBeacon('https://tracker.example/log');
