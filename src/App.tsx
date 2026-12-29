@@ -2,3 +2,4 @@ import { useMemo, useState } from 'react';
 import { Activity, Box, FlaskConical, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { IndiaActionKit } from './components/IndiaActionKit';
 import { RulesEvalLab } from './components/RulesEvalLab';
+import { ScannerLab } from './components/ScannerLab';
