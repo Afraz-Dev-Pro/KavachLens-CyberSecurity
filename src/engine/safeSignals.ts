@@ -4,3 +4,4 @@ import { analyzeUrls } from './urlAnatomy';
 
 export interface SafeSignalContext {
   urls?: UrlAnatomy[];
+  charAnomalies?: CharAnomaly[];
