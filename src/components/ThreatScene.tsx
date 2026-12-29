@@ -840,6 +840,7 @@ export function ThreatScene({
         {stages.map((stage) => {
           const theme = STATUS_THEME[stage.status];
           const active = stage.id === selectedStage.id;
+          return (
       </div>
     </section>
   );
