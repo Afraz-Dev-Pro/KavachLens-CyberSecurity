@@ -32,3 +32,4 @@ const RISKY_TLDS = new Set([
   'click',
   'tk',
   'online',
+  'buzz',
