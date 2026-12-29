@@ -67,3 +67,4 @@ const URL_SHORTENERS = new Set([
   'ow.ly',
   'goo.gl',
   'tiny.cc',
+  'rebrand.ly',
