@@ -148,3 +148,4 @@ export interface MatchedRule {
   /** Display name of the triggered rule. */
   name: string;
   /** Category of the triggered rule. */
+  category: RuleCategory;
