@@ -195,3 +195,5 @@ const LURE_TOKENS = [
   'otp',
   'pin',
 ];
+
+const KNOWN_BARE_TLDS = new Set([
