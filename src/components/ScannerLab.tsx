@@ -40,3 +40,4 @@ export function ScannerLab({
 
       <p className="mt-3 text-xs text-slate-400">{analysis.summary}</p>
     </section>
+  );
