@@ -117,3 +117,4 @@ export interface AttackStage {
   status: AttackStageStatus;
   /** Rule IDs that activated this attack stage. */
   matchedRules: string[];
+}
