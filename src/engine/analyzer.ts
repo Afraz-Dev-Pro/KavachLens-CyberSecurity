@@ -861,3 +861,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
       sampleId: sample.id,
       expected: sample.label,
       predicted,
+      score: result.score,
