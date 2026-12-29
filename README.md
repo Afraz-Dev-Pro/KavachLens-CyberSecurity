@@ -28,3 +28,5 @@
 **[🌐 Launch Live App](https://kavachlens.cybersecuritytool.workers.dev/) · [📦 Repository](https://github.com/Afraz-Dev-Pro/KavachLens-CyberSecurity) · [👤 @Afraz-Dev-Pro](https://github.com/Afraz-Dev-Pro) · [💼 LinkedIn](https://www.linkedin.com/in/afraz-ahamed-94601442b/)**
 
 <br />
+
+<img src="docs/screenshots/01-scanner-overview.png" alt="KavachLens Scanner Lab Overview showing 100/100 CRITICAL Risk Gauge and URL Anatomy Dissector" width="100%" />
