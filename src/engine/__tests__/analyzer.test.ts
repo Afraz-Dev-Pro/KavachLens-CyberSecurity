@@ -235,3 +235,4 @@ describe('KavachLens Core Engine', () => {
           category: 'upi_payment',
           weight: 35,
           enabled: true,
+          description: 'Detects UPI collect PIN lures',
