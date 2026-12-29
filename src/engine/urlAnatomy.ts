@@ -18,3 +18,4 @@ const MULTI_LEVEL_TLDS = new Set([
   'res.in',
   'gen.in',
   'firm.in',
+  'ind.in',
