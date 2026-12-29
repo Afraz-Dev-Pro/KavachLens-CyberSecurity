@@ -212,3 +212,4 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   const merged = [...defaultCatalogRules];
   const existingIds = new Set(merged.map((r) => r.id));
   for (const fallback of FALLBACK_INDIAN_SCAM_RULES) {
+    if (!existingIds.has(fallback.id)) {
