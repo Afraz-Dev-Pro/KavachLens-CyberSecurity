@@ -295,3 +295,4 @@ function isOfficialDomain(domain: string, tld: string): boolean {
 
 function detectBrandInText(haystack: string): string | undefined {
   const lower = haystack.toLowerCase();
+  const tokens = lower.split(/[^a-z0-9]+/).filter(Boolean);
