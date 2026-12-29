@@ -299,3 +299,5 @@ export interface ScannerLabProps {
   rules: ScamRule[];
   onNavigateTab?: (tab: AppTab) => void;
 }
+
+/** Shared component props contract for Member 1's Tab 2 3D Attack-Path Visualizer. */
