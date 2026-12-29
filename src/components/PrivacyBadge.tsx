@@ -116,3 +116,5 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               </dd>
             </div>
           </dl>
+
+          {guardStatus.blockedAttempts > 0 && (
