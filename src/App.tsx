@@ -20,3 +20,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
     },
     {
       id: 'authority',
+      step: 2,
