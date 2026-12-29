@@ -13,3 +13,4 @@ export function IndiaActionKit({
         India Action Kit (Stub)
       </h2>
       <p className="mt-1 text-sm text-slate-400">
+        Placeholder module owned by Member 3. Verdict: {analysis.level.toUpperCase()} ({analysis.score}/100) | Characters analyzed: {inputText.length} | Resources loaded: {resources.length}
