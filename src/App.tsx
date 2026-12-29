@@ -119,3 +119,4 @@ export function App() {
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-6 w-6 text-cyan-400" />
             <div>
+              <h1 className="text-lg font-semibold tracking-tight">KavachLens</h1>
