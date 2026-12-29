@@ -82,3 +82,4 @@ function extractDltHeader(text: string): string | null {
 
 /**
  * Evaluates positive Indian trust cues and anti-fraud markers for transparent
+ * "Why Safe?" explanations and false-positive mitigation.
