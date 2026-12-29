@@ -37,3 +37,4 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
 const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
   // Cyrillic uppercase
   0x0410: { looksLike: 'A', name: 'Cyrillic Capital Letter A' },
+  0x0412: { looksLike: 'B', name: 'Cyrillic Capital Letter Ve' },
