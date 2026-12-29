@@ -94,3 +94,5 @@ export function getPrivacyGuardStatus(doc?: GuardableGlobal['document']): Privac
     lastBlockedTarget,
   };
 }
+
+export function resetPrivacyGuardState(): void {
