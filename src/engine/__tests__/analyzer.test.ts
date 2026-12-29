@@ -271,3 +271,4 @@ describe('KavachLens Core Engine', () => {
         expect(fetchSpy).not.toHaveBeenCalled();
         expect(xhrSpy).not.toHaveBeenCalled();
       } finally {
+        globalThis.fetch = originalFetch;
