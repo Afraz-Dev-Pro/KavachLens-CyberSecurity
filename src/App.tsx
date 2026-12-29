@@ -63,6 +63,7 @@ export function App() {
   const [activeRules, setActiveRules] = useState<ScamRule[]>(defaultScamRules);
 
   const analysisResult = useMemo(
+    () => analyzeMessage(inputText, activeRules),
 
   const handleToggleRule = (ruleId: string) => {
     setRules((prev) =>
