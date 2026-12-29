@@ -728,6 +728,7 @@ export function ScannerLab({
                     }`}
                   >
                     {hasRiskyUrl ? 'Links neutralized' : 'Official domain verified'}
+                  </span>
                       >
                         <Copy className="h-3 w-3" />
                         {copiedUrlIdx === idx ? 'Copied!' : 'Copy Defanged'}
