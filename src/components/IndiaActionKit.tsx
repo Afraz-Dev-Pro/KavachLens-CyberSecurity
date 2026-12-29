@@ -598,7 +598,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-200">
-                OFFICIAL MHA PORTAL
+                OFFICIAL MHA NCRP
               </span>
               <ExternalLink className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
             </div>
