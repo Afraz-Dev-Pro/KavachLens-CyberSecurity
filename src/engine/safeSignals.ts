@@ -3,3 +3,4 @@ import { inspectCharAnomalies } from './charXray';
 import { analyzeUrls } from './urlAnatomy';
 
 export interface SafeSignalContext {
+  urls?: UrlAnatomy[];
