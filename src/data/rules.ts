@@ -30,3 +30,4 @@ export const SCAM_RULES: ScamRule[] = [
     category: 'authority',
     weight: 40,
     enabled: true,
+    description: 'Identifies fake CBI, ED, Mumbai Police, or NCB parcel coercion threats.',
