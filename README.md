@@ -358,3 +358,5 @@ B.Tech CSE (IoT, Cybersecurity & Blockchain), Heritage Institute of Technology, 
 </div>
 
 ### Project Contributors
+
+| Contributor | GitHub Profile | Ownership & Contributions |
