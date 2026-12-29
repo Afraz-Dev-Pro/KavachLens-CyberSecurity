@@ -194,3 +194,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 ### Mobile-First Ergonomics (`375×812`)
 
 Built with a responsive bottom navigation dock, `>= 44 px` touch targets across interactive controls, balanced typography (`tabular-nums`), and **zero horizontal overflow** across all four views.
+
+<div align="center">
