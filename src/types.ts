@@ -255,3 +255,4 @@ export interface SafetyResource {
   /** Phone number, USSD code, or official domain/handle. */
   contact: string;
   /** Reference URL (displayed safely for user verification, never auto-fetched). */
+  url?: string;
