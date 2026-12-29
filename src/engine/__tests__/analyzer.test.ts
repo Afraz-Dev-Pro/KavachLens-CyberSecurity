@@ -133,3 +133,5 @@ describe('KavachLens Core Engine', () => {
       // Cyrillic 'В' (U+0412) in SВI, ZWSP inside URL, and RLO U+202E
       const msg = 'S\u0412I alert: visit https://s\u200Bbi-kyc.xyz/\u202Egpj.exe';
       const anomalies = inspectCharAnomalies(msg);
+
+      expect(anomalies.some((a) => a.type === 'homoglyph' && a.codePoint === 'U+0412' && a.looksLike === 'B')).toBe(true);
