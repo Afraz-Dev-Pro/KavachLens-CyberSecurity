@@ -15,3 +15,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'URGENT: Dear SBI user, your KYC has expired and account will be blocked today. Update immediately at http://sbi.verify-kyc.xyz/login';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeGreaterThanOrEqual(75);
