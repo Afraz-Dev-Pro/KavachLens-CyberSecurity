@@ -31,3 +31,4 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
   0x2067: { name: 'Right-to-Left Isolate (RLI)', type: 'bidi' },
   0x2068: { name: 'First Strong Isolate (FSI)', type: 'bidi' },
   0x2069: { name: 'Pop Directional Isolate (PDI)', type: 'bidi' },
+  0xfeff: { name: 'Byte Order Mark / Zero-Width No-Break Space', type: 'zwsp' },
