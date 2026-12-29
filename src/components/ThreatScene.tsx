@@ -759,6 +759,8 @@ export function ThreatScene({
             {use2DMode ? <Box className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}
             {use2DMode ? 'Switch to 3D View' : '2D Lite Mode'}
           </button>
+
+          {onNavigateTab && (
         </div>
       </div>
 
