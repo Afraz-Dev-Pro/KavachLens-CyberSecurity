@@ -604,3 +604,4 @@ function buildAttackPath(
         stage2Rules.length > 0
           ? 'Authority/brand impersonation or Unicode homoglyph/ZWSP spoofing detected.'
           : 'No brand impersonation or Unicode evasion detected.',
+      status: stageStatus(stage2Rules, 65),
