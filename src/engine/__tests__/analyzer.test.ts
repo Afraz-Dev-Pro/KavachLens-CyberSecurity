@@ -78,3 +78,4 @@ describe('KavachLens Core Engine', () => {
         expect(span.end).toBeGreaterThan(span.start);
         expect(msg.slice(span.start, span.end)).toBe(span.text);
         if (i > 0) {
+          expect(span.start).toBeGreaterThanOrEqual(result.highlights[i - 1].end);
