@@ -190,3 +190,4 @@ export interface FailureCase {
   /** Short descriptive case title. */
   title: string;
   /** Exact input text demonstrating the edge case. */
+  sampleText: string;
