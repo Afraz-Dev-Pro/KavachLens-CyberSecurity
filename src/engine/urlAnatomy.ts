@@ -64,3 +64,4 @@ const URL_SHORTENERS = new Set([
   'rb.gy',
   'is.gd',
   'shorturl.at',
+  'ow.ly',
