@@ -220,3 +220,4 @@ describe('KavachLens Core Engine', () => {
         },
         {
           id: 'L1',
+          label: 'legit',
