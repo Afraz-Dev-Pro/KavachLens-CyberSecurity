@@ -269,3 +269,4 @@ function mapNormalizedSpanToRaw(
 }
 
 function isNegatedCredentialMatch(
+  rule: ScamRule,
