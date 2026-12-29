@@ -168,3 +168,5 @@ const INDIAN_BRAND_KEYWORDS = [
   'parivahan',
   'cybercrime',
 ];
+
+const LURE_TOKENS = [
