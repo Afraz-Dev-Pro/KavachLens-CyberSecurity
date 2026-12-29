@@ -29,3 +29,4 @@ export const SCAM_RULES: ScamRule[] = [
     name: 'Digital Arrest / Law Enforcement Impersonation',
     category: 'authority',
     weight: 40,
+    enabled: true,
