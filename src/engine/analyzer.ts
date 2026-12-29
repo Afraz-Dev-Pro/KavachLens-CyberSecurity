@@ -130,3 +130,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     id: 'IN_CREDENTIAL_HARVEST',
     name: 'OTP / PIN / CVV Credential Harvesting',
     category: 'credential_harvest',
+    weight: 34,
