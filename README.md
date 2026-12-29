@@ -125,3 +125,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   3. `03 · Delivery Vector` (phishing URL / shortener / APK / remote-access lure)
   4. `04 · Payload / Action` (OTP/CVV/PIN harvest or UPI collect trap)
   5. `05 · Impact & Defense` (financial/account takeover blocked locally)
+- **Color-Coded Telemetry & Stage Forensics HUD:** Dynamically colors nodes and beams emerald (`clear`), amber (`triggered`), or crimson (`critical`). Clicking any 3D node or stage card opens the **Stage Forensics** panel showing matched rules and highlighted text spans.
