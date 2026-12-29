@@ -18,3 +18,4 @@ export type RuleCategory =
   | 'remote_access'
   | 'impersonation'
   | 'safe_context'
+  | (string & {});
