@@ -142,6 +142,7 @@ export function App() {
                   </button>
                 );
               })}
+            </div>
               >
                 <Icon className="h-4 w-4" />
                 {label}
