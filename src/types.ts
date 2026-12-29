@@ -234,3 +234,5 @@ export interface EvalMetrics {
 
 /** Supported language options for Member 3's shareable family & community alert drafts. */
 export type AlertLanguage = 'en' | 'hi' | 'hinglish';
+
+/** Resource category for Member 3's verified Indian cyber-safety directory. */
