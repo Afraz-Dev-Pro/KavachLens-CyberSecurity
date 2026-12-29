@@ -48,3 +48,4 @@ describe('KavachLens Core Engine', () => {
 
     it('detects Digital Arrest / CBI narcotics parcel coercion scam', () => {
       const msg =
+        'Mumbai Cyber Cell CBI officer notice: narcotics parcel linked to your Aadhaar. You are under digital arrest; join Skype video verification immediately.';
