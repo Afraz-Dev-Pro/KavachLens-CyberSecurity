@@ -100,3 +100,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'previous month bill not updated',
     ],
     patterns: [
+      '(?:electricity|power\\s+supply)\\s+(?:will\\s+be\\s+)?disconnected\\s+(?:tonight|today|at\\s+\\d)',
