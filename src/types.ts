@@ -181,3 +181,4 @@ export interface DatasetSample {
   text: string;
   /** Curator notes explaining tricky signals or expected behavior. */
   notes: string;
+}
