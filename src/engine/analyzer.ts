@@ -527,3 +527,4 @@ function buildAttackPath(
   extractedUrls: ExtractedUrlSpan[]
 ): AttackStage[] {
   const byCategory = (categories: RuleCategory[]): string[] =>
+    matchedRules.filter((r) => categories.includes(r.category)).map((r) => r.ruleId);
