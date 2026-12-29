@@ -674,3 +674,5 @@ function buildSummary(
  */
 export function analyzeMessage(text: string, customRules?: ScamRule[]): AnalysisResult {
   const startMs = performance.now();
+
+  if (!text || !text.trim()) {
