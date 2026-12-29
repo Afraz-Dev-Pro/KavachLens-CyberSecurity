@@ -59,7 +59,7 @@ export const PrivacyBadge = memo(function PrivacyBadge({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label="Inspect 0 Bytes Sent local privacy telemetry"
-        className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/35 bg-[#061812] px-3 py-1.5 text-xs font-medium text-emerald-200 hover:border-emerald-400/60 hover:bg-[#09241b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/35 bg-[#061812] px-3 py-1.5 text-xs font-medium text-emerald-200 hover:border-emerald-400/60 hover:bg-[#09241b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:min-h-[38px]"
       >
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
           <span className="kl-status-ping absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
@@ -81,7 +81,7 @@ export const PrivacyBadge = memo(function PrivacyBadge({
         <div
           role="dialog"
           aria-label="Local Execution & Zero-Network Telemetry"
-          className="kl-popover fixed inset-x-3 top-16 z-50 rounded-xl border border-[#283249] bg-[#090C12] p-4 shadow-2xl shadow-black/80 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
+          className="kl-popover overscroll-contain fixed inset-x-3 top-16 z-50 rounded-xl border border-[#283249] bg-[#090C12] p-4 shadow-2xl shadow-black/80 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
         >
           {/* Inspector Header */}
           <div className="flex items-start justify-between gap-3 border-b border-[#1E2536] pb-3">
@@ -102,7 +102,7 @@ export const PrivacyBadge = memo(function PrivacyBadge({
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close privacy telemetry panel"
-              className="kl-pressable cursor-pointer rounded-md p-1.5 text-zinc-400 hover:bg-[#121826] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md text-zinc-400 hover:bg-[#121826] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:min-w-[34px]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -129,7 +129,10 @@ export const PrivacyBadge = memo(function PrivacyBadge({
 
             <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
               <dt className="text-[11px] text-zinc-400">CSP Policy</dt>
-              <dd className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-200">
+              <dd
+                translate="no"
+                className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-200"
+              >
                 <WifiOff className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
                 {guardStatus.cspEnforced ? "connect-src 'none'" : 'Guard Enforced'}
               </dd>
@@ -156,7 +159,7 @@ export const PrivacyBadge = memo(function PrivacyBadge({
               type="button"
               aria-expanded={showExecutionDetails}
               onClick={() => setShowExecutionDetails((prev) => !prev)}
-              className="kl-pressable flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#283249] bg-[#121826] px-3 py-2 text-left text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="kl-pressable flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#283249] bg-[#121826] px-3 py-2 text-left text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[38px]"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
@@ -180,10 +183,10 @@ export const PrivacyBadge = memo(function PrivacyBadge({
                     using deterministic rules, Unicode homoglyph X-Ray, and URL slicing.
                   </p>
                   <p className="text-zinc-400">
-                    Browser CSP (<code className="text-emerald-300">connect-src &apos;none&apos;</code>)
+                    Browser CSP (<code translate="no" className="text-emerald-300">connect-src &apos;none&apos;</code>)
                     and the runtime privacy guard block external{' '}
-                    <code className="text-sky-300">fetch</code> and{' '}
-                    <code className="text-sky-300">sendBeacon</code> calls at runtime.
+                    <code translate="no" className="text-sky-300">fetch</code> and{' '}
+                    <code translate="no" className="text-sky-300">sendBeacon</code> calls at runtime.
                   </p>
                 </div>
               </div>

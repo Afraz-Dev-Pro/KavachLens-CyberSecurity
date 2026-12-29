@@ -209,19 +209,19 @@ const RuleCatalogCard = memo(function RuleCatalogCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[11px] font-semibold text-sky-300">
+            <span translate="no" className="font-mono text-[11px] font-semibold text-sky-300">
               {rule.id}
             </span>
-            <span className="rounded border border-[#242D42] bg-[#0D111A] px-1.5 py-0.5 text-[10px] text-zinc-300">
+            <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 text-[11px] text-zinc-300">
               {formatCategoryLabel(rule.category)}
             </span>
             {isHighImpact && (
-              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-300">
+              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-300">
                 &middot; 1.6&times; High Impact
               </span>
             )}
             {isModified && (
-              <span className="rounded border border-sky-500/35 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-300">
+              <span className="rounded border border-sky-500/35 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] text-sky-300">
                 Tuned
               </span>
             )}
@@ -235,7 +235,7 @@ const RuleCatalogCard = memo(function RuleCatalogCard({
           aria-checked={rule.enabled}
           aria-label={`Toggle ${rule.name}`}
           onClick={() => onToggleRule?.(rule.id)}
-          className={`kl-pressable inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+          className={`kl-pressable inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-3 ${
             rule.enabled
               ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
               : 'border-[#242D42] bg-[#0D111A] text-zinc-400'
@@ -243,7 +243,7 @@ const RuleCatalogCard = memo(function RuleCatalogCard({
         >
           <span
             className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-150 ${
-              rule.enabled ? 'bg-emerald-400' : 'bg-zinc-600'
+              rule.enabled ? 'bg-emerald-400' : 'bg-zinc-500'
             }`}
             aria-hidden="true"
           />
@@ -253,8 +253,8 @@ const RuleCatalogCard = memo(function RuleCatalogCard({
 
       <p className="mt-2 text-xs leading-relaxed text-zinc-400">{rule.description}</p>
 
-      <div className="mt-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] px-3 py-2 text-[11px] leading-relaxed text-zinc-300">
-        <span className="font-mono text-[10px] font-semibold text-zinc-400">
+      <div className="mt-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] px-3 py-2 text-xs leading-relaxed text-zinc-300">
+        <span className="font-mono text-[11px] font-semibold text-zinc-400">
           INDIA CONTEXT:{' '}
         </span>
         {rule.indianContext}
@@ -269,7 +269,7 @@ const RuleCatalogCard = memo(function RuleCatalogCard({
             <span className="font-mono font-semibold text-zinc-100 tabular-nums">
               {rule.weight}
               {defaultRule && defaultRule.weight !== rule.weight ? (
-                <span className="ml-1 text-[10px] text-zinc-400">
+                <span className="ml-1 text-[11px] text-zinc-400">
                   (def {defaultRule.weight})
                 </span>
               ) : null}
@@ -284,11 +284,11 @@ const RuleCatalogCard = memo(function RuleCatalogCard({
             disabled={!rule.enabled}
             value={rule.weight}
             onChange={(e) => onUpdateRuleWeight?.(rule.id, Number(e.target.value))}
-            className="mt-1.5 h-2 w-full cursor-pointer accent-sky-400 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="mt-1.5 min-h-[28px] w-full cursor-pointer accent-sky-400 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[22px]"
           />
         </div>
 
-        <div className="shrink-0 text-right font-mono text-[10px] text-zinc-400 tabular-nums">
+        <div className="shrink-0 text-right font-mono text-[11px] text-zinc-400 tabular-nums">
           <div>{rule.keywords?.length ?? 0} kw</div>
           <div>{rule.patterns?.length ?? 0} regex</div>
         </div>
@@ -478,7 +478,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 </span>
               ) : null}
             </div>
-            <h2 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-zinc-50 sm:text-xl">
+            <h2 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-zinc-50 sm:text-2xl">
               Rules Engine &amp; Benchmark Confusion Matrix
             </h2>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-400 sm:text-sm">
@@ -505,9 +505,9 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 step={5}
                 value={threshold}
                 onChange={(e) => setThreshold(Number(e.target.value))}
-                className="mt-2 h-2 w-full cursor-pointer accent-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="mt-2 min-h-[28px] w-full cursor-pointer accent-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[22px]"
               />
-              <div className="mt-1 flex justify-between font-mono text-[10px] text-zinc-500 tabular-nums">
+              <div className="mt-1 flex justify-between font-mono text-[11px] text-zinc-400 tabular-nums">
                 <span>20 Sensitive</span>
                 <span>50 Balanced</span>
                 <span>85 Strict</span>
@@ -517,9 +517,9 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             <button
               type="button"
               onClick={handleResetAll}
-              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-[#3A4867] hover:bg-[#172033] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="kl-pressable inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-[#3A4867] hover:bg-[#172033] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px] sm:px-3"
             >
-              <RotateCcw className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
               <span>Reset Defaults</span>
             </button>
           </div>
@@ -533,7 +533,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             <span className="text-xs font-medium text-zinc-400">Precision</span>
             {Math.abs(precisionDelta) >= 0.05 ? (
               <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
                   precisionDelta > 0
                     ? 'bg-emerald-500/15 text-emerald-300'
                     : 'bg-rose-500/15 text-rose-300'
@@ -543,7 +543,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 {precisionDelta.toFixed(1)}%
               </span>
             ) : (
-              <span className="whitespace-nowrap rounded bg-[#121826] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+              <span className="whitespace-nowrap rounded bg-[#121826] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
                 BASELINE
               </span>
             )}
@@ -561,7 +561,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             <span className="text-xs font-medium text-zinc-400">Recall</span>
             {Math.abs(recallDelta) >= 0.05 ? (
               <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
                   recallDelta > 0
                     ? 'bg-emerald-500/15 text-emerald-300'
                     : 'bg-rose-500/15 text-rose-300'
@@ -571,7 +571,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 {recallDelta.toFixed(1)}%
               </span>
             ) : (
-              <span className="whitespace-nowrap rounded bg-[#121826] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+              <span className="whitespace-nowrap rounded bg-[#121826] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
                 CATCH RATE
               </span>
             )}
@@ -589,7 +589,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             <span className="text-xs font-medium text-zinc-400">False Positive</span>
             {Math.abs(fprDelta) >= 0.05 ? (
               <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
                   fprDelta < 0
                     ? 'bg-emerald-500/15 text-emerald-300'
                     : 'bg-amber-500/15 text-amber-300'
@@ -600,7 +600,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
               </span>
             ) : (
               <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] ${
+                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] ${
                   liveEval.falsePositiveRate <= 0.05
                     ? 'bg-emerald-500/15 text-emerald-300'
                     : 'bg-amber-500/15 text-amber-300'
@@ -621,7 +621,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         <div className="flex flex-col justify-between rounded-xl border border-[#1E2536] bg-[#0D111A] p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span className="text-xs font-medium text-zinc-400">F1 &amp; Speed</span>
-            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-300 tabular-nums">
+            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded bg-sky-500/10 px-1.5 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums">
               <Gauge className="h-3 w-3 shrink-0" aria-hidden="true" />
               {liveEval.avgLatencyMs.toFixed(2)} ms
             </span>
@@ -644,7 +644,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
             <div>
-              <h3 className="text-sm font-semibold tracking-tight text-zinc-100">
+              <h3 className="text-base font-semibold tracking-tight text-zinc-100">
                 2&times;2 Confusion Matrix
               </h3>
               <p className="mt-0.5 text-xs text-zinc-400">
@@ -655,9 +655,9 @@ export const RulesEvalLab = memo(function RulesEvalLab({
               <button
                 type="button"
                 onClick={() => setMatrixFilter('all')}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#283249] bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-sky-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-[#283249] bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[32px]"
               >
-                <X className="h-3 w-3 text-sky-400" aria-hidden="true" />
+                <X className="h-3 w-3 shrink-0 text-sky-400" aria-hidden="true" />
                 Show All ({DATASET.length})
               </button>
             )}
@@ -693,11 +693,12 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${meta.badge}`}
+                        translate="no"
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${meta.badge}`}
                       >
                         {meta.code}
                       </span>
-                      <span className="font-mono text-[10px] text-zinc-400 tabular-nums">
+                      <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
                         {((count / DATASET.length) * 100).toFixed(0)}%
                       </span>
                     </div>
@@ -705,8 +706,8 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                       <p className={`font-mono text-2xl font-bold tabular-nums sm:text-3xl ${meta.textAccent}`}>
                         {count}
                       </p>
-                      <p className="mt-0.5 text-[11px] font-medium text-zinc-200">{meta.label}</p>
-                      <p className="text-[10px] text-zinc-400">{meta.sublabel}</p>
+                      <p className="mt-0.5 text-xs font-medium text-zinc-200">{meta.label}</p>
+                      <p className="text-[11px] text-zinc-400">{meta.sublabel}</p>
                     </div>
                   </button>
                 );
@@ -732,11 +733,12 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${meta.badge}`}
+                        translate="no"
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${meta.badge}`}
                       >
                         {meta.code}
                       </span>
-                      <span className="font-mono text-[10px] text-zinc-400 tabular-nums">
+                      <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
                         {((count / DATASET.length) * 100).toFixed(0)}%
                       </span>
                     </div>
@@ -744,8 +746,8 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                       <p className={`font-mono text-2xl font-bold tabular-nums sm:text-3xl ${meta.textAccent}`}>
                         {count}
                       </p>
-                      <p className="mt-0.5 text-[11px] font-medium text-zinc-200">{meta.label}</p>
-                      <p className="text-[10px] text-zinc-400">{meta.sublabel}</p>
+                      <p className="mt-0.5 text-xs font-medium text-zinc-200">{meta.label}</p>
+                      <p className="text-[11px] text-zinc-400">{meta.sublabel}</p>
                     </div>
                   </button>
                 );
@@ -755,7 +757,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             {/* Active Quadrant Bar */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#171D2B] bg-[#05070B] px-3 py-2 text-xs">
               <div className="flex items-center gap-2 text-zinc-300">
-                <Filter className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                <Filter className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                 <span>
                   Active Slice:{' '}
                   <strong className="font-semibold text-zinc-100">
@@ -777,7 +779,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         >
           <div className="flex flex-col gap-3 border-b border-[#1E2536] pb-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-sm font-semibold tracking-tight text-zinc-100">
+              <h3 className="text-base font-semibold tracking-tight text-zinc-100">
                 Dataset Sample Drill-Down
               </h3>
               <p className="mt-0.5 text-xs text-zinc-400">
@@ -788,22 +790,25 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             <div className="relative w-full sm:w-56">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500"
+                className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
               />
               <input
                 type="search"
+                name="sampleSearch"
+                autoComplete="off"
+                spellCheck={false}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search ID, SMS, WhatsApp..."
+                placeholder="Search ID, SMS, WhatsApp…"
                 aria-label="Filter evaluation samples"
-                className="min-h-[38px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] pr-8 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] pr-10 pl-8 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[38px]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search query"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer text-zinc-400 hover:text-zinc-100"
+                  className="kl-pressable absolute top-1/2 right-1.5 inline-flex min-h-[36px] min-w-[36px] -translate-y-1/2 cursor-pointer items-center justify-center rounded text-zinc-400 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -829,7 +834,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                   type="button"
                   onClick={() => setMatrixFilter(pill.key)}
                   aria-pressed={active}
-                  className={`min-h-[32px] cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 font-mono text-[11px] font-medium tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
                     active
                       ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
                       : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
@@ -845,11 +850,11 @@ export const RulesEvalLab = memo(function RulesEvalLab({
           <div className="mt-3 max-h-[430px] space-y-2 overflow-y-auto rounded-lg border border-[#171D2B] bg-[#05070B] p-2.5">
             {filteredSamples.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
-                <ShieldCheck className="h-8 w-8 text-zinc-600" aria-hidden="true" />
-                <p className="mt-2 text-xs font-medium text-zinc-300">
+                <ShieldCheck className="h-8 w-8 text-zinc-400" aria-hidden="true" />
+                <p className="mt-2 text-xs font-medium text-zinc-200">
                   No dataset samples match this filter
                 </p>
-                <p className="mt-1 text-[11px] text-zinc-500">
+                <p className="mt-1 text-xs text-zinc-400">
                   Clear your search query or select a different confusion matrix cell.
                 </p>
               </div>
@@ -860,34 +865,35 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 return (
                   <div
                     key={sample.id}
-                    className="rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 transition-colors hover:border-[#2C3752]"
+                    className="rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 transition-colors duration-150 hover:border-[#2C3752]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${qMeta.badge}`}
+                          translate="no"
+                          className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${qMeta.badge}`}
                         >
                           {qMeta.code}
                         </span>
-                        <span className="font-mono text-xs font-semibold text-zinc-100">
+                        <span translate="no" className="font-mono text-xs font-semibold text-zinc-100">
                           {sample.id}
                         </span>
-                        <span className="rounded border border-[#242D42] bg-[#121826] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                        <span className="rounded border border-[#242D42] bg-[#121826] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
                           {sample.channel}
                         </span>
-                        <span className="rounded border border-[#1E2536] bg-[#05070B] px-1.5 py-0.5 text-[10px] text-zinc-400">
+                        <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-[11px] text-zinc-300">
                           {sample.category}
                         </span>
                       </div>
 
-                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2">
                         <span className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
                           Score {result.score}
                         </span>
                         <button
                           type="button"
                           onClick={() => onLoadInScanner?.(sample.text)}
-                          className="kl-pressable inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2 py-1 text-[11px] font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                          className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[32px] sm:text-[11px]"
                         >
                           <span>Scanner</span>
                           <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -897,7 +903,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                           onClick={() => toggleSampleExpanded(sample.id)}
                           aria-expanded={isExpanded}
                           aria-label={isExpanded ? `Collapse ${sample.id}` : `Expand ${sample.id}`}
-                          className="kl-pressable inline-flex min-h-[30px] min-w-[30px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                          className="kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[32px] sm:min-w-[32px]"
                         >
                           <ChevronDown
                             aria-hidden="true"
@@ -910,7 +916,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                     </div>
 
                     <p
-                      className={`mt-2 font-mono text-[11px] leading-relaxed text-zinc-300 ${
+                      className={`mt-2 break-words font-mono text-[11px] leading-relaxed text-zinc-300 ${
                         isExpanded ? '' : 'line-clamp-2'
                       }`}
                     >
@@ -920,18 +926,18 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                     <div className="kl-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
                       <div className="kl-accordion-inner">
                         <div className="mt-3 space-y-2 border-t border-[#1E2536] pt-2.5 text-xs">
-                          <p className="text-zinc-400">
-                            <strong className="font-medium text-zinc-200">Evaluator Note:</strong>{' '}
+                          <p className="text-zinc-300">
+                            <strong className="font-medium text-zinc-100">Evaluator Note:</strong>{' '}
                             {sample.notes}
                           </p>
-                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400">
+                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-300">
                               Label: {sample.label.toUpperCase()}
                             </span>
-                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400 tabular-nums">
+                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-300 tabular-nums">
                               Latency: {result.latencyMs.toFixed(2)} ms
                             </span>
-                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400 tabular-nums">
+                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-300 tabular-nums">
                               URLs: {result.urls.length} · Char Anomalies: {result.charAnomalies.length}
                             </span>
                           </div>
@@ -940,7 +946,8 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                               {result.matchedRules.map((mr) => (
                                 <span
                                   key={mr.ruleId}
-                                  className="rounded border border-[#283249] bg-[#121826] px-2 py-0.5 font-mono text-[10px] text-sky-300 tabular-nums"
+                                  translate="no"
+                                  className="rounded border border-[#283249] bg-[#121826] px-2 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums"
                                 >
                                   {mr.ruleId} (+{mr.scoreContribution})
                                 </span>
@@ -966,8 +973,8 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         <div className="flex flex-col gap-3 border-b border-[#1E2536] pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 text-sky-400" aria-hidden="true" />
-              <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+              <SlidersHorizontal className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+              <h3 className="text-base font-semibold tracking-tight text-zinc-100">
                 Deterministic Rule Catalog ({enabledRulesCount}/{rules.length} Active)
               </h3>
             </div>
@@ -982,7 +989,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
               type="button"
               onClick={() => setCategoryFilter('all')}
               aria-pressed={categoryFilter === 'all'}
-              className={`min-h-[34px] cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+              className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
                 categoryFilter === 'all'
                   ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
                   : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
@@ -998,7 +1005,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                   type="button"
                   onClick={() => setCategoryFilter(cat)}
                   aria-pressed={active}
-                  className={`min-h-[34px] cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
                     active
                       ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
                       : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
@@ -1031,13 +1038,13 @@ export const RulesEvalLab = memo(function RulesEvalLab({
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-amber-400" aria-hidden="true" />
-            <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+            <h3 className="text-base font-semibold tracking-tight text-zinc-100">
               Documented Failure Cases &amp; Engineering Limits ({FAILURES.length})
             </h3>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1E2536] bg-[#05070B] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-            <Activity className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+            <Activity className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
             100% Honest Heuristic Disclosure
           </span>
         </div>
@@ -1048,27 +1055,30 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             return (
               <div
                 key={fc.id}
-                className="rounded-xl border border-[#1E2536] bg-[#05070B] p-3.5 transition-colors hover:border-[#2C3752]"
+                className="rounded-xl border border-[#1E2536] bg-[#05070B] p-3.5 transition-colors duration-150 hover:border-[#2C3752]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
+                    <span
+                      translate="no"
+                      className="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300"
+                    >
                       {fc.id}
                     </span>
                     <h4 className="text-sm font-semibold text-zinc-100">{fc.title}</h4>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
                       Expected: <strong className="text-emerald-300">{fc.expected}</strong>
                     </span>
-                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
                       Predicted: <strong className="text-rose-300">{fc.predicted}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={() => onLoadInScanner?.(fc.sampleText)}
-                      className="kl-pressable inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5"
                     >
                       <span>Test Live</span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -1078,7 +1088,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                       onClick={() => toggleFailureExpanded(fc.id)}
                       aria-expanded={isOpen}
                       aria-label={isOpen ? `Collapse ${fc.id}` : `Expand ${fc.id}`}
-                      className="kl-pressable inline-flex min-h-[32px] min-w-[32px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:min-w-[34px]"
                     >
                       <ChevronDown
                         aria-hidden="true"
@@ -1093,19 +1103,19 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 <div className="kl-accordion-grid" data-open={isOpen ? 'true' : 'false'}>
                   <div className="kl-accordion-inner">
                     <div className="mt-3 space-y-2.5 border-t border-[#171D2B] pt-3">
-                      <div className="rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 font-mono text-xs leading-relaxed text-zinc-200">
+                      <div className="break-words rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 font-mono text-xs leading-relaxed text-zinc-200">
                         {fc.sampleText}
                       </div>
                       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                         <div className="rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3 text-xs">
-                          <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-rose-300">
+                          <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-rose-300">
                             <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             WHY THE ENGINE MISSED / STRUGGLED
                           </p>
                           <p className="mt-1.5 leading-relaxed text-zinc-300">{fc.whyItFailed}</p>
                         </div>
                         <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.06] p-3 text-xs">
-                          <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300">
+                          <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-emerald-300">
                             <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             PLANNED MITIGATION
                           </p>

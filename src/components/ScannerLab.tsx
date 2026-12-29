@@ -279,7 +279,7 @@ const RiskGauge = memo(function RiskGauge({ score, level }: { score: number; lev
           x="105"
           y="104"
           textAnchor="middle"
-          className="fill-zinc-400 font-mono text-[10px] font-medium tracking-[0.14em]"
+          className="fill-zinc-400 font-mono text-[11px] font-medium tracking-[0.12em]"
         >
           SCORE / 100
         </text>
@@ -418,10 +418,10 @@ export const ScannerLab = memo(function ScannerLab({
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-lg font-semibold tracking-tight text-zinc-50 sm:text-xl">
+                <h2 className="text-[22px] font-semibold tracking-tight text-zinc-50 sm:text-2xl">
                   Threat Forensics Scanner
                 </h2>
-                <p className="text-xs text-zinc-400 sm:text-sm">
+                <p className="mt-0.5 text-xs text-zinc-400 sm:text-sm">
                   Paste any SMS, WhatsApp forward, UPI request, or URL for instant offline inspection.
                 </p>
               </div>
@@ -431,7 +431,7 @@ export const ScannerLab = memo(function ScannerLab({
                   onClick={() => {
                     void handlePaste();
                   }}
-                  className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-100 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-1.5 text-xs font-medium text-zinc-100 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px]"
                 >
                   <ClipboardPaste className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                   Paste
@@ -442,7 +442,7 @@ export const ScannerLab = memo(function ScannerLab({
                     setPasteNotice(null);
                     onInputChange('');
                   }}
-                  className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-lg border border-[#1E2536] bg-[#05070B] px-3 py-1.5 text-xs font-medium text-zinc-400 hover:border-[#2C3752] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#1E2536] bg-[#05070B] px-3.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-[#2C3752] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px]"
                 >
                   <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Clear
@@ -450,11 +450,11 @@ export const ScannerLab = memo(function ScannerLab({
               </div>
             </div>
 
-            {/* Terminal Recessed Input Box */}
-            <div className="overflow-hidden rounded-lg border border-[#1E2536] bg-[#05070B] focus-within:border-sky-400/60 focus-within:ring-1 focus-within:ring-sky-400/30">
-              <div className="flex items-center justify-between border-b border-[#171D2B] bg-[#090D15] px-3 py-1.5 font-mono text-[11px] text-zinc-400">
+            {/* Terminal Recessed Input Strip */}
+            <div className="-mx-4 border-y border-[#171D2B] bg-[#05070B] px-4 transition-colors duration-150 focus-within:border-sky-400/50 sm:-mx-5 sm:px-5">
+              <div className="flex items-center justify-between border-b border-[#171D2B] py-2 font-mono text-[11px] text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Terminal className="h-3 w-3 text-sky-400" aria-hidden="true" />
+                  <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                   LOCAL INPUT BUFFER
                 </span>
                 <span className="tabular-nums">
@@ -466,11 +466,14 @@ export const ScannerLab = memo(function ScannerLab({
               </label>
               <textarea
                 id="kl-scanner-input"
+                name="messageInput"
+                autoComplete="off"
+                spellCheck={false}
                 value={inputText}
                 onChange={(e) => onInputChange(e.target.value)}
                 rows={4}
-                placeholder="URGENT: Dear SBI Customer, your YONO KYC will expire today. Update PAN immediately at http://sbі-kyc-update.top/verify..."
-                className="w-full resize-y bg-transparent px-3.5 py-3 font-mono text-base leading-relaxed text-zinc-100 placeholder:text-zinc-600 focus:outline-none sm:text-[13px]"
+                placeholder="URGENT: Dear SBI Customer, your YONO KYC will expire today. Update PAN immediately at http://sbі-kyc-update.top/verify…"
+                className="w-full resize-y bg-transparent py-3 font-mono text-base leading-relaxed text-zinc-100 placeholder:text-zinc-400 focus:outline-none sm:text-[13px]"
               />
             </div>
 
@@ -506,7 +509,7 @@ export const ScannerLab = memo(function ScannerLab({
                         onInputChange(sample.text);
                       }}
                       aria-pressed={active}
-                      className={`kl-pressable flex min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                      className={`kl-pressable flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                         active
                           ? 'border-sky-400/60 bg-[#121826] text-zinc-50'
                           : 'border-[#1E2536] bg-[#05070B]/80 text-zinc-300 hover:border-[#2C3752] hover:bg-[#121826]/70 hover:text-zinc-100'
@@ -517,7 +520,7 @@ export const ScannerLab = memo(function ScannerLab({
                         <span className="truncate">{sample.label}</span>
                       </span>
                       <span
-                        className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${tagClass}`}
+                        className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${tagClass}`}
                       >
                         {sample.tag}
                       </span>
@@ -537,7 +540,7 @@ export const ScannerLab = memo(function ScannerLab({
                 <button
                   type="button"
                   onClick={() => onNavigateTab('visualizer')}
-                  className="kl-pressable inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial"
+                  className="kl-pressable inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px] sm:flex-initial"
                 >
                   <Box className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                   3D Attack Path
@@ -552,7 +555,7 @@ export const ScannerLab = memo(function ScannerLab({
                     onNavigateTab('action');
                   }
                 }}
-                className="kl-pressable inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial"
+                className="kl-pressable inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[40px] sm:flex-initial"
               >
                 <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{hasInput ? 'Action Kit & Report' : 'Try Sample & Scan'}</span>
@@ -569,7 +572,7 @@ export const ScannerLab = memo(function ScannerLab({
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-zinc-100">Risk Telemetry</h3>
+            <h3 className="text-base font-semibold text-zinc-100">Risk Telemetry</h3>
             <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums">
               {analysis.latencyMs.toFixed(2)} ms
             </span>
@@ -585,17 +588,17 @@ export const ScannerLab = memo(function ScannerLab({
               </span>
             </div>
 
-            <dl className="grid grid-cols-3 gap-2 text-center font-mono text-xs tabular-nums">
-              <div className="rounded-lg border border-[#1E2536] bg-[#05070B] px-2 py-1.5">
-                <dt className="text-[10px] text-zinc-500">RULES</dt>
+            <dl className="grid grid-cols-3 divide-x divide-[#171D2B] rounded-lg bg-[#05070B] py-2 text-center font-mono text-xs tabular-nums">
+              <div className="px-2">
+                <dt className="text-[11px] text-zinc-400">RULES</dt>
                 <dd className="font-semibold text-zinc-100">{analysis.matchedRules.length}</dd>
               </div>
-              <div className="rounded-lg border border-[#1E2536] bg-[#05070B] px-2 py-1.5">
-                <dt className="text-[10px] text-zinc-500">URLS</dt>
+              <div className="px-2">
+                <dt className="text-[11px] text-zinc-400">URLS</dt>
                 <dd className="font-semibold text-zinc-100">{analysis.urls.length}</dd>
               </div>
-              <div className="rounded-lg border border-[#1E2536] bg-[#05070B] px-2 py-1.5">
-                <dt className="text-[10px] text-zinc-500">X-RAY</dt>
+              <div className="px-2">
+                <dt className="text-[11px] text-zinc-400">X-RAY</dt>
                 <dd
                   className={`font-semibold ${
                     analysis.charAnomalies.length > 0 ? 'text-rose-300' : 'text-emerald-300'
@@ -618,10 +621,10 @@ export const ScannerLab = memo(function ScannerLab({
           <section className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-5">
             <div className="mb-3 flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-sm font-semibold text-zinc-100">URL Anatomy Dissector</h3>
+                <h3 className="text-base font-semibold text-zinc-100">URL Anatomy Dissector</h3>
                 <p className="text-xs text-zinc-400">Defanged plain text · Never clickable</p>
               </div>
-              <Link2Off className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+              <Link2Off className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
             </div>
 
             {analysis.urls.length === 0 ? (
@@ -640,10 +643,13 @@ export const ScannerLab = memo(function ScannerLab({
                   return (
                     <div
                       key={`${u.raw}-${idx}`}
-                      className="space-y-3 rounded-lg border border-[#1E2536] bg-[#05070B] p-3.5"
+                      className="space-y-3 rounded-lg border border-[#171D2B] bg-[#05070B] p-3.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="select-all break-all font-mono text-xs text-zinc-200">
+                        <span
+                          translate="no"
+                          className="select-all break-all font-mono text-xs text-zinc-200"
+                        >
                           {defangUrl(u.raw)}
                         </span>
                         <button
@@ -651,7 +657,7 @@ export const ScannerLab = memo(function ScannerLab({
                           onClick={() => {
                             void handleCopyDefanged(u.raw, idx);
                           }}
-                          className={`kl-pressable inline-flex min-h-[28px] min-w-[80px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded border px-2 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                          className={`kl-pressable inline-flex min-h-[44px] min-w-[84px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[30px] ${
                             copiedUrlIdx === idx
                               ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
                               : 'border-[#283249] bg-[#121826] text-zinc-200 hover:border-sky-400/50 hover:text-white'
@@ -803,9 +809,9 @@ export const ScannerLab = memo(function ScannerLab({
                     onClick={() =>
                       setActiveIdx((prev) => (prev <= 0 ? safeHighlights.length - 1 : prev - 1))
                     }
-                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border border-[#283249] bg-[#121826] px-2.5 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#283249] bg-[#121826] px-3 text-xs font-medium text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[34px] sm:px-2.5"
                   >
-                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     Prev
                   </button>
                   <span className="px-1 font-mono text-xs text-zinc-300 tabular-nums">
@@ -819,10 +825,10 @@ export const ScannerLab = memo(function ScannerLab({
                     onClick={() =>
                       setActiveIdx((prev) => (prev >= safeHighlights.length - 1 ? 0 : prev + 1))
                     }
-                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border border-[#283249] bg-[#121826] px-2.5 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#283249] bg-[#121826] px-3 text-xs font-medium text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[34px] sm:px-2.5"
                   >
                     Next
-                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -915,7 +921,10 @@ export const ScannerLab = memo(function ScannerLab({
                           className="kl-pressable flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
                         >
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
-                            <code className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-300">
+                            <code
+                              translate="no"
+                              className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-300"
+                            >
                               {h.ruleId}
                             </code>
                             <span className="truncate text-xs font-semibold text-zinc-100 sm:text-sm">
@@ -924,7 +933,7 @@ export const ScannerLab = memo(function ScannerLab({
                           </div>
                           <div className="flex shrink-0 items-center gap-2">
                             <span
-                              className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${style.pill}`}
+                              className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase ${style.pill}`}
                             >
                               {h.severity}
                             </span>
@@ -953,17 +962,17 @@ export const ScannerLab = memo(function ScannerLab({
             {/* Collapsible Raw Character X-Ray */}
             <section
               aria-label="Raw Character X-Ray Inspector"
-              className="overflow-hidden rounded-xl border border-[#1E2536] bg-[#0D111A]"
+              className="rounded-xl border border-[#1E2536] bg-[#0D111A]"
             >
               <button
                 type="button"
                 aria-expanded={xrayOpen}
                 onClick={() => setXrayOpen((prev) => !prev)}
-                className="kl-pressable flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#121826]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 sm:px-5"
+                className="kl-pressable flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#121826]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 sm:px-5"
               >
                 <div className="flex items-center gap-2.5">
                   <Microscope className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
-                  <h3 className="text-sm font-semibold text-zinc-100">Raw Character X-Ray</h3>
+                  <h3 className="text-base font-semibold text-zinc-100">Raw Character X-Ray</h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <span
@@ -994,7 +1003,7 @@ export const ScannerLab = memo(function ScannerLab({
                         type="button"
                         aria-pressed={xrayFilter === 'anomalies'}
                         onClick={() => setXrayFilter('anomalies')}
-                        className={`kl-pressable cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                        className={`kl-pressable min-h-[44px] cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] ${
                           xrayFilter === 'anomalies'
                             ? 'bg-[#121826] text-zinc-50'
                             : 'text-zinc-400 hover:text-zinc-200'
@@ -1006,7 +1015,7 @@ export const ScannerLab = memo(function ScannerLab({
                         type="button"
                         aria-pressed={xrayFilter === 'non-ascii'}
                         onClick={() => setXrayFilter('non-ascii')}
-                        className={`kl-pressable cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                        className={`kl-pressable min-h-[44px] cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] ${
                           xrayFilter === 'non-ascii'
                             ? 'bg-[#121826] text-zinc-50'
                             : 'text-zinc-400 hover:text-zinc-200'
@@ -1038,12 +1047,18 @@ export const ScannerLab = memo(function ScannerLab({
                                     : 'border-rose-500/45 bg-rose-500/10'
                               }`}
                             >
-                              <span className="inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center rounded-md border border-[#283249] bg-[#05070B] px-1.5 font-mono text-xs font-bold text-zinc-100">
+                              <span
+                                translate="no"
+                                className="inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center rounded-md border border-[#283249] bg-[#05070B] px-1.5 font-mono text-xs font-bold text-zinc-100"
+                              >
                                 {isZwsp ? a.kind.toUpperCase() : a.char}
                               </span>
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <code className="rounded bg-[#05070B] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-100">
+                                  <code
+                                    translate="no"
+                                    className="rounded bg-[#05070B] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-100"
+                                  >
                                     {a.codePoint}
                                   </code>
                                   <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
@@ -1074,10 +1089,10 @@ export const ScannerLab = memo(function ScannerLab({
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-emerald-200 sm:text-base">
+              <h3 className="text-base font-semibold text-emerald-200">
                 {hasInput && analysis.safeSignals.length > 0
                   ? 'Why Safe? — Passed Local Trust Checks'
-                  : 'How "Why Safe?" verifies genuine bank alerts'}
+                  : 'How "Why Safe?" Verifies Genuine Bank Alerts'}
               </h3>
               {hasInput && analysis.safeSignals.length > 0 ? (
                 <ul className="grid grid-cols-1 gap-2 text-xs text-emerald-100/90 sm:grid-cols-2">

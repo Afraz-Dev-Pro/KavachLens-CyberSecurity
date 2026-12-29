@@ -168,7 +168,14 @@ export function App() {
   const riskStyle = RISK_STYLES[analysisResult.level];
 
   return (
-    <div className="min-h-screen bg-[#07090E] pb-20 text-zinc-100 md:pb-12">
+    <div className="min-h-screen bg-[#07090E] pb-24 text-zinc-100 md:pb-12">
+      <a
+        href="#main-content"
+        className="kl-pressable pointer-events-none fixed left-4 top-3 z-50 min-h-[44px] -translate-y-24 rounded-lg border border-sky-400 bg-[#0D111A] px-4 py-2.5 text-xs font-semibold text-zinc-50 opacity-0 shadow-lg focus:pointer-events-auto focus:translate-y-0 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+      >
+        Skip to main content
+      </a>
+
       {/* Precision Obsidian Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-[#1E2536] bg-[#07090E]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -176,10 +183,13 @@ export function App() {
             <KavachShieldMark />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-base font-semibold tracking-tight text-zinc-50 sm:text-lg">
+                <h1
+                  translate="no"
+                  className="truncate text-base font-semibold tracking-tight text-zinc-50 sm:text-lg"
+                >
                   KavachLens
                 </h1>
-                <span className="hidden rounded border border-[#283249] bg-[#0D111A] px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-400 sm:inline-block">
+                <span className="hidden rounded border border-[#283249] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-300 sm:inline-block">
                   OFFLINE ENGINE
                 </span>
               </div>
@@ -260,7 +270,11 @@ export function App() {
       </div>
 
       {/* Main Workspace */}
-      <main className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto max-w-7xl px-4 py-4 focus:outline-none sm:px-6 sm:py-6"
+      >
         <div key={activeTab} className="kl-panel-enter">
           {activeTab === 'scanner' && (
             <ScannerLab

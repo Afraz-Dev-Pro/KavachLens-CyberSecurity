@@ -126,7 +126,7 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelectLang(lang.id)}
-                className={`kl-pressable min-h-[34px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                className={`kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md px-3 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px] sm:min-w-[44px] sm:px-2.5 ${
                   active
                     ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40'
                     : 'text-zinc-400 hover:text-zinc-200'
@@ -143,26 +143,29 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
       <div className="mt-4 overflow-hidden rounded-xl border border-[#1E2536] bg-[#0B141A]">
         <div className="flex items-center justify-between border-b border-[#1B2A33] bg-[#111B21] px-3.5 py-2.5">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-300">
+            <span
+              translate="no"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-300"
+            >
               KL
             </span>
             <div>
               <p className="text-xs font-semibold text-zinc-100">KavachLens Family Group</p>
-              <p className="text-[10px] text-emerald-400">
+              <p className="text-[11px] text-emerald-400">
                 Local Advisory &middot;{' '}
                 {ALERT_LANGUAGES.find((l) => l.id === alertLang)?.badge}
               </p>
             </div>
           </div>
-          <span className="rounded bg-[#1F2C34] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+          <span className="rounded bg-[#1F2C34] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
             PREVIEW
           </span>
         </div>
 
         <div className="p-3.5">
-          <div className="rounded-lg rounded-tl-none border border-[#1D594B]/60 bg-[#005C4B]/35 p-3 text-xs leading-relaxed whitespace-pre-wrap text-zinc-100">
+          <div className="break-words rounded-lg rounded-tl-none border border-[#1D594B]/60 bg-[#005C4B]/35 p-3 text-xs leading-relaxed whitespace-pre-wrap text-zinc-100">
             {familyAlertText}
-            <div className="mt-2 flex items-center justify-end gap-1 font-mono text-[10px] text-emerald-300/80">
+            <div className="mt-2 flex items-center justify-end gap-1 font-mono text-[11px] text-emerald-300/90">
               <span>Offline Verified</span>
               <CheckCheck className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
             </div>
@@ -174,7 +177,7 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
         <button
           type="button"
           onClick={onCopyAlert}
-          className={`kl-pressable inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+          className={`kl-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
             alertCopied
               ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-200'
               : 'border-[#283249] bg-[#121826] text-zinc-100 hover:border-emerald-400/50'
@@ -192,7 +195,7 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
           href={buildWhatsAppShareUrl(familyAlertText)}
           target="_blank"
           rel="noopener noreferrer"
-          className="kl-pressable inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+          className="kl-pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
         >
           <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Share on WhatsApp</span>
@@ -214,7 +217,7 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
         className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-7"
       >
         <div className="border-b border-[#1E2536] pb-3">
-          <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+          <h3 className="text-base font-semibold tracking-tight text-zinc-100">
             Verified Indian Safety &amp; Banking Channels ({resources.length})
           </h3>
           <p className="mt-0.5 text-xs text-zinc-400">
@@ -231,15 +234,15 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
             return (
               <div
                 key={res.id}
-                className="flex flex-col justify-between rounded-lg border border-[#1E2536] bg-[#05070B] p-3.5 transition-colors duration-150 hover:border-[#2C3752]"
+                className="flex flex-col justify-between rounded-lg border border-[#171D2B] bg-[#05070B] p-3.5 transition-colors duration-150 hover:border-[#2C3752]"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-1.5 py-0.5 font-mono text-[10px] text-sky-300">
+                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] text-sky-300">
                       {res.category.replace(/_/g, ' ')}
                     </span>
                     {res.available24x7 && (
-                      <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                      <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
                         24&times;7
                       </span>
                     )}
@@ -247,7 +250,7 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
                   <h4 className="mt-2 text-xs font-semibold text-zinc-100 sm:text-sm">
                     {res.title}
                   </h4>
-                  <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                     {res.description}
                   </p>
                   {res.steps.length > 0 && (
@@ -261,7 +264,10 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
                   )}
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#171D2B] pt-2">
-                  <span className="truncate font-mono text-[11px] font-medium text-emerald-300">
+                  <span
+                    translate="no"
+                    className="truncate font-mono text-[11px] font-medium text-emerald-300"
+                  >
                     {res.contact}
                   </span>
                   {safeHref && (
@@ -269,7 +275,7 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
                       href={safeHref}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className="kl-pressable inline-flex shrink-0 items-center gap-1 rounded border border-[#283249] bg-[#121826] px-2 py-1 font-mono text-[10px] font-medium text-sky-300 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="kl-pressable inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded border border-[#283249] bg-[#121826] px-3 py-1 font-mono text-[11px] font-medium text-sky-300 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[30px] sm:px-2.5"
                     >
                       <span>{isExternal ? 'Open' : 'Call'}</span>
                       <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -289,7 +295,7 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
         <div className="flex items-center gap-2 border-b border-[#1E2536] pb-3">
           <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+            <h3 className="text-base font-semibold tracking-tight text-zinc-100">
               5 Golden Anti-Scam Habits
             </h3>
             <p className="text-xs text-zinc-400">Core digital hygiene for Indian UPI &amp; banking.</p>
@@ -302,7 +308,7 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
               key={rule}
               className="flex items-start gap-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] p-3 text-xs leading-relaxed text-zinc-300"
             >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-emerald-500/35 bg-emerald-500/10 font-mono text-[10px] font-bold text-emerald-300 tabular-nums">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-emerald-500/35 bg-emerald-500/10 font-mono text-[11px] font-bold text-emerald-300 tabular-nums">
                 {idx + 1}
               </span>
               <span>{rule}</span>
@@ -534,7 +540,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 </span>
               )}
             </div>
-            <h2 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-zinc-50 sm:text-xl">
+            <h2 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-zinc-50 sm:text-2xl">
               Rapid Fraud Response, Reporting &amp; Family Protection
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-zinc-400 sm:text-sm">
@@ -551,7 +557,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-rose-500/40 bg-rose-500/[0.08] p-4 hover:border-rose-400 hover:bg-rose-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-200">
+              <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200">
                 24&times;7 GOLDEN HOUR FREEZE
               </span>
               <PhoneCall className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
@@ -573,13 +579,13 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-sky-500/35 bg-sky-500/[0.07] p-4 hover:border-sky-400 hover:bg-sky-500/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-200">
+              <span className="inline-flex items-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-200">
                 OFFICIAL MHA PORTAL
               </span>
               <ExternalLink className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
             </div>
             <div className="mt-3">
-              <p className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
+              <p translate="no" className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
                 cybercrime.gov.in
               </p>
               <p className="mt-0.5 text-xs text-zinc-300">
@@ -595,7 +601,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-emerald-500/35 bg-emerald-500/[0.07] p-4 hover:border-emerald-400 hover:bg-emerald-500/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
+              <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-200">
                 DOT CHAKSHU REPORTING
               </span>
               <ExternalLink className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
@@ -668,7 +674,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                   type="button"
                   aria-pressed={item.value}
                   onClick={() => item.setter(true)}
-                  className={`min-h-[38px] cursor-pointer rounded-md border font-mono text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[38px] ${
                     item.value
                       ? 'border-rose-500/55 bg-rose-500/15 text-rose-200'
                       : 'border-[#1E2536] bg-[#0D111A] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
@@ -680,7 +686,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                   type="button"
                   aria-pressed={!item.value}
                   onClick={() => item.setter(false)}
-                  className={`min-h-[38px] cursor-pointer rounded-md border font-mono text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[38px] ${
                     !item.value
                       ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-200'
                       : 'border-[#1E2536] bg-[#0D111A] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
@@ -710,7 +716,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
-                      className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                      className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
                         step.urgency === 'IMMEDIATE'
                           ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
                           : step.urgency === 'PREVENT'
@@ -755,7 +761,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               role="switch"
               aria-checked={ncrpSafe}
               onClick={() => setNcrpSafe((prev) => !prev)}
-              className={`inline-flex min-h-[34px] cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+              className={`kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-3 ${
                 ncrpSafe
                   ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
                   : 'border-amber-500/45 bg-amber-500/15 text-amber-200'
@@ -777,11 +783,14 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               </label>
               <input
                 id="kit-datetime"
+                name="incidentDateTime"
                 type="text"
+                autoComplete="off"
+                spellCheck={false}
                 value={dateTime}
                 onChange={(e) => setDateTime(e.target.value)}
                 placeholder="e.g. 29 Dec 2026, 14:20 IST"
-                className="mt-1 min-h-[40px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
               />
             </div>
 
@@ -791,11 +800,14 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               </label>
               <input
                 id="kit-contact"
+                name="suspectContact"
                 type="text"
+                autoComplete="off"
+                spellCheck={false}
                 value={suspectContact}
                 onChange={(e) => setSuspectContact(e.target.value)}
                 placeholder="e.g. +91-98XXXXXX10 or VM-FAKE"
-                className="mt-1 min-h-[40px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
               />
             </div>
 
@@ -805,12 +817,15 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               </label>
               <input
                 id="kit-amount"
+                name="amountInr"
                 type="text"
                 inputMode="numeric"
+                autoComplete="off"
+                spellCheck={false}
                 value={amountInr}
                 onChange={(e) => setAmountInr(e.target.value)}
                 placeholder="e.g. 12500 (or 0 if prevented)"
-                className="mt-1 min-h-[40px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
               />
             </div>
 
@@ -820,11 +835,14 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               </label>
               <input
                 id="kit-utr"
+                name="utrNumber"
                 type="text"
+                autoComplete="off"
+                spellCheck={false}
                 value={utrNumber}
                 onChange={(e) => setUtrNumber(e.target.value)}
                 placeholder="12-digit UPI / IMPS / NEFT Ref"
-                className="mt-1 min-h-[40px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
               />
             </div>
 
@@ -834,11 +852,14 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               </label>
               <input
                 id="kit-bank"
+                name="bankOrApp"
                 type="text"
+                autoComplete="off"
+                spellCheck={false}
                 value={bankOrApp}
                 onChange={(e) => setBankOrApp(e.target.value)}
                 placeholder="e.g. SBI YONO, HDFC UPI, PhonePe, Google Pay"
-                className="mt-1 min-h-[40px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
               />
             </div>
           </div>
@@ -849,7 +870,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <span className="font-mono text-[11px] font-semibold text-zinc-400">
                 COMPLAINT SUMMARY PREVIEW
               </span>
-              <span className="font-mono text-[10px] text-zinc-400 tabular-nums">
+              <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
                 {displayedSummary.length} chars
               </span>
             </div>
@@ -865,7 +886,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               onClick={() => {
                 void handleCopySummary();
               }}
-              className={`kl-pressable inline-flex min-h-[42px] min-w-[144px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial ${
+              className={`kl-pressable inline-flex min-h-[44px] min-w-[144px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial ${
                 summaryCopied
                   ? 'border border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
                   : 'bg-sky-500 text-slate-950 hover:bg-sky-400'
@@ -882,7 +903,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             <button
               type="button"
               onClick={handleDownloadReport}
-              className={`kl-pressable inline-flex min-h-[42px] min-w-[168px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial ${
+              className={`kl-pressable inline-flex min-h-[44px] min-w-[168px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial ${
                 downloadedNotice
                   ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
                   : 'border-[#283249] bg-[#121826] text-zinc-100 hover:border-sky-400/50 hover:bg-[#172033]'

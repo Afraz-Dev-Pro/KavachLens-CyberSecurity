@@ -677,7 +677,7 @@ function AttackPath2DFlowchart({
                         STAGE 0{stage.step}
                       </span>
                       <span
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${theme.badge}`}
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${theme.badge}`}
                       >
                         {theme.label}
                       </span>
@@ -692,7 +692,7 @@ function AttackPath2DFlowchart({
                     <span className={theme.text}>
                       {stage.matchedRules.length} signal{stage.matchedRules.length === 1 ? '' : 's'}
                     </span>
-                    <span className="text-zinc-500">{isSelected ? 'Selected' : 'Inspect'}</span>
+                    <span className="text-zinc-400">{isSelected ? 'Selected' : 'Inspect'}</span>
                   </div>
                 </button>
 
@@ -713,7 +713,7 @@ function AttackPath2DFlowchart({
         </div>
       </div>
 
-      <p className="mt-3 font-mono text-[11px] text-zinc-500">
+      <p className="mt-3 font-mono text-[11px] text-zinc-400">
         2D Lite Mode · SVG vector kill-chain graph with zero WebGL overhead.
       </p>
     </div>
@@ -742,7 +742,11 @@ export function ThreatScene({
   const [resetCounter, setResetCounter] = useState(0);
   const [selectedStageId, setSelectedStageId] = useState<string>(stages[0].id);
   const [hoveredStage, setHoveredStage] = useState<AttackStage | null>(null);
-  const webglResourcesRef = useRef<{ gl: THREE.WebGLRenderer; scene: THREE.Scene } | null>(null);
+  const webglResourcesRef = useRef<{
+    gl: THREE.WebGLRenderer;
+    scene: THREE.Scene;
+    abortController: AbortController;
+  } | null>(null);
 
   useEffect(() => {
     const highest =
@@ -763,6 +767,7 @@ export function ThreatScene({
   const disposeWebGLResources = useCallback(() => {
     const active = webglResourcesRef.current;
     if (!active) return;
+    active.abortController.abort();
     active.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh || obj instanceof THREE.Sprite) {
         obj.geometry?.dispose();
@@ -779,6 +784,12 @@ export function ThreatScene({
     active.gl.dispose();
     webglResourcesRef.current = null;
   }, []);
+
+  useEffect(() => {
+    if (liteMode) {
+      disposeWebGLResources();
+    }
+  }, [liteMode, disposeWebGLResources]);
 
   useEffect(() => {
     return () => {
@@ -817,10 +828,10 @@ export function ThreatScene({
       {/* Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-zinc-50 sm:text-xl">
+          <h2 className="text-[22px] font-semibold tracking-tight text-zinc-50 sm:text-2xl">
             Attack-Path Forensics Visualizer
           </h2>
-          <p className="text-xs text-zinc-400 sm:text-sm">
+          <p className="mt-0.5 text-xs text-zinc-400 sm:text-sm">
             {!inputText.trim()
               ? 'No message scanned yet — showing baseline idle shield (paste text in Scanner Lab to trace an attack).'
               : activeResult
@@ -836,7 +847,7 @@ export function ThreatScene({
                 type="button"
                 disabled={prefersReducedMotion}
                 onClick={() => setAutoRotate((prev) => !prev)}
-                className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[36px]"
               >
                 {effectiveAutoRotate ? (
                   <Pause className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
@@ -849,7 +860,7 @@ export function ThreatScene({
               <button
                 type="button"
                 onClick={() => setResetCounter((c) => c + 1)}
-                className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px]"
               >
                 <RotateCcw className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
                 Reset Camera
@@ -860,13 +871,8 @@ export function ThreatScene({
           <button
             type="button"
             disabled={!webglAvailable || webglCrashed}
-            onClick={() => {
-              if (!liteMode) {
-                disposeWebGLResources();
-              }
-              setLiteMode((prev) => !prev);
-            }}
-            className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-200 hover:border-sky-400/70 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-60"
+            onClick={() => setLiteMode((prev) => !prev)}
+            className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-200 hover:border-sky-400/70 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[36px]"
           >
             {use2DMode ? (
               <Box className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -882,7 +888,7 @@ export function ThreatScene({
               onClick={() =>
                 onNavigateTab(activeResult && activeResult.score >= 25 ? 'action' : 'scanner')
               }
-              className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+              className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[36px]"
             >
               <span>{activeResult && activeResult.score >= 25 ? 'Open Action Kit' : 'Scan Message'}</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -933,7 +939,8 @@ export function ThreatScene({
               }}
               onCreated={({ gl, scene }) => {
                 gl.setClearColor('#05070B', 1);
-                webglResourcesRef.current = { gl, scene };
+                const abortController = new AbortController();
+                webglResourcesRef.current = { gl, scene, abortController };
                 const canvasEl = gl.domElement;
                 canvasEl.style.backgroundColor = '#05070B';
                 canvasEl.addEventListener(
@@ -942,7 +949,7 @@ export function ThreatScene({
                     event.preventDefault();
                     setWebglCrashed(true);
                   },
-                  { once: true }
+                  { once: true, signal: abortController.signal }
                 );
               }}
             >
@@ -992,7 +999,7 @@ export function ThreatScene({
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-rose-500" aria-hidden="true" /> Critical
               </span>
-              <span className="hidden text-zinc-500 sm:inline">· Drag to orbit · Scroll to zoom</span>
+              <span className="hidden text-zinc-400 sm:inline">· Drag to orbit · Scroll to zoom</span>
             </div>
           </div>
         </WebGLErrorBoundary>
@@ -1009,14 +1016,14 @@ export function ThreatScene({
               type="button"
               onClick={() => handleSelectStage(stage)}
               aria-pressed={active}
-              className={`kl-pressable cursor-pointer rounded-lg border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+              className={`kl-pressable min-h-[52px] cursor-pointer rounded-lg border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                 active
                   ? 'border-sky-400/70 bg-[#121826] text-zinc-50'
                   : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
               }`}
             >
-              <div className="flex items-center justify-between gap-1 font-mono text-[10px] tabular-nums">
-                <span>STAGE 0{stage.step}</span>
+              <div className="flex items-center justify-between gap-1 font-mono text-[11px] tabular-nums">
+                <span translate="no">STAGE 0{stage.step}</span>
                 <span className={`font-semibold ${theme.text}`}>{theme.label}</span>
               </div>
               <p className="mt-0.5 truncate font-medium text-zinc-100">{stage.title}</p>
@@ -1092,6 +1099,7 @@ export function ThreatScene({
                   {selectedStage.matchedRules.map((ruleId) => (
                     <span
                       key={ruleId}
+                      translate="no"
                       className="rounded border border-[#283249] bg-[#0D111A] px-2 py-0.5 font-mono text-xs text-sky-300"
                     >
                       {ruleId}
@@ -1099,7 +1107,7 @@ export function ThreatScene({
                   ))}
                 </div>
               ) : (
-                <p className="mt-1 text-xs text-zinc-500">No adversarial rules triggered here.</p>
+                <p className="mt-1 text-xs text-zinc-400">No adversarial rules triggered here.</p>
               )}
             </div>
 
@@ -1120,7 +1128,7 @@ export function ThreatScene({
                   ))}
                 </div>
               ) : (
-                <p className="mt-1 text-xs text-zinc-500">No suspicious spans tied to this stage.</p>
+                <p className="mt-1 text-xs text-zinc-400">No suspicious spans tied to this stage.</p>
               )}
             </div>
           </div>
