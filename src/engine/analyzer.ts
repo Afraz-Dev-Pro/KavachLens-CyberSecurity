@@ -853,3 +853,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     if (sample.label === 'scam' && predicted === 'scam') tp += 1;
     else if (sample.label === 'legit' && predicted === 'scam') fp += 1;
     else if (sample.label === 'legit' && predicted === 'legit') tn += 1;
+    else if (sample.label === 'scam' && predicted === 'legit') fn += 1;
