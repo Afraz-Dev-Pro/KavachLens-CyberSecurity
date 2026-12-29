@@ -9,3 +9,4 @@ describe('shared Phase 1 contracts and stubs', () => {
   it('provides 3 valid ScamRule stubs matching src/types.ts', () => {
     expect(SCAM_RULES).toHaveLength(3);
     for (const rule of SCAM_RULES) {
+      expect(rule.id.length).toBeGreaterThan(0);
