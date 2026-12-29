@@ -90,3 +90,4 @@ const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
   0x03bd: { looksLike: 'v', name: 'Greek Small Letter Nu' },
   0x03bf: { looksLike: 'o', name: 'Greek Small Letter Omicron' },
   0x03c1: { looksLike: 'p', name: 'Greek Small Letter Rho' },
+  0x03c5: { looksLike: 'u', name: 'Greek Small Letter Upsilon' },
