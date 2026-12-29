@@ -488,3 +488,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       protocol,
       userinfo,
       subdomain,
+      domain,
