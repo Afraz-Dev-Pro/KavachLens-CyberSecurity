@@ -333,6 +333,8 @@ function StageNodeMesh({
       groupRef.current.scale.setScalar(nextScale);
       groupRef.current.position.y = position[1] + Math.sin(t * 1.4 + stage.step) * 0.08;
     }
+
+    if (coreRef.current) {
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
