@@ -113,3 +113,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               <dd className="mt-1 inline-flex items-center gap-1 font-mono text-sm font-medium text-slate-200">
                 <Cpu className="h-3.5 w-3.5 text-cyan-400" />
                 {activeRuleCount} local
+              </dd>
