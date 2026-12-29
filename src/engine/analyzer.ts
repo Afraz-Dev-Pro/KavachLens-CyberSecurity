@@ -203,3 +203,5 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   if (customRules !== undefined) {
     return customRules;
   }
+
+  // Once Member 2 expands src/data/rules.ts beyond the Phase 1 stub, honor it directly.
