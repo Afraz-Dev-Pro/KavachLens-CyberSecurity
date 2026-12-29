@@ -27,3 +27,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     enabled: true,
     description: 'Detects urgent bank, PAN, or SIM KYC suspension threats demanding immediate action.',
     keywords: [
+      'kyc expire',
