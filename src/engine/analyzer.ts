@@ -867,3 +867,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
       correct,
       matchedRuleIds: result.matchedRules.map((r) => r.ruleId),
     };
+  });
