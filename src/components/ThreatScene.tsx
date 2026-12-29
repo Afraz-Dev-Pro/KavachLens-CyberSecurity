@@ -932,6 +932,7 @@ export function ThreatScene({
 
             <div>
               <p className="text-xs font-medium text-slate-400">
+                Highlighted Evidence ({stageHighlights.length})
     </section>
   );
 }
