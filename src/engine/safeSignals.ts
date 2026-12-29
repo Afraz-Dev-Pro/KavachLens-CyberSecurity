@@ -184,3 +184,5 @@ export function assessLegitContext(
         'Although a DLT-style prefix or standard bank disclaimer text is present, conflicting phishing/coercion signals override trust.',
     });
   }
+
+  return {
