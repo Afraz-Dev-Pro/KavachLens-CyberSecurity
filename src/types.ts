@@ -252,3 +252,4 @@ export interface SafetyResource {
   title: string;
   /** Functional grouping for filtering and action cards. */
   category: SafetyResourceCategory;
+  /** Phone number, USSD code, or official domain/handle. */
