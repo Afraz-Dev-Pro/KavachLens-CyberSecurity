@@ -266,3 +266,4 @@ KavachLens/
 ├── src/
 │   ├── components/
 │   │   ├── ScannerLab.tsx         # Tab 1: Threat Forensics Scanner UI
+│   │   ├── ThreatScene.tsx        # Tab 2: Lazy 3D Attack-Path Visualizer + 2D Lite SVG fallback
