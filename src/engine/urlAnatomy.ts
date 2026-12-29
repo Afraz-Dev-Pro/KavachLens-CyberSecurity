@@ -178,3 +178,4 @@ const LURE_TOKENS = [
   'signin',
   'refund',
   'claim',
+  'reward',
