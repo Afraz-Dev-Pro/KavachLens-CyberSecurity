@@ -6,3 +6,4 @@ export interface PrivacyBadgeProps {
   /** Synchronous analysis latency in milliseconds for the latest scan. */
   lastLatencyMs: number;
   /** Number of active rules evaluated locally. */
+  activeRuleCount: number;
