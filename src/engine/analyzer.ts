@@ -289,3 +289,4 @@ function collectRuleRegexMatches(
   matchedStrings: Set<string>,
   ruleSpans: HighlightSpan[]
 ): void {
+  let match: RegExpExecArray | null;
