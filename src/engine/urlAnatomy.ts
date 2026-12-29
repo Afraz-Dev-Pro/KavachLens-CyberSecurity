@@ -109,3 +109,4 @@ const OFFICIAL_DOMAINS = new Set([
   'sancharsaathi.gov.in',
   'incometax.gov.in',
   'gst.gov.in',
+  'epfindia.gov.in',
