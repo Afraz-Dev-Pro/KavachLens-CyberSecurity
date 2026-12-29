@@ -12,3 +12,4 @@ function devServerCspPlugin(): Plugin {
     apply: 'serve',
     transformIndexHtml(html) {
       return html.replace(
+        "script-src 'self';",
