@@ -103,3 +103,4 @@ describe('KavachLens Core Engine', () => {
       const result = analyzeMessage(msg);
 
       expect(result.score).toBeLessThan(25);
+      expect(result.level).toBe('safe');
