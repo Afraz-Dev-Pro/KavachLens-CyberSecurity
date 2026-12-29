@@ -264,3 +264,5 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
 
   const chars = Array.from(text);
   const codePoints = chars.map((ch) => ch.codePointAt(0));
+
+  let utf16Index = 0;
