@@ -525,3 +525,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
   if (!text) return [];
 
   const { normalized, rawStartMap, rawEndMap } = normalizeTextWithOffsetMap(text);
+  const results: ExtractedUrlSpan[] = [];
