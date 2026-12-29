@@ -1081,6 +1081,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                               checked ? 'line-through text-zinc-400' : 'text-zinc-100'
                             }`}
                           >
+                            {item.label}
                         {item.detail ? (
                           <span className="mt-0.5 block text-[11px] text-zinc-400">
                             {item.detail}
