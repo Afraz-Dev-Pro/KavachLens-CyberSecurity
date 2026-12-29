@@ -139,3 +139,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     ],
     indianContext: 'Banks and RBI never ask customers to share OTP, PIN, or CVV over SMS/call.',
   },
+  {
