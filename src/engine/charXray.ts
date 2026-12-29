@@ -313,3 +313,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
         codePoint: formatCodePoint(cp),
         name: `Control Character (0x${cp.toString(16).toUpperCase().padStart(2, '0')})`,
         type: 'control',
+      });
