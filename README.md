@@ -116,3 +116,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 </div>
 
 ---
+
+### Tab 2 — 3D Attack-Path Visualizer & 2D Lite Mode (`ThreatScene`)
