@@ -269,3 +269,4 @@ KavachLens/
 │   │   ├── ThreatScene.tsx        # Tab 2: Lazy 3D Attack-Path Visualizer + 2D Lite SVG fallback
 │   │   ├── RulesEvalLab.tsx       # Tab 3: Rules Inspector, Confusion Matrix & Failure Studies
 │   │   ├── IndiaActionKit.tsx     # Tab 4: 1930/NCRP Action Kit & Multilingual Alert Generator
+│   │   └── PrivacyBadge.tsx       # Header "0 Bytes Sent · 100% Local" telemetry inspector
