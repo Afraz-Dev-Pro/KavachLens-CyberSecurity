@@ -143,3 +143,4 @@ export function assessLegitContext(
     }
 
     if (hasOfficialDomain) {
+      safeSignals.push({
