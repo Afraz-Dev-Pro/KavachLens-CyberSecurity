@@ -179,3 +179,4 @@ export function App() {
               setInputText(text);
               setActiveTab('scanner');
             }}
+          />
