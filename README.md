@@ -324,3 +324,5 @@ npm run build                  # Type-checks and builds production bundle into d
 npm run preview                # Serves production dist/ locally for verification
 npx wrangler deploy --dry-run  # Validates Cloudflare Workers Static Assets packaging
 ```
+
+Vite's `rolldownOptions` in [vite.config.ts](vite.config.ts) splits `three-core`, `r3f-drei`, and `ThreatScene` into separate lazy chunks and filters them out of initial module preloads, keeping Tab 1's initial load lean while loading WebGL only when Tab 2 opens.
