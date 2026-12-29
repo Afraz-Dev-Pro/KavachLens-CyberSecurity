@@ -188,3 +188,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
   <br />
   <sub><em><b>NCRP Complaint Generator & Multilingual Family Alert:</b> Portal-ready summary sanitization, <code>.txt</code> download, Devanagari हिन्दी WhatsApp alert card, and evidence checklist.</em></sub>
 </div>
+
+---
