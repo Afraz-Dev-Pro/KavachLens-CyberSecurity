@@ -79,3 +79,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'money laundering case',
       'rbi verification account',
     ],
+    patterns: [
