@@ -858,3 +858,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     totalLatencyMs += result.latencyMs;
 
     return {
+      sampleId: sample.id,
