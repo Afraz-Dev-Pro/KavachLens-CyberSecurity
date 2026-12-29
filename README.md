@@ -291,3 +291,4 @@ KavachLens/
 │   ├── main.tsx                   # App entry & privacy guard initialization
 │   └── index.css                  # Obsidian instrument surface tokens & reduced-motion utilities
 ├── index.html                     # Strict CSP (connect-src 'none') SPA host
+├── vite.config.ts                 # Manual vendor/Three.js chunk splitting & dev CSP transform
