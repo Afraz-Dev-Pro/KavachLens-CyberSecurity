@@ -314,3 +314,4 @@ function collectRuleRegexMatches(
       ruleId: rule.id,
       category: rule.category,
       severity,
+      reason: `${rule.name}: ${rule.description}`,
