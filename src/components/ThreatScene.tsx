@@ -133,6 +133,7 @@ function createIdleAttackPath(): AttackStage[] {
       title: 'Lure & Channel',
       description: 'Inspects urgency, fear, or prize hooks across SMS, WhatsApp, and UPI.',
       status: 'clear',
+      matchedRules: [],
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
