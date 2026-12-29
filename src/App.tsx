@@ -222,6 +222,7 @@ export function App() {
               type="button"
               onClick={() => setActiveTab(id)}
               aria-current={isActive ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition ${
     </div>
   );
 }
