@@ -9,3 +9,4 @@ interface InvisibleCharSpec {
 interface HomoglyphSpec {
   looksLike: string;
   name: string;
+  alwaysFlag?: boolean;
