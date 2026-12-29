@@ -220,3 +220,4 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 | `IN_OBFUSCATION_EVASION` | Homoglyph, Mixed-Script & ZWSP Obfuscation | `obfuscation` | `26` | Flags `hxxp://`, `[dot]`, Punycode `xn--`, leetspeak (`0tp`), spaced tokens, and invisible overrides |
 | `IN_GOVT_TAX_REFUND_LURE` | Fake RBI / TRAI / Income Tax / Subsidy Lure | `authority` | `30` | Impersonates RBI, TRAI, ITR, EPFO, e-Challan, and PM-Kisan portals (official sites use `.gov.in`) |
 | `IN_URGENCY_PENALTY_PRESSURE` | High-Pressure Urgency & Penalty Wording | `urgency` | `24` | Countdown warnings (`within 2 hours`, `aaj raat`), heavy penalties, and legal threat coercion |
+| `IN_CREDENTIAL_HARVEST` | OTP / CVV / Card PIN / Password Harvesting | `credential_harvest` | `34` | Explicit English & Hinglish asks for OTP, CVV, MPIN, ATM/UPI PIN (negated safety notes skipped) |
