@@ -376,3 +376,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const isUpiDeepLink = protocol === 'upi:';
 
   let subdomain = '';
+  let domain = host;
