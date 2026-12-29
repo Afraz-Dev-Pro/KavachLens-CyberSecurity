@@ -305,3 +305,5 @@ export interface ThreatSceneProps {
   analysis: AnalysisResult;
   inputText?: string;
 }
+
+/** Shared component props contract for Member 2's Tab 3 Rules & Evaluation Lab. */
