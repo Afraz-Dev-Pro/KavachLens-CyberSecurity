@@ -6,3 +6,4 @@ export function IndiaActionKit({
   analysis,
   inputText,
   resources = defaultSafetyResources,
+}: IndiaActionKitProps) {
