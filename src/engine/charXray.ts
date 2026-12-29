@@ -279,3 +279,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
     }
     const activeToken =
       tokenCursor < tokens.length &&
+      utf16Index >= tokens[tokenCursor].start &&
