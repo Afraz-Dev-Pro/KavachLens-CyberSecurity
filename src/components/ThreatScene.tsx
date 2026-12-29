@@ -783,6 +783,7 @@ export function ThreatScene({
               reason="3D renderer switched cleanly to 2D fallback"
             />
           }
+        >
       </div>
     </section>
   );
