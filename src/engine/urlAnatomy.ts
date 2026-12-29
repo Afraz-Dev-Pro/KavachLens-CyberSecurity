@@ -436,3 +436,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 
   if (/\.apk(?:$|[?#])/i.test(path) || /\.apk\b/i.test(query)) {
     flags.push('apk_malware_download');
+    riskContribution += 35;
