@@ -196,3 +196,4 @@ describe('KavachLens Core Engine', () => {
       const text = 'Paid Rs.1,250.50 via UPI. Contact support@hdfcbank.com if needed.';
       const urls = analyzeUrls(text);
       expect(urls).toHaveLength(0);
+    });
