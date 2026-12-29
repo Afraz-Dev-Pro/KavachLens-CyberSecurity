@@ -219,6 +219,7 @@ function createStageLabelTexture(
   status: AttackStageStatus,
   isSelected: boolean
 ): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
