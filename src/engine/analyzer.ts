@@ -21,3 +21,4 @@ import { extractUrlsWithSpans, type ExtractedUrlSpan } from './urlAnatomy';
 const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
   {
     id: 'IN_KYC_URGENCY',
+    name: 'Urgent KYC / Account Suspension Threat',
