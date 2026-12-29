@@ -33,3 +33,5 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
   0x2069: { name: 'Pop Directional Isolate (PDI)', type: 'bidi' },
   0xfeff: { name: 'Byte Order Mark / Zero-Width No-Break Space', type: 'zwsp' },
 };
+
+const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
