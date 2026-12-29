@@ -609,3 +609,4 @@ function buildAttackPath(
     },
     {
       id: 'delivery-vector',
+      step: 3,
