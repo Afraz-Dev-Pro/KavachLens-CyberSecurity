@@ -584,7 +584,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <p className="font-mono text-2xl font-bold tracking-tight text-zinc-50 tabular-nums">
                 Dial 1930
               </p>
-              <p className="mt-0.5 text-xs text-zinc-300">
+              <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
                 National Cybercrime Helpline (I4C) · Freeze stolen UPI / bank transfers fast.
               </p>
             </div>
