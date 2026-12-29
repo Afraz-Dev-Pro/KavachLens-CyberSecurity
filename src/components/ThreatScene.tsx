@@ -514,6 +514,7 @@ function resolveStageHighlights(
     if (stage.id === 'deception-layer' && span.category === 'obfuscation') return true;
     if (stage.id === 'delivery-vector' && span.category === 'link_deception') return true;
     return false;
+  });
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
