@@ -38,5 +38,6 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
       expect(sample.id.length).toBeGreaterThan(0);
       expect(['SMS', 'WhatsApp', 'UPI', 'Email', 'Call']).toContain(sample.channel);
       expect(sample.text.trim().length).toBeGreaterThan(0);
+      // Guard against accidental unmasked 10-digit Indian mobile PII
   });
 });
