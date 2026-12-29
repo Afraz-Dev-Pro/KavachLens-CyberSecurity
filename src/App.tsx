@@ -186,3 +186,4 @@ export function App() {
           <IndiaActionKit analysis={analysis} inputText={inputText} />
         )}
       </main>
+    </div>
