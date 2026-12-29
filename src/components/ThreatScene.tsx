@@ -18,6 +18,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  ShieldAlert,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
