@@ -5,3 +5,4 @@ import tailwindcss from '@tailwindcss/vite';
 /**
  * Allows Vite HMR and React Fast Refresh inline preamble during `vite dev`
  * while preserving the strict `connect-src 'none'` CSP in `index.html` and `dist/`.
+ */
