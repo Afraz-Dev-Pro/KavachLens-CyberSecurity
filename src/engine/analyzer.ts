@@ -512,3 +512,5 @@ function buildUrlFindings(
 
   return { matchedRules, highlights, totalScore };
 }
+
+function classifyRiskLevel(score: number): RiskLevel {
