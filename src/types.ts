@@ -56,3 +56,4 @@ export interface UrlAnatomy {
   /** Top-level domain suffix (e.g., `in`, `com`, `xyz`, `top`). */
   tld: string;
   /** Pathname component including leading `/`. */
+  path: string;
