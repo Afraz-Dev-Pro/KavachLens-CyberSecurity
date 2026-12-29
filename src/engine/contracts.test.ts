@@ -11,3 +11,4 @@ describe('shared Phase 1 contracts and stubs', () => {
     for (const rule of SCAM_RULES) {
       expect(rule.id.length).toBeGreaterThan(0);
       expect(rule.weight).toBeGreaterThan(0);
+      expect(rule.enabled).toBe(true);
