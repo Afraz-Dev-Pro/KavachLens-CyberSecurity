@@ -69,3 +69,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
       ? [
           {
             id: 'stub-baseline',
+            label: 'Phase 1 Stub Baseline',
