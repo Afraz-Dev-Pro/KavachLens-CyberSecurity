@@ -265,3 +265,4 @@ export interface SafetyResource {
 }
 
 /** Complete forensic output returned by the zero-latency local analysis engine. */
+export interface AnalysisResult {
