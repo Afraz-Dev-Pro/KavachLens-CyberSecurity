@@ -214,6 +214,7 @@ export function App() {
         aria-label="Mobile Navigation"
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-cyan-500/20 bg-slate-950/95 backdrop-blur-xl md:hidden"
       >
+        {TABS.map(({ id, mobileLabel, icon: Icon }) => {
     </div>
   );
 }
