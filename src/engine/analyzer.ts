@@ -90,3 +90,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     name: 'Electricity Bill Disconnection Scam',
     category: 'urgency',
     weight: 52,
+    enabled: true,
