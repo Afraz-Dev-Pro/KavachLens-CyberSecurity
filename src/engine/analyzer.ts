@@ -631,3 +631,4 @@ function buildAttackPath(
     },
     {
       id: 'impact-defense',
+      step: 5,
