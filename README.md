@@ -137,3 +137,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 <br />
 
 <div align="center">
+  <img src="docs/screenshots/06-attack-path-2d-lite.png" alt="2D Lite Mode interactive SVG kill-chain flowchart inspecting Stage 02 Deception Layer" width="95%" />
