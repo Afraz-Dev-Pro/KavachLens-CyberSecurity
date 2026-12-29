@@ -19,3 +19,4 @@ export const SCAM_RULES: ScamRule[] = [
     category: 'upi_payment',
     weight: 35,
     enabled: true,
+    description: 'Flags deceptive prompts asking users to enter their UPI PIN or approve a collect request to receive money.',
