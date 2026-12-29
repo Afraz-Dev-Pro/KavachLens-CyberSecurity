@@ -237,6 +237,7 @@ function createStageLabelTexture(
   const r = 40;
   ctx.beginPath();
   ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
