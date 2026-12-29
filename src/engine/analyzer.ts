@@ -763,3 +763,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     'upi_payment',
     'remote_access',
     'credential_harvest',
+    'authority',
