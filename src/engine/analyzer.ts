@@ -445,3 +445,5 @@ function buildCharAnomalyFindings(
       const key = `${bounds.start}:${bounds.end}`;
       if (seenSpanKeys.has(key)) continue;
       seenSpanKeys.add(key);
+
+      highlights.push({
