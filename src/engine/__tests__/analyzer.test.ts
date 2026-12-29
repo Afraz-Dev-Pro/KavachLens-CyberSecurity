@@ -95,3 +95,4 @@ describe('KavachLens Core Engine', () => {
       expect(result.safeSignals.length).toBeGreaterThanOrEqual(3);
       expect(result.safeSignals.some((s) => s.id === 'safe-dlt-header')).toBe(true);
       expect(result.safeSignals.some((s) => s.id === 'safe-security-disclaimer')).toBe(true);
+    });
