@@ -100,6 +100,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
       'No panic deadline, false urgency, or suspicious prize/refund bait was detected in the opening hook.',
   },
   'deception-layer': {
+    attackerGoal:
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
