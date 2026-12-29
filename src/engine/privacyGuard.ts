@@ -20,3 +20,4 @@ let blockedAttempts = 0;
 let lastBlockedTarget: string | null = null;
 
 function extractTarget(input: unknown): string {
+  if (typeof input === 'string') return input;
