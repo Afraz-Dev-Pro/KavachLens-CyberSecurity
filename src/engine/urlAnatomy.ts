@@ -369,3 +369,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     query = hashSplit.slice(queryIdx);
   } else {
     path = hashSplit;
+  }
