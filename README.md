@@ -147,3 +147,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 ### Tab 3 — Rules & Evaluation Lab (`RulesEvalLab`)
 
 - **Interactive ML Benchmark Studio:** Evaluates the rule engine live across all **60 curated Indian corpus samples** (`40` scams + `20` tricky legitimate alerts across `SMS`, `WhatsApp`, `UPI`, `Email`, and `Call`).
+- **Live Calibration Controls:** Toggle individual rules ON/OFF, drag rule weight sliders, or sweep the global **Decision Cutoff (`20–85 / 100`)** to watch Precision, Recall, False Positive Rate, F1 Score, and average latency recalculate in real time (`React.useDeferredValue`).
