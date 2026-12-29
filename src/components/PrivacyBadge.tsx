@@ -143,3 +143,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 <p className="text-slate-400">
                   Browser CSP (<code className="text-emerald-300">connect-src &apos;none&apos;</code>)
                   and the runtime privacy guard block external <code className="text-cyan-300">fetch</code>{' '}
+                  or beacon transmissions so sensitive messages never leave your browser.
