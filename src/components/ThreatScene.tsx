@@ -860,6 +860,8 @@ export function ThreatScene({
           );
         })}
       </div>
+
+      {/* Synchronized Stage Forensics HUD Detail Card */}
     </section>
   );
 }
