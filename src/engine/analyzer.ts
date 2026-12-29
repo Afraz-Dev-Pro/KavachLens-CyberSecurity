@@ -767,3 +767,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   ]);
 
   for (const item of sortedRuleMatches) {
+    const hits = categoryHits.get(item.rule.category) ?? 0;
