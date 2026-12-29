@@ -38,3 +38,4 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
       </div>
     </section>
   );
+}
