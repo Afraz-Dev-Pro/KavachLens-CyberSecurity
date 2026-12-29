@@ -144,6 +144,7 @@ function createIdleAttackPath(): AttackStage[] {
       matchedRules: [],
     },
     {
+      id: 'delivery-vector',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
