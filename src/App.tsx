@@ -32,6 +32,7 @@ const TABS: TabConfig[] = [
 ];
 
 const RISK_STYLES: Record<
+  RiskLevel,
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
