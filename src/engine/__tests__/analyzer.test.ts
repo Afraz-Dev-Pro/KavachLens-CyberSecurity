@@ -211,3 +211,4 @@ describe('KavachLens Core Engine', () => {
           notes: 'UPI collect trap',
         },
         {
+          id: 'S2',
