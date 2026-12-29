@@ -141,3 +141,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'gpay',
   'googlepay',
   'bhim',
+  'upi',
