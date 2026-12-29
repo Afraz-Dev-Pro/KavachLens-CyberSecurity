@@ -300,3 +300,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
           codePoint: formatCodePoint(cp),
           name: invisible.name,
           type: invisible.type,
+        });
