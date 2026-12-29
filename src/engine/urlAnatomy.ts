@@ -398,3 +398,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   let riskContribution = 0;
 
   if (userinfo) {
+    flags.push('userinfo_credential_trap');
