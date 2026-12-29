@@ -158,6 +158,7 @@ function createIdleAttackPath(): AttackStage[] {
       description: 'Flags OTP/PIN harvesting, UPI collect lures, and AnyDesk takeover.',
       status: 'clear',
       matchedRules: [],
+    },
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
