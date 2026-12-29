@@ -102,3 +102,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **"Why Safe?" Verification ([src/engine/safeSignals.ts](src/engine/safeSignals.ts)):** Prevents panic on legitimate alerts by surfacing verifiable positive signals (Indian TRAI DLT sender headers such as `VM-SBIINB`/`AX-HDFCBK`, verified `.gov.in` / official bank domains, masked account/PNR alert formats, non-negated anti-fraud disclaimers, and absence of coercion or APK lures).
 
 <div align="center">
+  <img src="docs/screenshots/02-scanner-forensics-xray.png" alt="Defanged URL Anatomy Dissector, inline highlight stepper, matched rules, Raw Character X-Ray (U+0456), and Action Kit CTA" width="95%" />
