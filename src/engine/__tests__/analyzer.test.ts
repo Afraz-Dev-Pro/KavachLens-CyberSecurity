@@ -137,3 +137,5 @@ describe('KavachLens Core Engine', () => {
       expect(anomalies.some((a) => a.type === 'homoglyph' && a.codePoint === 'U+0412' && a.looksLike === 'B')).toBe(true);
       expect(anomalies.some((a) => a.type === 'zwsp' && a.codePoint === 'U+200B')).toBe(true);
       expect(anomalies.some((a) => a.type === 'bidi' && a.codePoint === 'U+202E')).toBe(true);
+
+      for (const anomaly of anomalies) {
