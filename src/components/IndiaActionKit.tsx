@@ -926,9 +926,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <span className="font-mono text-[11px] font-semibold text-zinc-400">
                 COMPLAINT SUMMARY PREVIEW
               </span>
-              <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
-                {displayedSummary.length} chars
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
             </div>
             <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200">
               {displayedSummary}
