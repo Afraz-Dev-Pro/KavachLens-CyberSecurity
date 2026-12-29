@@ -127,3 +127,4 @@ export function assessLegitContext(
   if (!conflictingHighRisk) {
     if (hasDltHeader) mitigationPoints += 12;
     if (hasOfficialDomain) mitigationPoints += 10;
+    if (hasSecurityDisclaimer) mitigationPoints += 14;
