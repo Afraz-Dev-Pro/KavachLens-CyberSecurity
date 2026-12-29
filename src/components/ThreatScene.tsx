@@ -296,6 +296,7 @@ function StageSpriteLabel({
 
   return (
     <sprite position={[0, 1.08, 0]} scale={[2.15, 0.47, 1]}>
+      <spriteMaterial map={texture} transparent depthWrite={false} />
   );
 }
 
