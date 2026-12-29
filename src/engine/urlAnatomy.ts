@@ -433,3 +433,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('risky_tld');
     riskContribution += 18;
   }
+
+  if (/\.apk(?:$|[?#])/i.test(path) || /\.apk\b/i.test(query)) {
