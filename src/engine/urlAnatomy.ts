@@ -520,3 +520,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 /**
  * Extracts URLs and their character spans from raw text, catching bare domains,
  * defanged links (`hxxp`, `[.]`), `@` credential traps, and obfuscated Unicode links.
+ */
