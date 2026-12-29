@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import {
   Activity,
   Box,
@@ -10,10 +10,15 @@ import { IndiaActionKit } from './components/IndiaActionKit';
 import { PrivacyBadge } from './components/PrivacyBadge';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
-import { ThreatScene } from './components/ThreatScene';
 import defaultScamRules from './data/rules';
 import { analyzeMessage } from './engine/index';
 import type { AppTab, RiskLevel, ScamRule } from './types';
+
+const ThreatScene = lazy(() => import('./components/ThreatScene'));
+
+const preloadThreatScene = () => {
+  void import('./components/ThreatScene');
+};
 
 interface TabConfig {
   id: AppTab;
@@ -92,14 +97,41 @@ function KavachShieldMark() {
   );
 }
 
+function ThreatSceneSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-label="Loading 3D Attack Path Visualizer"
+      className="space-y-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-2">
+          <div className="h-6 w-64 rounded bg-[#121826]" />
+          <div className="h-4 w-80 max-w-full rounded bg-[#090D15]" />
+        </div>
+        <div className="h-8 w-44 rounded-lg bg-[#121826]" />
+      </div>
+      <div className="kavach-grid-bg flex h-80 items-center justify-center rounded-lg border border-[#1E2536] bg-[#05070B] sm:h-96">
+        <div className="flex items-center gap-2 rounded-lg border border-[#1E2536] bg-[#0D111A] px-3.5 py-2 font-mono text-xs text-zinc-300">
+          <Box className="h-4 w-4 text-sky-400" aria-hidden="true" />
+          Initializing 3D / 2D Kill-Chain Renderer...
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
   const [activeRules, setActiveRules] = useState<ScamRule[]>(defaultScamRules);
 
+  const deferredInputText = useDeferredValue(inputText);
+  const deferredRules = useDeferredValue(activeRules);
+
   const analysisResult = useMemo(
-    () => analyzeMessage(inputText, activeRules),
-    [inputText, activeRules]
+    () => analyzeMessage(deferredInputText, deferredRules),
+    [deferredInputText, deferredRules]
   );
 
   const enabledRuleCount = useMemo(
@@ -107,26 +139,31 @@ export function App() {
     [activeRules]
   );
 
-  const handleToggleRule = (ruleId: string) => {
+  const handleToggleRule = useCallback((ruleId: string) => {
     setActiveRules((prev) =>
       prev.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule))
     );
-  };
+  }, []);
 
-  const handleUpdateRuleWeight = (ruleId: string, weight: number) => {
+  const handleUpdateRuleWeight = useCallback((ruleId: string, weight: number) => {
     setActiveRules((prev) =>
       prev.map((rule) => (rule.id === ruleId ? { ...rule, weight } : rule))
     );
-  };
+  }, []);
 
-  const handleResetRules = () => {
+  const handleResetRules = useCallback(() => {
     setActiveRules(defaultScamRules);
-  };
+  }, []);
 
   const evaluateWithActiveRules = useCallback(
     (text: string) => analyzeMessage(text, activeRules),
     [activeRules]
   );
+
+  const handleLoadInScanner = useCallback((text: string) => {
+    setInputText(text);
+    setActiveTab('scanner');
+  }, []);
 
   const riskStyle = RISK_STYLES[analysisResult.level];
 
@@ -167,13 +204,16 @@ export function App() {
             <div className="inline-flex items-center gap-1 rounded-xl border border-[#1E2536] bg-[#05070B] p-1">
               {TABS.map(({ id, label, icon: Icon }) => {
                 const isActive = activeTab === id;
+                const isVisualizer = id === 'visualizer';
                 return (
                   <button
                     key={id}
                     type="button"
                     onClick={() => setActiveTab(id)}
+                    onMouseEnter={isVisualizer ? preloadThreatScene : undefined}
+                    onFocus={isVisualizer ? preloadThreatScene : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    className={`kl-pressable inline-flex min-h-[34px] cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                       isActive
                         ? 'border border-[#2C3752] bg-[#121826] text-zinc-50 shadow-sm'
                         : 'border border-transparent text-zinc-400 hover:bg-[#0D111A] hover:text-zinc-200'
@@ -181,7 +221,7 @@ export function App() {
                   >
                     <Icon
                       aria-hidden="true"
-                      className={`h-3.5 w-3.5 ${isActive ? 'text-sky-400' : 'text-zinc-500'}`}
+                      className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-sky-400' : 'text-zinc-400'}`}
                     />
                     <span>{label}</span>
                   </button>
@@ -197,7 +237,7 @@ export function App() {
                 {riskStyle.label} · {analysisResult.score}/100
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1E2536] bg-[#0D111A] px-2.5 py-1 font-mono text-zinc-300 tabular-nums">
-                <Gauge className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                <Gauge className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                 {analysisResult.latencyMs.toFixed(2)} ms
               </span>
             </div>
@@ -214,48 +254,49 @@ export function App() {
           {riskStyle.label} ({analysisResult.score}/100)
         </span>
         <span className="inline-flex items-center gap-1.5 font-mono text-zinc-400 tabular-nums">
-          <Gauge className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+          <Gauge className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
           {analysisResult.latencyMs.toFixed(2)} ms · {enabledRuleCount} rules
         </span>
       </div>
 
       {/* Main Workspace */}
       <main className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
-        {activeTab === 'scanner' && (
-          <ScannerLab
-            inputText={inputText}
-            onInputChange={setInputText}
-            analysis={analysisResult}
-            rules={activeRules}
-            onNavigateTab={setActiveTab}
-          />
-        )}
+        <div key={activeTab} className="kl-panel-enter">
+          {activeTab === 'scanner' && (
+            <ScannerLab
+              inputText={inputText}
+              onInputChange={setInputText}
+              analysis={analysisResult}
+              rules={activeRules}
+              onNavigateTab={setActiveTab}
+            />
+          )}
 
-        {activeTab === 'visualizer' && (
-          <ThreatScene
-            result={analysisResult}
-            inputText={inputText}
-            onNavigateTab={setActiveTab}
-          />
-        )}
+          {activeTab === 'visualizer' && (
+            <Suspense fallback={<ThreatSceneSkeleton />}>
+              <ThreatScene
+                result={analysisResult}
+                inputText={inputText}
+                onNavigateTab={setActiveTab}
+              />
+            </Suspense>
+          )}
 
-        {activeTab === 'eval' && (
-          <RulesEvalLab
-            rules={activeRules}
-            onToggleRule={handleToggleRule}
-            onUpdateRuleWeight={handleUpdateRuleWeight}
-            onResetRules={handleResetRules}
-            evaluateText={evaluateWithActiveRules}
-            onLoadInScanner={(text) => {
-              setInputText(text);
-              setActiveTab('scanner');
-            }}
-          />
-        )}
+          {activeTab === 'eval' && (
+            <RulesEvalLab
+              rules={activeRules}
+              onToggleRule={handleToggleRule}
+              onUpdateRuleWeight={handleUpdateRuleWeight}
+              onResetRules={handleResetRules}
+              evaluateText={evaluateWithActiveRules}
+              onLoadInScanner={handleLoadInScanner}
+            />
+          )}
 
-        {activeTab === 'action' && (
-          <IndiaActionKit analysis={analysisResult} inputText={inputText} />
-        )}
+          {activeTab === 'action' && (
+            <IndiaActionKit analysis={analysisResult} inputText={inputText} />
+          )}
+        </div>
       </main>
 
       {/* Mobile Bottom Instrument Dock */}
@@ -265,13 +306,16 @@ export function App() {
       >
         {TABS.map(({ id, mobileLabel, icon: Icon }) => {
           const isActive = activeTab === id;
+          const isVisualizer = id === 'visualizer';
           return (
             <button
               key={id}
               type="button"
               onClick={() => setActiveTab(id)}
+              onTouchStart={isVisualizer ? preloadThreatScene : undefined}
+              onFocus={isVisualizer ? preloadThreatScene : undefined}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-t-2 px-1 py-2 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 ${
+              className={`kl-pressable flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-t-2 px-1 py-2 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 ${
                 isActive
                   ? 'border-sky-400 bg-[#0D111A] text-zinc-50'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
@@ -279,7 +323,7 @@ export function App() {
             >
               <Icon
                 aria-hidden="true"
-                className={`h-4 w-4 ${isActive ? 'text-sky-400' : 'text-zinc-500'}`}
+                className={`h-4 w-4 shrink-0 ${isActive ? 'text-sky-400' : 'text-zinc-400'}`}
               />
               <span className="truncate">{mobileLabel}</span>
             </button>

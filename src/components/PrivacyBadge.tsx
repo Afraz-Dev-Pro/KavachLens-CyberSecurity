@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   ChevronDown,
@@ -18,7 +18,10 @@ export interface PrivacyBadgeProps {
   activeRuleCount: number;
 }
 
-export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgeProps) {
+export const PrivacyBadge = memo(function PrivacyBadge({
+  lastLatencyMs,
+  activeRuleCount,
+}: PrivacyBadgeProps) {
   const [open, setOpen] = useState(false);
   const [showExecutionDetails, setShowExecutionDetails] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -26,7 +29,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
   const guardStatus = getPrivacyGuardStatus();
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
 
     const handlePointerDown = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -56,19 +59,19 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label="Inspect 0 Bytes Sent local privacy telemetry"
-        className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/35 bg-[#061812] px-3 py-1.5 text-xs font-medium text-emerald-200 transition-colors duration-150 hover:border-emerald-400/60 hover:bg-[#09241b] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/35 bg-[#061812] px-3 py-1.5 text-xs font-medium text-emerald-200 hover:border-emerald-400/60 hover:bg-[#09241b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
       >
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+          <span className="kl-status-ping absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
         </span>
         <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
         <span className="whitespace-nowrap font-mono tabular-nums">
-          0 Bytes Sent <span className="hidden sm:inline text-emerald-300/80">· 100% Local</span>
+          0 Bytes Sent <span className="hidden text-emerald-300/80 sm:inline">· 100% Local</span>
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={`h-3.5 w-3.5 text-emerald-400/80 transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 shrink-0 text-emerald-400/80 transition-transform duration-150 ${
             open ? 'rotate-180' : ''
           }`}
         />
@@ -78,7 +81,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
         <div
           role="dialog"
           aria-label="Local Execution & Zero-Network Telemetry"
-          className="fixed inset-x-3 top-16 z-50 rounded-xl border border-[#283249] bg-[#090C12] p-4 shadow-2xl shadow-black/80 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
+          className="kl-popover fixed inset-x-3 top-16 z-50 rounded-xl border border-[#283249] bg-[#090C12] p-4 shadow-2xl shadow-black/80 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
         >
           {/* Inspector Header */}
           <div className="flex items-start justify-between gap-3 border-b border-[#1E2536] pb-3">
@@ -99,7 +102,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close privacy telemetry panel"
-              className="cursor-pointer rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-[#121826] hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="kl-pressable cursor-pointer rounded-md p-1.5 text-zinc-400 hover:bg-[#121826] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -110,7 +113,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
               <dt className="flex items-center justify-between text-[11px] text-zinc-400">
                 <span>Outbound Network</span>
-                <Activity className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                <Activity className="h-3 w-3 shrink-0 text-emerald-400" aria-hidden="true" />
               </dt>
               <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300 tabular-nums">
                 0 calls · 0 B
@@ -127,7 +130,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
               <dt className="text-[11px] text-zinc-400">CSP Policy</dt>
               <dd className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-200">
-                <WifiOff className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                <WifiOff className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
                 {guardStatus.cspEnforced ? "connect-src 'none'" : 'Guard Enforced'}
               </dd>
             </div>
@@ -135,7 +138,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-2.5">
               <dt className="text-[11px] text-zinc-400">Rule Engine</dt>
               <dd className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-200 tabular-nums">
-                <Cpu className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                <Cpu className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                 {activeRuleCount} active
               </dd>
             </div>
@@ -153,41 +156,43 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               type="button"
               aria-expanded={showExecutionDetails}
               onClick={() => setShowExecutionDetails((prev) => !prev)}
-              className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#283249] bg-[#121826] px-3 py-2 text-left text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="kl-pressable flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#283249] bg-[#121826] px-3 py-2 text-left text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                 {showExecutionDetails
                   ? 'Hide local execution proof'
                   : 'Inspect local execution guarantee'}
               </span>
               <ChevronDown
                 aria-hidden="true"
-                className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${
+                className={`h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-150 ${
                   showExecutionDetails ? 'rotate-180' : ''
                 }`}
               />
             </button>
 
-            {showExecutionDetails && (
-              <div className="mt-2 space-y-2 rounded-lg border border-[#1E2536] bg-[#05070B] p-3 text-xs leading-relaxed text-zinc-300">
-                <p>
-                  Every SMS, OTP alert, UPI prompt, and URL is scored synchronously in browser memory
-                  using deterministic rules, Unicode homoglyph X-Ray, and URL slicing.
-                </p>
-                <p className="text-zinc-400">
-                  Browser CSP (<code className="text-emerald-300">connect-src &apos;none&apos;</code>)
-                  and the runtime privacy guard block external{' '}
-                  <code className="text-sky-300">fetch</code> and{' '}
-                  <code className="text-sky-300">sendBeacon</code> calls at runtime.
-                </p>
+            <div className="kl-accordion-grid" data-open={showExecutionDetails ? 'true' : 'false'}>
+              <div className="kl-accordion-inner">
+                <div className="mt-2 space-y-2 rounded-lg border border-[#1E2536] bg-[#05070B] p-3 text-xs leading-relaxed text-zinc-300">
+                  <p>
+                    Every SMS, OTP alert, UPI prompt, and URL is scored synchronously in browser memory
+                    using deterministic rules, Unicode homoglyph X-Ray, and URL slicing.
+                  </p>
+                  <p className="text-zinc-400">
+                    Browser CSP (<code className="text-emerald-300">connect-src &apos;none&apos;</code>)
+                    and the runtime privacy guard block external{' '}
+                    <code className="text-sky-300">fetch</code> and{' '}
+                    <code className="text-sky-300">sendBeacon</code> calls at runtime.
+                  </p>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
       )}
     </div>
   );
-}
+});
 
 export default PrivacyBadge;

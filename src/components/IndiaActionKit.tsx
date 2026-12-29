@@ -1,11 +1,10 @@
-import { useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
   CheckCheck,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
   ClipboardCopy,
   Download,
   ExternalLink,
@@ -82,7 +81,249 @@ function defangPreview(url: string): string {
     .replace(/\./g, '[.]');
 }
 
-export function IndiaActionKit({
+interface WhatsAppAlertCardProps {
+  alertLang: AlertLanguage;
+  familyAlertText: string;
+  alertCopied: boolean;
+  onSelectLang: (lang: AlertLanguage) => void;
+  onCopyAlert: () => void;
+}
+
+const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
+  alertLang,
+  familyAlertText,
+  alertCopied,
+  onSelectLang,
+  onCopyAlert,
+}: WhatsAppAlertCardProps) {
+  return (
+    <section
+      aria-label="WhatsApp Family Alert Card"
+      className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
+        <div className="flex items-center gap-2">
+          <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+          <div>
+            <h3 className="text-sm font-semibold tracking-tight text-zinc-100">
+              WhatsApp Family Alert Card
+            </h3>
+            <p className="text-xs text-zinc-400">Warn parents &amp; relatives in 1 tap.</p>
+          </div>
+        </div>
+
+        {/* Language Segmented Switcher */}
+        <div
+          role="group"
+          aria-label="Select Family Alert Language"
+          className="inline-flex rounded-lg border border-[#1E2536] bg-[#05070B] p-1"
+        >
+          {ALERT_LANGUAGES.map((lang) => {
+            const active = alertLang === lang.id;
+            return (
+              <button
+                key={lang.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onSelectLang(lang.id)}
+                className={`kl-pressable min-h-[34px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  active
+                    ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                {lang.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Realistic Dark-Mode WhatsApp Bubble Mock */}
+      <div className="mt-4 overflow-hidden rounded-xl border border-[#1E2536] bg-[#0B141A]">
+        <div className="flex items-center justify-between border-b border-[#1B2A33] bg-[#111B21] px-3.5 py-2.5">
+          <div className="flex items-center gap-2">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-300">
+              KL
+            </span>
+            <div>
+              <p className="text-xs font-semibold text-zinc-100">KavachLens Family Group</p>
+              <p className="text-[10px] text-emerald-400">
+                Local Advisory &middot;{' '}
+                {ALERT_LANGUAGES.find((l) => l.id === alertLang)?.badge}
+              </p>
+            </div>
+          </div>
+          <span className="rounded bg-[#1F2C34] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+            PREVIEW
+          </span>
+        </div>
+
+        <div className="p-3.5">
+          <div className="rounded-lg rounded-tl-none border border-[#1D594B]/60 bg-[#005C4B]/35 p-3 text-xs leading-relaxed whitespace-pre-wrap text-zinc-100">
+            {familyAlertText}
+            <div className="mt-2 flex items-center justify-end gap-1 font-mono text-[10px] text-emerald-300/80">
+              <span>Offline Verified</span>
+              <CheckCheck className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={onCopyAlert}
+          className={`kl-pressable inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+            alertCopied
+              ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-200'
+              : 'border-[#283249] bg-[#121826] text-zinc-100 hover:border-emerald-400/50'
+          }`}
+        >
+          {alertCopied ? (
+            <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+          ) : (
+            <ClipboardCopy className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+          )}
+          <span>{alertCopied ? 'Copied ✓' : 'Copy Alert'}</span>
+        </button>
+
+        <a
+          href={buildWhatsAppShareUrl(familyAlertText)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="kl-pressable inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+        >
+          <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>Share on WhatsApp</span>
+        </a>
+      </div>
+    </section>
+  );
+});
+
+const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
+  resources,
+}: {
+  resources: SafetyResource[];
+}) {
+  return (
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section
+        aria-label="Verified Indian Safety Resources"
+        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-7"
+      >
+        <div className="border-b border-[#1E2536] pb-3">
+          <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+            Verified Indian Safety &amp; Banking Channels ({resources.length})
+          </h3>
+          <p className="mt-0.5 text-xs text-zinc-400">
+            All external links are strictly verified `.gov.in`, NPCI, RBI, or `1930` official
+            destinations.
+          </p>
+        </div>
+
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {resources.map((res: SafetyResource) => {
+            const safeHref = getResourceHref(res);
+            const isExternal = Boolean(safeHref && safeHref.startsWith('https://'));
+
+            return (
+              <div
+                key={res.id}
+                className="flex flex-col justify-between rounded-lg border border-[#1E2536] bg-[#05070B] p-3.5 transition-colors duration-150 hover:border-[#2C3752]"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-1.5 py-0.5 font-mono text-[10px] text-sky-300">
+                      {res.category.replace(/_/g, ' ')}
+                    </span>
+                    {res.available24x7 && (
+                      <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                        24&times;7
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="mt-2 text-xs font-semibold text-zinc-100 sm:text-sm">
+                    {res.title}
+                  </h4>
+                  <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                    {res.description}
+                  </p>
+                  {res.steps.length > 0 && (
+                    <ul className="mt-2 space-y-1 border-t border-[#171D2B] pt-2 text-[11px] text-zinc-300">
+                      {res.steps.slice(0, 2).map((step) => (
+                        <li key={step} className="line-clamp-1">
+                          &bull; {step}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#171D2B] pt-2">
+                  <span className="truncate font-mono text-[11px] font-medium text-emerald-300">
+                    {res.contact}
+                  </span>
+                  {safeHref && (
+                    <a
+                      href={safeHref}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      className="kl-pressable inline-flex shrink-0 items-center gap-1 rounded border border-[#283249] bg-[#121826] px-2 py-1 font-mono text-[10px] font-medium text-sky-300 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                    >
+                      <span>{isExternal ? 'Open' : 'Call'}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        aria-label="5 Golden Cyber Safety Rules"
+        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-5"
+      >
+        <div className="flex items-center gap-2 border-b border-[#1E2536] pb-3">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+          <div>
+            <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+              5 Golden Anti-Scam Habits
+            </h3>
+            <p className="text-xs text-zinc-400">Core digital hygiene for Indian UPI &amp; banking.</p>
+          </div>
+        </div>
+
+        <ul className="mt-3 space-y-2">
+          {GOLDEN_SAFETY_RULES.map((rule, idx) => (
+            <li
+              key={rule}
+              className="flex items-start gap-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] p-3 text-xs leading-relaxed text-zinc-300"
+            >
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-emerald-500/35 bg-emerald-500/10 font-mono text-[10px] font-bold text-emerald-300 tabular-nums">
+                {idx + 1}
+              </span>
+              <span>{rule}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] p-3 text-[11px] leading-relaxed text-amber-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+          <span>
+            KavachLens generates complaint text offline for convenience. Always submit reports
+            yourself directly at <span className="font-mono font-semibold">cybercrime.gov.in</span>{' '}
+            or by calling <span className="font-mono font-semibold">1930</span>.
+          </span>
+        </div>
+      </section>
+    </div>
+  );
+});
+
+export const IndiaActionKit = memo(function IndiaActionKit({
   analysis,
   inputText,
   resources = defaultSafetyResources,
@@ -243,32 +484,32 @@ export function IndiaActionKit({
     [checkedItems]
   );
 
-  const toggleChecklist = (id: string) => {
+  const toggleChecklist = useCallback((id: string) => {
     setCheckedItems((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  }, []);
 
-  const handleCopySummary = async () => {
+  const handleCopySummary = useCallback(async () => {
     const ok = await copyToClipboard(displayedSummary);
     if (ok) {
       setSummaryCopied(true);
       window.setTimeout(() => setSummaryCopied(false), 2000);
     }
-  };
+  }, [displayedSummary]);
 
-  const handleCopyAlert = async () => {
+  const handleCopyAlert = useCallback(async () => {
     const ok = await copyToClipboard(familyAlertText);
     if (ok) {
       setAlertCopied(true);
       window.setTimeout(() => setAlertCopied(false), 2000);
     }
-  };
+  }, [familyAlertText]);
 
-  const handleDownloadReport = () => {
+  const handleDownloadReport = useCallback(() => {
     const stamp = new Date().toISOString().slice(0, 10);
     downloadTextReport(`kavachlens-incident-${stamp}.txt`, fullReportForDownload);
     setDownloadedNotice(true);
     window.setTimeout(() => setDownloadedNotice(false), 2200);
-  };
+  }, [fullReportForDownload]);
 
   return (
     <div className="space-y-5">
@@ -307,13 +548,13 @@ export function IndiaActionKit({
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
           <a
             href="tel:1930"
-            className="group flex min-h-[112px] flex-col justify-between rounded-xl border border-rose-500/40 bg-rose-500/[0.08] p-4 transition-colors hover:border-rose-400 hover:bg-rose-500/[0.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+            className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-rose-500/40 bg-rose-500/[0.08] p-4 hover:border-rose-400 hover:bg-rose-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-200">
                 24&times;7 GOLDEN HOUR FREEZE
               </span>
-              <PhoneCall className="h-4 w-4 text-rose-300" aria-hidden="true" />
+              <PhoneCall className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
             </div>
             <div className="mt-3">
               <p className="font-mono text-2xl font-bold tracking-tight text-zinc-50 tabular-nums">
@@ -329,13 +570,13 @@ export function IndiaActionKit({
             href="https://cybercrime.gov.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex min-h-[112px] flex-col justify-between rounded-xl border border-sky-500/35 bg-sky-500/[0.07] p-4 transition-colors hover:border-sky-400 hover:bg-sky-500/[0.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-sky-500/35 bg-sky-500/[0.07] p-4 hover:border-sky-400 hover:bg-sky-500/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-200">
                 OFFICIAL MHA PORTAL
               </span>
-              <ExternalLink className="h-4 w-4 text-sky-300" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
             </div>
             <div className="mt-3">
               <p className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
@@ -351,13 +592,13 @@ export function IndiaActionKit({
             href="https://sancharsaathi.gov.in/sfc/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex min-h-[112px] flex-col justify-between rounded-xl border border-emerald-500/35 bg-emerald-500/[0.07] p-4 transition-colors hover:border-emerald-400 hover:bg-emerald-500/[0.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-emerald-500/35 bg-emerald-500/[0.07] p-4 hover:border-emerald-400 hover:bg-emerald-500/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
                 DOT CHAKSHU REPORTING
               </span>
-              <ExternalLink className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
             </div>
             <div className="mt-3">
               <p className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
@@ -624,27 +865,35 @@ export function IndiaActionKit({
               onClick={() => {
                 void handleCopySummary();
               }}
-              className="inline-flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial"
+              className={`kl-pressable inline-flex min-h-[42px] min-w-[144px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial ${
+                summaryCopied
+                  ? 'border border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
+                  : 'bg-sky-500 text-slate-950 hover:bg-sky-400'
+              }`}
             >
               {summaryCopied ? (
-                <Check className="h-4 w-4" aria-hidden="true" />
+                <Check className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
               ) : (
-                <ClipboardCopy className="h-4 w-4" aria-hidden="true" />
+                <ClipboardCopy className="h-4 w-4 shrink-0" aria-hidden="true" />
               )}
-              <span>{summaryCopied ? 'Copied!' : 'Copy Summary'}</span>
+              <span>{summaryCopied ? 'Copied ✓' : 'Copy Summary'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadReport}
-              className="inline-flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#283249] bg-[#121826] px-4 py-2 text-xs font-semibold text-zinc-100 transition-colors hover:border-sky-400/50 hover:bg-[#172033] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial"
+              className={`kl-pressable inline-flex min-h-[42px] min-w-[168px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial ${
+                downloadedNotice
+                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
+                  : 'border-[#283249] bg-[#121826] text-zinc-100 hover:border-sky-400/50 hover:bg-[#172033]'
+              }`}
             >
               {downloadedNotice ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               ) : (
-                <Download className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
               )}
-              <span>{downloadedNotice ? 'Downloaded!' : 'Download .txt Report'}</span>
+              <span>{downloadedNotice ? 'Downloaded ✓' : 'Download .txt Report'}</span>
             </button>
           </div>
 
@@ -654,131 +903,40 @@ export function IndiaActionKit({
               type="button"
               aria-expanded={showCallScript}
               onClick={() => setShowCallScript((prev) => !prev)}
-              className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="kl-pressable flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
               <span className="flex items-center gap-2">
-                <Volume2 className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                <Volume2 className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
                 Read-Aloud Call Script (1930 / Bank)
               </span>
-              {showCallScript ? (
-                <ChevronUp className="h-4 w-4 text-zinc-400" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="h-4 w-4 text-zinc-400" aria-hidden="true" />
-              )}
+              <ChevronDown
+                aria-hidden="true"
+                className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-150 ${
+                  showCallScript ? 'rotate-180 text-zinc-100' : ''
+                }`}
+              />
             </button>
-            {showCallScript && (
-              <div className="border-t border-[#1E2536] px-3.5 py-3 text-xs leading-relaxed text-zinc-300">
-                {callScript}
+            <div className="kl-accordion-grid" data-open={showCallScript ? 'true' : 'false'}>
+              <div className="kl-accordion-inner">
+                <div className="border-t border-[#1E2536] px-3.5 py-3 text-xs leading-relaxed text-zinc-300">
+                  {callScript}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </section>
 
         {/* Right: WhatsApp Family Alert Card + Evidence Checklist */}
         <div className="space-y-5 xl:col-span-5">
-          {/* WhatsApp Family Alert Card */}
-          <section
-            aria-label="WhatsApp Family Alert Card"
-            className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
-              <div className="flex items-center gap-2">
-                <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                <div>
-                  <h3 className="text-sm font-semibold tracking-tight text-zinc-100">
-                    WhatsApp Family Alert Card
-                  </h3>
-                  <p className="text-xs text-zinc-400">
-                    Warn parents &amp; relatives in 1 tap.
-                  </p>
-                </div>
-              </div>
-
-              {/* Language Segmented Switcher */}
-              <div
-                role="group"
-                aria-label="Select Family Alert Language"
-                className="inline-flex rounded-lg border border-[#1E2536] bg-[#05070B] p-1"
-              >
-                {ALERT_LANGUAGES.map((lang) => {
-                  const active = alertLang === lang.id;
-                  return (
-                    <button
-                      key={lang.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setAlertLang(lang.id)}
-                      className={`min-h-[34px] cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                        active
-                          ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40'
-                          : 'text-zinc-400 hover:text-zinc-200'
-                      }`}
-                    >
-                      {lang.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Realistic Dark-Mode WhatsApp Bubble Mock */}
-            <div className="mt-4 overflow-hidden rounded-xl border border-[#1E2536] bg-[#0B141A]">
-              <div className="flex items-center justify-between border-b border-[#1B2A33] bg-[#111B21] px-3.5 py-2.5">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-300">
-                    KL
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold text-zinc-100">KavachLens Family Group</p>
-                    <p className="text-[10px] text-emerald-400">
-                      Local Advisory &middot;{' '}
-                      {ALERT_LANGUAGES.find((l) => l.id === alertLang)?.badge}
-                    </p>
-                  </div>
-                </div>
-                <span className="rounded bg-[#1F2C34] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
-                  PREVIEW
-                </span>
-              </div>
-
-              <div className="p-3.5">
-                <div className="rounded-lg rounded-tl-none border border-[#1D594B]/60 bg-[#005C4B]/35 p-3 text-xs leading-relaxed whitespace-pre-wrap text-zinc-100">
-                  {familyAlertText}
-                  <div className="mt-2 flex items-center justify-end gap-1 font-mono text-[10px] text-emerald-300/80">
-                    <span>Offline Verified</span>
-                    <CheckCheck className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => {
-                  void handleCopyAlert();
-                }}
-                className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-2 text-xs font-semibold text-zinc-100 transition-colors hover:border-emerald-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                {alertCopied ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                ) : (
-                  <ClipboardCopy className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                )}
-                <span>{alertCopied ? 'Copied!' : 'Copy Alert'}</span>
-              </button>
-
-              <a
-                href={buildWhatsAppShareUrl(familyAlertText)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-              >
-                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Share on WhatsApp</span>
-              </a>
-            </div>
-          </section>
+          <WhatsAppAlertCard
+            alertLang={alertLang}
+            familyAlertText={familyAlertText}
+            alertCopied={alertCopied}
+            onSelectLang={setAlertLang}
+            onCopyAlert={() => {
+              void handleCopyAlert();
+            }}
+          />
 
           {/* Evidence Preservation Checklist */}
           <section
@@ -796,13 +954,13 @@ export function IndiaActionKit({
 
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#05070B]">
               <div
-                className="h-full rounded-full bg-sky-400 transition-all duration-200"
+                className="h-full w-full origin-left rounded-full bg-sky-400 transition-transform duration-200 ease-out"
                 style={{
-                  width: `${
+                  transform: `scaleX(${
                     EVIDENCE_CHECKLIST.length > 0
-                      ? Math.round((checkedCount / EVIDENCE_CHECKLIST.length) * 100)
+                      ? checkedCount / EVIDENCE_CHECKLIST.length
                       : 0
-                  }%`,
+                  })`,
                 }}
               />
             </div>
@@ -813,7 +971,7 @@ export function IndiaActionKit({
                 return (
                   <li key={item.id}>
                     <label
-                      className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-2.5 text-xs transition-colors ${
+                      className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-2.5 text-xs transition-colors duration-150 ${
                         checked
                           ? 'border-emerald-500/35 bg-emerald-500/[0.08] text-zinc-200'
                           : 'border-[#171D2B] bg-[#05070B] text-zinc-300 hover:border-[#242D42]'
@@ -843,120 +1001,9 @@ export function IndiaActionKit({
       </div>
 
       {/* Verified Helplines Directory + 5 Golden Safety Rules */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <section
-          aria-label="Verified Indian Safety Resources"
-          className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-7"
-        >
-          <div className="border-b border-[#1E2536] pb-3">
-            <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
-              Verified Indian Safety &amp; Banking Channels ({resources.length})
-            </h3>
-            <p className="mt-0.5 text-xs text-zinc-400">
-              All external links are strictly verified `.gov.in`, NPCI, RBI, or `1930` official
-              destinations.
-            </p>
-          </div>
-
-          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {resources.map((res: SafetyResource) => {
-              const safeHref = getResourceHref(res);
-              const isExternal = Boolean(safeHref && safeHref.startsWith('https://'));
-
-              return (
-                <div
-                  key={res.id}
-                  className="flex flex-col justify-between rounded-lg border border-[#1E2536] bg-[#05070B] p-3.5 transition-colors hover:border-[#2C3752]"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded border border-[#242D42] bg-[#0D111A] px-1.5 py-0.5 font-mono text-[10px] text-sky-300">
-                        {res.category.replace(/_/g, ' ')}
-                      </span>
-                      {res.available24x7 && (
-                        <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                          24&times;7
-                        </span>
-                      )}
-                    </div>
-                    <h4 className="mt-2 text-xs font-semibold text-zinc-100 sm:text-sm">
-                      {res.title}
-                    </h4>
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                      {res.description}
-                    </p>
-                    {res.steps.length > 0 && (
-                      <ul className="mt-2 space-y-1 border-t border-[#171D2B] pt-2 text-[11px] text-zinc-300">
-                        {res.steps.slice(0, 2).map((step) => (
-                          <li key={step} className="line-clamp-1">
-                            &bull; {step}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#171D2B] pt-2">
-                    <span className="truncate font-mono text-[11px] font-medium text-emerald-300">
-                      {res.contact}
-                    </span>
-                    {safeHref && (
-                      <a
-                        href={safeHref}
-                        target={isExternal ? '_blank' : undefined}
-                        rel={isExternal ? 'noopener noreferrer' : undefined}
-                        className="inline-flex shrink-0 items-center gap-1 rounded border border-[#283249] bg-[#121826] px-2 py-1 font-mono text-[10px] font-medium text-sky-300 hover:border-sky-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                      >
-                        <span>{isExternal ? 'Open' : 'Call'}</span>
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section
-          aria-label="5 Golden Cyber Safety Rules"
-          className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-5"
-        >
-          <div className="flex items-center gap-2 border-b border-[#1E2536] pb-3">
-            <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-            <div>
-              <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
-                5 Golden Anti-Scam Habits
-              </h3>
-              <p className="text-xs text-zinc-400">Core digital hygiene for Indian UPI &amp; banking.</p>
-            </div>
-          </div>
-
-          <ul className="mt-3 space-y-2">
-            {GOLDEN_SAFETY_RULES.map((rule, idx) => (
-              <li
-                key={rule}
-                className="flex items-start gap-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] p-3 text-xs leading-relaxed text-zinc-300"
-              >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-emerald-500/35 bg-emerald-500/10 font-mono text-[10px] font-bold text-emerald-300 tabular-nums">
-                  {idx + 1}
-                </span>
-                <span>{rule}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] p-3 text-[11px] leading-relaxed text-amber-200">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-            <span>
-              KavachLens generates complaint text offline for convenience. Always submit reports
-              yourself directly at <span className="font-mono font-semibold">cybercrime.gov.in</span>{' '}
-              or by calling <span className="font-mono font-semibold">1930</span>.
-            </span>
-          </div>
-        </section>
-      </div>
+      <VerifiedResourcesPanel resources={resources} />
     </div>
   );
-}
+});
 
 export default IndiaActionKit;

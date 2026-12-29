@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   ArrowRight,
@@ -223,7 +223,7 @@ async function copyPlainText(text: string): Promise<boolean> {
   }
 }
 
-function RiskGauge({ score, level }: { score: number; level: RiskLevel }) {
+const RiskGauge = memo(function RiskGauge({ score, level }: { score: number; level: RiskLevel }) {
   const safeScore = Math.max(0, Math.min(100, Math.round(score)));
   const radius = 74;
   const circumference = Math.PI * radius;
@@ -265,9 +265,7 @@ function RiskGauge({ score, level }: { score: number; level: RiskLevel }) {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
-          style={{
-            transition: 'stroke-dashoffset 280ms cubic-bezier(0.2, 0, 0, 1), stroke 200ms ease',
-          }}
+          className="kl-gauge-arc"
         />
         <text
           x="105"
@@ -294,9 +292,9 @@ function RiskGauge({ score, level }: { score: number; level: RiskLevel }) {
       </span>
     </div>
   );
-}
+});
 
-export function ScannerLab({
+export const ScannerLab = memo(function ScannerLab({
   inputText,
   onInputChange,
   analysis,
@@ -306,6 +304,7 @@ export function ScannerLab({
   const [pasteNotice, setPasteNotice] = useState<string | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [xrayOpen, setXrayOpen] = useState<boolean>(false);
   const [xrayFilter, setXrayFilter] = useState<'anomalies' | 'non-ascii'>('anomalies');
   const [copiedUrlIdx, setCopiedUrlIdx] = useState<number | null>(null);
 
@@ -317,18 +316,21 @@ export function ScannerLab({
   useEffect(() => {
     setActiveIdx(0);
     setHoveredIdx(null);
-  }, [inputText, safeHighlights.length]);
+    if (analysis.charAnomalies.length > 0) {
+      setXrayOpen(true);
+    }
+  }, [inputText, safeHighlights.length, analysis.charAnomalies.length]);
 
   const focusedIdx = hoveredIdx ?? activeIdx;
   const activeHighlight = safeHighlights[focusedIdx] ?? safeHighlights[0] ?? null;
   const hasInput = inputText.trim().length > 0;
-  const enabledRules = rules.filter((r) => r.enabled).length;
+  const enabledRules = useMemo(() => rules.filter((r) => r.enabled).length, [rules]);
   const riskMeta = RISK_META[analysis.level];
   const detectedPattern =
     analysis.matchedRules[0]?.name ??
     (analysis.level === 'safe' ? 'No Threat Pattern' : 'Suspicious Signals');
 
-  const handlePaste = async () => {
+  const handlePaste = useCallback(async () => {
     setPasteNotice(null);
     if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
       try {
@@ -345,15 +347,15 @@ export function ScannerLab({
       }
     }
     setPasteNotice('Clipboard blocked by browser. Paste manually with Ctrl+V.');
-  };
+  }, [onInputChange]);
 
-  const handleCopyDefanged = async (raw: string, idx: number) => {
+  const handleCopyDefanged = useCallback(async (raw: string, idx: number) => {
     const ok = await copyPlainText(defangUrl(raw));
     if (ok) {
       setCopiedUrlIdx(idx);
       window.setTimeout(() => setCopiedUrlIdx(null), 1800);
     }
-  };
+  }, []);
 
   const nonAsciiInventory = useMemo<NonAsciiInspectionItem[]>(() => {
     if (!inputText) return [];
@@ -429,9 +431,9 @@ export function ScannerLab({
                   onClick={() => {
                     void handlePaste();
                   }}
-                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-100 transition-colors hover:border-sky-400/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-100 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
-                  <ClipboardPaste className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                  <ClipboardPaste className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                   Paste
                 </button>
                 <button
@@ -440,9 +442,9 @@ export function ScannerLab({
                     setPasteNotice(null);
                     onInputChange('');
                   }}
-                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-lg border border-[#1E2536] bg-[#05070B] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-[#2C3752] hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-lg border border-[#1E2536] bg-[#05070B] px-3 py-1.5 text-xs font-medium text-zinc-400 hover:border-[#2C3752] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Clear
                 </button>
               </div>
@@ -504,7 +506,7 @@ export function ScannerLab({
                         onInputChange(sample.text);
                       }}
                       aria-pressed={active}
-                      className={`flex min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                      className={`kl-pressable flex min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                         active
                           ? 'border-sky-400/60 bg-[#121826] text-zinc-50'
                           : 'border-[#1E2536] bg-[#05070B]/80 text-zinc-300 hover:border-[#2C3752] hover:bg-[#121826]/70 hover:text-zinc-100'
@@ -535,9 +537,9 @@ export function ScannerLab({
                 <button
                   type="button"
                   onClick={() => onNavigateTab('visualizer')}
-                  className="inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial"
+                  className="kl-pressable inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial"
                 >
-                  <Box className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                  <Box className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                   3D Attack Path
                 </button>
               )}
@@ -550,11 +552,11 @@ export function ScannerLab({
                     onNavigateTab('action');
                   }
                 }}
-                className="inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial"
+                className="kl-pressable inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial"
               >
-                <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+                <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{hasInput ? 'Action Kit & Report' : 'Try Sample & Scan'}</span>
-                {hasInput && <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                {hasInput && <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -649,10 +651,14 @@ export function ScannerLab({
                           onClick={() => {
                             void handleCopyDefanged(u.raw, idx);
                           }}
-                          className="inline-flex min-h-[28px] shrink-0 cursor-pointer items-center gap-1 rounded border border-[#283249] bg-[#121826] px-2 py-1 text-[11px] font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white"
+                          className={`kl-pressable inline-flex min-h-[28px] min-w-[80px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded border px-2 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                            copiedUrlIdx === idx
+                              ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
+                              : 'border-[#283249] bg-[#121826] text-zinc-200 hover:border-sky-400/50 hover:text-white'
+                          }`}
                         >
-                          <Copy className="h-3 w-3" aria-hidden="true" />
-                          {copiedUrlIdx === idx ? 'Copied!' : 'Copy'}
+                          <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          <span>{copiedUrlIdx === idx ? 'Copied ✓' : 'Copy'}</span>
                         </button>
                       </div>
 
@@ -855,7 +861,7 @@ export function ScannerLab({
                             setActiveIdx(i);
                           }
                         }}
-                        className={`cursor-pointer rounded px-1 py-0.5 transition ${style.mark} ${
+                        className={`kl-pressable cursor-pointer rounded px-1 py-0.5 ${style.mark} ${
                           isActive ? 'ring-2 ring-sky-300/90' : 'opacity-90 hover:opacity-100'
                         }`}
                       >
@@ -896,7 +902,7 @@ export function ScannerLab({
                     return (
                       <div
                         key={`${h.ruleId}-${h.start}-${i}`}
-                        className={`overflow-hidden rounded-lg border transition-colors ${
+                        className={`overflow-hidden rounded-lg border transition-[border-color,background-color] duration-150 ${
                           isOpen
                             ? `${style.border} bg-[#121826]`
                             : 'border-[#1E2536] bg-[#05070B]/70 hover:border-[#2C3752]'
@@ -906,7 +912,7 @@ export function ScannerLab({
                           type="button"
                           aria-expanded={isOpen}
                           onClick={() => setActiveIdx(i)}
-                          className="flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+                          className="kl-pressable flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
                         >
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <code className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-300">
@@ -924,17 +930,19 @@ export function ScannerLab({
                             </span>
                             <ChevronDown
                               aria-hidden="true"
-                              className={`h-4 w-4 text-zinc-400 transition-transform ${
+                              className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-150 ${
                                 isOpen ? 'rotate-180 text-zinc-100' : ''
                               }`}
                             />
                           </div>
                         </button>
-                        {isOpen && (
-                          <div className="border-t border-[#1E2536] bg-[#05070B]/80 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
-                            {h.reason}
+                        <div className="kl-accordion-grid" data-open={isOpen ? 'true' : 'false'}>
+                          <div className="kl-accordion-inner">
+                            <div className="border-t border-[#1E2536] bg-[#05070B]/80 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
+                              {h.reason}
+                            </div>
                           </div>
-                        )}
+                        </div>
                       </div>
                     );
                   })}
@@ -943,13 +951,18 @@ export function ScannerLab({
             </section>
 
             {/* Collapsible Raw Character X-Ray */}
-            <details
-              open={analysis.charAnomalies.length > 0}
-              className="group overflow-hidden rounded-xl border border-[#1E2536] bg-[#0D111A]"
+            <section
+              aria-label="Raw Character X-Ray Inspector"
+              className="overflow-hidden rounded-xl border border-[#1E2536] bg-[#0D111A]"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[#121826]/60 sm:px-5">
+              <button
+                type="button"
+                aria-expanded={xrayOpen}
+                onClick={() => setXrayOpen((prev) => !prev)}
+                className="kl-pressable flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#121826]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 sm:px-5"
+              >
                 <div className="flex items-center gap-2.5">
-                  <Microscope className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  <Microscope className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
                   <h3 className="text-sm font-semibold text-zinc-100">Raw Character X-Ray</h3>
                 </div>
                 <div className="flex items-center gap-2">
@@ -966,85 +979,91 @@ export function ScannerLab({
                   </span>
                   <ChevronDown
                     aria-hidden="true"
-                    className="h-4 w-4 text-zinc-400 transition-transform group-open:rotate-180"
+                    className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-150 ${
+                      xrayOpen ? 'rotate-180 text-zinc-100' : ''
+                    }`}
                   />
                 </div>
-              </summary>
+              </button>
 
-              <div className="space-y-3 border-t border-[#1E2536] p-4 sm:p-5">
-                <div className="inline-flex rounded-lg border border-[#1E2536] bg-[#05070B] p-1">
-                  <button
-                    type="button"
-                    aria-pressed={xrayFilter === 'anomalies'}
-                    onClick={() => setXrayFilter('anomalies')}
-                    className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                      xrayFilter === 'anomalies'
-                        ? 'bg-[#121826] text-zinc-50'
-                        : 'text-zinc-400 hover:text-zinc-200'
-                    }`}
-                  >
-                    Flagged Anomalies ({analysis.charAnomalies.length})
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={xrayFilter === 'non-ascii'}
-                    onClick={() => setXrayFilter('non-ascii')}
-                    className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                      xrayFilter === 'non-ascii'
-                        ? 'bg-[#121826] text-zinc-50'
-                        : 'text-zinc-400 hover:text-zinc-200'
-                    }`}
-                  >
-                    All Non-ASCII ({nonAsciiInventory.length})
-                  </button>
-                </div>
+              <div className="kl-accordion-grid" data-open={xrayOpen ? 'true' : 'false'}>
+                <div className="kl-accordion-inner">
+                  <div className="space-y-3 border-t border-[#1E2536] p-4 sm:p-5">
+                    <div className="inline-flex rounded-lg border border-[#1E2536] bg-[#05070B] p-1">
+                      <button
+                        type="button"
+                        aria-pressed={xrayFilter === 'anomalies'}
+                        onClick={() => setXrayFilter('anomalies')}
+                        className={`kl-pressable cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                          xrayFilter === 'anomalies'
+                            ? 'bg-[#121826] text-zinc-50'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        Flagged Anomalies ({analysis.charAnomalies.length})
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={xrayFilter === 'non-ascii'}
+                        onClick={() => setXrayFilter('non-ascii')}
+                        className={`kl-pressable cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                          xrayFilter === 'non-ascii'
+                            ? 'bg-[#121826] text-zinc-50'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        All Non-ASCII ({nonAsciiInventory.length})
+                      </button>
+                    </div>
 
-                {displayedAnomalies.length === 0 ? (
-                  <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-200">
-                    {xrayFilter === 'anomalies'
-                      ? 'No suspicious homoglyphs, zero-width invisibles, or BiDi override characters detected.'
-                      : 'All characters are standard printable ASCII.'}
-                  </p>
-                ) : (
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {displayedAnomalies.map((a, idx) => {
-                      const isBenign = a.kind === 'non-ascii';
-                      const isZwsp = a.kind === 'zwsp' || a.kind === 'bidi' || a.kind === 'control';
-                      return (
-                        <div
-                          key={`${a.codePoint}-${a.index}-${idx}`}
-                          className={`flex items-start gap-3 rounded-lg border p-3 ${
-                            isBenign
-                              ? 'border-emerald-500/30 bg-emerald-500/10'
-                              : isZwsp
-                                ? 'border-amber-500/40 bg-amber-500/10'
-                                : 'border-rose-500/45 bg-rose-500/10'
-                          }`}
-                        >
-                          <span className="inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center rounded-md border border-[#283249] bg-[#05070B] px-1.5 font-mono text-xs font-bold text-zinc-100">
-                            {isZwsp ? a.kind.toUpperCase() : a.char}
-                          </span>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <code className="rounded bg-[#05070B] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-100">
-                                {a.codePoint}
-                              </code>
-                              <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
-                                pos {a.index}
+                    {displayedAnomalies.length === 0 ? (
+                      <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-200">
+                        {xrayFilter === 'anomalies'
+                          ? 'No suspicious homoglyphs, zero-width invisibles, or BiDi override characters detected.'
+                          : 'All characters are standard printable ASCII.'}
+                      </p>
+                    ) : (
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        {displayedAnomalies.map((a, idx) => {
+                          const isBenign = a.kind === 'non-ascii';
+                          const isZwsp = a.kind === 'zwsp' || a.kind === 'bidi' || a.kind === 'control';
+                          return (
+                            <div
+                              key={`${a.codePoint}-${a.index}-${idx}`}
+                              className={`flex items-start gap-3 rounded-lg border p-3 ${
+                                isBenign
+                                  ? 'border-emerald-500/30 bg-emerald-500/10'
+                                  : isZwsp
+                                    ? 'border-amber-500/40 bg-amber-500/10'
+                                    : 'border-rose-500/45 bg-rose-500/10'
+                              }`}
+                            >
+                              <span className="inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center rounded-md border border-[#283249] bg-[#05070B] px-1.5 font-mono text-xs font-bold text-zinc-100">
+                                {isZwsp ? a.kind.toUpperCase() : a.char}
                               </span>
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <code className="rounded bg-[#05070B] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-100">
+                                    {a.codePoint}
+                                  </code>
+                                  <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
+                                    pos {a.index}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-xs leading-snug text-zinc-200">
+                                  {a.name}
+                                  {a.looksLike ? ` (looks like '${a.looksLike}')` : ''}
+                                </p>
+                              </div>
                             </div>
-                            <p className="mt-1 text-xs leading-snug text-zinc-200">
-                              {a.name}
-                              {a.looksLike ? ` (looks like '${a.looksLike}')` : ''}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                )}
+                </div>
               </div>
-            </details>
+            </section>
           </div>
         </div>
       )}
@@ -1083,6 +1102,6 @@ export function ScannerLab({
       )}
     </div>
   );
-}
+});
 
 export default ScannerLab;

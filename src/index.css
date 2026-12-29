@@ -12,6 +12,15 @@
   --kl-text-secondary: #a1a1aa;
   --kl-text-muted: #71717a;
   --kl-accent: #38bdf8;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 150ms;
+  --dur-ui: 180ms;
+  --dur-gauge: 220ms;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 html,
@@ -75,6 +84,87 @@ pre,
   border: 1px solid var(--kl-border);
 }
 
+/* Tactile press & explicit non-all surface transition */
+.kl-pressable {
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    border-color var(--dur-ui) ease,
+    background-color var(--dur-ui) ease,
+    color var(--dur-ui) ease,
+    box-shadow var(--dur-ui) ease,
+    opacity var(--dur-ui) ease;
+}
+
+.kl-pressable:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kl-hover-lift:hover:not(:disabled) {
+    border-color: var(--kl-border-strong);
+  }
+}
+
+/* Tab & panel entry transition (transform + opacity only) */
+@keyframes kl-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kl-panel-enter {
+  animation: kl-panel-in var(--dur-ui) var(--ease-out) both;
+}
+
+/* Anchored popover entry */
+.kl-popover {
+  transform-origin: top right;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+}
+
+@starting-style {
+  .kl-popover {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
+/* Risk Gauge arc transition */
+.kl-gauge-arc {
+  transition:
+    stroke-dashoffset var(--dur-gauge) var(--ease-out),
+    stroke var(--dur-ui) ease;
+}
+
+/* CSS Grid GPU-friendly accordion reveal (zero layout jump inside panels) */
+.kl-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms var(--ease-out),
+    opacity var(--dur-ui) var(--ease-out);
+}
+
+.kl-accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.kl-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 @keyframes kavach-dash-flow {
   from {
     stroke-dashoffset: 24;
@@ -108,8 +198,45 @@ pre,
   background: #384664;
 }
 
+@keyframes kl-fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kavach-flow-line {
     animation: none;
+  }
+
+  .kl-panel-enter {
+    animation: kl-fade-only var(--dur-ui) ease both;
+  }
+
+  .kl-pressable:active:not(:disabled) {
+    transform: none;
+  }
+
+  .kl-popover {
+    transition: opacity 150ms ease;
+  }
+
+  @starting-style {
+    .kl-popover {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  .kl-gauge-arc,
+  .kl-accordion-grid {
+    transition: none;
+  }
+
+  .kl-status-ping {
+    animation: none !important;
   }
 }

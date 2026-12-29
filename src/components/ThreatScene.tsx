@@ -1,5 +1,7 @@
 import {
   Component,
+  memo,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -174,6 +176,43 @@ function createIdleAttackPath(): AttackStage[] {
   ];
 }
 
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return reduced;
+}
+
+function useDocumentHidden(): boolean {
+  const [hidden, setHidden] = useState<boolean>(() => {
+    if (typeof document === 'undefined') return false;
+    return document.hidden;
+  });
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const onVisibilityChange = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  return hidden;
+}
+
 function detectWebGLSupport(): boolean {
   if (typeof document === 'undefined') return false;
   try {
@@ -306,15 +345,17 @@ interface StageNodeMeshProps {
   position: [number, number, number];
   isSelected: boolean;
   isHovered: boolean;
+  reducedMotion: boolean;
   onSelect: (stage: AttackStage) => void;
   onHover: (stage: AttackStage | null) => void;
 }
 
-function StageNodeMesh({
+const StageNodeMesh = memo(function StageNodeMesh({
   stage,
   position,
   isSelected,
   isHovered,
+  reducedMotion,
   onSelect,
   onHover,
 }: StageNodeMeshProps) {
@@ -324,11 +365,20 @@ function StageNodeMesh({
   const theme = STATUS_THEME[stage.status];
 
   useFrame((state, delta) => {
+    const targetScale = isSelected ? 1.2 : isHovered ? 1.1 : 1.0;
+
+    if (reducedMotion) {
+      if (groupRef.current) {
+        groupRef.current.scale.setScalar(targetScale);
+        groupRef.current.position.y = position[1];
+      }
+      return;
+    }
+
     const t = state.clock.elapsedTime;
     const speedFactor = stage.status === 'critical' ? 1.7 : stage.status === 'triggered' ? 1.15 : 0.55;
 
     if (groupRef.current) {
-      const targetScale = isSelected ? 1.2 : isHovered ? 1.1 : 1.0;
       const nextScale = THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.14);
       groupRef.current.scale.setScalar(nextScale);
       groupRef.current.position.y = position[1] + Math.sin(t * 1.3 + stage.step) * 0.07;
@@ -407,16 +457,23 @@ function StageNodeMesh({
       />
     </group>
   );
-}
+});
 
 interface ConduitBeamProps {
   from: [number, number, number];
   to: [number, number, number];
   status: AttackStageStatus;
   offsetSeed: number;
+  reducedMotion: boolean;
 }
 
-function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
+const ConduitBeam = memo(function ConduitBeam({
+  from,
+  to,
+  status,
+  offsetSeed,
+  reducedMotion,
+}: ConduitBeamProps) {
   const pulseRef = useRef<THREE.Mesh>(null);
   const scratchPoint = useRef(new THREE.Vector3());
   const theme = STATUS_THEME[status];
@@ -439,6 +496,11 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
 
   useFrame((state) => {
     if (!pulseRef.current) return;
+    if (reducedMotion) {
+      curve.getPointAt(0.5, scratchPoint.current);
+      pulseRef.current.position.copy(scratchPoint.current);
+      return;
+    }
     const speed = status === 'critical' ? 0.65 : status === 'triggered' ? 0.45 : 0.24;
     const progress = (state.clock.elapsedTime * speed + offsetSeed * 0.22) % 1;
     curve.getPointAt(progress, scratchPoint.current);
@@ -460,7 +522,7 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
       </mesh>
     </group>
   );
-}
+});
 
 interface CameraControllerProps {
   autoRotate: boolean;
@@ -550,7 +612,7 @@ function AttackPath2DFlowchart({
     <div className="kavach-grid-bg relative flex min-h-[21rem] flex-col justify-between rounded-lg border border-[#1E2536] bg-[#05070B] p-4 sm:p-5">
       {reason && (
         <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-md border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-xs text-amber-200">
-          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+          <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{reason}</span>
         </div>
       )}
@@ -603,7 +665,7 @@ function AttackPath2DFlowchart({
                   onClick={() => onSelect(stage)}
                   onMouseEnter={() => onHover(stage)}
                   onMouseLeave={() => onHover(null)}
-                  className={`flex h-full cursor-pointer flex-col justify-between rounded-lg border bg-[#0D111A] p-3.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`kl-pressable flex h-full cursor-pointer flex-col justify-between rounded-lg border bg-[#0D111A] p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                     isSelected
                       ? 'border-sky-400/75 bg-[#121826] ring-1 ring-sky-400/35'
                       : theme.border
@@ -672,12 +734,15 @@ export function ThreatScene({
   );
 
   const webglAvailable = useMemo(() => detectWebGLSupport(), []);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const documentHidden = useDocumentHidden();
   const [liteMode, setLiteMode] = useState<boolean>(() => !webglAvailable);
   const [webglCrashed, setWebglCrashed] = useState(false);
-  const [autoRotate, setAutoRotate] = useState(true);
+  const [autoRotate, setAutoRotate] = useState<boolean>(() => !prefersReducedMotion);
   const [resetCounter, setResetCounter] = useState(0);
   const [selectedStageId, setSelectedStageId] = useState<string>(stages[0].id);
   const [hoveredStage, setHoveredStage] = useState<AttackStage | null>(null);
+  const webglResourcesRef = useRef<{ gl: THREE.WebGLRenderer; scene: THREE.Scene } | null>(null);
 
   useEffect(() => {
     const highest =
@@ -688,17 +753,46 @@ export function ThreatScene({
   }, [activeResult, stages]);
 
   useEffect(() => {
-    if (typeof document === 'undefined') return;
+    if (typeof document === 'undefined') return undefined;
     document.body.style.cursor = hoveredStage ? 'pointer' : 'auto';
     return () => {
       document.body.style.cursor = 'auto';
     };
   }, [hoveredStage]);
 
-  const handleSelectStage = (stage: AttackStage) => {
-    setSelectedStageId(stage.id);
-    onSelectStage?.(stage);
-  };
+  const disposeWebGLResources = useCallback(() => {
+    const active = webglResourcesRef.current;
+    if (!active) return;
+    active.scene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh || obj instanceof THREE.Sprite) {
+        obj.geometry?.dispose();
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const mat of mats) {
+          if (!mat) continue;
+          const map = (mat as THREE.MeshStandardMaterial).map;
+          map?.dispose();
+          mat.dispose();
+        }
+      }
+    });
+    active.gl.renderLists?.dispose();
+    active.gl.dispose();
+    webglResourcesRef.current = null;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      disposeWebGLResources();
+    };
+  }, [disposeWebGLResources]);
+
+  const handleSelectStage = useCallback(
+    (stage: AttackStage) => {
+      setSelectedStageId(stage.id);
+      onSelectStage?.(stage);
+    },
+    [onSelectStage]
+  );
 
   const selectedStage =
     hoveredStage ?? stages.find((stage) => stage.id === selectedStageId) ?? stages[0];
@@ -711,6 +805,12 @@ export function ThreatScene({
   };
 
   const use2DMode = liteMode || webglCrashed || !webglAvailable;
+  const effectiveAutoRotate = autoRotate && !prefersReducedMotion;
+  const canvasFrameloop: 'always' | 'demand' | 'never' = documentHidden
+    ? 'never'
+    : prefersReducedMotion && !effectiveAutoRotate
+      ? 'demand'
+      : 'always';
 
   return (
     <section className="space-y-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5">
@@ -734,23 +834,24 @@ export function ThreatScene({
             <>
               <button
                 type="button"
+                disabled={prefersReducedMotion}
                 onClick={() => setAutoRotate((prev) => !prev)}
-                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white"
+                className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {autoRotate ? (
-                  <Pause className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                {effectiveAutoRotate ? (
+                  <Pause className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                 ) : (
-                  <Play className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                  <Play className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
                 )}
-                {autoRotate ? 'Pause Orbit' : 'Auto-Rotate'}
+                {prefersReducedMotion ? 'Motion Reduced' : effectiveAutoRotate ? 'Pause Orbit' : 'Auto-Rotate'}
               </button>
 
               <button
                 type="button"
                 onClick={() => setResetCounter((c) => c + 1)}
-                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/50 hover:text-white"
+                className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
-                <RotateCcw className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                <RotateCcw className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
                 Reset Camera
               </button>
             </>
@@ -759,13 +860,18 @@ export function ThreatScene({
           <button
             type="button"
             disabled={!webglAvailable || webglCrashed}
-            onClick={() => setLiteMode((prev) => !prev)}
-            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-200 transition-colors hover:border-sky-400/70 hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+            onClick={() => {
+              if (!liteMode) {
+                disposeWebGLResources();
+              }
+              setLiteMode((prev) => !prev);
+            }}
+            className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-200 hover:border-sky-400/70 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {use2DMode ? (
-              <Box className="h-3.5 w-3.5" aria-hidden="true" />
+              <Box className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             ) : (
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             )}
             {use2DMode ? 'Switch to 3D View' : '2D Lite Mode'}
           </button>
@@ -776,10 +882,10 @@ export function ThreatScene({
               onClick={() =>
                 onNavigateTab(activeResult && activeResult.score >= 25 ? 'action' : 'scanner')
               }
-              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400"
+              className="kl-pressable inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             >
               <span>{activeResult && activeResult.score >= 25 ? 'Open Action Kit' : 'Scan Message'}</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -815,6 +921,7 @@ export function ThreatScene({
         >
           <div className="relative h-80 w-full overflow-hidden rounded-lg border border-[#1E2536] bg-[#05070B] sm:h-96">
             <Canvas
+              frameloop={canvasFrameloop}
               camera={{ position: DEFAULT_CAMERA_POS, fov: 44 }}
               dpr={[1, 2]}
               style={{ background: '#05070B' }}
@@ -824,8 +931,9 @@ export function ThreatScene({
                 preserveDrawingBuffer: true,
                 powerPreference: 'default',
               }}
-              onCreated={({ gl }) => {
+              onCreated={({ gl, scene }) => {
                 gl.setClearColor('#05070B', 1);
+                webglResourcesRef.current = { gl, scene };
                 const canvasEl = gl.domElement;
                 canvasEl.style.backgroundColor = '#05070B';
                 canvasEl.addEventListener(
@@ -854,6 +962,7 @@ export function ThreatScene({
                   to={STAGE_POSITIONS[index + 1]}
                   status={higherSeverityStatus(stage.status, stages[index + 1].status)}
                   offsetSeed={index}
+                  reducedMotion={prefersReducedMotion}
                 />
               ))}
 
@@ -864,12 +973,13 @@ export function ThreatScene({
                   position={STAGE_POSITIONS[index]}
                   isSelected={selectedStage.id === stage.id}
                   isHovered={hoveredStage?.id === stage.id}
+                  reducedMotion={prefersReducedMotion}
                   onSelect={handleSelectStage}
                   onHover={setHoveredStage}
                 />
               ))}
 
-              <CameraController autoRotate={autoRotate} resetCounter={resetCounter} />
+              <CameraController autoRotate={effectiveAutoRotate} resetCounter={resetCounter} />
             </Canvas>
 
             <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 rounded-md border border-[#1E2536] bg-[#07090E]/90 px-3 py-1.5 font-mono text-[11px] text-zinc-300 backdrop-blur-sm">
@@ -899,7 +1009,7 @@ export function ThreatScene({
               type="button"
               onClick={() => handleSelectStage(stage)}
               aria-pressed={active}
-              className={`cursor-pointer rounded-lg border px-3 py-2 text-left text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+              className={`kl-pressable cursor-pointer rounded-lg border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                 active
                   ? 'border-sky-400/70 bg-[#121826] text-zinc-50'
                   : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'

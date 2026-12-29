@@ -1,10 +1,9 @@
-import { useMemo, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
   ArrowUpRight,
   ChevronDown,
-  ChevronUp,
   Filter,
   FlaskConical,
   Gauge,
@@ -181,7 +180,124 @@ function computeBenchmarkSummary(evalRules: ScamRule[], cutoff: number) {
   };
 }
 
-export function RulesEvalLab({
+interface RuleCatalogCardProps {
+  rule: ScamRule;
+  defaultRule?: ScamRule;
+  onToggleRule?: (ruleId: string) => void;
+  onUpdateRuleWeight?: (ruleId: string, weight: number) => void;
+}
+
+const RuleCatalogCard = memo(function RuleCatalogCard({
+  rule,
+  defaultRule,
+  onToggleRule,
+  onUpdateRuleWeight,
+}: RuleCatalogCardProps) {
+  const isHighImpact = HIGH_IMPACT_CATEGORIES.has(rule.category);
+  const isModified =
+    defaultRule &&
+    (defaultRule.enabled !== rule.enabled || defaultRule.weight !== rule.weight);
+
+  return (
+    <div
+      className={`rounded-xl border p-4 transition-[border-color,background-color,opacity] duration-150 ${
+        rule.enabled
+          ? 'border-[#242D42] bg-[#121826]/70'
+          : 'border-[#171D2B] bg-[#05070B] opacity-75'
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[11px] font-semibold text-sky-300">
+              {rule.id}
+            </span>
+            <span className="rounded border border-[#242D42] bg-[#0D111A] px-1.5 py-0.5 text-[10px] text-zinc-300">
+              {formatCategoryLabel(rule.category)}
+            </span>
+            {isHighImpact && (
+              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-300">
+                &middot; 1.6&times; High Impact
+              </span>
+            )}
+            {isModified && (
+              <span className="rounded border border-sky-500/35 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-300">
+                Tuned
+              </span>
+            )}
+          </div>
+          <h4 className="mt-1.5 text-sm font-semibold text-zinc-100">{rule.name}</h4>
+        </div>
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={rule.enabled}
+          aria-label={`Toggle ${rule.name}`}
+          onClick={() => onToggleRule?.(rule.id)}
+          className={`kl-pressable inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+            rule.enabled
+              ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
+              : 'border-[#242D42] bg-[#0D111A] text-zinc-400'
+          }`}
+        >
+          <span
+            className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-150 ${
+              rule.enabled ? 'bg-emerald-400' : 'bg-zinc-600'
+            }`}
+            aria-hidden="true"
+          />
+          {rule.enabled ? 'ON' : 'OFF'}
+        </button>
+      </div>
+
+      <p className="mt-2 text-xs leading-relaxed text-zinc-400">{rule.description}</p>
+
+      <div className="mt-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] px-3 py-2 text-[11px] leading-relaxed text-zinc-300">
+        <span className="font-mono text-[10px] font-semibold text-zinc-400">
+          INDIA CONTEXT:{' '}
+        </span>
+        {rule.indianContext}
+      </div>
+
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="flex-1">
+          <div className="flex items-center justify-between text-xs">
+            <label htmlFor={`weight-${rule.id}`} className="text-zinc-400">
+              Rule Weight
+            </label>
+            <span className="font-mono font-semibold text-zinc-100 tabular-nums">
+              {rule.weight}
+              {defaultRule && defaultRule.weight !== rule.weight ? (
+                <span className="ml-1 text-[10px] text-zinc-400">
+                  (def {defaultRule.weight})
+                </span>
+              ) : null}
+            </span>
+          </div>
+          <input
+            id={`weight-${rule.id}`}
+            type="range"
+            min={0}
+            max={100}
+            step={5}
+            disabled={!rule.enabled}
+            value={rule.weight}
+            onChange={(e) => onUpdateRuleWeight?.(rule.id, Number(e.target.value))}
+            className="mt-1.5 h-2 w-full cursor-pointer accent-sky-400 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          />
+        </div>
+
+        <div className="shrink-0 text-right font-mono text-[10px] text-zinc-400 tabular-nums">
+          <div>{rule.keywords?.length ?? 0} kw</div>
+          <div>{rule.patterns?.length ?? 0} regex</div>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+export const RulesEvalLab = memo(function RulesEvalLab({
   rules,
   onToggleRule,
   onUpdateRuleWeight,
@@ -198,13 +314,18 @@ export function RulesEvalLab({
     FC_001: true,
   });
 
+  // Keep sliders & toggles 60fps by deferring the 60-sample corpus re-evaluation
+  const deferredRules = useDeferredValue(rules);
+  const deferredThreshold = useDeferredValue(threshold);
+  const deferredEvaluateText = useDeferredValue(evaluateText);
+
   // Baseline against unmodified catalog defaults at threshold 50 for instant delta readout
   const baseline = useMemo(
     () => computeBenchmarkSummary(defaultCatalogRules, DEFAULT_THRESHOLD),
     []
   );
 
-  // Live benchmark over all 60 dataset samples using current rules & threshold
+  // Live benchmark over all 60 dataset samples using deferred rules & threshold
   const liveEval = useMemo(() => {
     const defaultMap = new Map<string, ScamRule>(
       defaultCatalogRules.map((r) => [r.id, r])
@@ -216,9 +337,11 @@ export function RulesEvalLab({
     let totalLatencyMs = 0;
 
     const evaluations: SampleEvaluation[] = DATASET.map((sample) => {
-      const result = evaluateText ? evaluateText(sample.text) : analyzeMessage(sample.text, rules);
+      const result = deferredEvaluateText
+        ? deferredEvaluateText(sample.text)
+        : analyzeMessage(sample.text, deferredRules);
       totalLatencyMs += result.latencyMs;
-      const predictedScam = result.score >= threshold;
+      const predictedScam = result.score >= deferredThreshold;
       const isScam = sample.label === 'scam';
 
       let quadrant: MatrixQuadrant;
@@ -259,7 +382,7 @@ export function RulesEvalLab({
       avgLatencyMs,
       defaultMap,
     };
-  }, [evaluateText, rules, threshold]);
+  }, [deferredEvaluateText, deferredRules, deferredThreshold]);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -308,25 +431,25 @@ export function RulesEvalLab({
     }).length;
   }, [liveEval.defaultMap, rules]);
 
-  const handleToggleQuadrant = (quadrant: MatrixQuadrant) => {
+  const handleToggleQuadrant = useCallback((quadrant: MatrixQuadrant) => {
     setMatrixFilter((prev) => (prev === quadrant ? 'all' : quadrant));
-  };
+  }, []);
 
-  const handleResetAll = () => {
+  const handleResetAll = useCallback(() => {
     setThreshold(DEFAULT_THRESHOLD);
     setCategoryFilter('all');
     setMatrixFilter('all');
     setSearchQuery('');
     onResetRules?.();
-  };
+  }, [onResetRules]);
 
-  const toggleSampleExpanded = (id: string) => {
+  const toggleSampleExpanded = useCallback((id: string) => {
     setExpandedSampleIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  }, []);
 
-  const toggleFailureExpanded = (id: string) => {
+  const toggleFailureExpanded = useCallback((id: string) => {
     setExpandedFailureIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  }, []);
 
   const precisionDelta = (liveEval.precision - baseline.precision) * 100;
   const recallDelta = (liveEval.recall - baseline.recall) * 100;
@@ -564,7 +687,7 @@ export function RulesEvalLab({
                     type="button"
                     onClick={() => handleToggleQuadrant(quad)}
                     aria-pressed={isSelected}
-                    className={`flex min-h-[112px] cursor-pointer flex-col justify-between rounded-xl border p-3 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    className={`kl-pressable flex min-h-[112px] cursor-pointer flex-col justify-between rounded-xl border p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                       isSelected ? meta.activeTile : meta.tile
                     }`}
                   >
@@ -603,7 +726,7 @@ export function RulesEvalLab({
                     type="button"
                     onClick={() => handleToggleQuadrant(quad)}
                     aria-pressed={isSelected}
-                    className={`flex min-h-[112px] cursor-pointer flex-col justify-between rounded-xl border p-3 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    className={`kl-pressable flex min-h-[112px] cursor-pointer flex-col justify-between rounded-xl border p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                       isSelected ? meta.activeTile : meta.tile
                     }`}
                   >
@@ -757,30 +880,31 @@ export function RulesEvalLab({
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2">
                         <span className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
                           Score {result.score}
                         </span>
                         <button
                           type="button"
                           onClick={() => onLoadInScanner?.(sample.text)}
-                          className="inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2 py-1 text-[11px] font-medium text-sky-300 transition-colors hover:bg-sky-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                          className="kl-pressable inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2 py-1 text-[11px] font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                         >
                           <span>Scanner</span>
-                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                          <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                         </button>
                         <button
                           type="button"
                           onClick={() => toggleSampleExpanded(sample.id)}
                           aria-expanded={isExpanded}
                           aria-label={isExpanded ? `Collapse ${sample.id}` : `Expand ${sample.id}`}
-                          className="inline-flex min-h-[30px] min-w-[30px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                          className="kl-pressable inline-flex min-h-[30px] min-w-[30px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                         >
-                          {isExpanded ? (
-                            <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                          ) : (
-                            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                          )}
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                              isExpanded ? 'rotate-180' : ''
+                            }`}
+                          />
                         </button>
                       </div>
                     </div>
@@ -793,37 +917,39 @@ export function RulesEvalLab({
                       {sample.text}
                     </p>
 
-                    {isExpanded && (
-                      <div className="mt-3 space-y-2 border-t border-[#1E2536] pt-2.5 text-xs">
-                        <p className="text-zinc-400">
-                          <strong className="font-medium text-zinc-200">Evaluator Note:</strong>{' '}
-                          {sample.notes}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-                          <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400">
-                            Label: {sample.label.toUpperCase()}
-                          </span>
-                          <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400 tabular-nums">
-                            Latency: {result.latencyMs.toFixed(2)} ms
-                          </span>
-                          <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400 tabular-nums">
-                            URLs: {result.urls.length} · Char Anomalies: {result.charAnomalies.length}
-                          </span>
-                        </div>
-                        {result.matchedRules.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {result.matchedRules.map((mr) => (
-                              <span
-                                key={mr.ruleId}
-                                className="rounded border border-[#283249] bg-[#121826] px-2 py-0.5 font-mono text-[10px] text-sky-300 tabular-nums"
-                              >
-                                {mr.ruleId} (+{mr.scoreContribution})
-                              </span>
-                            ))}
+                    <div className="kl-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
+                      <div className="kl-accordion-inner">
+                        <div className="mt-3 space-y-2 border-t border-[#1E2536] pt-2.5 text-xs">
+                          <p className="text-zinc-400">
+                            <strong className="font-medium text-zinc-200">Evaluator Note:</strong>{' '}
+                            {sample.notes}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400">
+                              Label: {sample.label.toUpperCase()}
+                            </span>
+                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400 tabular-nums">
+                              Latency: {result.latencyMs.toFixed(2)} ms
+                            </span>
+                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-400 tabular-nums">
+                              URLs: {result.urls.length} · Char Anomalies: {result.charAnomalies.length}
+                            </span>
                           </div>
-                        )}
+                          {result.matchedRules.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 pt-1">
+                              {result.matchedRules.map((mr) => (
+                                <span
+                                  key={mr.ruleId}
+                                  className="rounded border border-[#283249] bg-[#121826] px-2 py-0.5 font-mono text-[10px] text-sky-300 tabular-nums"
+                                >
+                                  {mr.ruleId} (+{mr.scoreContribution})
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })
@@ -886,112 +1012,15 @@ export function RulesEvalLab({
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
-          {filteredRules.map((rule) => {
-            const defaultRule = liveEval.defaultMap.get(rule.id);
-            const isHighImpact = HIGH_IMPACT_CATEGORIES.has(rule.category);
-            const isModified =
-              defaultRule &&
-              (defaultRule.enabled !== rule.enabled || defaultRule.weight !== rule.weight);
-
-            return (
-              <div
-                key={rule.id}
-                className={`rounded-xl border p-4 transition-colors ${
-                  rule.enabled
-                    ? 'border-[#242D42] bg-[#121826]/70'
-                    : 'border-[#171D2B] bg-[#05070B] opacity-75'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-semibold text-sky-300">
-                        {rule.id}
-                      </span>
-                      <span className="rounded border border-[#242D42] bg-[#0D111A] px-1.5 py-0.5 text-[10px] text-zinc-300">
-                        {formatCategoryLabel(rule.category)}
-                      </span>
-                      {isHighImpact && (
-                        <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-300">
-                          &middot; 1.6&times; High Impact
-                        </span>
-                      )}
-                      {isModified && (
-                        <span className="rounded border border-sky-500/35 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-300">
-                          Tuned
-                        </span>
-                      )}
-                    </div>
-                    <h4 className="mt-1.5 text-sm font-semibold text-zinc-100">{rule.name}</h4>
-                  </div>
-
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={rule.enabled}
-                    aria-label={`Toggle ${rule.name}`}
-                    onClick={() => onToggleRule?.(rule.id)}
-                    className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                      rule.enabled
-                        ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
-                        : 'border-[#242D42] bg-[#0D111A] text-zinc-400'
-                    }`}
-                  >
-                    <span
-                      className={`h-2 w-2 rounded-full ${
-                        rule.enabled ? 'bg-emerald-400' : 'bg-zinc-600'
-                      }`}
-                      aria-hidden="true"
-                    />
-                    {rule.enabled ? 'ON' : 'OFF'}
-                  </button>
-                </div>
-
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">{rule.description}</p>
-
-                <div className="mt-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] px-3 py-2 text-[11px] leading-relaxed text-zinc-300">
-                  <span className="font-mono text-[10px] font-semibold text-zinc-400">
-                    INDIA CONTEXT:{' '}
-                  </span>
-                  {rule.indianContext}
-                </div>
-
-                <div className="mt-3 flex items-center justify-between gap-3">
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <label htmlFor={`weight-${rule.id}`} className="text-zinc-400">
-                        Rule Weight
-                      </label>
-                      <span className="font-mono font-semibold text-zinc-100 tabular-nums">
-                        {rule.weight}
-                        {defaultRule && defaultRule.weight !== rule.weight ? (
-                          <span className="ml-1 text-[10px] text-zinc-500">
-                            (def {defaultRule.weight})
-                          </span>
-                        ) : null}
-                      </span>
-                    </div>
-                    <input
-                      id={`weight-${rule.id}`}
-                      type="range"
-                      min={0}
-                      max={100}
-                      step={5}
-                      disabled={!rule.enabled}
-                      value={rule.weight}
-                      onChange={(e) => onUpdateRuleWeight?.(rule.id, Number(e.target.value))}
-                      className="mt-1.5 h-2 w-full cursor-pointer accent-sky-400 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                    />
-                  </div>
-
-                  <div className="shrink-0 text-right font-mono text-[10px] text-zinc-500 tabular-nums">
-                    <div>{rule.keywords?.length ?? 0} kw</div>
-                    <div>{rule.patterns?.length ?? 0} regex</div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {filteredRules.map((rule) => (
+            <RuleCatalogCard
+              key={rule.id}
+              rule={rule}
+              defaultRule={liveEval.defaultMap.get(rule.id)}
+              onToggleRule={onToggleRule}
+              onUpdateRuleWeight={onUpdateRuleWeight}
+            />
+          ))}
         </div>
       </section>
 
@@ -1039,50 +1068,53 @@ export function RulesEvalLab({
                     <button
                       type="button"
                       onClick={() => onLoadInScanner?.(fc.sampleText)}
-                      className="inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 transition-colors hover:bg-sky-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="kl-pressable inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                     >
                       <span>Test Live</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleFailureExpanded(fc.id)}
                       aria-expanded={isOpen}
                       aria-label={isOpen ? `Collapse ${fc.id}` : `Expand ${fc.id}`}
-                      className="inline-flex min-h-[32px] min-w-[32px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="kl-pressable inline-flex min-h-[32px] min-w-[32px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                     >
-                      {isOpen ? (
-                        <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                      ) : (
-                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                      )}
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-4 w-4 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
                     </button>
                   </div>
                 </div>
 
-                {isOpen && (
-                  <div className="mt-3 space-y-2.5 border-t border-[#171D2B] pt-3">
-                    <div className="rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 font-mono text-xs leading-relaxed text-zinc-200">
-                      {fc.sampleText}
-                    </div>
-                    <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                      <div className="rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3 text-xs">
-                        <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-rose-300">
-                          <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                          WHY THE ENGINE MISSED / STRUGGLED
-                        </p>
-                        <p className="mt-1.5 leading-relaxed text-zinc-300">{fc.whyItFailed}</p>
+                <div className="kl-accordion-grid" data-open={isOpen ? 'true' : 'false'}>
+                  <div className="kl-accordion-inner">
+                    <div className="mt-3 space-y-2.5 border-t border-[#171D2B] pt-3">
+                      <div className="rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 font-mono text-xs leading-relaxed text-zinc-200">
+                        {fc.sampleText}
                       </div>
-                      <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.06] p-3 text-xs">
-                        <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300">
-                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                          PLANNED MITIGATION
-                        </p>
-                        <p className="mt-1.5 leading-relaxed text-zinc-300">{fc.mitigation}</p>
+                      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                        <div className="rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3 text-xs">
+                          <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-rose-300">
+                            <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            WHY THE ENGINE MISSED / STRUGGLED
+                          </p>
+                          <p className="mt-1.5 leading-relaxed text-zinc-300">{fc.whyItFailed}</p>
+                        </div>
+                        <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.06] p-3 text-xs">
+                          <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300">
+                            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            PLANNED MITIGATION
+                          </p>
+                          <p className="mt-1.5 leading-relaxed text-zinc-300">{fc.mitigation}</p>
+                        </div>
                       </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
@@ -1090,6 +1122,6 @@ export function RulesEvalLab({
       </section>
     </div>
   );
-}
+});
 
 export default RulesEvalLab;

@@ -28,24 +28,40 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     chunkSizeWarningLimit: 800,
+    modulePreload: {
+      resolveDependencies(filename, deps) {
+        if (filename.includes('ThreatScene')) {
+          return deps;
+        }
+        return deps.filter(
+          (dep) =>
+            !dep.includes('three-core') &&
+            !dep.includes('r3f-drei') &&
+            !dep.includes('ThreatScene')
+        );
+      },
+    },
     rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [
             {
+              name: 'react-vendor',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|lucide-react)[\\/]/,
+              priority: 30,
+              minSize: 0,
+            },
+            {
               name: 'three-core',
-              test: /node_modules[\\/]three[\\/]/,
+              test: /[\\/]node_modules[\\/](three|three-stdlib|troika-[^\\/]+|@monogrid)[\\/]/,
               priority: 20,
+              minSize: 0,
             },
             {
               name: 'r3f-drei',
-              test: /node_modules[\\/]@react-three[\\/]/,
+              test: /[\\/]node_modules[\\/](@react-three|react-reconciler|its-fine|react-use-measure|suspend-react|zustand|camera-controls|maath|meshline)[\\/]/,
               priority: 15,
-            },
-            {
-              name: 'react-vendor',
-              test: /node_modules[\\/](react|react-dom|scheduler|lucide-react)[\\/]/,
-              priority: 10,
+              minSize: 0,
             },
           ],
         },
