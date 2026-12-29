@@ -216,3 +216,4 @@ interface TokenInfo {
 function buildTokenMap(text: string): TokenInfo[] {
   const tokens: TokenInfo[] = [];
   const tokenRegex = /\S+/g;
+  let match: RegExpExecArray | null;
