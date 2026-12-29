@@ -68,3 +68,4 @@ export interface UrlAnatomy {
   /** True when the host matches a known URL shortener domain. */
   isShortener: boolean;
   /** Numeric risk score points [0-100] contributed by this URL. */
+  riskContribution: number;
