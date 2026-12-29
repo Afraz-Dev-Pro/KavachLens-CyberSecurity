@@ -117,3 +117,4 @@ const SPOOFABLE_BRANDS = new Set([
   'paytm',
   'phonepe',
   'gpay',
+  'bhim',
