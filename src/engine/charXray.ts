@@ -179,3 +179,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
   // Mathematical Bold / Italic / Bold-Italic / Script / Fraktur / Sans-Serif / Monospace blocks
   const mathAlphaStarts: Array<[number, string]> = [
     [0x1d400, 'Mathematical Bold'],
+    [0x1d434, 'Mathematical Italic'],
