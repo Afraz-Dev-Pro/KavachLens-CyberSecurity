@@ -21,3 +21,5 @@ function devServerCspPlugin(): Plugin {
     },
   };
 }
+
+export default defineConfig({
