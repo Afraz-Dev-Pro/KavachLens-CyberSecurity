@@ -13,3 +13,4 @@ describe('privacyGuard', () => {
   });
 
   it('blocks outbound fetch calls and increments blockedAttempts in production mode', async () => {
+    const fakeGlobal: GuardableGlobal & {
