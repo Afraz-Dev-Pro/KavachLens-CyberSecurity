@@ -711,8 +711,7 @@ export function ThreatScene({
       {/* Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">
-            3D Attack-Path Visualizer (Phase 1 Scaffold)
+          <h2 className="text-lg font-semibold tracking-tight text-slate-100">
           </h2>
           <p className="text-sm text-slate-400">
             Score: {analysis.score}/100 ({analysis.level}) | Stages: {analysis.attackPath.length} | Input chars: {inputText.length}
