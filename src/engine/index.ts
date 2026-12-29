@@ -13,3 +13,4 @@ export {
   resetPrivacyGuardState,
   type GuardableGlobal,
   type PrivacyGuardStatus,
+} from './privacyGuard';
