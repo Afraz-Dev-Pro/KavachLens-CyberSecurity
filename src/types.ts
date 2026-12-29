@@ -200,3 +200,5 @@ export interface FailureCase {
   /** Implemented or recommended rule/engine mitigation. */
   mitigation: string;
 }
+
+/** Standard 2x2 binary classification confusion matrix counts. */
