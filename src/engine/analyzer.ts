@@ -471,3 +471,4 @@ function buildUrlFindings(
   text: string,
   extractedUrls: ExtractedUrlSpan[]
 ): { matchedRules: MatchedRule[]; highlights: HighlightSpan[]; totalScore: number } {
+  const riskySpans = extractedUrls.filter((entry) => entry.anatomy.riskContribution > 0);
