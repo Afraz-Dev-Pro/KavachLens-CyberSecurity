@@ -116,3 +116,4 @@ describe('KavachLens Core Engine', () => {
 
       expect(result.score).toBeLessThan(25);
       expect(result.level).toBe('safe');
+      expect(result.safeSignals.some((s) => s.id === 'safe-transactional-context')).toBe(true);
