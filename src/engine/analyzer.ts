@@ -519,3 +519,5 @@ function classifyRiskLevel(score: number): RiskLevel {
   if (score >= 25) return 'caution';
   return 'safe';
 }
+
+function buildAttackPath(
