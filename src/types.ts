@@ -115,3 +115,4 @@ export interface AttackStage {
   description: string;
   /** Visual state mapped to 3D node color, pulse intensity, and beam flow. */
   status: AttackStageStatus;
+  /** Rule IDs that activated this attack stage. */
