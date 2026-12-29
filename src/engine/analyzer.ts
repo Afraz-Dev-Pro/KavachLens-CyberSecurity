@@ -137,3 +137,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     patterns: [
       '\\b(?:share|enter|send|submit|provide|confirm|tell)\\s+(?:your\\s+)?(?:otp|cvv|atm\\s+pin|upi\\s+pin|mpin|netbanking\\s+password)\\b',
     ],
+    indianContext: 'Banks and RBI never ask customers to share OTP, PIN, or CVV over SMS/call.',
