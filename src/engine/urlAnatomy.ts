@@ -99,3 +99,4 @@ const OFFICIAL_DOMAINS = new Set([
   'npci.org.in',
   'bhimupi.org.in',
   'paytm.com',
+  'paytmbank.com',
