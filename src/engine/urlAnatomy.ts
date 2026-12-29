@@ -189,3 +189,4 @@ const LURE_TOKENS = [
   'portal',
   'challan',
   'bill',
+  'disconnect',
