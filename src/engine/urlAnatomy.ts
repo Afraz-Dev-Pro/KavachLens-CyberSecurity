@@ -116,3 +116,4 @@ const OFFICIAL_DOMAINS = new Set([
   'airtel.in',
   'jio.com',
   'bsnl.co.in',
+  'myvi.in',
