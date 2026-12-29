@@ -792,3 +792,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   }
 
   const charFindings = buildCharAnomalyFindings(text, charAnomalies);
+  const urlFindings = buildUrlFindings(text, extractedUrls);
