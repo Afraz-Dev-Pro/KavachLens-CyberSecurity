@@ -427,3 +427,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('url_shortener');
     riskContribution += 20;
   }
+
+  const baseTld = tld.split('.').pop() ?? '';
