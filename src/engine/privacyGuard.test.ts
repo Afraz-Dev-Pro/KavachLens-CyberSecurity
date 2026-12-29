@@ -5,3 +5,4 @@ import {
   installPrivacyGuard,
   resetPrivacyGuardState,
   type GuardableGlobal,
+} from './privacyGuard';
