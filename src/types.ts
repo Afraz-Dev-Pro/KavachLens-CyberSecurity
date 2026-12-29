@@ -320,3 +320,4 @@ export interface RulesEvalLabProps {
 export interface IndiaActionKitProps {
   analysis: AnalysisResult;
   inputText: string;
+  resources?: SafetyResource[];
