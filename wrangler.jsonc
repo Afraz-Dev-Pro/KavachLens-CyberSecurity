@@ -11,3 +11,4 @@
   },
   "observability": {
     "enabled": true,
+    "logs": {
