@@ -13,3 +13,5 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
   const [open, setOpen] = useState(false);
   const [showExecutionDetails, setShowExecutionDetails] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const guardStatus = getPrivacyGuardStatus();
