@@ -163,6 +163,7 @@ export function App() {
       {/* Mobile Compact Live Verdict Strip */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 pt-3 text-xs md:hidden">
         <span
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium ${riskStyle.badge}`}
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
