@@ -72,3 +72,4 @@ const URL_SHORTENERS = new Set([
   'v.gd',
   'bit.do',
   's.id',
+  'short.io',
