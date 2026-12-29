@@ -101,3 +101,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'VM-SBIINB: Dear Customer, A/c XX4321 debited by Rs.2,500 on 29Dec. UPI Ref 436120984512. If not done by you, visit https://sbi.co.in.';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeLessThan(25);
