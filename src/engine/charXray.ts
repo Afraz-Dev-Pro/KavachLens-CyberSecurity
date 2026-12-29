@@ -381,3 +381,5 @@ export function normalizeObfuscatedText(text: string): string {
       out += homoglyph.looksLike;
       continue;
     }
+
+    out += ch;
