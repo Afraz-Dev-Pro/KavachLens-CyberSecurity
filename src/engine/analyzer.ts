@@ -587,3 +587,4 @@ function buildAttackPath(
   return [
     {
       id: 'lure-channel',
+      step: 1,
