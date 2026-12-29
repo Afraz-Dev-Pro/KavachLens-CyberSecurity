@@ -36,3 +36,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'update kyc immediately',
       'pan card blocked',
     ],
+    patterns: [
