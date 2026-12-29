@@ -36,3 +36,4 @@ export function RulesEvalLab({
         {rules.map((rule) => (
           <button
             key={rule.id}
+            type="button"
