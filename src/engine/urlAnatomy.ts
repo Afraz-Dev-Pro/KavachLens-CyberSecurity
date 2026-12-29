@@ -128,3 +128,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'sbi',
   'onlinesbi',
   'hdfc',
+  'hdfcbank',
