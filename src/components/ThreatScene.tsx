@@ -852,6 +852,7 @@ export function ThreatScene({
               }`}
             >
               <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[10px]">Step 0{stage.step}</span>
       </div>
     </section>
   );
