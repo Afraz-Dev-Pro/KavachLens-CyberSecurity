@@ -81,3 +81,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 3. **Interactive Telemetry Inspector ([src/components/PrivacyBadge.tsx](src/components/PrivacyBadge.tsx)):** Always-accessible header badge (`0 Bytes Sent · 100% Local`) letting any user verify live outbound call count (`0 calls · 0 B`), active CSP (`connect-src 'none'`), last scan latency, and active rule count.
 
 <div align="center">
+  <img src="docs/screenshots/04-privacy-telemetry-popover.png" alt="0 Bytes Sent Security Telemetry Inspector Popover showing connect-src none and zero outbound calls" width="92%" />
