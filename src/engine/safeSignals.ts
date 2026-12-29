@@ -71,3 +71,4 @@ function extractDltHeader(text: string): string | null {
   if (exactEntity) return exactEntity[1];
 
   const generic = DLT_HEADER_REGEX.exec(text);
+  if (!generic) return null;
