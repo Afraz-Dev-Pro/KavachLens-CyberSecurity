@@ -103,3 +103,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 
 <div align="center">
   <img src="docs/screenshots/02-scanner-forensics-xray.png" alt="Defanged URL Anatomy Dissector, inline highlight stepper, matched rules, Raw Character X-Ray (U+0456), and Action Kit CTA" width="95%" />
+  <br />
