@@ -77,3 +77,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
    img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:;
    connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';
    ```
+2. **Runtime Privacy Guard ([src/engine/privacyGuard.ts](src/engine/privacyGuard.ts)):** Intercepts and blocks accidental `fetch()` and `navigator.sendBeacon()` calls in production while tracking `blockedAttempts` for auditability.
