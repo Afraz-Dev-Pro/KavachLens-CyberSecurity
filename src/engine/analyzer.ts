@@ -258,3 +258,4 @@ function mapNormalizedSpanToRaw(
   normEnd: number,
   rawStartMap: number[],
   rawEndMap: number[]
+): { start: number; end: number } | null {
