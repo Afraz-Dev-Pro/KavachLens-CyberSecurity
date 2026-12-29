@@ -32,6 +32,7 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            {
   },
   test: {
     environment: 'node',
