@@ -35,3 +35,5 @@ describe('KavachLens Core Engine', () => {
       expect(['suspicious', 'critical']).toContain(result.level);
       expect(result.matchedRules.some((r) => r.category === 'upi_payment')).toBe(true);
     });
+
+    it('detects late-night electricity disconnection SMS scam', () => {
