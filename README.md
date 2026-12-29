@@ -339,3 +339,5 @@ KavachLens is deployed on **Cloudflare Workers with Static Assets** (`kavachlens
 - **Automated CI/CD:** Every push to `main` automatically runs `npm run build` followed by `npx wrangler deploy` on Cloudflare's build workers.
 
 ---
+
+## Author, Socials & Contributors
