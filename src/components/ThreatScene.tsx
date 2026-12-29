@@ -397,6 +397,7 @@ function StageNodeMesh({
           opacity={isSelected ? 0.65 : 0.24}
           side={THREE.DoubleSide}
         />
+      </mesh>
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
