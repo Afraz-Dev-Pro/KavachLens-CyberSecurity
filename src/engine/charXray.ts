@@ -70,3 +70,4 @@ const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
   0x04cf: { looksLike: 'l', name: 'Cyrillic Small Letter Palochka' },
 
   // Greek uppercase & lowercase
+  0x0391: { looksLike: 'A', name: 'Greek Capital Letter Alpha' },
