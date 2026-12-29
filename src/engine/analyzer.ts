@@ -525,3 +525,4 @@ function buildAttackPath(
   matchedRules: MatchedRule[],
   charAnomalies: CharAnomaly[],
   extractedUrls: ExtractedUrlSpan[]
+): AttackStage[] {
