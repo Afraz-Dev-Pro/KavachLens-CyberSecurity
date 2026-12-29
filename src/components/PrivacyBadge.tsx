@@ -64,3 +64,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
 
       {open && (
         <div
+          role="dialog"
