@@ -833,3 +833,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     summary,
   };
 }
+
+/**
