@@ -46,3 +46,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     id: 'IN_UPI_COLLECT_TRAP',
     name: 'UPI Collect / QR Receive Money Lure',
     category: 'upi_payment',
+    weight: 35,
