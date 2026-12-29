@@ -21,3 +21,4 @@ coverage
 !.env.example
 
 # Editor and OS files
+.vscode/*
