@@ -158,3 +158,4 @@ describe('KavachLens Core Engine', () => {
   });
 
   describe('URL anatomy slicer', () => {
+    it('slices subdomain brand spoofs, @ userinfo traps, IP URLs, Punycode, and shorteners', () => {
