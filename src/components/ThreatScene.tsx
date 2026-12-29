@@ -345,8 +345,7 @@ function StageNodeMesh({
   });
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <group
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
