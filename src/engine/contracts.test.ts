@@ -23,3 +23,4 @@ describe('shared Phase 1 contracts and stubs', () => {
     expect(FAILURE_CASES).toHaveLength(0);
     expect(SAFETY_RESOURCES).toHaveLength(0);
   });
+});
