@@ -280,3 +280,4 @@ KavachLens/
 │   │   ├── charXray.ts            # Cyrillic/Greek homoglyph, ZWSP, Indic ZWNJ/ZWJ & BiDi inspector
 │   │   ├── urlAnatomy.ts          # Safe URL parser, defanger, brand lookalike & risky-TLD detector
 │   │   ├── safeSignals.ts         # TRAI DLT header & legitimate bank-disclaimer trust signals
+│   │   ├── privacyGuard.ts        # Production fetch() / navigator.sendBeacon() blocker
