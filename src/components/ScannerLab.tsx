@@ -784,6 +784,7 @@ export function ScannerLab({
                                 isCleanUrl ? 'text-emerald-300' : 'text-amber-300'
                               }`}
                             >
+                              Domain / Host
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
