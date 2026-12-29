@@ -53,3 +53,4 @@ export function hasStrictConnectNoneCsp(doc?: GuardableGlobal['document']): bool
  */
 export function installPrivacyGuard(
   scope: GuardableGlobal = globalThis as unknown as GuardableGlobal,
+  options?: { isDev?: boolean }
