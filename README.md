@@ -72,3 +72,4 @@ Uploading suspicious SMSs, bank debit alerts, UTR references, or OTP messages to
 KavachLens enforces an air-gapped client-side boundary across three layers:
 
 1. **Strict Content-Security-Policy ([index.html](index.html)):**
+   ```text
