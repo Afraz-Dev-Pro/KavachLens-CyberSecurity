@@ -167,3 +167,5 @@ export function assessLegitContext(
           'Follows genuine Indian bank/IRCTC alert conventions (masked account/PNR or timed OTP notice) without credential harvesting.',
       });
     }
+
+    if (!hasRiskyUrl && !hasCharAnomaly && !hasCoercionOrTrap) {
