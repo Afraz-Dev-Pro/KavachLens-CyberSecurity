@@ -140,3 +140,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'phonepe',
   'gpay',
   'googlepay',
+  'bhim',
