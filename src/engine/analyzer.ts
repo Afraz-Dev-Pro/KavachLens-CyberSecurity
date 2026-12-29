@@ -781,3 +781,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       ruleId: item.rule.id,
       name: item.rule.name,
       category: item.rule.category,
+      weight: item.rule.weight,
