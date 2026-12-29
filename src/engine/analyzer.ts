@@ -91,3 +91,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     category: 'urgency',
     weight: 52,
     enabled: true,
+    description:
