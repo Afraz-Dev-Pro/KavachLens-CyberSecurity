@@ -322,3 +322,4 @@ npx tsc --noEmit               # Strict TypeScript type-check (0 errors)
 npm test                       # Runs Vitest suite (3 files, 21 tests passing)
 npm run build                  # Type-checks and builds production bundle into dist/
 npm run preview                # Serves production dist/ locally for verification
+npx wrangler deploy --dry-run  # Validates Cloudflare Workers Static Assets packaging
