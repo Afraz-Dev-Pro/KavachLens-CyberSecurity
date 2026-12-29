@@ -174,3 +174,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **1930 / NCRP Complaint Summary Generator:** Pre-fills category, local score, defanged suspicious URL (`dot`), date/time, suspect ID, amount, and 12-digit UTR **100% locally** — featuring **NCRP-Safe Redaction** (strips disallowed `# $ @ ^ *` characters), a live **`200`-char NCRP minimum length badge**, **Copy Summary**, one-click client-side **Download `.txt` Report**, and a **Read-Aloud 1930 Call Script**.
 - **Multilingual WhatsApp Family Alert Card:** One-tap **EN / हिन्दी / Hinglish** warning generator with defanged links, `Copy Alert`, and **Share on WhatsApp** deep link.
 - **Evidence Preservation Checklist & 5 Golden Anti-Scam Habits:** Tracks critical proof needed before calling `1930` or filing on NCRP.
+
+<div align="center">
