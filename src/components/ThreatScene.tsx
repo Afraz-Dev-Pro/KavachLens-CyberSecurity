@@ -831,6 +831,7 @@ export function ThreatScene({
               </span>
               <span className="hidden text-slate-500 sm:inline">· Drag to orbit · Scroll to zoom</span>
             </div>
+          </div>
       </div>
     </section>
   );
