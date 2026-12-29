@@ -196,3 +196,5 @@ const SEVERITY_RANK: Record<Severity, number> = {
   high: 3,
   critical: 4,
 };
+
+const NEGATION_PREFIX_REGEX = /\b(?:never|not|don'?t|do\s+not|avoid|refuse)(?:\s+to)?\s+$/i;
