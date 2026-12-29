@@ -423,6 +423,7 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
 
   const { curve, tubeGeo } = useMemo(() => {
     const startVec = new THREE.Vector3(...from);
+    const endVec = new THREE.Vector3(...to);
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
