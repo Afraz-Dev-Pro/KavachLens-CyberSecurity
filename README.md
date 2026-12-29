@@ -296,3 +296,5 @@ KavachLens/
 ├── tsconfig.json                  # Strict TypeScript compiler configuration
 └── package.json                   # Scripts & dependencies (private: true)
 ```
+
+---
