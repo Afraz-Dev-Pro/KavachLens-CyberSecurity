@@ -270,3 +270,4 @@ KavachLens/
 │   │   ├── RulesEvalLab.tsx       # Tab 3: Rules Inspector, Confusion Matrix & Failure Studies
 │   │   ├── IndiaActionKit.tsx     # Tab 4: 1930/NCRP Action Kit & Multilingual Alert Generator
 │   │   └── PrivacyBadge.tsx       # Header "0 Bytes Sent · 100% Local" telemetry inspector
+│   ├── data/
