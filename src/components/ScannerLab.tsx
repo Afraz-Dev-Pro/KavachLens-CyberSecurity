@@ -321,6 +321,7 @@ export function ScannerLab({
       setHistory((prev) => {
         const next = prev.filter((item) => item.text !== inputText);
         return [
+          {
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
