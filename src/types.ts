@@ -145,3 +145,4 @@ export interface ScamRule {
 export interface MatchedRule {
   /** Triggered rule identifier. */
   ruleId: string;
+  /** Display name of the triggered rule. */
