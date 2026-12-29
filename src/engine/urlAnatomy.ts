@@ -75,3 +75,4 @@ const URL_SHORTENERS = new Set([
   'short.io',
   't.ly',
   'clk.sh',
+]);
