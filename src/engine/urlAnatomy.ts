@@ -217,3 +217,4 @@ const KNOWN_BARE_TLDS = new Set([
   'dev',
   'ai',
   'biz',
+  ...RISKY_TLDS,
