@@ -694,3 +694,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const { normalized, rawStartMap, rawEndMap } = normalizeTextWithOffsetMap(text);
   const extractedUrls = extractUrlsWithSpans(text);
   const urls = extractedUrls.map((entry) => entry.anatomy);
+
+  const activeRules = getEffectiveRules(customRules).filter((rule) => rule.enabled);
