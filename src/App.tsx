@@ -36,6 +36,7 @@ const RISK_STYLES: Record<
   { badge: string; dot: string; label: string }
 > = {
   safe: {
+    badge: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200',
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
