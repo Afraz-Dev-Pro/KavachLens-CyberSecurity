@@ -388,6 +388,8 @@ function StageNodeMesh({
           metalness={0.8}
         />
       </mesh>
+
+      <mesh position={[0, -0.78, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
