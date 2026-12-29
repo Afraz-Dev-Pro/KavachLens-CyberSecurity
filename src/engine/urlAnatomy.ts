@@ -285,3 +285,5 @@ function splitRegistrableDomain(host: string): {
     tld: labels[labels.length - 1],
   };
 }
+
+function isOfficialDomain(domain: string, tld: string): boolean {
