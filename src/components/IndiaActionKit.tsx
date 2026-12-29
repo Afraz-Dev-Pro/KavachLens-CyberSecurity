@@ -624,7 +624,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-200">
-                DOT CHAKSHU REPORTING
+                DOT CHAKSHU
               </span>
               <ExternalLink className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
             </div>
