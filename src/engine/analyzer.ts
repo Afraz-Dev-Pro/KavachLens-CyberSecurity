@@ -106,3 +106,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     indianContext: 'Classic Indian night-time electricity disconnection SMS calling a personal mobile.',
   },
   {
+    id: 'IN_REMOTE_ACCESS_APK',
