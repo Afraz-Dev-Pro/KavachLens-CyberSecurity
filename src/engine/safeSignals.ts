@@ -195,3 +195,4 @@ export function assessLegitContext(
     hasCoercionOrTrap,
     mitigationPoints,
     safeSignals,
+  };
