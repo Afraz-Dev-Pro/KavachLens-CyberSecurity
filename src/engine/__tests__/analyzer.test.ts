@@ -219,3 +219,4 @@ describe('KavachLens Core Engine', () => {
           notes: 'KYC phishing link',
         },
         {
+          id: 'L1',
