@@ -53,6 +53,7 @@ const STAGE_POSITIONS: [number, number, number][] = [
 
 const STATUS_THEME: Record<
   AttackStageStatus,
+  {
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
