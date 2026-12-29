@@ -101,3 +101,4 @@ export interface SafeSignal {
 }
 
 /** Progression status of an attack chain stage in the 3D Attack-Path Visualizer. */
+export type AttackStageStatus = 'clear' | 'triggered' | 'critical';
