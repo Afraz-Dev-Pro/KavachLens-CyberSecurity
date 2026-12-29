@@ -66,3 +66,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
     urls: [],
     charAnomalies: [],
     safeSignals: trimmed
+      ? [
