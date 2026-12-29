@@ -160,3 +160,5 @@ export interface MatchedRule {
   /** Indian threat context associated with this match. */
   indianContext: string;
 }
+
+/** Communication medium where an Indian scam or legitimate message typically appears. */
