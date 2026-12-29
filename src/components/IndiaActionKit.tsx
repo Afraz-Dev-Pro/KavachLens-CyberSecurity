@@ -649,6 +649,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 TAFCOP &amp; CEIR
               </span>
               <ExternalLink className="h-4 w-4 shrink-0 text-zinc-300" aria-hidden="true" />
+            </div>
         </div>
       </section>
 
