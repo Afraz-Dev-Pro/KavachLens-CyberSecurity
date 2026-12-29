@@ -196,6 +196,7 @@ export function App() {
             result={analysisResult}
             inputText={inputText}
             onNavigateTab={setActiveTab}
+          />
         )}
 
         {activeTab === 'eval' && (
