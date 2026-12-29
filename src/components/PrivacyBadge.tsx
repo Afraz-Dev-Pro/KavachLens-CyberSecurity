@@ -8,3 +8,5 @@ export interface PrivacyBadgeProps {
   /** Number of active rules evaluated locally. */
   activeRuleCount: number;
 }
+
+export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgeProps) {
