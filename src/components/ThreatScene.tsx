@@ -845,6 +845,7 @@ export function ThreatScene({
               key={stage.id}
               type="button"
               onClick={() => handleSelectStage(stage)}
+              className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
       </div>
     </section>
   );
