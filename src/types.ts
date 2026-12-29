@@ -59,3 +59,4 @@ export interface UrlAnatomy {
   path: string;
   /** Raw query string starting with `?` when present. */
   query: string;
+  /** Specific deception indicators detected on this URL (brand lookalike, @-trap, risky TLD, etc.). */
