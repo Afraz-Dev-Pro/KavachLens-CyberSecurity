@@ -48,3 +48,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       title: 'Financial Impact Vector',
       description: 'Summarizes overall risk level and action urgency.',
       status: 'clear',
+      matchedRules: [],
