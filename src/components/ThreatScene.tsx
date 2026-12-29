@@ -46,6 +46,7 @@ const MOBILE_CAMERA_POS: [number, number, number] = [0, 2.8, 16.6];
 const STAGE_POSITIONS: [number, number, number][] = [
   [-4.4, 0.35, 0.35],
   [-2.2, -0.3, -0.35],
+  [0, 0.45, 0.4],
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
