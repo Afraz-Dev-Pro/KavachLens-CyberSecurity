@@ -380,3 +380,4 @@ function buildCharAnomalyFindings(
   > = {
     homoglyph: {
       ruleId: 'TECH_CHAR_HOMOGLYPH',
+      name: 'Cross-Script Homoglyph Spoofing',
