@@ -19,3 +19,5 @@ export interface LegitContextAssessment {
   mitigationPoints: number;
   safeSignals: SafeSignal[];
 }
+
+const DLT_HEADER_REGEX =
