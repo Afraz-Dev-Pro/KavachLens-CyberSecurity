@@ -547,3 +547,4 @@ function buildAttackPath(
         .map(() => 'TECH_URL_BRAND_SPOOF'),
     ])
   );
+  const stage3Rules = Array.from(
