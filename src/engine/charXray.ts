@@ -297,3 +297,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
         anomalies.push({
           index: utf16Index,
           char: ch,
+          codePoint: formatCodePoint(cp),
