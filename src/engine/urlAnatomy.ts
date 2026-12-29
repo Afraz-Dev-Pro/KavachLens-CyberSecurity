@@ -198,3 +198,4 @@ const LURE_TOKENS = [
 
 const KNOWN_BARE_TLDS = new Set([
   'com',
+  'in',
