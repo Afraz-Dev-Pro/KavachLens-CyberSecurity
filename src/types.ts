@@ -22,3 +22,5 @@ export type RuleCategory =
 
 /** Severity tier for matched evidence highlights and UI callouts. */
 export type Severity = 'low' | 'medium' | 'high' | 'critical';
+
+/** Character-offset span within the raw input text explaining why a substring triggered a rule. */
