@@ -227,3 +227,4 @@ export interface EvalMetrics {
   recall: number;
   f1: number;
   falsePositiveRate: number;
+  avgLatencyMs: number;
