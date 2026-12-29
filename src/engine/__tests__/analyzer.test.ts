@@ -252,3 +252,5 @@ describe('KavachLens Core Engine', () => {
       const disabledResult = analyzeMessage(samples[0].text, disabledRules);
       expect(disabledResult.score).toBe(0);
     });
+
+    it('runs well under 50ms and makes zero outbound network calls', () => {
