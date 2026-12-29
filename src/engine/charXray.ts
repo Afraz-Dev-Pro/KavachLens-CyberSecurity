@@ -301,3 +301,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
           name: invisible.name,
           type: invisible.type,
         });
+      }
