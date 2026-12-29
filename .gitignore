@@ -22,3 +22,4 @@ coverage
 
 # Editor and OS files
 .vscode/*
+!.vscode/extensions.json
