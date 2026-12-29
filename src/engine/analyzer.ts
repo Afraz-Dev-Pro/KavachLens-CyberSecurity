@@ -643,3 +643,4 @@ function buildAttackPath(
       matchedRules: impactRules,
     },
   ];
+}
