@@ -884,3 +884,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     recall,
     f1,
     falsePositiveRate,
+    avgLatencyMs,
