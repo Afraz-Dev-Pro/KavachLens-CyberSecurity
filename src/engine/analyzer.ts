@@ -888,3 +888,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     confusionMatrix: { tp, fp, tn, fn },
     perSampleResults,
   };
+}
