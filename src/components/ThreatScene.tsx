@@ -8,6 +8,7 @@ import {
   type ErrorInfo,
   type ReactNode,
 } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { ThreatSceneProps } from '../types';
 
