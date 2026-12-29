@@ -33,6 +33,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: 'three-core',
   },
   test: {
     environment: 'node',
