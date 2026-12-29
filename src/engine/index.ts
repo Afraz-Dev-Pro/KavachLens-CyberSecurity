@@ -4,3 +4,4 @@ export {
   lookupHomoglyph,
   normalizeObfuscatedText,
   normalizeTextWithOffsetMap,
+  type NormalizedOffsetMap,
