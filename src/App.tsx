@@ -58,3 +58,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
   const enabledCount = activeRules.filter((rule) => rule.enabled).length;
 
   return {
+    score: 0,
