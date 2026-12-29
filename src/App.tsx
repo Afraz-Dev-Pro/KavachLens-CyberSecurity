@@ -95,6 +95,7 @@ export function App() {
       {/* Global Sticky Cyber-Glassmorphic Header */}
       <header className="sticky top-0 z-40 border-b border-cyan-500/15 bg-slate-950/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
               </p>
             </div>
           </div>
