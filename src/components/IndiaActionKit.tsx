@@ -654,6 +654,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <p translate="no" className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
                 sancharsaathi.gov.in
               </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
         </div>
       </section>
 
