@@ -130,3 +130,5 @@ const SPOOFABLE_BRANDS = new Set([
   'kyc',
   'otp',
 ]);
+
+function formatCodePoint(cp: number): string {
