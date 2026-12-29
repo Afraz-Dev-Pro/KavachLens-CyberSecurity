@@ -20,3 +20,4 @@
 ![Three.js](https://img.shields.io/badge/Three.js-R3F_Lazy_Loaded-000000?style=flat-square&logo=three.js&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-21%2F21_Passing-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Privacy](https://img.shields.io/badge/CSP-connect--src_'none'-10B981?style=flat-square&logo=security&logoColor=white)
