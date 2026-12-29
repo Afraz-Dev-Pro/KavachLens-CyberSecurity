@@ -148,3 +148,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'aadhaar',
   'aadhar',
   'pan',
+  'irctc',
