@@ -278,3 +278,4 @@ KavachLens/
 │   ├── engine/
 │   │   ├── analyzer.ts            # Scoring pipeline, 5-stage attack-path mapper & dataset evaluator
 │   │   ├── charXray.ts            # Cyrillic/Greek homoglyph, ZWSP, Indic ZWNJ/ZWJ & BiDi inspector
+│   │   ├── urlAnatomy.ts          # Safe URL parser, defanger, brand lookalike & risky-TLD detector
