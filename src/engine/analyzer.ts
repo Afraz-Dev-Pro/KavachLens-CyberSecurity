@@ -346,3 +346,4 @@ function findEnclosingTokenBounds(text: string, index: number, charLen: number):
 } {
   let start = index;
   while (start > 0 && !/\s/.test(text[start - 1])) {
+    start -= 1;
