@@ -879,6 +879,8 @@ export function ThreatScene({
               <h3 className="text-base font-semibold text-slate-100">{selectedStage.title}</h3>
             </div>
           </div>
+
+          <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${selectedTheme.badge}`}>
     </section>
   );
 }
