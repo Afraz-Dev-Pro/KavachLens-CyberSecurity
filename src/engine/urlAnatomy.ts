@@ -89,3 +89,4 @@ const OFFICIAL_DOMAINS = new Set([
   'axisbank.com',
   'axisbank.co.in',
   'kotak.com',
+  'kotakbank.com',
