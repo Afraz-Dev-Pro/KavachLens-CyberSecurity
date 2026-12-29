@@ -4,3 +4,4 @@ import type { FailureCase } from '../types';
 export const FAILURE_CASES: FailureCase[] = [];
 
 export const failureCases: FailureCase[] = FAILURE_CASES;
+export default FAILURE_CASES;
