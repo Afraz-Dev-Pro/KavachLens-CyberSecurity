@@ -926,7 +926,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                           </strong>
                         </span>
                         <span className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
-                          Score {result.score}
+                          {result.score}/100
                         </span>
                         <button
                           type="button"
