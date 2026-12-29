@@ -50,6 +50,7 @@ const RISK_STYLES: Record<
     dot: 'bg-amber-400',
     label: 'Suspicious',
   },
+  critical: {
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
