@@ -370,3 +370,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   } else {
     path = hashSplit;
   }
+
+  const isIpAddress = isValidIpv4(host) || isIpv6Host(host);
