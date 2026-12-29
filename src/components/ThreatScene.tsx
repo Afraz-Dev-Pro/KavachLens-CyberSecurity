@@ -712,6 +712,7 @@ export function ThreatScene({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-slate-100">
+            Attack-Path Forensics Visualizer
           </h2>
           <p className="text-sm text-slate-400">
             Score: {analysis.score}/100 ({analysis.level}) | Stages: {analysis.attackPath.length} | Input chars: {inputText.length}
