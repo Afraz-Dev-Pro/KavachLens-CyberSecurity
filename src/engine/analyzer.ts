@@ -784,3 +784,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       weight: item.rule.weight,
       scoreContribution: contribution,
       matchedText: item.matchedText,
+      reason: item.rule.description,
