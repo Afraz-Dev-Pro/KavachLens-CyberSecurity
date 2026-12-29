@@ -793,6 +793,8 @@ export function ThreatScene({
               <pointLight position={[-5, 3, -4]} intensity={1.1} color="#10b981" />
 
               <gridHelper args={[16, 24, '#0e7490', '#0f172a']} position={[0, -1.25, 0]} />
+
+              {stages.slice(0, -1).map((stage, index) => (
       </div>
     </section>
   );
