@@ -2,3 +2,4 @@ import type { UrlAnatomy } from '../types';
 import { inspectCharAnomalies, normalizeTextWithOffsetMap } from './charXray';
 
 export interface ExtractedUrlSpan {
+  start: number;
