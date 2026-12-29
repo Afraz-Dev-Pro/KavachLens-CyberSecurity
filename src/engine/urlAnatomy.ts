@@ -317,3 +317,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     .replace(/^hxxps:\/\//i, 'https://')
     .replace(/^hxxp:\/\//i, 'http://')
     .replace(/\[\.\]|\(\.\)|\[dot\]/gi, '.');
+
+  const explicitProtocolMatch = /^([a-z][a-z0-9+.-]*:)\/\//i.exec(cleaned);
