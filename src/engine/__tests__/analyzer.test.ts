@@ -33,3 +33,4 @@ describe('KavachLens Core Engine', () => {
 
       expect(result.score).toBeGreaterThanOrEqual(50);
       expect(['suspicious', 'critical']).toContain(result.level);
+      expect(result.matchedRules.some((r) => r.category === 'upi_payment')).toBe(true);
