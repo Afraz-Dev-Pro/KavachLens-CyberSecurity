@@ -205,3 +205,4 @@ export interface FailureCase {
 export interface ConfusionMatrix {
   tp: number;
   fp: number;
+  tn: number;
