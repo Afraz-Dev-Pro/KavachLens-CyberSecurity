@@ -10,3 +10,4 @@ export {
   getPrivacyGuardStatus,
   hasStrictConnectNoneCsp,
   installPrivacyGuard,
+  resetPrivacyGuardState,
