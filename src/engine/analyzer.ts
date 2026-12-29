@@ -600,3 +600,4 @@ function buildAttackPath(
       id: 'deception-layer',
       step: 2,
       title: 'Deception Layer',
+      description:
