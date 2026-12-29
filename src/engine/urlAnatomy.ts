@@ -287,3 +287,4 @@ function splitRegistrableDomain(host: string): {
 }
 
 function isOfficialDomain(domain: string, tld: string): boolean {
+  const lower = domain.toLowerCase();
