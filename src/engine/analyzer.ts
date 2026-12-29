@@ -453,3 +453,4 @@ function buildCharAnomalyFindings(
         ruleId: cfg.ruleId,
         category: 'obfuscation',
         severity: cfg.severity,
+        reason: item.looksLike
