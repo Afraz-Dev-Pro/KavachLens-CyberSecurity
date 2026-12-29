@@ -3,3 +3,4 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
+ * Allows Vite HMR and React Fast Refresh inline preamble during `vite dev`
