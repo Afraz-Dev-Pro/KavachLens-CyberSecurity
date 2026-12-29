@@ -627,3 +627,4 @@ function buildAttackPath(
           ? 'Targets sensitive OTP/PIN/CVV theft, UPI collect approval, or device takeover.'
           : 'No credential harvesting or UPI PIN trap detected.',
       status: stageStatus(stage4Rules, 60),
+      matchedRules: stage4Rules,
