@@ -484,3 +484,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     !/\.apk/i.test(path)
   ) {
     return {
+      raw,
