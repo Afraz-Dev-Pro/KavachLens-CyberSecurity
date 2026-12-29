@@ -180,3 +180,4 @@ const LURE_TOKENS = [
   'claim',
   'reward',
   'cashback',
+  'block',
