@@ -103,3 +103,4 @@ export function App() {
   };
 
   const handleUpdateRuleWeight = (ruleId: string, weight: number) => {
+    setRules((prev) =>
