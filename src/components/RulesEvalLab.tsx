@@ -45,3 +45,4 @@ export function RulesEvalLab({
               <span className="text-xs text-slate-400">
                 {rule.enabled ? 'ON' : 'OFF'} ({rule.weight})
               </span>
+            </div>
