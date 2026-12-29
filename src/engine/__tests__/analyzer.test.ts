@@ -176,3 +176,4 @@ describe('KavachLens Core Engine', () => {
       expect(urls[0].flags).toContain('userinfo_credential_trap');
 
       expect(urls[1].isIpAddress).toBe(true);
+      expect(urls[1].flags).toContain('raw_ip_address');
