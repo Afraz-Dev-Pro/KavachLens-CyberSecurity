@@ -466,3 +466,5 @@ function buildCharAnomalyFindings(
     totalScore: Math.min(45, totalScore),
   };
 }
+
+function buildUrlFindings(
