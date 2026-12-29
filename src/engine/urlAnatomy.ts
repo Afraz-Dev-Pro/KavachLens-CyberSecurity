@@ -207,3 +207,4 @@ const KNOWN_BARE_TLDS = new Set([
   'io',
   'me',
   'ly',
+  'cc',
