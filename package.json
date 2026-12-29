@@ -4,3 +4,4 @@
   "version": "0.1.0",
   "description": "Offline-first, zero-latency Indian phishing and scam detector",
   "type": "module",
+  "scripts": {
