@@ -142,3 +142,4 @@ export function App() {
                 className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
                   active
                     ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-200'
+                    : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
