@@ -352,3 +352,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   } else {
     const colonIdx = hostPort.lastIndexOf(':');
     if (colonIdx > 0 && /^\d+$/.test(hostPort.slice(colonIdx + 1))) {
+      host = hostPort.slice(0, colonIdx);
