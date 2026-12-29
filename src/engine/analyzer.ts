@@ -337,3 +337,4 @@ function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[
       resolved.push(span);
     }
   }
+  return resolved;
