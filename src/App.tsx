@@ -159,3 +159,4 @@ export function App() {
             inputText={inputText}
             onInputChange={setInputText}
             analysis={analysis}
+            rules={rules}
