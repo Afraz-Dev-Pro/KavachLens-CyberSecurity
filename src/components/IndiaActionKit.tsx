@@ -944,6 +944,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             <pre
               aria-label="Generated complaint summary"
               className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200"
+            >
               {displayedSummary}
             </pre>
           </div>
