@@ -546,3 +546,4 @@ function buildAttackPath(
         )
         .map(() => 'TECH_URL_BRAND_SPOOF'),
     ])
+  );
