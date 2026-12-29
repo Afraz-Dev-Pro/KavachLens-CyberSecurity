@@ -50,3 +50,4 @@ Before every commit or PR push, run:
 npx tsc --noEmit
 npm run build
 npm test
+```
