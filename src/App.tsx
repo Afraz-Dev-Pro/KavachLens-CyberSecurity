@@ -121,6 +121,7 @@ export function App() {
           <nav
             aria-label="Workspace Tabs"
             className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2.5"
+          >
               >
                 <Icon className="h-4 w-4" />
                 {label}
