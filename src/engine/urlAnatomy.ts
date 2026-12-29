@@ -338,3 +338,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (atIdx >= 0) {
     userinfo = authority.slice(0, atIdx);
     hostPort = authority.slice(atIdx + 1);
+  }
