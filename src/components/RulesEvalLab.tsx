@@ -856,6 +856,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                   setMatrixFilter('all');
                   setSearchQuery('');
                 }}
+                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-[#283249] bg-[#121826] px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px]"
           </div>
 
           {/* Recessed Sample List */}
