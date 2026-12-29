@@ -768,6 +768,7 @@ export function ThreatScene({
               ? 'WebGL unavailable on this browser — displaying 2D Attack-Path Flowchart'
               : webglCrashed
                 ? 'WebGL context recovered into 2D Lite Mode'
+                : undefined
       </div>
     </section>
   );
