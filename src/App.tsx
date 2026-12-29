@@ -128,3 +128,4 @@ export function App() {
 
           <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
             Offline Lock: {privacy.cspEnforced ? 'CSP + Guard Active' : 'Guard Active'}
+          </span>
