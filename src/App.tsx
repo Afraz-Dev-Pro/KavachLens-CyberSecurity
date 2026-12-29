@@ -52,3 +52,5 @@ function createPlaceholderAttackPath(): AttackStage[] {
     },
   ];
 }
+
+function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): AnalysisResult {
