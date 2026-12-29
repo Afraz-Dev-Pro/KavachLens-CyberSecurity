@@ -499,3 +499,5 @@ function buildUrlFindings(
         'Indian phishing kits abuse brand-in-subdomain tricks, risky TLDs (.xyz/.top), shorteners, and .apk drops.',
     },
   ];
+
+  const highlights: HighlightSpan[] = riskySpans.map((entry) => ({
