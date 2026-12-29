@@ -87,3 +87,4 @@ export interface CharAnomaly {
   /** Classification of evasion technique. */
   type: CharAnomalyType;
   /** Expected ASCII lookalike character when `type === 'homoglyph'`. */
+  looksLike?: string;
