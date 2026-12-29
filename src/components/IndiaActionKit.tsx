@@ -823,6 +823,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 }`}
               >
                 <span
+                  className={`h-2 w-2 rounded-full ${ncrpSafe ? 'bg-emerald-400' : 'bg-amber-400'}`}
           </div>
 
           {/* Structured Form Grid */}
