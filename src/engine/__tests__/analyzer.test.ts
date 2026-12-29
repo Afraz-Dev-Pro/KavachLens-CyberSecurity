@@ -6,3 +6,4 @@ import {
   extractSafeSignals,
   inspectCharAnomalies,
   normalizeObfuscatedText,
+} from '../index';
