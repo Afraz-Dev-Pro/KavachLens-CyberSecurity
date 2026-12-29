@@ -70,3 +70,4 @@ const URL_SHORTENERS = new Set([
   'rebrand.ly',
   'buff.ly',
   'v.gd',
+  'bit.do',
