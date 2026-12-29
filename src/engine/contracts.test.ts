@@ -21,3 +21,4 @@ describe('shared Phase 1 contracts and stubs', () => {
     expect(Array.isArray(dataset)).toBe(true);
     expect(dataset).toHaveLength(0);
     expect(FAILURE_CASES).toHaveLength(0);
+    expect(SAFETY_RESOURCES).toHaveLength(0);
