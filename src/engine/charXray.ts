@@ -364,3 +364,4 @@ export function normalizeObfuscatedText(text: string): string {
       const nextCp = i + 1 < codePoints.length ? codePoints[i + 1] : undefined;
       if (
         invisible.indicAware &&
+        ((isIndicCodePoint(prevCp) && isIndicCodePoint(nextCp)) ||
