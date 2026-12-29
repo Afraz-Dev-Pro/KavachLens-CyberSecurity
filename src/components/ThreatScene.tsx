@@ -24,3 +24,4 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
           </h2>
           <p className="text-sm text-slate-400">
             Score: {analysis.score}/100 ({analysis.level}) | Stages: {analysis.attackPath.length} | Input chars: {inputText.length}
+          </p>
