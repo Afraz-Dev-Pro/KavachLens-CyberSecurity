@@ -239,3 +239,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
 - **Known Limitations ([src/data/failureCases.ts](src/data/failureCases.ts)):**
   - `FC_001` (`SCAM_016`) & `FC_002` (`SCAM_018`): Single-turn zero-link polite Telegram task / IPO lures score `32/100` (`caution`) because explicit payment traps occur in follow-up messages.
   - `FC_003` (`SCAM_032`): Zero-link formal PAN-discrepancy notice scores `24/100` by avoiding standard "blocked/expired" phrasing.
+  - Borderline cases `FC_004` (`SCAM_006`, `52/100`) and `FC_005` (`LEGIT_009`, `10/100`) are documented directly inside Tab 3 with concrete mitigation proposals.
