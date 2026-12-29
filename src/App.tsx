@@ -135,3 +135,4 @@ export function App() {
           {TABS.map(({ id, label, icon: Icon }) => {
             const active = activeTab === id;
             return (
+              <button
