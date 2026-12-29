@@ -6,3 +6,5 @@ export interface ExtractedUrlSpan {
   end: number;
   anatomy: UrlAnatomy;
 }
+
+const MULTI_LEVEL_TLDS = new Set([
