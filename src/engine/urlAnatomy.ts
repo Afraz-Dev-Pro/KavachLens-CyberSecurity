@@ -132,3 +132,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'icici',
   'icicibank',
   'axis',
+  'axisbank',
