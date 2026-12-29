@@ -763,6 +763,7 @@ export function ThreatScene({
           selectedId={selectedStage.id}
           onSelect={handleSelectStage}
           onHover={setHoveredStage}
+          reason={
       </div>
     </section>
   );
