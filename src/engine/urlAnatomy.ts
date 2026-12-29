@@ -555,3 +555,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
       end: rawEnd,
       anatomy,
     });
+  }
