@@ -227,6 +227,7 @@ function createStageLabelTexture(
   if (!ctx) return null;
 
   const theme = STATUS_THEME[status];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
