@@ -973,6 +973,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                           </span>
                         ))}
                         {result.matchedRules.length > 3 && (
+                          <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-zinc-400 tabular-nums">
                     <div className="kl-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
                       <div className="kl-accordion-inner">
                         <div className="mt-3 space-y-2 border-t border-[#1E2536] pt-2.5 text-xs">
