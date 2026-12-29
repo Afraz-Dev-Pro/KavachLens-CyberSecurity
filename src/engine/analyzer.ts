@@ -185,3 +185,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     description: 'Detects official-impersonating alerts urging calls to unverified 10-digit mobile numbers.',
     patterns: [
       '(?:call|contact|whatsapp)\\s+(?:immediately\\s+|our\\s+officer\\s+)?(?:on\\s+|at\\s+)?(?:\\+91[-\\s]?)?[6-9]\\d{9}\\b',
+    ],
