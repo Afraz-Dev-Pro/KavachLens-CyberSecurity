@@ -178,3 +178,4 @@ describe('KavachLens Core Engine', () => {
       expect(urls[1].isIpAddress).toBe(true);
       expect(urls[1].flags).toContain('raw_ip_address');
       expect(urls[1].flags).toContain('apk_malware_download');
+      expect(urls[1].flags).toContain('non_standard_port:8080');
