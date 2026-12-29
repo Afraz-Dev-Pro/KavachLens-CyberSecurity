@@ -897,6 +897,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                           {isCorrect ? (
                             <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                           ) : (
+                            <XCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
                           {qMeta.code}
                         </span>
                         <span translate="no" className="font-mono text-xs font-semibold text-zinc-100">
