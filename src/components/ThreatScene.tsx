@@ -16,3 +16,4 @@ function ShieldCoreMesh({ score }: { score: number }) {
 
 export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
   return (
+    <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
