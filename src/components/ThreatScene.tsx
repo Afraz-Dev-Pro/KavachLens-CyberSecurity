@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import type {
   AnalysisResult,
+  AttackStage,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
