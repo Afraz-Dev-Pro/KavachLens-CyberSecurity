@@ -147,3 +147,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'uidai',
   'aadhaar',
   'aadhar',
+  'pan',
