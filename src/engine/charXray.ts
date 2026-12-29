@@ -98,3 +98,4 @@ const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
   0x0261: { looksLike: 'g', name: 'Latin Small Letter Script G', alwaysFlag: true },
   0x026a: { looksLike: 'I', name: 'Latin Letter Small Capital I', alwaysFlag: true },
   0x0280: { looksLike: 'R', name: 'Latin Letter Small Capital R', alwaysFlag: true },
+  0x1d04: { looksLike: 'C', name: 'Latin Letter Small Capital C', alwaysFlag: true },
