@@ -80,3 +80,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'rbi verification account',
     ],
     patterns: [
+      '(?:cbi|ed|ncb|enforcement\\s+directorate|crime\\s+branch|cyber\\s+cell|mumbai\\s+police)\\b.*(?:arrest|warrant|parcel|skype|video\\s+call|aadhaar|laundering)',
