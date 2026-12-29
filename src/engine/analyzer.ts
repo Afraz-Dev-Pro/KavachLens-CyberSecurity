@@ -601,3 +601,4 @@ function buildAttackPath(
       step: 2,
       title: 'Deception Layer',
       description:
+        stage2Rules.length > 0
