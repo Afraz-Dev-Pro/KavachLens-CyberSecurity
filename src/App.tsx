@@ -9,3 +9,4 @@ import { getPrivacyGuardStatus } from './engine/privacyGuard';
 import type { AnalysisResult, AppTab, AttackStage, ScamRule } from './types';
 
 function createPlaceholderAttackPath(): AttackStage[] {
+  return [
