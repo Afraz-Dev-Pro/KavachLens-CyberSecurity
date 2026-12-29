@@ -236,3 +236,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
   - **Recall:** `92.5%` (`37 / 40` scams caught)
   - **False Positive Rate:** `0.0%` (`0 / 20` legit alerts misfired)
   - **F1 Score:** `96.1%` (`TP: 37` · `FN: 3` · `FP: 0` · `TN: 20`)
+- **Known Limitations ([src/data/failureCases.ts](src/data/failureCases.ts)):**
