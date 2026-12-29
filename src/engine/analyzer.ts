@@ -103,3 +103,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       '(?:electricity|power\\s+supply)\\s+(?:will\\s+be\\s+)?disconnected\\s+(?:tonight|today|at\\s+\\d)',
       '(?:electricity|discom|bescom|msedcl|tata\\s+power)\\s+(?:officer|helpline|support)',
     ],
+    indianContext: 'Classic Indian night-time electricity disconnection SMS calling a personal mobile.',
