@@ -897,6 +897,7 @@ export function ThreatScene({
           <div className="space-y-3">
             <div>
               <p className="text-xs font-medium text-slate-400">
+                Matched Rules ({stageMatchedRules.length || selectedStage.matchedRules.length})
     </section>
   );
 }
