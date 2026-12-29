@@ -112,3 +112,4 @@ export function assessLegitContext(
 
   const officialDomains = urls
     .filter((u) => u.riskContribution === 0 && u.flags.includes('verified_official_domain'))
+    .map((u) => u.domain);
