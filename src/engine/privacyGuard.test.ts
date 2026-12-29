@@ -8,3 +8,4 @@ import {
 } from './privacyGuard';
 
 describe('privacyGuard', () => {
+  beforeEach(() => {
