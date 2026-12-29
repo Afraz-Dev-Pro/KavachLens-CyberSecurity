@@ -191,3 +191,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
 ];
 
 const SEVERITY_RANK: Record<Severity, number> = {
+  low: 1,
