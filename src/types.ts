@@ -270,3 +270,4 @@ export interface AnalysisResult {
   score: number;
   /** Categorized threat verdict derived from `score`. */
   level: RiskLevel;
+  /** Client-side synchronous execution time in milliseconds. */
