@@ -258,6 +258,7 @@ function createStageLabelTexture(
   // Crisp offline system font label
   ctx.font = '600 28px ui-sans-serif, system-ui, -apple-system, sans-serif';
   ctx.fillStyle = '#f8fafc';
+  ctx.textBaseline = 'middle';
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
