@@ -652,3 +652,4 @@ function buildSummary(
   safeSignalCount: number
 ): string {
   if (level === 'critical') {
+    const topNames = matchedRules
