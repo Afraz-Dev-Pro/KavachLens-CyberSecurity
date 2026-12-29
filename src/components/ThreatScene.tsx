@@ -576,6 +576,7 @@ function AttackPath2DFlowchart({
                   x2={x2}
                   y2={40}
                   stroke={strokeColor}
+                  strokeOpacity={0.22}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
