@@ -159,3 +159,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     indianContext: 'Advance-fee and phishing lure claiming surprise prize money or cashback.',
   },
   {
+    id: 'IN_PARCEL_CUSTOMS_IMPERSONATION',
