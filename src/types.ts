@@ -8,3 +8,4 @@ export type RiskLevel = 'safe' | 'caution' | 'suspicious' | 'critical';
 
 /** Rule taxonomy categories spanning Indian social-engineering and technical vectors. */
 export type RuleCategory =
+  | 'urgency'
