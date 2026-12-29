@@ -88,6 +88,7 @@ const STATUS_THEME: Record<
     badge: 'border-rose-400/55 bg-rose-500/20 text-rose-200',
     border: 'border-rose-500/55 hover:border-rose-300/80',
     text: 'text-rose-300',
+    label: 'Critical',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
