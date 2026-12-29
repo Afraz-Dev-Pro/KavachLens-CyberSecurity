@@ -157,3 +157,4 @@ export function App() {
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
+            onInputChange={setInputText}
