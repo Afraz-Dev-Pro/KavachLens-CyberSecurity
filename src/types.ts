@@ -66,3 +66,4 @@ export interface UrlAnatomy {
   /** True when any hostname label uses `xn--` Punycode / IDN encoding. */
   isPunycode: boolean;
   /** True when the host matches a known URL shortener domain. */
+  isShortener: boolean;
