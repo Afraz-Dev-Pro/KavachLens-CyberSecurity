@@ -78,3 +78,4 @@ export function installPrivacyGuard(
         const target = extractTarget(url);
         blockedAttempts += 1;
         lastBlockedTarget = target;
+        return false;
