@@ -86,3 +86,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             >
               <X className="h-4 w-4" />
             </button>
+          </div>
