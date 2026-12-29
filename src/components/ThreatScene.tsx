@@ -939,6 +939,7 @@ export function ThreatScene({
                   {stageHighlights.map((span) => (
                     <span
                       key={`${span.start}-${span.end}-${span.ruleId}`}
+                      title={span.reason}
     </section>
   );
 }
