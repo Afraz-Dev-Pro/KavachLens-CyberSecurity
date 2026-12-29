@@ -641,6 +641,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           <a
             href="https://sancharsaathi.gov.in/"
             target="_blank"
+            rel="noopener noreferrer"
         </div>
       </section>
 
