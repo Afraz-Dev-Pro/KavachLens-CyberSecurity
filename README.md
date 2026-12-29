@@ -232,3 +232,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
 
 - **Dataset Composition (`60` samples, `32` categories):** `40` scam · `20` legitimate tricky alerts · Channels: `SMS` (`25`), `WhatsApp` (`20`), `Email` (`8`), `UPI` (`5`), `Call` (`2`).
 - **Confusion Matrix & Metrics:**
+  - **Precision:** `100.0%` (`37 / 37` flagged)
