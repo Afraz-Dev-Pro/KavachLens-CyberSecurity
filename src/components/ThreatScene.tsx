@@ -75,6 +75,7 @@ const STATUS_THEME: Record<
   triggered: {
     primary: '#f59e0b',
     emissive: '#d97706',
+    beam: '#fbbf24',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
