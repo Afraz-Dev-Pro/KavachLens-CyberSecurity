@@ -122,3 +122,4 @@ const SPOOFABLE_BRANDS = new Set([
   'npci',
   'rbi',
   'irctc',
+  'uidai',
