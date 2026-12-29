@@ -137,3 +137,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'pnb',
   'canara',
   'paytm',
+  'phonepe',
