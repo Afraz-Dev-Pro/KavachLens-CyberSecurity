@@ -29,6 +29,7 @@ export default defineConfig({
     sourcemap: false,
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
+      output: {
   },
   test: {
     environment: 'node',
