@@ -359,3 +359,4 @@ export function normalizeObfuscatedText(text: string): string {
     if (cp === undefined) continue;
 
     const invisible = INVISIBLE_CHARS[cp];
+    if (invisible) {
