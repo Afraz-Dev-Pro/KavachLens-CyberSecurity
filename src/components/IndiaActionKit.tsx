@@ -801,6 +801,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {(dateTime || suspectContact || amountInr || utrNumber || bankOrApp) && (
           </div>
 
           {/* Structured Form Grid */}
