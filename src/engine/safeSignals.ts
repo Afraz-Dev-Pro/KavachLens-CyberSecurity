@@ -15,3 +15,4 @@ export interface LegitContextAssessment {
   officialDomains: string[];
   hasSecurityDisclaimer: boolean;
   hasTransactionalPattern: boolean;
+  hasCoercionOrTrap: boolean;
