@@ -229,3 +229,5 @@ function severityFromWeight(weight: number): Severity {
   if (weight >= 15) return 'medium';
   return 'low';
 }
+
+function compilePatternRegex(pattern: string | RegExp): RegExp | null {
