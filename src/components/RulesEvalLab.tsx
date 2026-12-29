@@ -850,6 +850,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             </div>
 
             {(matrixFilter !== 'all' || searchQuery.trim() !== '') && (
+              <button
           </div>
 
           {/* Recessed Sample List */}
