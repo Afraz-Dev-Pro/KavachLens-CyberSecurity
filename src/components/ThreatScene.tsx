@@ -95,6 +95,7 @@ const STATUS_THEME: Record<
 const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote: string }> = {
   'lure-channel': {
     attackerGoal:
+      'Creates artificial panic (KYC expiry, night-time power cut, or lottery cashback) so the target reacts quickly without verifying.',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
