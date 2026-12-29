@@ -228,3 +228,4 @@ export interface EvalMetrics {
   f1: number;
   falsePositiveRate: number;
   avgLatencyMs: number;
+  confusionMatrix: ConfusionMatrix;
