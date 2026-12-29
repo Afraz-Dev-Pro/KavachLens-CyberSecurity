@@ -262,3 +262,4 @@ function mapNormalizedSpanToRaw(
   if (normStart < 0 || normEnd <= normStart || normEnd - 1 >= rawEndMap.length) {
     return null;
   }
+  return {
