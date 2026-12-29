@@ -1117,6 +1117,7 @@ export const ScannerLab = memo(function ScannerLab({
       )}
       {/* Bottom Action Kit CTA Banner */}
       <section className="flex flex-col justify-between gap-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:flex-row sm:items-center sm:p-5">
+        <div>
     </div>
   );
 });
