@@ -660,3 +660,4 @@ function buildSummary(
   }
   if (level === 'suspicious') {
     return `Suspicious message (${score}/100) matching ${matchedRules.length} threat indicator(s). Verify strictly via official bank/1930 channels before acting.`;
+  }
