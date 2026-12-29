@@ -649,3 +649,4 @@ function buildSummary(
   level: RiskLevel,
   score: number,
   matchedRules: MatchedRule[],
+  safeSignalCount: number
