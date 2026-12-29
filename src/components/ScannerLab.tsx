@@ -722,6 +722,7 @@ export function ScannerLab({
                   </h3>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                      hasRiskyUrl
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="select-all break-all font-mono text-xs font-semibold text-amber-200 sm:text-sm">
