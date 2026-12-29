@@ -572,6 +572,7 @@ function AttackPath2DFlowchart({
               <g key={stage.id}>
                 <line
                   x1={x1}
+                  y1={40}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
