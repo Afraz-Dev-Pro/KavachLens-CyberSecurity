@@ -37,3 +37,4 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
         </Canvas>
       </div>
     </section>
+  );
