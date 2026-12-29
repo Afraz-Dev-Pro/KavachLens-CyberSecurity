@@ -386,3 +386,4 @@ function buildCharAnomalyFindings(
       cap: 34,
       severity: 'critical',
     },
+    zwsp: {
