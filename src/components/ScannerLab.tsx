@@ -776,6 +776,7 @@ export function ScannerLab({
                             className={`min-w-0 rounded-lg border p-2 ${
                               isCleanUrl
                                 ? 'border-emerald-500/35 bg-emerald-500/10'
+                                : 'border-amber-500/35 bg-amber-500/10'
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
