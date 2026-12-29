@@ -565,6 +565,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
         </div>
 
         {/* 4 Official Action Portal Cards (1930, cybercrime.gov.in, Chakshu, Sanchar Saathi TAFCOP/CEIR) */}
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <a
             href="tel:1930"
             className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-rose-500/40 bg-rose-500/[0.08] p-4 hover:border-rose-400 hover:bg-rose-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
