@@ -602,3 +602,4 @@ function buildAttackPath(
       title: 'Deception Layer',
       description:
         stage2Rules.length > 0
+          ? 'Authority/brand impersonation or Unicode homoglyph/ZWSP spoofing detected.'
