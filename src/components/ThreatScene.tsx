@@ -849,6 +849,7 @@ export function ThreatScene({
                 active
                   ? 'border-cyan-400/70 bg-cyan-500/15 text-slate-100'
                   : 'border-slate-800/90 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+              }`}
       </div>
     </section>
   );
