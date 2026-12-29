@@ -394,3 +394,4 @@ function buildCharAnomalyFindings(
       cap: 30,
       severity: 'high',
     },
+    bidi: {
