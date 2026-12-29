@@ -339,3 +339,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     userinfo = authority.slice(0, atIdx);
     hostPort = authority.slice(atIdx + 1);
   }
+
+  let host = hostPort;
