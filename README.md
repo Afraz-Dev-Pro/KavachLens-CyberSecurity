@@ -294,3 +294,4 @@ KavachLens/
 ├── vite.config.ts                 # Manual vendor/Three.js chunk splitting & dev CSP transform
 ├── wrangler.jsonc                 # Cloudflare Workers Static Assets & Observability config
 ├── tsconfig.json                  # Strict TypeScript compiler configuration
+└── package.json                   # Scripts & dependencies (private: true)
