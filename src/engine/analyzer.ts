@@ -487,3 +487,4 @@ function buildUrlFindings(
 
   const allFlags = Array.from(new Set(riskySpans.flatMap((entry) => entry.anatomy.flags)));
   const matchedRules: MatchedRule[] = [
+    {
