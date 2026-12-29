@@ -814,6 +814,7 @@ export function ThreatScene({
                   onSelect={handleSelectStage}
                   onHover={setHoveredStage}
                 />
+              ))}
       </div>
     </section>
   );
