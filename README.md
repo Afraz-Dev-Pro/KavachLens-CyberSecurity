@@ -265,3 +265,4 @@ KavachLens/
 ├── docs/screenshots/              # 11 verified live production screenshots for documentation
 ├── src/
 │   ├── components/
+│   │   ├── ScannerLab.tsx         # Tab 1: Threat Forensics Scanner UI
