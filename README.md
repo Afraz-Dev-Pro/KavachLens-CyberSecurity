@@ -166,3 +166,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 </div>
 
 ---
+
+### Tab 4 — India Cyber-Response Action Kit (`IndiaActionKit`)
