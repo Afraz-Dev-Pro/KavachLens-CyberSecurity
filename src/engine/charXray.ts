@@ -263,3 +263,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
   let tokenCursor = 0;
 
   const chars = Array.from(text);
+  const codePoints = chars.map((ch) => ch.codePointAt(0));
