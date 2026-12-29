@@ -298,3 +298,5 @@ KavachLens/
 ```
 
 ---
+
+## Local Development & Verification
