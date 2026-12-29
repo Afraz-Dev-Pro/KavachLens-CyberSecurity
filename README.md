@@ -234,3 +234,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
 - **Confusion Matrix & Metrics:**
   - **Precision:** `100.0%` (`37 / 37` flagged)
   - **Recall:** `92.5%` (`37 / 40` scams caught)
+  - **False Positive Rate:** `0.0%` (`0 / 20` legit alerts misfired)
