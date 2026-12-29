@@ -76,3 +76,4 @@ export type CharAnomalyType = 'homoglyph' | 'zwsp' | 'bidi' | 'control';
 
 /** Single suspicious character anomaly discovered during Unicode forensic scanning. */
 export interface CharAnomaly {
+  /** Zero-based character index in the raw input text. */
