@@ -421,3 +421,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   if (defanged) {
     flags.push('defanged_obfuscation');
     riskContribution += 14;
+  }
