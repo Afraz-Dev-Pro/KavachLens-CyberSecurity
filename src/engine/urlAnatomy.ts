@@ -389,3 +389,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     if (!protocol && !KNOWN_BARE_TLDS.has(tld) && !KNOWN_BARE_TLDS.has(tld.split('.').pop() ?? '')) {
       return null;
     }
+  }
