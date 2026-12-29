@@ -14,6 +14,7 @@ dist-ssr
 coverage
 .vite
 .wrangler
+.dev.vars*
 *.local
 
 # Environment files
