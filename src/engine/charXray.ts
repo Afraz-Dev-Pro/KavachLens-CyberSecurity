@@ -105,3 +105,4 @@ const HOMOGLYPHS: Record<number, HomoglyphSpec> = {
 const SPOOFABLE_BRANDS = new Set([
   'sbi',
   'onlinesbi',
+  'hdfc',
