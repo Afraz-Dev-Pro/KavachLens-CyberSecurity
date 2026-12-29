@@ -108,3 +108,4 @@ export function assessLegitContext(
   const hasCharAnomaly = charAnomalies.length > 0;
 
   const dltHeaderMatch = extractDltHeader(text);
+  const hasDltHeader = dltHeaderMatch !== null;
