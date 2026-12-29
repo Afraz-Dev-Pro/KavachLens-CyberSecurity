@@ -85,3 +85,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
             >
               <X className="h-4 w-4" />
+            </button>
