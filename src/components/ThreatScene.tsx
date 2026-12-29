@@ -558,6 +558,7 @@ function AttackPath2DFlowchart({
       {/* Desktop horizontal energy conduit SVG behind node cards */}
       <div className="relative my-auto">
         <svg
+          aria-hidden="true"
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
