@@ -304,3 +304,4 @@ export interface ScannerLabProps {
 export interface ThreatSceneProps {
   analysis: AnalysisResult;
   inputText?: string;
+}
