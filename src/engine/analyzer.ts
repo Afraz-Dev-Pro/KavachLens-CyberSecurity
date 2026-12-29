@@ -214,3 +214,4 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   for (const fallback of FALLBACK_INDIAN_SCAM_RULES) {
     if (!existingIds.has(fallback.id)) {
       merged.push(fallback);
+    }
