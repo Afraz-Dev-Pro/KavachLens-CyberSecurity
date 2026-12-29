@@ -18,3 +18,4 @@
       "persist": true
     },
     "traces": {
+      "enabled": true,
