@@ -13,3 +13,4 @@ import type {
   RuleCategory,
   ScamRule,
   Severity,
+} from '../types';
