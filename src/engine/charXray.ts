@@ -242,3 +242,4 @@ function buildTokenMap(text: string): TokenInfo[] {
 
     tokens.push({
       start: match.index,
+      end: match.index + raw.length,
