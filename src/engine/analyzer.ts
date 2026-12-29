@@ -302,3 +302,4 @@ function collectRuleRegexMatches(
       match.index + match[0].length,
       rawStartMap,
       rawEndMap
+    );
