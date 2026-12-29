@@ -278,3 +278,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       tokenCursor += 1;
     }
     const activeToken =
+      tokenCursor < tokens.length &&
