@@ -89,3 +89,4 @@ export function assessLegitContext(
   context: SafeSignalContext = {}
 ): LegitContextAssessment {
   if (!text.trim()) {
+    return {
