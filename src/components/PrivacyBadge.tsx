@@ -136,3 +136,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
 
             {showExecutionDetails && (
               <div className="mt-2.5 space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs leading-relaxed text-slate-300">
+                <p>
