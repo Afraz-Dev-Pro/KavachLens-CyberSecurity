@@ -823,6 +823,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by confusion quadrant">
               {(
                 [
+                  { key: 'all', label: `All (${DATASET.length})` },
           </div>
 
           {/* Recessed Sample List */}
