@@ -178,3 +178,4 @@ export interface DatasetSample {
   /** Originating delivery channel. */
   channel: SampleChannel;
   /** Raw message text fed directly into the analyzer. */
+  text: string;
