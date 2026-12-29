@@ -326,3 +326,4 @@ function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[
     if (a.start !== b.start) return a.start - b.start;
     const sevDiff = SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity];
     if (sevDiff !== 0) return sevDiff;
+    return b.end - b.start - (a.end - a.start);
