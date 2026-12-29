@@ -181,3 +181,4 @@ describe('KavachLens Core Engine', () => {
       expect(urls[1].flags).toContain('non_standard_port:8080');
 
       expect(urls[2].isShortener).toBe(true);
+      expect(urls[2].domain).toBe('bit.ly');
