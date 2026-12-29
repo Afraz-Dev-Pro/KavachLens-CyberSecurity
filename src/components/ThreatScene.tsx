@@ -230,6 +230,7 @@ function createStageLabelTexture(
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   // Pill background
+  const x = 12;
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
