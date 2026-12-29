@@ -87,3 +87,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 </div>
 
 ---
+
+## Feature Walkthrough & Live Screenshots
