@@ -240,3 +240,5 @@ describe('KavachLens Core Engine', () => {
           indianContext: 'UPI Collect fraud',
         },
       ];
+
+      const metrics = evaluateDataset(samples, customRules);
