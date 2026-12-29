@@ -1085,6 +1085,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                           </strong>
                           {item.requiredForLoss && (
                             <span className="shrink-0 rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-200">
+                              Needed if money lost
                         {item.detail ? (
                           <span className="mt-0.5 block text-[11px] text-zinc-400">
                             {item.detail}
