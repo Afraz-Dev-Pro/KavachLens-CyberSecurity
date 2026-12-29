@@ -315,3 +315,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
         type: 'control',
       });
       utf16Index += ch.length;
+      continue;
