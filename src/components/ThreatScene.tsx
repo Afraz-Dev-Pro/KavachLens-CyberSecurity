@@ -444,6 +444,8 @@ function ConduitBeam({ from, to, status, offsetSeed }: ConduitBeamProps) {
     curve.getPointAt(progress, scratchPoint.current);
     pulseRef.current.position.copy(scratchPoint.current);
   });
+
+  return (
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
