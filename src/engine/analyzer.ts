@@ -496,3 +496,4 @@ function buildUrlFindings(
       matchedText: riskySpans.map((entry) => entry.anatomy.raw),
       reason: `Flagged ${riskySpans.length} risky URL(s) with indicators: ${allFlags.join(', ')}.`,
       indianContext:
+        'Indian phishing kits abuse brand-in-subdomain tricks, risky TLDs (.xyz/.top), shorteners, and .apk drops.',
