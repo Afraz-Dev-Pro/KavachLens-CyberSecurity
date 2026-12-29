@@ -630,3 +630,4 @@ function buildAttackPath(
       matchedRules: stage4Rules,
     },
     {
+      id: 'impact-defense',
