@@ -130,3 +130,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'hdfc',
   'hdfcbank',
   'icici',
+  'icicibank',
