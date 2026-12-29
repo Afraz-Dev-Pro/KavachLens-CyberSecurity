@@ -38,3 +38,4 @@
 ## Table of Contents
 
 - [Why KavachLens?](#why-kavachlens)
+- [Privacy & Zero-Network Guarantee](#privacy--zero-network-guarantee)
