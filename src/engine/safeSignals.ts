@@ -6,3 +6,4 @@ export interface SafeSignalContext {
   urls?: UrlAnatomy[];
   charAnomalies?: CharAnomaly[];
   hasHighRiskIndicators?: boolean;
+}
