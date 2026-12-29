@@ -122,3 +122,5 @@ export function assessLegitContext(
 
   const conflictingHighRisk =
     Boolean(context.hasHighRiskIndicators) || hasRiskyUrl || hasCharAnomaly || hasCoercionOrTrap;
+
+  let mitigationPoints = 0;
