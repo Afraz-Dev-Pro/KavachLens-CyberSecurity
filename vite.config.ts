@@ -30,6 +30,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
       output: {
+        codeSplitting: {
   },
   test: {
     environment: 'node',
