@@ -24,3 +24,4 @@ const DLT_HEADER_REGEX =
   /(?:^|[\s([\]])([A-Z]{2}-[A-Z0-9]{4,9}(?:-[STGP])?)(?=$|[\s:,.\])\-])/;
 
 const DLT_CASE_INSENSITIVE_ENTITY_REGEX =
+  /(?:^|[\s([\]])([A-Z]{2}-(?:SBIINB|SBICRD|SBIUPI|HDFCBK|ICICIB|AXISBK|KOTAKB|PAYTMB|AIRTEL|JIOINF|IRCTCi?|UIDAIA|NPCIIN|NICGOV|CYBERG|INDPST|BESCOM|MSEDCL)[A-Z0-9]{0,3}(?:-[STGP])?)(?=$|[\s:,.\])\-])/;
