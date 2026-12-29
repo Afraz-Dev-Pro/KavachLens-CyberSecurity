@@ -53,3 +53,5 @@ const TRANSACTIONAL_LEGIT_PATTERNS = [
   /\bpnr\s*[:#-]?\s*\d{8,10}\b.*\b(?:confirmed|booked|train|irctc)\b/i,
   /\bupi\s+ref(?:erence)?\s*(?:no\.?|#|:)?\s*\d{9,14}\b/i,
 ];
+
+function hasNonNegatedCredentialAsk(text: string): boolean {
