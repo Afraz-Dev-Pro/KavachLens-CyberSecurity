@@ -43,6 +43,7 @@ export default defineConfig({
               priority: 15,
             },
             {
+              name: 'react-vendor',
   },
   test: {
     environment: 'node',
