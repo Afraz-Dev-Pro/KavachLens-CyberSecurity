@@ -274,3 +274,4 @@ describe('KavachLens Core Engine', () => {
         globalThis.fetch = originalFetch;
         if (originalXhr === undefined) {
           delete globalRecord.XMLHttpRequest;
+        } else {
