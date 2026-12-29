@@ -160,3 +160,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'indiapost',
   'bluedart',
   'delhivery',
+  'fedex',
