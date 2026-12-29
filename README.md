@@ -9,3 +9,4 @@
 <br />
 
 [![Live App](https://img.shields.io/badge/LIVE_DEMO-kavachlens.cybersecuritytool.workers.dev-0ea5e9?style=for-the-badge&logo=cloudflare&logoColor=white)](https://kavachlens.cybersecuritytool.workers.dev/)
+[![GitHub Profile](https://img.shields.io/badge/GitHub-@Afraz--Dev--Pro-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Afraz-Dev-Pro)
