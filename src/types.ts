@@ -131,3 +131,4 @@ export interface ScamRule {
   weight: number;
   /** Whether this rule is currently active during analysis. */
   enabled: boolean;
+  /** Technical explanation of what this rule detects. */
