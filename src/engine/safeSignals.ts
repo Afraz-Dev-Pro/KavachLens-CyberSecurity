@@ -152,3 +152,4 @@ export function assessLegitContext(
 
     if (hasSecurityDisclaimer) {
       safeSignals.push({
+        id: 'safe-security-disclaimer',
