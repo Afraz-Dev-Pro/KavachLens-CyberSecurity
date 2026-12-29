@@ -823,6 +823,7 @@ export function ScannerLab({
                           {u.isShortener && (
                             <span className="rounded-full border border-amber-500/45 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
                               Shortener
+                            </span>
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
