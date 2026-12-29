@@ -4,3 +4,4 @@ import type { ThreatSceneProps } from '../types';
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
+    score >= 70 ? '#ef4444' : score >= 45 ? '#f59e0b' : score >= 20 ? '#eab308' : '#22d3ee';
