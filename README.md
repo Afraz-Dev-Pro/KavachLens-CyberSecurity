@@ -262,3 +262,4 @@ flowchart LR
 
 ```text
 KavachLens/
+├── docs/screenshots/              # 11 verified live production screenshots for documentation
