@@ -140,3 +140,5 @@ export interface ScamRule {
   /** India-specific fraud context (e.g., TRAI, RBI, NPCI, UPI collect, Aadhaar, Digital Arrest). */
   indianContext: string;
 }
+
+/** Runtime match record produced for each ScamRule or technical detector that fired. */
