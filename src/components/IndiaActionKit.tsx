@@ -526,6 +526,8 @@ export const IndiaActionKit = memo(function IndiaActionKit({
   }, []);
 
   const summaryCharCount = displayedSummary.length;
+  const meetsNcrpMin = summaryCharCount >= 200;
+
   return (
     <div className="space-y-5">
       {/* Top Emergency Portals Strip */}
