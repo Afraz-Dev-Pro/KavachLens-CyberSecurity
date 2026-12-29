@@ -568,7 +568,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <a
             href="tel:1930"
-            className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-rose-500/40 bg-rose-500/[0.08] p-4 hover:border-rose-400 hover:bg-rose-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+            className={`kl-pressable group flex min-h-[120px] flex-col justify-between rounded-xl border p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 ${
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200">
