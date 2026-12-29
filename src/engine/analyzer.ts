@@ -210,3 +210,4 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   }
 
   const merged = [...defaultCatalogRules];
+  const existingIds = new Set(merged.map((r) => r.id));
