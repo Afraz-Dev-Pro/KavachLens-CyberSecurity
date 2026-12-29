@@ -127,3 +127,4 @@ export interface ScamRule {
   name: string;
   /** Functional category used for scoring balance and UI grouping. */
   category: RuleCategory;
+  /** Base point weight [0-100] contributed when this rule matches. */
