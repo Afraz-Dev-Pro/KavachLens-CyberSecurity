@@ -830,6 +830,7 @@ export function ScannerLab({
                               key={flag}
                               className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                                 flag === 'verified_official_domain'
+                                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
