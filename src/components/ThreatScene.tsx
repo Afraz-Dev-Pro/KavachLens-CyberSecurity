@@ -330,6 +330,7 @@ function StageNodeMesh({
     if (groupRef.current) {
       const targetScale = isSelected ? 1.22 : isHovered ? 1.12 : 1.0;
       const nextScale = THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.14);
+      groupRef.current.scale.setScalar(nextScale);
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
