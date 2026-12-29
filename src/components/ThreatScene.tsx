@@ -369,6 +369,7 @@ function StageNodeMesh({
         ) : (
           <icosahedronGeometry args={[0.46, 0]} />
         )}
+        <meshStandardMaterial
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
