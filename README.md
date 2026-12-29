@@ -112,3 +112,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 <div align="center">
   <img src="docs/screenshots/03-scanner-why-safe.png" alt="Legit Bank Debit scoring 0/100 SAFE with Why Safe trust verification panel" width="95%" />
   <br />
+  <sub><em><b>False-Positive Resistance ("Why Safe?"):</b> Genuine masked bank debit alert clears cleanly at <code>0/100 SAFE</code> with explicit trust checks.</em></sub>
