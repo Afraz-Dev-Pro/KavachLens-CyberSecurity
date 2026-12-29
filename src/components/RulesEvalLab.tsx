@@ -964,6 +964,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                     {!isExpanded && result.matchedRules.length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {result.matchedRules.slice(0, 3).map((mr) => (
+                          <span
                     <div className="kl-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
                       <div className="kl-accordion-inner">
                         <div className="mt-3 space-y-2 border-t border-[#1E2536] pt-2.5 text-xs">
