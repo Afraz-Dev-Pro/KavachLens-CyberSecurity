@@ -34,3 +34,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'account suspended',
       'sim will be deactivated',
       'update kyc immediately',
+      'pan card blocked',
