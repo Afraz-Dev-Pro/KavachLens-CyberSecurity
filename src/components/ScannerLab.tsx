@@ -718,6 +718,7 @@ export function ScannerLab({
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="flex items-center gap-2 text-base font-bold text-white">
                     <Link2 className={`h-4 w-4 ${hasRiskyUrl ? 'text-amber-400' : 'text-emerald-400'}`} />
+                    URL Anatomy Breakdown (Defanged — Non-Clickable)
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="select-all break-all font-mono text-xs font-semibold text-amber-200 sm:text-sm">
