@@ -596,6 +596,7 @@ function AttackPath2DFlowchart({
         <div className="relative z-10 grid gap-3 md:grid-cols-5">
           {stages.map((stage, index) => {
             const theme = STATUS_THEME[stage.status];
+            const isSelected = stage.id === selectedId;
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
