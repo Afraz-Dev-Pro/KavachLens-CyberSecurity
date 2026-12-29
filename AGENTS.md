@@ -12,3 +12,5 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 ---
 
 ## Strict 3-Member File Ownership Boundaries
+
+### Member 1 — Tech Lead (Engine, Architecture, 3D Visualizer, Integration)
