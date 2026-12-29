@@ -877,6 +877,7 @@ export function ThreatScene({
             <div>
               <p className="font-mono text-xs text-slate-400">Stage 0{selectedStage.step}</p>
               <h3 className="text-base font-semibold text-slate-100">{selectedStage.title}</h3>
+            </div>
     </section>
   );
 }
