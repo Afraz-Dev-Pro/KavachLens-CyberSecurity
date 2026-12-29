@@ -121,3 +121,4 @@ const OFFICIAL_DOMAINS = new Set([
   'bescom.karnataka.gov.in',
   'mahadiscom.in',
   'amazon.in',
+  'flipkart.com',
