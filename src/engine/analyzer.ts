@@ -608,3 +608,4 @@ function buildAttackPath(
       matchedRules: stage2Rules,
     },
     {
+      id: 'delivery-vector',
