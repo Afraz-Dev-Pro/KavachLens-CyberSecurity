@@ -252,6 +252,7 @@ function createStageLabelTexture(
   // Status indicator dot
   ctx.beginPath();
   ctx.arc(54, 56, 10, 0, Math.PI * 2);
+  ctx.fillStyle = theme.primary;
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
