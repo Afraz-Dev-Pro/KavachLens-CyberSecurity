@@ -448,3 +448,4 @@ function buildCharAnomalyFindings(
 
       highlights.push({
         start: bounds.start,
+        end: bounds.end,
