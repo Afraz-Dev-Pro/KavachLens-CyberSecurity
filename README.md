@@ -150,3 +150,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **Live Calibration Controls:** Toggle individual rules ON/OFF, drag rule weight sliders, or sweep the global **Decision Cutoff (`20–85 / 100`)** to watch Precision, Recall, False Positive Rate, F1 Score, and average latency recalculate in real time (`React.useDeferredValue`).
 - **Clickable `2×2` Confusion Matrix (`TP`, `FN`, `FP`, `TN`):** Filter the corpus by outcome quadrant, search samples by ID/channel/keyword, inspect per-sample `Curator Note`, `Engine Summary`, and `MATCHED RULE REASONING`, or launch any sample directly into Tab 1 (`Scanner ↗`).
 - **Transparent Failure Disclosure:** Documents **5 honest False Negative & Near-Miss Case Studies (`FC_001`–`FC_005`)** explaining exact heuristic limits and future mitigations (`Test Live ↗`).
+
+<div align="center">
