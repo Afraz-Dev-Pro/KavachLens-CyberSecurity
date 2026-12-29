@@ -554,6 +554,8 @@ function AttackPath2DFlowchart({
           <span>{reason}</span>
         </div>
       )}
+
+      {/* Desktop horizontal energy conduit SVG behind node cards */}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
