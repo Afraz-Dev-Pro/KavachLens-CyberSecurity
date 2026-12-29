@@ -93,3 +93,4 @@ export function getPrivacyGuardStatus(doc?: GuardableGlobal['document']): Privac
     blockedAttempts,
     lastBlockedTarget,
   };
+}
