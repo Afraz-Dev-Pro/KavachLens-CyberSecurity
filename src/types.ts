@@ -260,3 +260,4 @@ export interface SafetyResource {
   description: string;
   /** Ordered immediate response steps for victims or targets. */
   steps: string[];
+  /** Whether the helpline operates 24x7. */
