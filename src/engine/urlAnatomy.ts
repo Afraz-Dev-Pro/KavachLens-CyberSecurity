@@ -113,3 +113,4 @@ const OFFICIAL_DOMAINS = new Set([
   'digilocker.gov.in',
   'indiapost.gov.in',
   'licindia.in',
+  'airtel.in',
