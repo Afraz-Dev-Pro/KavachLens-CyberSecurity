@@ -21,3 +21,4 @@ describe('privacyGuard', () => {
       navigator: {
         sendBeacon: () => true,
       },
+      document: {
