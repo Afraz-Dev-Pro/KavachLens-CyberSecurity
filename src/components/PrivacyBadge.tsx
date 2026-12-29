@@ -81,3 +81,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             <button
               type="button"
               onClick={() => setOpen(false)}
+              aria-label="Close privacy telemetry panel"
