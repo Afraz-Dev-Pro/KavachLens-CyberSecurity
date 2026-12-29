@@ -626,7 +626,7 @@ export function ScannerLab({
                     );
                   })}
                 </div>
-              )}
+              ) : null}
             </div>
 
             <div className="whitespace-pre-wrap break-words rounded-xl border border-slate-800 bg-slate-950/90 p-4 font-mono text-sm leading-relaxed text-slate-200">
