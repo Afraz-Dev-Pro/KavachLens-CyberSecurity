@@ -912,6 +912,7 @@ export function ThreatScene({
                       </div>
                       <p className="mt-0.5 text-slate-400">{rule.indianContext}</p>
                     </li>
+                  ))}
     </section>
   );
 }
