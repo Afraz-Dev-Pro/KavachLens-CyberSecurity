@@ -160,3 +160,4 @@ export function assessLegitContext(
     }
 
     if (hasTransactionalPattern) {
+      safeSignals.push({
