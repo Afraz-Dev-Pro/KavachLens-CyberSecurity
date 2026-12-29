@@ -751,3 +751,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   }
 
   // Diminishing returns within identical rule categories prevent redundant noise inflation
+  const sortedRuleMatches = [...rawRuleMatches].sort(
