@@ -745,3 +745,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       rawRuleMatches.push({
         rule,
         matchedText: Array.from(matchedStrings),
+        spans: ruleSpans,
