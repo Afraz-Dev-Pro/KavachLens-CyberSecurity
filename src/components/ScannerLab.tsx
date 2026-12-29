@@ -15,3 +15,4 @@ export function ScannerLab({
           <h2 className="text-lg font-semibold text-slate-100">
             Live Scam Scanner (Stub)
           </h2>
+          <p className="text-sm text-slate-400">
