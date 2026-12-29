@@ -840,6 +840,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                     className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 font-mono text-[11px] font-medium tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
                       active
                         ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
+                        : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
           </div>
 
           {/* Recessed Sample List */}
