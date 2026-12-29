@@ -265,3 +265,4 @@ describe('KavachLens Core Engine', () => {
 
       try {
         const result = analyzeMessage(
+          'URGENT: S\u0412I KYC blocked! Visit https://sbi.verify-kyc.xyz/login or enter UPI PIN to receive Rs.1000'
