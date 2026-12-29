@@ -30,3 +30,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'Cashback approved Rs.2,500! Approve the UPI collect request and enter your UPI PIN to receive money into your account.';
       const result = analyzeMessage(msg);
+
+      expect(result.score).toBeGreaterThanOrEqual(50);
