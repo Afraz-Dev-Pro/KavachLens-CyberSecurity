@@ -50,6 +50,8 @@ const STAGE_POSITIONS: [number, number, number][] = [
   [2.2, -0.3, -0.35],
   [4.4, 0.35, 0.35],
 ];
+
+const STATUS_THEME: Record<
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
