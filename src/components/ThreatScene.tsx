@@ -26,6 +26,7 @@ import type {
   AttackStage,
   AttackStageStatus,
   HighlightSpan,
+  MatchedRule,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
