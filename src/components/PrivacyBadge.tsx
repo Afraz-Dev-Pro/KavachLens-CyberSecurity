@@ -67,3 +67,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
           role="dialog"
           aria-label="Local Execution & Zero-Network Telemetry"
           className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-emerald-500/30 bg-slate-950/95 p-4 shadow-2xl shadow-black/70 backdrop-blur-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-88"
+        >
