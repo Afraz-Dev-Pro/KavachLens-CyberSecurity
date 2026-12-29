@@ -523,6 +523,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
     setAmountInr('');
     setUtrNumber('');
     setBankOrApp('');
+  }, []);
   return (
     <div className="space-y-5">
       {/* Top Emergency Portals Strip */}
