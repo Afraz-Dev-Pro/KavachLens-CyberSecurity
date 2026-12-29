@@ -110,6 +110,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
       'Pushes the target toward an unverified shortener, spoofed login portal, sideloaded .apk drop, or remote-access tool like AnyDesk.',
     safeNote:
       'No malicious links, deceptive URL shorteners, APK payloads, or screen-sharing app demands were detected.',
+  },
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
