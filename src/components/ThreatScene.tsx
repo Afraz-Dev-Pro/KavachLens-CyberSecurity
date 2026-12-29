@@ -601,6 +601,7 @@ function AttackPath2DFlowchart({
               <div key={stage.id} className="relative flex flex-col">
                 <button
                   type="button"
+                  onClick={() => onSelect(stage)}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
