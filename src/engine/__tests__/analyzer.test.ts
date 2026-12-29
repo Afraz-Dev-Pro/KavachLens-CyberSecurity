@@ -17,3 +17,4 @@ describe('KavachLens Core Engine', () => {
       const result = analyzeMessage(msg);
 
       expect(result.score).toBeGreaterThanOrEqual(75);
+      expect(result.level).toBe('critical');
