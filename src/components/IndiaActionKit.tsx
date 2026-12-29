@@ -1106,6 +1106,8 @@ export const IndiaActionKit = memo(function IndiaActionKit({
 
       {/* Verified Helplines Directory + 5 Golden Safety Rules */}
       <VerifiedResourcesPanel resources={resources} />
+
+      <footer className="text-center text-xs text-zinc-400">
     </div>
   );
 });
