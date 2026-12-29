@@ -176,3 +176,4 @@ export function App() {
             onResetRules={handleResetRules}
             evaluateText={(text) => createPlaceholderAnalysis(text, rules)}
             onLoadInScanner={(text) => {
+              setInputText(text);
