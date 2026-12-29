@@ -126,6 +126,7 @@ export function App() {
               {TABS.map(({ id, label, icon: Icon }) => {
                 const isActive = activeTab === id;
                 return (
+                  <button
               >
                 <Icon className="h-4 w-4" />
                 {label}
