@@ -581,3 +581,5 @@ function buildAttackPath(
       : score >= 25
         ? 'triggered'
         : 'clear';
+
+  const impactRules = matchedRules.map((r) => r.ruleId);
