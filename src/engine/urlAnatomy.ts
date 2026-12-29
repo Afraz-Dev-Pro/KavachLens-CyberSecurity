@@ -66,3 +66,4 @@ const URL_SHORTENERS = new Set([
   'shorturl.at',
   'ow.ly',
   'goo.gl',
+  'tiny.cc',
