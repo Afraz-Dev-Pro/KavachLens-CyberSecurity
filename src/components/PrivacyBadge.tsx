@@ -29,3 +29,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
       if (event.key === 'Escape') {
         setOpen(false);
       }
+    };
