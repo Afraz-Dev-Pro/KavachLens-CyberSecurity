@@ -27,3 +27,4 @@ describe('KavachLens Core Engine', () => {
     });
 
     it('detects UPI Collect / QR receive money PIN trap even without a URL', () => {
+      const msg =
