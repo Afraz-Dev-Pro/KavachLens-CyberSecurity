@@ -847,3 +847,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
 
   const perSampleResults: EvalSampleResult[] = samples.map((sample) => {
     const result = analyzeMessage(sample.text, rules);
+    const predicted = result.score >= 50 ? 'scam' : 'legit';
