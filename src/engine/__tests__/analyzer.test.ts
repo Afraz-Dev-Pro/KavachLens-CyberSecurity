@@ -125,3 +125,4 @@ describe('KavachLens Core Engine', () => {
       const signals = extractSafeSignals(msg);
 
       expect(signals.every((s) => s.id === 'qualified-mimicry-warning')).toBe(true);
+    });
