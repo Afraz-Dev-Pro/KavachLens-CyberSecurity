@@ -254,3 +254,4 @@ flowchart LR
   Input --> Safe["safeSignals.ts (DLT Headers · Official .gov.in · Disclaimers)"]
   Safe --> Analyzer
   Analyzer --> Tab1["ScannerLab.tsx (Risk Gauge · URL Bar · Highlights · Why Safe?)"]
+  Analyzer --> Tab2["ThreatScene.tsx (Lazy 3D R3F Graph + 2D Lite Fallback)"]
