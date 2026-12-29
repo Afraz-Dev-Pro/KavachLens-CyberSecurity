@@ -41,3 +41,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       description: 'Detects PIN, OTP, CVV, or UPI Collect payment lures.',
       status: 'clear',
       matchedRules: [],
+    },
