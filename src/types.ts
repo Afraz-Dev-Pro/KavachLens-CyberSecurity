@@ -118,3 +118,5 @@ export interface AttackStage {
   /** Rule IDs that activated this attack stage. */
   matchedRules: string[];
 }
+
+/** Single configurable detection rule authored by Member 2 and evaluated by the engine. */
