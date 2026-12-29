@@ -326,3 +326,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
       );
       if (homoglyph.alwaysFlag || tokenMixedWithAscii || tokenMatchesBrand) {
         anomalies.push({
+          index: utf16Index,
