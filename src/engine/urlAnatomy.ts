@@ -411,3 +411,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('punycode_idn');
     riskContribution += 28;
   }
+
+  const rawAnomalies = inspectCharAnomalies(raw);
