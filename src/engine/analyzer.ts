@@ -555,3 +555,4 @@ function buildAttackPath(
         .map(() => 'TECH_URL_DECEPTION'),
     ])
   );
+  const stage4Rules = Array.from(
