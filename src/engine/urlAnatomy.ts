@@ -173,3 +173,4 @@ const LURE_TOKENS = [
   'kyc',
   'verify',
   'update',
+  'secure',
