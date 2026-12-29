@@ -729,3 +729,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
           collectRuleRegexMatches(
             regex,
             rule,
+            normalized,
