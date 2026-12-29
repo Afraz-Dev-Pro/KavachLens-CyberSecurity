@@ -1002,6 +1002,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                             <div className="space-y-1.5 pt-0.5">
                               <p className="font-mono text-[11px] font-semibold text-zinc-400">
                                 MATCHED RULE REASONING ({result.matchedRules.length})
+                              </p>
                             </div>
                           )}
                         </div>
