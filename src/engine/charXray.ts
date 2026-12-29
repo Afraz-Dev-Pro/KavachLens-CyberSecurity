@@ -246,3 +246,4 @@ function buildTokenMap(text: string): TokenInfo[] {
       hasAscii,
       normalizedAscii: normalized.toLowerCase().replace(/[^a-z0-9]/g, ''),
     });
+  }
