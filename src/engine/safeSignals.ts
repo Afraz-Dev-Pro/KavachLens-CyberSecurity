@@ -192,3 +192,4 @@ export function assessLegitContext(
     officialDomains,
     hasSecurityDisclaimer,
     hasTransactionalPattern,
+    hasCoercionOrTrap,
