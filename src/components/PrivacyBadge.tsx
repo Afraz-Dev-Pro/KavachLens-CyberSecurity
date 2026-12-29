@@ -108,3 +108,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 {guardStatus.cspEnforced ? "connect-src 'none'" : 'Guard Enforced'}
               </dd>
             </div>
+            <div className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5">
