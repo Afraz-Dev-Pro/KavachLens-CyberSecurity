@@ -22,3 +22,4 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 - Root configs (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `public/_redirects`, `.gitignore`)
 
 ### Member 2 — Detection Rules, Dataset & Evaluation Lab
+- `src/data/rules.ts` (Indian scam rule catalog implementing `ScamRule[]`)
