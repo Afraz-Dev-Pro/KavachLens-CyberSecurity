@@ -802,6 +802,7 @@ export function ScannerLab({
                               {u.path || '/'}{u.query}
                             </span>
                           </div>
+                        </div>
 
                     <div className="flex flex-wrap gap-1.5">
                       {u.userinfo && (
