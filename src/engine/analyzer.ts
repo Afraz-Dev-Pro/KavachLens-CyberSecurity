@@ -375,3 +375,4 @@ function buildCharAnomalyFindings(
   let totalScore = 0;
 
   const configs: Record<
+    CharAnomaly['type'],
