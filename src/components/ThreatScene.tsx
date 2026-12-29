@@ -851,6 +851,7 @@ export function ThreatScene({
                   : 'border-slate-800/90 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
               }`}
             >
+              <div className="flex items-center justify-between gap-1">
       </div>
     </section>
   );
