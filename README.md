@@ -246,3 +246,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
 ## Architecture & Project Structure
 
 ```mermaid
+flowchart LR
