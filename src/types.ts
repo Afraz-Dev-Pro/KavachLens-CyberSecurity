@@ -217,3 +217,4 @@ export interface EvalSampleResult {
   score: number;
   level: RiskLevel;
   latencyMs: number;
+  correct: boolean;
