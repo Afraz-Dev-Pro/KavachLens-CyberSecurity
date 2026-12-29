@@ -22,3 +22,4 @@ export function ScannerLab({
         {onNavigateTab && (
           <button
             type="button"
+            onClick={() => onNavigateTab('visualizer')}
