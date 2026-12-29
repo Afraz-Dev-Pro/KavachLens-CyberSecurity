@@ -315,6 +315,7 @@ export function ScannerLab({
     if (!trimmed) return;
     setSeverityFilter('all');
     const isDemoPreset = DEMO_SAMPLES.some((sample) => sample.text === inputText);
+    const delayMs = isDemoPreset ? 0 : 700;
   }, [inputText, analysis.score, analysis.level]);
 
   const safeHighlights = useMemo(
