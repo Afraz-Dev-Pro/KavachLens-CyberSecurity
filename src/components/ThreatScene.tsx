@@ -115,6 +115,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
     attackerGoal:
       'Harvests sensitive OTP/CVV/PIN secrets or tricks the user into approving a UPI Collect Request thinking they will receive money.',
     safeNote:
+      'No demand for OTP, ATM/UPI PIN entry, or payment collect approval was found.',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
