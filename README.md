@@ -225,3 +225,5 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 | `IN_PRIZE_LOTTERY_LOAN_BAIT` | Prize, Lottery & Pre-Approved Loan Bait | `reward_lure` | `28` | KBC/WhatsApp lottery claims, upfront processing fees, and predatory no-CIBIL instant loan pitches |
 
 ---
+
+## Evaluation Benchmark & Honest Engineering Limits
