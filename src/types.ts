@@ -78,3 +78,4 @@ export type CharAnomalyType = 'homoglyph' | 'zwsp' | 'bidi' | 'control';
 export interface CharAnomaly {
   /** Zero-based character index in the raw input text. */
   index: number;
+  /** The exact raw character found at `index`. */
