@@ -498,3 +498,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       isShortener: false,
       riskContribution: 0,
     };
+  }
