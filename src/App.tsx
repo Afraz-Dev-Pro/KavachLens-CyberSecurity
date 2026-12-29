@@ -141,3 +141,4 @@ export function App() {
                 onClick={() => setActiveTab(id)}
                 className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
                   active
+                    ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-200'
