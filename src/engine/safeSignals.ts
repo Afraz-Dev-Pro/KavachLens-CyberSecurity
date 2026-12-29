@@ -158,3 +158,5 @@ export function assessLegitContext(
           'Contains standard RBI/bank protective language warning users never to share OTP, PIN, or CVV.',
       });
     }
+
+    if (hasTransactionalPattern) {
