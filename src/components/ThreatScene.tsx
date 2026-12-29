@@ -11,3 +11,4 @@ function ShieldCoreMesh({ score }: { score: number }) {
       <icosahedronGeometry args={[1.25, 1]} />
       <meshStandardMaterial color={color} wireframe emissive={color} emissiveIntensity={0.45} />
     </mesh>
+  );
