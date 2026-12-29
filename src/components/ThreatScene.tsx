@@ -380,6 +380,7 @@ function StageNodeMesh({
 
       <mesh ref={ringRef} rotation={[Math.PI / 2.6, 0.2, 0]}>
         <torusGeometry args={[0.68, 0.03, 12, 40]} />
+        <meshStandardMaterial
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
