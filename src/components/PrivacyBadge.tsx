@@ -93,3 +93,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               <dt className="text-slate-400">Outbound Network</dt>
               <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300">
                 0 calls · 0 B
+              </dd>
