@@ -114,3 +114,4 @@ const SPOOFABLE_BRANDS = new Set([
   'kotak',
   'pnb',
   'bob',
+  'paytm',
