@@ -70,3 +70,4 @@ export function installPrivacyGuard(
       lastBlockedTarget = target;
       return Promise.reject(
         new Error(`KavachLens PrivacyGuard blocked outbound fetch: ${target}`)
+      );
