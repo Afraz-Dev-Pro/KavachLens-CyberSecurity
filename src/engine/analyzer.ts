@@ -78,3 +78,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'aadhaar linked to crime',
       'money laundering case',
       'rbi verification account',
+    ],
