@@ -844,6 +844,7 @@ export function ThreatScene({
             <button
               key={stage.id}
               type="button"
+              onClick={() => handleSelectStage(stage)}
       </div>
     </section>
   );
