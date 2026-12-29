@@ -15,3 +15,4 @@ import type {
   Severity,
 } from '../types';
 import { inspectCharAnomalies, normalizeTextWithOffsetMap } from './charXray';
+import { assessLegitContext } from './safeSignals';
