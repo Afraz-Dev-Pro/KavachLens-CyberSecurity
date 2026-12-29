@@ -13,6 +13,7 @@ import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import {
   AlertTriangle,
+  Box,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
