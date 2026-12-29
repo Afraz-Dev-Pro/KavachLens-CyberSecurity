@@ -450,3 +450,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     const domainBrand = detectBrandInText(domainLabel);
     if (domainBrand && !isShortener) {
       flags.push(`brand_lookalike_domain:${domainBrand}`);
+      riskContribution += 28;
