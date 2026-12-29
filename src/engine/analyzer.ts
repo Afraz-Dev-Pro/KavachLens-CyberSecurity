@@ -310,3 +310,4 @@ function collectRuleRegexMatches(
     ruleSpans.push({
       start: mapped.start,
       end: mapped.end,
+      text: rawSlice,
