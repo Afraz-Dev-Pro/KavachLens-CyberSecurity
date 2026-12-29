@@ -1115,6 +1115,7 @@ export const ScannerLab = memo(function ScannerLab({
           </div>
         </section>
       )}
+      {/* Bottom Action Kit CTA Banner */}
     </div>
   );
 });
