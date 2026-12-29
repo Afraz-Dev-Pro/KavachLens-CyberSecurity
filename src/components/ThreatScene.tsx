@@ -469,6 +469,7 @@ interface CameraControllerProps {
 
 function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
+  const { camera, size } = useThree();
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
