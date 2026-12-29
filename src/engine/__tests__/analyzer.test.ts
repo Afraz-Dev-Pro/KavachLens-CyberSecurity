@@ -80,3 +80,4 @@ describe('KavachLens Core Engine', () => {
         if (i > 0) {
           expect(span.start).toBeGreaterThanOrEqual(result.highlights[i - 1].end);
         }
+      }
