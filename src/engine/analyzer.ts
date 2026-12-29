@@ -580,3 +580,4 @@ function buildAttackPath(
       ? 'critical'
       : score >= 25
         ? 'triggered'
+        : 'clear';
