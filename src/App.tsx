@@ -170,3 +170,4 @@ export function App() {
 
         {activeTab === 'eval' && (
           <RulesEvalLab
+            rules={rules}
