@@ -304,3 +304,5 @@ function collectRuleRegexMatches(
       rawEndMap
     );
     if (!mapped) continue;
+
+    const rawSlice = rawText.slice(mapped.start, mapped.end);
