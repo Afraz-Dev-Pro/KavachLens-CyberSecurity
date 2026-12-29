@@ -42,3 +42,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     ],
     indianContext: 'Common SBI/HDFC/ICICI and TRAI SIM deactivation phishing lure in India.',
   },
+  {
