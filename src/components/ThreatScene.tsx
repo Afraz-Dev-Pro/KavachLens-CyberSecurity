@@ -108,6 +108,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
   'delivery-vector': {
     attackerGoal:
       'Pushes the target toward an unverified shortener, spoofed login portal, sideloaded .apk drop, or remote-access tool like AnyDesk.',
+    safeNote:
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
