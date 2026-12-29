@@ -770,6 +770,7 @@ export function ThreatScene({
                 ? 'WebGL context recovered into 2D Lite Mode'
                 : undefined
           }
+        />
       </div>
     </section>
   );
