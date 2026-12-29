@@ -456,3 +456,4 @@ function buildCharAnomalyFindings(
         reason: item.looksLike
           ? `${item.name} (${item.codePoint}) spoofing ASCII '${item.looksLike}'`
           : `${item.name} (${item.codePoint}) hidden inside token`,
+      });
