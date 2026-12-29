@@ -572,6 +572,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               moneyDebited
                 ? 'border-rose-500/60 bg-rose-500/[0.11] hover:border-rose-400'
                 : 'border-rose-500/35 bg-rose-500/[0.06] hover:border-rose-400/70'
+            }`}
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200">
