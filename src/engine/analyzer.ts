@@ -14,3 +14,4 @@ import type {
   ScamRule,
   Severity,
 } from '../types';
+import { inspectCharAnomalies, normalizeTextWithOffsetMap } from './charXray';
