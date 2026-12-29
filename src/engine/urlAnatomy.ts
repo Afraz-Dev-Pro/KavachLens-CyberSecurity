@@ -29,3 +29,4 @@ const MULTI_LEVEL_TLDS = new Set([
 const RISKY_TLDS = new Set([
   'xyz',
   'top',
+  'click',
