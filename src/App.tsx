@@ -137,6 +137,7 @@ export function App() {
                         : 'border-slate-800/90 bg-slate-900/50 text-slate-400 hover:border-slate-700 hover:text-slate-200'
                     }`}
                   >
+                    <Icon className="h-4 w-4" />
               >
                 <Icon className="h-4 w-4" />
                 {label}
