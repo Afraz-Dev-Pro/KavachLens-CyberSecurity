@@ -304,3 +304,4 @@ KavachLens/
 **Prerequisites:** Node.js `>= 22` and `npm`.
 
 ```bash
+# 1. Clone the repository
