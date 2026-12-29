@@ -194,3 +194,4 @@ export interface FailureCase {
   /** Ground-truth label expected by human reviewers. */
   expected: SampleLabel;
   /** Label predicted by naive or earlier heuristics. */
+  predicted: SampleLabel;
