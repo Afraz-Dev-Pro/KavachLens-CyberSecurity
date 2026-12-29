@@ -23,3 +23,4 @@ const INVISIBLE_CHARS: Record<number, InvisibleCharSpec> = {
   0x200f: { name: 'Right-to-Left Mark (RLM)', type: 'bidi' },
   0x202a: { name: 'Left-to-Right Embedding (LRE)', type: 'bidi' },
   0x202b: { name: 'Right-to-Left Embedding (RLE)', type: 'bidi' },
+  0x202c: { name: 'Pop Directional Formatting (PDF)', type: 'bidi' },
