@@ -527,3 +527,5 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
   const { normalized, rawStartMap, rawEndMap } = normalizeTextWithOffsetMap(text);
   const results: ExtractedUrlSpan[] = [];
   const seenRanges = new Set<string>();
+
+  const urlRegex =
