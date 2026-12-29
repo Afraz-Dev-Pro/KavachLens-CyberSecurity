@@ -693,3 +693,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const charAnomalies = inspectCharAnomalies(text);
   const { normalized, rawStartMap, rawEndMap } = normalizeTextWithOffsetMap(text);
   const extractedUrls = extractUrlsWithSpans(text);
+  const urls = extractedUrls.map((entry) => entry.anatomy);
