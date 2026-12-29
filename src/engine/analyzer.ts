@@ -492,3 +492,4 @@ function buildUrlFindings(
       name: 'Suspicious / Spoofed URL Anatomy',
       category: 'link_deception',
       weight: 45,
+      scoreContribution: totalScore,
