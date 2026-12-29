@@ -238,3 +238,4 @@ function buildTokenMap(text: string): TokenInfo[] {
       } else {
         normalized += ch;
       }
+    }
