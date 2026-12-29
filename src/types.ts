@@ -49,3 +49,4 @@ export interface UrlAnatomy {
   protocol: string;
   /** Optional `@` userinfo credential trap segment (e.g., `sbi.co.in@`). */
   userinfo: string;
+  /** Subdomain portion preceding the registrable domain (e.g., `kyc-verify.hdfc`). */
