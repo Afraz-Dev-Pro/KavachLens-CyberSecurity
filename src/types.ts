@@ -15,3 +15,4 @@ export type RuleCategory =
   | 'credential_harvest'
   | 'reward_lure'
   | 'obfuscation'
+  | 'remote_access'
