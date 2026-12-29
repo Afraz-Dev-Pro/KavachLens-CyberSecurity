@@ -63,3 +63,4 @@ describe('KavachLens Core Engine', () => {
 
       expect(result.score).toBeGreaterThanOrEqual(75);
       expect(result.level).toBe('critical');
+      expect(result.matchedRules.some((r) => r.category === 'remote_access')).toBe(true);
