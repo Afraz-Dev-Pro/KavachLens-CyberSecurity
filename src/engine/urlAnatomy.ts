@@ -146,3 +146,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'rbi',
   'uidai',
   'aadhaar',
+  'aadhar',
