@@ -362,3 +362,5 @@ function buildCharAnomalyFindings(
   if (anomalies.length === 0) {
     return { matchedRules: [], highlights: [], totalScore: 0 };
   }
+
+  const byType = new Map<CharAnomaly['type'], CharAnomaly[]>();
