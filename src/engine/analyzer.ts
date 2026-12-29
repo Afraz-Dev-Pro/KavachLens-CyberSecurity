@@ -215,3 +215,4 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
     if (!existingIds.has(fallback.id)) {
       merged.push(fallback);
     }
+  }
