@@ -252,3 +252,4 @@ function isValidIpv4(host: string): boolean {
 }
 
 function isIpv6Host(host: string): boolean {
+  return host.startsWith('[') && host.endsWith(']') && host.includes(':');
