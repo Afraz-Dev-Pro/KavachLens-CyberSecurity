@@ -89,3 +89,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 ---
 
 ## Feature Walkthrough & Live Screenshots
+
+> **Explore Live:** **[https://kavachlens.cybersecuritytool.workers.dev/](https://kavachlens.cybersecuritytool.workers.dev/)**
