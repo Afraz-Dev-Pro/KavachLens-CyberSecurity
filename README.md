@@ -190,3 +190,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 </div>
 
 ---
+
+### Mobile-First Ergonomics (`375×812`)
