@@ -251,3 +251,4 @@ export interface SafetyResource {
   /** Official helpline, portal, or action title. */
   title: string;
   /** Functional grouping for filtering and action cards. */
+  category: SafetyResourceCategory;
