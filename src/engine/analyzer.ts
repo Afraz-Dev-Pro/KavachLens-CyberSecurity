@@ -465,3 +465,4 @@ function buildCharAnomalyFindings(
     highlights,
     totalScore: Math.min(45, totalScore),
   };
+}
