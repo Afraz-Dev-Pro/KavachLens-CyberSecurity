@@ -33,3 +33,4 @@ function isAllowedDevLocalTarget(target: string, isDev: boolean): boolean {
   if (!isDev) return false;
   return (
     target.startsWith('/') ||
+    target.startsWith('http://localhost:') ||
