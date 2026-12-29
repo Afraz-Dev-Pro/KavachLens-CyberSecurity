@@ -576,7 +576,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200">
-                24&times;7 GOLDEN HOUR FREEZE
+                24&times;7 GOLDEN HOUR
               </span>
               <PhoneCall className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
             </div>
