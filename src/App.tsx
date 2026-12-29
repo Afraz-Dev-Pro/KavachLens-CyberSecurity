@@ -73,3 +73,4 @@ function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): Analy
             detail: `${enabledCount} rules loaded. Full zero-latency analyzer engine is scheduled for Phase 2.`,
           },
         ]
+      : [],
