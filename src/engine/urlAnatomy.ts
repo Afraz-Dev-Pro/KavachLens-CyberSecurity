@@ -314,3 +314,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     /\[\.\]|\(\.\)|\[dot\]/i.test(normalizedCandidate);
 
   let cleaned = normalizedCandidate
+    .replace(/^hxxps:\/\//i, 'https://')
