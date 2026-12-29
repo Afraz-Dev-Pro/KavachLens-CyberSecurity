@@ -200,3 +200,4 @@ const KNOWN_BARE_TLDS = new Set([
   'com',
   'in',
   'org',
+  'net',
