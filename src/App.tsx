@@ -181,6 +181,7 @@ export function App() {
             inputText={inputText}
             onInputChange={setInputText}
             analysis={analysisResult}
+            rules={activeRules}
             onNavigateTab={setActiveTab}
           />
         )}
