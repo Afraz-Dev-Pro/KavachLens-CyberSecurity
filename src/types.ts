@@ -314,3 +314,4 @@ export interface RulesEvalLabProps {
   onResetRules?: () => void;
   evaluateText?: (text: string) => AnalysisResult;
   onLoadInScanner?: (text: string) => void;
+}
