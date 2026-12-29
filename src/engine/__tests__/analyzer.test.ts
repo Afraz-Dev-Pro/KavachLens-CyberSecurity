@@ -24,3 +24,4 @@ describe('KavachLens Core Engine', () => {
       expect(result.attackPath).toHaveLength(5);
       expect(result.attackPath[4].status).toBe('critical');
       expect(result.safeSignals).toHaveLength(0);
+    });
