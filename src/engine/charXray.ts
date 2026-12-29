@@ -375,3 +375,5 @@ export function normalizeObfuscatedText(text: string): string {
     if (isControlCodePoint(cp)) {
       continue;
     }
+
+    const homoglyph = lookupHomoglyph(cp);
