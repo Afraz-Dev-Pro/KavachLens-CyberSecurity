@@ -820,6 +820,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                   ncrpSafe
                     ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
                     : 'border-amber-500/45 bg-amber-500/15 text-amber-200'
+                }`}
           </div>
 
           {/* Structured Form Grid */}
