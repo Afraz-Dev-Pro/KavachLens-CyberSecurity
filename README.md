@@ -130,3 +130,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 
 <div align="center">
   <img src="docs/screenshots/05-attack-path-3d.png" alt="Interactive 3D Attack-Path Forensics Visualizer rendered on dark #05070B canvas" width="95%" />
+  <br />
