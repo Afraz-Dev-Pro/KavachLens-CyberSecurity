@@ -3,3 +3,4 @@ import type {
   AnalysisResult,
   AttackStage,
   AttackStageStatus,
+  CharAnomaly,
