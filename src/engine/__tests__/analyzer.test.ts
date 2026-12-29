@@ -129,3 +129,4 @@ describe('KavachLens Core Engine', () => {
   });
 
   describe('Homoglyph, ZWSP, and BiDi character X-Ray', () => {
+    it('detects Cyrillic lookalikes, ZWSP, and BiDi override with exact indices', () => {
