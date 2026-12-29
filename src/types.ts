@@ -85,3 +85,4 @@ export interface CharAnomaly {
   /** Descriptive Unicode/forensic character name. */
   name: string;
   /** Classification of evasion technique. */
+  type: CharAnomalyType;
