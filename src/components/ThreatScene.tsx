@@ -598,6 +598,7 @@ function AttackPath2DFlowchart({
             const theme = STATUS_THEME[stage.status];
             const isSelected = stage.id === selectedId;
             return (
+              <div key={stage.id} className="relative flex flex-col">
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
