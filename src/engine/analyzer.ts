@@ -493,3 +493,4 @@ function buildUrlFindings(
       category: 'link_deception',
       weight: 45,
       scoreContribution: totalScore,
+      matchedText: riskySpans.map((entry) => entry.anatomy.raw),
