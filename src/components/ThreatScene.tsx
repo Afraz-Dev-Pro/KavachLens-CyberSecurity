@@ -22,6 +22,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type {
+  AnalysisResult,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
