@@ -5,3 +5,4 @@ export function ScannerLab({
   inputText,
   onInputChange,
   analysis,
+  rules,
