@@ -394,6 +394,7 @@ function StageNodeMesh({
         <meshBasicMaterial
           color={theme.beam}
           transparent
+          opacity={isSelected ? 0.65 : 0.24}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
