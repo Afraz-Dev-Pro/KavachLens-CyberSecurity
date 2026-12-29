@@ -762,3 +762,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const HIGH_IMPACT_CATEGORIES = new Set<RuleCategory>([
     'upi_payment',
     'remote_access',
+    'credential_harvest',
