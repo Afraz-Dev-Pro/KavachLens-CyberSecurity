@@ -280,3 +280,4 @@ function splitRegistrableDomain(host: string): {
   }
 
   return {
+    subdomain: labels.slice(0, -2).join('.'),
