@@ -5,3 +5,4 @@ export const SCAM_RULES: ScamRule[] = [
   {
     id: 'IN_KYC_URGENCY',
     name: 'Urgent KYC / Account Suspension Threat',
+    category: 'urgency',
