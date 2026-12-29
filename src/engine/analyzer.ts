@@ -40,3 +40,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'kyc\\s+(?:is\\s+|has\\s+)?(?:pending|expir\\w*|suspend\\w*|block\\w*|deactivat\\w*)',
       '(?:bank|sbi|hdfc|icici|axis|account|sim|netbanking)\\s+(?:will\\s+be\\s+|is\\s+)?(?:blocked|suspended|deactivated|closed)\\s*(?:today|within|\\d+|immediately)?',
     ],
+    indianContext: 'Common SBI/HDFC/ICICI and TRAI SIM deactivation phishing lure in India.',
