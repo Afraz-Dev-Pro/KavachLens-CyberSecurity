@@ -101,6 +101,7 @@ export function App() {
               <ShieldCheck className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-slate-950 text-emerald-400" />
             </div>
             <div className="min-w-0">
+              <h1 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
               </p>
             </div>
           </div>
