@@ -53,3 +53,5 @@ export function RulesEvalLab({
     </section>
   );
 }
+
+export default RulesEvalLab;
