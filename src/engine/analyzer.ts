@@ -420,3 +420,4 @@ function buildCharAnomalyFindings(
     const summaryTokens = Array.from(
       new Set(
         list.map((item) =>
+          item.looksLike
