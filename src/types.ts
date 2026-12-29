@@ -272,3 +272,4 @@ export interface AnalysisResult {
   level: RiskLevel;
   /** Client-side synchronous execution time in milliseconds. */
   latencyMs: number;
+  /** Triggered rules and technical findings with score breakdown. */
