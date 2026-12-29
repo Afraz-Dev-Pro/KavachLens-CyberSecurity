@@ -143,3 +143,5 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 </div>
 
 ---
+
+### Tab 3 — Rules & Evaluation Lab (`RulesEvalLab`)
