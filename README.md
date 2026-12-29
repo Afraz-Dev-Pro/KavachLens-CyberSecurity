@@ -366,3 +366,5 @@ B.Tech CSE (IoT, Cybersecurity & Blockchain), Heritage Institute of Technology, 
 | **`@danishhossain12345-pixel`** | **[`github.com/danishhossain12345-pixel`](https://github.com/danishhossain12345-pixel)** | 14-Rule Indian scam catalog (`rules.ts`), 60-sample anonymized evaluation dataset (`dataset.json`), honest failure studies (`failureCases.ts`) & Rules Evaluation Lab (`RulesEvalLab.tsx`) |
 
 ---
+
+## Disclaimer
