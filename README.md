@@ -231,3 +231,4 @@ All 14 configurable rules in [src/data/rules.ts](src/data/rules.ts) run alongsid
 Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer.ts) across all **60 anonymized samples** ([src/data/dataset.json](src/data/dataset.json)) at the balanced cutoff threshold (`>= 50 / 100`):
 
 - **Dataset Composition (`60` samples, `32` categories):** `40` scam · `20` legitimate tricky alerts · Channels: `SMS` (`25`), `WhatsApp` (`20`), `Email` (`8`), `UPI` (`5`), `Call` (`2`).
+- **Confusion Matrix & Metrics:**
