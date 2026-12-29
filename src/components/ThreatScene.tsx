@@ -924,6 +924,7 @@ export function ThreatScene({
                       {ruleId}
                     </span>
                   ))}
+                </div>
     </section>
   );
 }
