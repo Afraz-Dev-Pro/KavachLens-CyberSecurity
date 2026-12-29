@@ -929,6 +929,8 @@ export function ThreatScene({
                 <p className="mt-1 text-xs text-slate-500">No adversarial rules triggered here.</p>
               )}
             </div>
+
+            <div>
     </section>
   );
 }
