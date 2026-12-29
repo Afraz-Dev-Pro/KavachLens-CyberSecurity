@@ -36,5 +36,6 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
 
     for (const sample of dataset) {
       expect(sample.id.length).toBeGreaterThan(0);
+      expect(['SMS', 'WhatsApp', 'UPI', 'Email', 'Call']).toContain(sample.channel);
   });
 });
