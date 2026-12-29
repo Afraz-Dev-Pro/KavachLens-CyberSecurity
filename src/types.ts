@@ -53,3 +53,4 @@ export interface UrlAnatomy {
   subdomain: string;
   /** Core domain label + TLD host target (e.g., `bit.ly` or `example.xyz`). */
   domain: string;
+  /** Top-level domain suffix (e.g., `in`, `com`, `xyz`, `top`). */
