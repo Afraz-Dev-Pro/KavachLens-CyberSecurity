@@ -594,7 +594,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             href="https://cybercrime.gov.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="kl-pressable group flex min-h-[112px] flex-col justify-between rounded-xl border border-sky-500/35 bg-sky-500/[0.07] p-4 hover:border-sky-400 hover:bg-sky-500/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="kl-pressable group flex min-h-[120px] flex-col justify-between rounded-xl border border-sky-500/35 bg-sky-500/[0.07] p-4 hover:border-sky-400 hover:bg-sky-500/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-200">
