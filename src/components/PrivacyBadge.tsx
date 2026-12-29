@@ -94,3 +94,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300">
                 0 calls · 0 B
               </dd>
+            </div>
