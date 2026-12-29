@@ -19,3 +19,4 @@ function createPlaceholderAttackPath(): AttackStage[] {
       matchedRules: [],
     },
     {
+      id: 'authority',
