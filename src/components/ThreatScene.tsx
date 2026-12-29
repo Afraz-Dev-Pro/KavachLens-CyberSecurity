@@ -560,6 +560,7 @@ function AttackPath2DFlowchart({
         <svg
           aria-hidden="true"
           viewBox="0 0 1000 80"
+          preserveAspectRatio="none"
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
