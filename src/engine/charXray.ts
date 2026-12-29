@@ -370,3 +370,4 @@ export function normalizeObfuscatedText(text: string): string {
         out += ch;
       }
       continue;
+    }
