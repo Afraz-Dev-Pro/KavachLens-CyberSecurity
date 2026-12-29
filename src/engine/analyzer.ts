@@ -755,3 +755,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     (a, b) => b.rule.weight - a.rule.weight
   );
   const categoryHits = new Map<RuleCategory, number>();
+  const matchedRules: MatchedRule[] = [];
