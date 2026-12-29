@@ -905,6 +905,7 @@ export function ThreatScene({
                     <li
                       key={rule.ruleId}
                       className="rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-2 text-xs"
+                    >
     </section>
   );
 }
