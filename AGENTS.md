@@ -43,3 +43,5 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 - **Member 3:** Works on branch **`member3-scanner-kit`**, commits only to Member 3-owned files, pushes to `origin member3-scanner-kit`, and opens a PR into `main`. Member 1 merges via Phase 4.
 
 ### Pre-Commit Verification Gate
+
+Before every commit or PR push, run:
