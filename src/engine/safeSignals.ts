@@ -132,3 +132,5 @@ export function assessLegitContext(
   }
 
   const safeSignals: SafeSignal[] = [];
+
+  if (!conflictingHighRisk) {
