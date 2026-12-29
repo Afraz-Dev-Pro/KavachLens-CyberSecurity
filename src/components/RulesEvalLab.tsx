@@ -836,6 +836,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                     key={pill.key}
                     type="button"
                     onClick={() => setMatrixFilter(pill.key)}
+                    aria-pressed={active}
           </div>
 
           {/* Recessed Sample List */}
