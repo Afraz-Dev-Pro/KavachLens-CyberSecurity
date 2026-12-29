@@ -94,3 +94,4 @@ export function assessLegitContext(
       dltHeaderMatch: null,
       hasOfficialDomain: false,
       officialDomains: [],
+      hasSecurityDisclaimer: false,
