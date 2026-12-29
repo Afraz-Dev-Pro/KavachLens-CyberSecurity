@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { IndiaActionKit } from './components/IndiaActionKit';
+import { PrivacyBadge } from './components/PrivacyBadge';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
 import { ThreatScene } from './components/ThreatScene';
