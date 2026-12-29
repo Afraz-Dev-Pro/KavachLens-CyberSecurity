@@ -21,6 +21,7 @@ interface TabConfig {
   id: AppTab;
   label: string;
   mobileLabel: string;
+  icon: typeof Activity;
 }
 
 const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
