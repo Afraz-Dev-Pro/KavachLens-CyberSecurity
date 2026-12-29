@@ -36,3 +36,4 @@ export function ThreatScene({ analysis, inputText = '' }: ThreatSceneProps) {
           <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={0.8} />
         </Canvas>
       </div>
+    </section>
