@@ -107,3 +107,5 @@ export function App() {
       prev.map((rule) => (rule.id === ruleId ? { ...rule, weight } : rule))
     );
   };
+
+  const handleResetRules = () => {
