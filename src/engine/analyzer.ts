@@ -433,3 +433,4 @@ function buildCharAnomalyFindings(
       category: 'obfuscation',
       weight: cfg.cap,
       scoreContribution: contribution,
+      matchedText: summaryTokens.slice(0, 5),
