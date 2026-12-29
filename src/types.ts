@@ -58,3 +58,4 @@ export interface UrlAnatomy {
   /** Pathname component including leading `/`. */
   path: string;
   /** Raw query string starting with `?` when present. */
+  query: string;
