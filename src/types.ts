@@ -88,3 +88,4 @@ export interface CharAnomaly {
   type: CharAnomalyType;
   /** Expected ASCII lookalike character when `type === 'homoglyph'`. */
   looksLike?: string;
+}
