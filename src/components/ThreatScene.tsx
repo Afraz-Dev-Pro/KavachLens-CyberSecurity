@@ -609,6 +609,7 @@ function AttackPath2DFlowchart({
                       ? 'border-cyan-300/80 ring-1 ring-cyan-400/50 shadow-[0_0_24px_rgba(34,211,238,0.18)]'
                       : theme.border
                   }`}
+                >
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
