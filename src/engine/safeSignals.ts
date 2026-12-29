@@ -41,3 +41,4 @@ const NEGATION_BEFORE_ASK_PATTERN = /\b(?:never|not|don'?t|avoid|refuse)(?:\s+to
 const COERCION_OR_TRAP_PATTERNS = [
   /\b(?:approve|accept)\s+(?:the\s+)?(?:collect\s+request|payment\s+request)\b/i,
   /\b(?:scan\s+qr\s+(?:code\s+)?to\s+receive|receive\s+(?:rs\.?|inr)\s*\d+\s+via\s+upi\s+pin)\b/i,
+  /\b(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid)\b/i,
