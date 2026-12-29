@@ -191,3 +191,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
   for (const [start, style] of mathAlphaStarts) {
     if (cp >= start && cp < start + 26) {
       const ascii = String.fromCharCode(cp - start + 65);
+      return { looksLike: ascii, name: `${style} Capital ${ascii}`, alwaysFlag: true };
