@@ -261,3 +261,4 @@ export interface SafetyResource {
   /** Ordered immediate response steps for victims or targets. */
   steps: string[];
   /** Whether the helpline operates 24x7. */
+  available24x7?: boolean;
