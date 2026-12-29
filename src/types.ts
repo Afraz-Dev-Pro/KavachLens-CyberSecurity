@@ -278,3 +278,4 @@ export interface AnalysisResult {
   highlights: HighlightSpan[];
   /** Extracted and dissected URLs/links found in the message. */
   urls: UrlAnatomy[];
+  /** Unicode homoglyph, zero-width, bidi, and control character anomalies. */
