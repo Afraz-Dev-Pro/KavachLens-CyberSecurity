@@ -54,3 +54,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
         </span>
         <Lock className="h-3.5 w-3.5 text-emerald-300" />
+        <span className="whitespace-nowrap">
