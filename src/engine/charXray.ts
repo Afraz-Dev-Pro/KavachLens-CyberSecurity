@@ -325,3 +325,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
         activeToken && SPOOFABLE_BRANDS.has(activeToken.normalizedAscii)
       );
       if (homoglyph.alwaysFlag || tokenMixedWithAscii || tokenMatchesBrand) {
+        anomalies.push({
