@@ -244,6 +244,7 @@ function createStageLabelTexture(
   ctx.closePath();
 
   ctx.fillStyle = isSelected ? 'rgba(15, 23, 42, 0.96)' : 'rgba(2, 6, 23, 0.88)';
+  ctx.fill();
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
