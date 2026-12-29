@@ -3,3 +3,4 @@ export {
   inspectCharAnomalies,
   lookupHomoglyph,
   normalizeObfuscatedText,
+  normalizeTextWithOffsetMap,
