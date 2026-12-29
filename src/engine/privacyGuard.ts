@@ -4,3 +4,5 @@ export interface PrivacyGuardStatus {
   blockedAttempts: number;
   lastBlockedTarget: string | null;
 }
+
+export interface GuardableGlobal {
