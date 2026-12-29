@@ -513,3 +513,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     isIpAddress,
     isPunycode,
     isShortener,
+    riskContribution: Math.min(100, riskContribution),
