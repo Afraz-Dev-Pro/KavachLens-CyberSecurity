@@ -64,3 +64,4 @@ function hasNonNegatedCredentialAsk(text: string): boolean {
     }
   }
   return false;
+}
