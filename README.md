@@ -185,3 +185,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 
 <div align="center">
   <img src="docs/screenshots/10-action-kit-whatsapp-checklist.png" alt="1930/NCRP Complaint Summary Generator, Hindi WhatsApp Family Alert Card, and Evidence Checklist" width="95%" />
+  <br />
