@@ -553,6 +553,7 @@ function AttackPath2DFlowchart({
           <AlertTriangle className="h-3.5 w-3.5" />
           <span>{reason}</span>
         </div>
+      )}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
