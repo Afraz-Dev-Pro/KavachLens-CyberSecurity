@@ -853,6 +853,7 @@ export function ThreatScene({
             >
               <div className="flex items-center justify-between gap-1">
                 <span className="font-mono text-[10px]">Step 0{stage.step}</span>
+                <span className={`font-semibold ${theme.text}`}>{theme.label}</span>
       </div>
     </section>
   );
