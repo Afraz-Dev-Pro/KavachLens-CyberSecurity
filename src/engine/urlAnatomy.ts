@@ -297,3 +297,4 @@ function detectBrandInText(haystack: string): string | undefined {
   const lower = haystack.toLowerCase();
   const tokens = lower.split(/[^a-z0-9]+/).filter(Boolean);
   for (const brand of INDIAN_BRAND_KEYWORDS) {
+    if (tokens.includes(brand)) return brand;
