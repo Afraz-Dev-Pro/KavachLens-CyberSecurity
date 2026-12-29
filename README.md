@@ -249,3 +249,4 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
 flowchart LR
   Input["User Input / Sample Chip (SMS · WhatsApp · UPI · URL)"] --> XRay["charXray.ts (Homoglyphs · ZWSP · BiDi)"]
   Input --> Url["urlAnatomy.ts (Slicing · Lookalikes · Shorteners)"]
+  XRay --> Analyzer["analyzer.ts (14 ScamRules + Diminishing Scoring)"]
