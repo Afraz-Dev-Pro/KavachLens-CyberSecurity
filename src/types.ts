@@ -43,3 +43,4 @@ export interface HighlightSpan {
 
 /** Structural breakdown and risk flags for an extracted URL or domain token. */
 export interface UrlAnatomy {
+  /** Original raw URL string as extracted from the input text. */
