@@ -114,3 +114,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     description:
       'Detects requests to install AnyDesk, TeamViewer, QuickSupport, or sideloaded Android .apk files.',
     keywords: [
+      'download anydesk',
