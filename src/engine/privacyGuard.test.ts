@@ -16,3 +16,4 @@ describe('privacyGuard', () => {
     const fakeGlobal: GuardableGlobal & {
       fetch: (...args: unknown[]) => Promise<unknown>;
       navigator: { sendBeacon: (url: string | URL, data?: unknown) => boolean };
+    } = {
