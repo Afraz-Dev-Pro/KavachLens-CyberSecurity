@@ -843,6 +843,7 @@ export function ThreatScene({
           return (
             <button
               key={stage.id}
+              type="button"
       </div>
     </section>
   );
