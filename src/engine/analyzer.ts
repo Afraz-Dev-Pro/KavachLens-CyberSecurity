@@ -537,3 +537,4 @@ function buildAttackPath(
       ...extractedUrls
         .filter((u) =>
           u.anatomy.flags.some(
+            (f) =>
