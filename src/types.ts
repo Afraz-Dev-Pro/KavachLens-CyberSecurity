@@ -52,3 +52,4 @@ export interface UrlAnatomy {
   /** Subdomain portion preceding the registrable domain (e.g., `kyc-verify.hdfc`). */
   subdomain: string;
   /** Core domain label + TLD host target (e.g., `bit.ly` or `example.xyz`). */
+  domain: string;
