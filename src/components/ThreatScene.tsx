@@ -570,6 +570,7 @@ function AttackPath2DFlowchart({
             const strokeColor = STATUS_THEME[linkStatus].beam;
             return (
               <g key={stage.id}>
+                <line
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
