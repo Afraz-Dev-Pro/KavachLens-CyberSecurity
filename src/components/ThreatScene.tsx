@@ -73,6 +73,7 @@ const STATUS_THEME: Record<
     label: 'Clear',
   },
   triggered: {
+    primary: '#f59e0b',
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
