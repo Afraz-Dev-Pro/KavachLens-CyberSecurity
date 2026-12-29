@@ -1008,6 +1008,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                                   <li
                                     key={`${sample.id}-detail-${mr.ruleId}`}
                                     className="rounded-md border border-[#1E2536] bg-[#05070B] p-2.5"
+                                  >
                             </div>
                           )}
                         </div>
