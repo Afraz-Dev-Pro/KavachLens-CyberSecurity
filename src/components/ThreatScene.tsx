@@ -42,6 +42,8 @@ export interface ThreatSceneComponentProps {
 
 const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.3, 9.6];
 const MOBILE_CAMERA_POS: [number, number, number] = [0, 2.8, 16.6];
+
+const STAGE_POSITIONS: [number, number, number][] = [
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
