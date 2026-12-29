@@ -299,3 +299,4 @@ function collectRuleRegexMatches(
 
     const mapped = mapNormalizedSpanToRaw(
       match.index,
+      match.index + match[0].length,
