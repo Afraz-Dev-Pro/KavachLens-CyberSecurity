@@ -261,6 +261,8 @@ function createStageLabelTexture(
   ctx.textBaseline = 'middle';
   const label = `0${step} · ${title}`;
   ctx.fillText(label, 80, 57, 396);
+
+  const texture = new THREE.CanvasTexture(canvas);
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
