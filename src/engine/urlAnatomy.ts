@@ -476,3 +476,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 
   // Genuine official links with zero deception flags earn 0 risk
   if (
+    official &&
