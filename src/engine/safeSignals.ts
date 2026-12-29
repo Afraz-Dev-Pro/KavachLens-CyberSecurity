@@ -75,3 +75,4 @@ function extractDltHeader(text: string): string | null {
 
   const candidate = generic[1];
   const entityPart = candidate.split('-')[1] ?? '';
+  // Ensure at least 4 letters so date/code patterns like "AB-12345" don't false-match
