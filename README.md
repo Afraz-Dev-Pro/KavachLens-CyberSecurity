@@ -13,3 +13,5 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Afraz_Ahamed-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/afraz-ahamed-94601442b/)
 
 <br />
+
+![React](https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=black)
