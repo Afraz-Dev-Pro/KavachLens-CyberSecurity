@@ -45,3 +45,4 @@
   - [Tab 3 — Rules & Evaluation Lab (`RulesEvalLab`)](#tab-3--rules--evaluation-lab-rulesevallab)
   - [Tab 4 — India Cyber-Response Action Kit (`IndiaActionKit`)](#tab-4--india-cyber-response-action-kit-indiaactionkit)
   - [Mobile-First Ergonomics (`375×812`)](#mobile-first-ergonomics-375812)
+- [Detection Engine & 14-Rule Catalog](#detection-engine--14-rule-catalog)
