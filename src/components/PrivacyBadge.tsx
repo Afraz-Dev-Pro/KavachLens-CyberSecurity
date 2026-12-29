@@ -26,3 +26,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
