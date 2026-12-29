@@ -105,3 +105,4 @@ export function assessLegitContext(
   const urls = context.urls ?? analyzeUrls(text);
   const charAnomalies = context.charAnomalies ?? inspectCharAnomalies(text);
   const hasRiskyUrl = urls.some((u) => u.riskContribution > 0);
+  const hasCharAnomaly = charAnomalies.length > 0;
