@@ -742,6 +742,7 @@ export function ScannerLab({
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p
                             className={`select-all break-all font-mono text-xs font-semibold sm:text-sm ${
+                              isCleanUrl ? 'text-emerald-200' : 'text-amber-200'
 
                     <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                       <div className="min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2">
