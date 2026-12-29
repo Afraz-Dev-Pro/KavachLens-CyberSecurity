@@ -438,3 +438,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('apk_malware_download');
     riskContribution += 35;
   }
+
+  if (!official && !isIpAddress && !isUpiDeepLink) {
