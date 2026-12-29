@@ -491,3 +491,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       domain,
       tld,
       path,
+      query,
