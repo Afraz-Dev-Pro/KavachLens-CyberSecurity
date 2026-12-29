@@ -18,3 +18,4 @@ export const SCAM_RULES: ScamRule[] = [
     name: 'UPI Collect / QR Receive Money Lure',
     category: 'upi_payment',
     weight: 35,
+    enabled: true,
