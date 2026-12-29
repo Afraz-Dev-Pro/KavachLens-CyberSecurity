@@ -302,3 +302,5 @@ function detectBrandInText(haystack: string): string | undefined {
   }
   return undefined;
 }
+
+function hasLureKeyword(haystack: string): boolean {
