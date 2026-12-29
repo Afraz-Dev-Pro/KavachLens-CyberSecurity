@@ -120,7 +120,7 @@ export function IndiaActionKit({
       category,
       analysis.score,
       analysis.level,
-      analysis.summary,
+      summaryLine,
       inputText,
       primaryUrl,
     ]
