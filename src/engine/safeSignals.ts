@@ -179,3 +179,4 @@ export function assessLegitContext(
   } else if (hasDltHeader || hasSecurityDisclaimer) {
     safeSignals.push({
       id: 'qualified-mimicry-warning',
+      label: 'Qualified Cue: Overridden by High-Risk Indicators',
