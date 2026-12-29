@@ -172,3 +172,4 @@ export function App() {
           <RulesEvalLab
             rules={rules}
             onToggleRule={handleToggleRule}
+            onUpdateRuleWeight={handleUpdateRuleWeight}
