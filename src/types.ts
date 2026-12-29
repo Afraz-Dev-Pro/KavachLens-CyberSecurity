@@ -245,3 +245,4 @@ export type SafetyResourceCategory =
   | 'guideline';
 
 /** Verified Indian cybercrime reporting channel or rapid-response playbook item. */
+export interface SafetyResource {
