@@ -357,7 +357,7 @@ export const SCAM_RULES: ScamRule[] = [
     ],
     patterns: [
       '\\b(?:share|enter|send|submit|provide|confirm|tell|forward|read\\s+out|reply\\s+with|verify)\\s+(?:me\\s+|us\\s+)?(?:your\\s+|the\\s+)?(?:\\d{4,8}[-\\s]?digit\\s+)?(?:otp|one[-\\s]?time[-\\s]?password|cvv|cvc|atm\\s+pin|card\\s+pin|debit\\s+pin|upi\\s+pin|mpin|tpin|net\\s*banking\\s+password|login\\s+password|card\\s+number)\\b',
-      '\\b(?:otp|cvv|mpin|upi\\s+pin|atm\\s+pin|card\\s+pin|password)\\s+(?<!\\bmat\\s+)(?<!\\bna\\s+)(?:batao|bataiye|bhejo|bhejiye|send\\s+karo|share\\s+karo|daalo|dalo|dijiye|reply\\s+karo)\\b',
+      '\\b(?:otp|cvv|mpin|upi\\s+pin|atm\\s+pin|card\\s+pin|password)\\s+(?:batao|bataiye|bhejo|bhejiye|send\\s+karo|share\\s+karo|daalo|dalo|dijiye|reply\\s+karo)\\b',
     ],
     indianContext:
       'RBI mandates that no bank, UPI app, or government officer may ask customers to disclose OTP, CVV, PIN, or passwords over SMS, call, or chat.',
