@@ -105,3 +105,4 @@ export function App() {
   const handleUpdateRuleWeight = (ruleId: string, weight: number) => {
     setRules((prev) =>
       prev.map((rule) => (rule.id === ruleId ? { ...rule, weight } : rule))
+    );
