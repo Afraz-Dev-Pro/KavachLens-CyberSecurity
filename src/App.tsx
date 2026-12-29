@@ -175,3 +175,4 @@ export function App() {
             onUpdateRuleWeight={handleUpdateRuleWeight}
             onResetRules={handleResetRules}
             evaluateText={(text) => createPlaceholderAnalysis(text, rules)}
+            onLoadInScanner={(text) => {
