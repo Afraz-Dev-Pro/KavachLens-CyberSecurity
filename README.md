@@ -295,3 +295,4 @@ KavachLens/
 ├── wrangler.jsonc                 # Cloudflare Workers Static Assets & Observability config
 ├── tsconfig.json                  # Strict TypeScript compiler configuration
 └── package.json                   # Scripts & dependencies (private: true)
+```
