@@ -24,3 +24,4 @@ export function ScannerLab({
             type="button"
             onClick={() => onNavigateTab('visualizer')}
             className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20"
+          >
