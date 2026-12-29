@@ -383,3 +383,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     const sliced = splitRegistrableDomain(host);
     subdomain = sliced.subdomain;
     domain = sliced.domain;
+    tld = sliced.tld;
