@@ -14,57 +14,7 @@ import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
 import { ThreatScene } from './components/ThreatScene';
 import defaultScamRules from './data/rules';
-import { getPrivacyGuardStatus } from './engine/privacyGuard';
-import type { AnalysisResult, AppTab, AttackStage, ScamRule } from './types';
-
-function createPlaceholderAttackPath(): AttackStage[] {
-  return [
-    {
-      id: 'hook',
-      step: 1,
-      title: 'Urgency & Pretext Hook',
-      description: 'Phase 1 baseline stage awaiting full Member 1 engine wiring.',
-      status: 'clear',
-      matchedRules: [],
-    },
-    {
-      id: 'authority',
-      step: 2,
-      title: 'Authority Impersonation',
-      description: 'Checks RBI, SBI, TRAI, CBI, or NPCI impersonation cues.',
-      status: 'clear',
-      matchedRules: [],
-    },
-    {
-      id: 'obfuscation',
-      step: 3,
-      title: 'Link & Unicode Obfuscation',
-      description: 'Checks Punycode, shorteners, homoglyphs, and invisible characters.',
-      status: 'clear',
-      matchedRules: [],
-    },
-    {
-      id: 'trap',
-      step: 4,
-      title: 'Credential or UPI Trap',
-      description: 'Detects PIN, OTP, CVV, or UPI Collect payment lures.',
-      status: 'clear',
-      matchedRules: [],
-    },
-    {
-      id: 'impact',
-      step: 5,
-      title: 'Financial Impact Vector',
-      description: 'Summarizes overall risk level and action urgency.',
-      status: 'clear',
-      matchedRules: [],
-    },
-  ];
-}
-
-function createPlaceholderAnalysis(text: string, activeRules: ScamRule[]): AnalysisResult {
-  const trimmed = text.trim();
-  const enabledCount = activeRules.filter((rule) => rule.enabled).length;
+import { analyzeMessage } from './engine/index';
 
   return {
     score: 0,
