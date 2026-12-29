@@ -159,3 +159,4 @@ export interface MatchedRule {
   reason: string;
   /** Indian threat context associated with this match. */
   indianContext: string;
+}
