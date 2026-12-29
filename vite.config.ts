@@ -16,3 +16,4 @@ function devServerCspPlugin(): Plugin {
         "script-src 'self' 'unsafe-inline';"
       ).replace(
         "connect-src 'none';",
+        "connect-src 'self' ws://localhost:* ws://127.0.0.1:*;"
