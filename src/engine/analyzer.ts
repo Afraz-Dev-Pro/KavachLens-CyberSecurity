@@ -865,3 +865,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
       level: result.level,
       latencyMs: result.latencyMs,
       correct,
+      matchedRuleIds: result.matchedRules.map((r) => r.ruleId),
