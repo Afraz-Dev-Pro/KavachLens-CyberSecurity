@@ -29,3 +29,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     keywords: [
       'kyc expire',
       'kyc expired',
+      'account blocked',
