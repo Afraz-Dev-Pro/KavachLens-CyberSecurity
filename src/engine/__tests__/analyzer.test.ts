@@ -174,3 +174,5 @@ describe('KavachLens Core Engine', () => {
       expect(urls[0].domain).toBe('evil-kit.top');
       expect(urls[0].query).toBe('?step=2');
       expect(urls[0].flags).toContain('userinfo_credential_trap');
+
+      expect(urls[1].isIpAddress).toBe(true);
