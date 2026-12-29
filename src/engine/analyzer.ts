@@ -9,3 +9,4 @@ import type {
   EvalSampleResult,
   HighlightSpan,
   MatchedRule,
+  RiskLevel,
