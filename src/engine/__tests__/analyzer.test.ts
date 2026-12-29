@@ -37,3 +37,4 @@ describe('KavachLens Core Engine', () => {
     });
 
     it('detects late-night electricity disconnection SMS scam', () => {
+      const msg =
