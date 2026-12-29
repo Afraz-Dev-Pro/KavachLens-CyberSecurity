@@ -834,6 +834,8 @@ export function ThreatScene({
           </div>
         </WebGLErrorBoundary>
       )}
+
+      {/* Keyboard / Touch Quick Stage Selector */}
       </div>
     </section>
   );
