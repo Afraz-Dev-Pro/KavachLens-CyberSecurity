@@ -61,3 +61,4 @@ const URL_SHORTENERS = new Set([
   'tinyurl.com',
   't.co',
   'cutt.ly',
+  'rb.gy',
