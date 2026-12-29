@@ -227,3 +227,4 @@ function buildTokenMap(text: string): TokenInfo[] {
       const cp = ch.codePointAt(0);
       if (cp === undefined) continue;
       if (INVISIBLE_CHARS[cp]) continue;
+      if (isAsciiAlphaNum(cp)) {
