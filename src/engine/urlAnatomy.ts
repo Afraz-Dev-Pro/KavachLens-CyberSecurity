@@ -468,3 +468,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push(`non_standard_port:${port}`);
     riskContribution += 12;
   }
+
+  if (isUpiDeepLink) {
