@@ -238,3 +238,4 @@ function stripTrailingPunctuation(token: string): string {
     }
     break;
   }
+  return result;
