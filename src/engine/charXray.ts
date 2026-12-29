@@ -219,3 +219,4 @@ function buildTokenMap(text: string): TokenInfo[] {
   let match: RegExpExecArray | null;
 
   while ((match = tokenRegex.exec(text)) !== null) {
+    const raw = match[0];
