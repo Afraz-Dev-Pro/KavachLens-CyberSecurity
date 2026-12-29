@@ -87,3 +87,4 @@ const OFFICIAL_DOMAINS = new Set([
   'icicibank.com',
   'icicibank.co.in',
   'axisbank.com',
+  'axisbank.co.in',
