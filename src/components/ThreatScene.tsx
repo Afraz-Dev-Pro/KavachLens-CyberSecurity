@@ -612,6 +612,7 @@ function AttackPath2DFlowchart({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] text-slate-400">0{stage.step}</span>
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
