@@ -915,6 +915,7 @@ export function ThreatScene({
                   ))}
                 </ul>
               ) : selectedStage.matchedRules.length > 0 ? (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
     </section>
   );
 }
