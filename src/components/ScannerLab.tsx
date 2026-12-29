@@ -804,41 +804,7 @@ export function ScannerLab({
                           </div>
                         </div>
 
-                    <div className="flex flex-wrap gap-1.5">
-                      {u.userinfo && (
-                        <span className="rounded-full border border-rose-500/45 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
-                          @-userinfo trap: {u.userinfo}
-                        </span>
-                      )}
-                      {u.isIpAddress && (
-                        <span className="rounded-full border border-rose-500/45 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
-                          IP Host
-                        </span>
-                      )}
-                      {u.isPunycode && (
-                        <span className="rounded-full border border-rose-500/45 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
-                          Punycode xn--
-                        </span>
-                      )}
-                      {u.isShortener && (
-                        <span className="rounded-full border border-amber-500/45 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
-                          Shortener
-                        </span>
-                      )}
-                      {u.flags.map((flag) => (
-                        <span
-                          key={flag}
-                          className="rounded-full border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200"
-                        >
-                          {flag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+                        <div className="flex flex-wrap gap-1.5">
 
           {/* Collapsible Raw Char X-Ray */}
           <details className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
