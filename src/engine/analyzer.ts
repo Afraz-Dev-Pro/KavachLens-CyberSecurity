@@ -811,3 +811,5 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     charAnomalies,
     hasHighRiskIndicators,
   });
+
+  const rawFinalScore = preMitigationScore - legitContext.mitigationPoints;
