@@ -141,3 +141,5 @@ export function assessLegitContext(
         detail: `Matches TRAI DLT registered sender format "${dltHeaderMatch}" with no suspicious links or Unicode anomalies.`,
       });
     }
+
+    if (hasOfficialDomain) {
