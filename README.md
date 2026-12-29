@@ -320,3 +320,4 @@ npm run dev
 ```bash
 npx tsc --noEmit               # Strict TypeScript type-check (0 errors)
 npm test                       # Runs Vitest suite (3 files, 21 tests passing)
+npm run build                  # Type-checks and builds production bundle into dist/
