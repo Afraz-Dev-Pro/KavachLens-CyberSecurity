@@ -347,3 +347,4 @@ KavachLens is deployed on **Cloudflare Workers with Static Assets** (`kavachlens
 <div align="left">
 
 **Afraz Ahamed** — *Developer · Cybersecurity · Android & Web Systems*  
+B.Tech CSE (IoT, Cybersecurity & Blockchain), Heritage Institute of Technology, Kolkata
