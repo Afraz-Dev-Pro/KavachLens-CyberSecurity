@@ -134,3 +134,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'axis',
   'axisbank',
   'kotak',
+  'pnb',
