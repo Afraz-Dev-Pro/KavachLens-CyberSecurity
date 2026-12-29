@@ -659,3 +659,4 @@ function buildSummary(
     return `Critical scam threat (${score}/100): ${topNames || 'multiple high-risk indicators'}. Do not click links, share OTP/PIN, or approve payments.`;
   }
   if (level === 'suspicious') {
+    return `Suspicious message (${score}/100) matching ${matchedRules.length} threat indicator(s). Verify strictly via official bank/1930 channels before acting.`;
