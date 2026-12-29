@@ -330,3 +330,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
           char: ch,
           codePoint: formatCodePoint(cp),
           name: `${homoglyph.name} (spoofing '${homoglyph.looksLike}')`,
+          type: 'homoglyph',
