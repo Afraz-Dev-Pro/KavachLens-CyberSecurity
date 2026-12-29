@@ -679,3 +679,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     return {
       score: 0,
       level: 'safe',
+      latencyMs: Number((performance.now() - startMs).toFixed(3)),
