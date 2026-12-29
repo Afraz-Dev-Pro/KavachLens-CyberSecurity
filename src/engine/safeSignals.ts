@@ -43,3 +43,4 @@ const COERCION_OR_TRAP_PATTERNS = [
   /\b(?:scan\s+qr\s+(?:code\s+)?to\s+receive|receive\s+(?:rs\.?|inr)\s*\d+\s+via\s+upi\s+pin)\b/i,
   /\b(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid)\b/i,
   /\.apk\b/i,
+  /\b(?:digital\s+arrest|cbi\s+officer|narcotics\s+parcel|mumbai\s+crime\s+branch)\b/i,
