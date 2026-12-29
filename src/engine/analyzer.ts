@@ -668,3 +668,5 @@ function buildSummary(
     ? `Low risk (${score}/100): ${safeSignalCount} transparent legitimacy cue(s) observed with no active phishing traps.`
     : `Low risk (${score}/100): no Indian phishing rules, malicious URLs, or Unicode anomalies triggered.`;
 }
+
+/**
