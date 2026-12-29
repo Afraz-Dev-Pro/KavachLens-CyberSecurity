@@ -197,3 +197,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
       const ascii = String.fromCharCode(cp - (start + 26) + 97);
       return { looksLike: ascii, name: `${style} Small ${ascii}`, alwaysFlag: true };
     }
+  }
