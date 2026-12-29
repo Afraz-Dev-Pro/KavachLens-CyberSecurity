@@ -87,3 +87,4 @@ function extractDltHeader(text: string): string | null {
 export function assessLegitContext(
   text: string,
   context: SafeSignalContext = {}
+): LegitContextAssessment {
