@@ -127,3 +127,4 @@ const SPOOFABLE_BRANDS = new Set([
   'trai',
   'airtel',
   'jio',
+  'kyc',
