@@ -49,3 +49,4 @@ const RISKY_TLDS = new Set([
   'cyou',
   'monster',
   'live',
+  'pw',
