@@ -875,6 +875,7 @@ export function ThreatScene({
               />
             )}
             <div>
+              <p className="font-mono text-xs text-slate-400">Stage 0{selectedStage.step}</p>
     </section>
   );
 }
