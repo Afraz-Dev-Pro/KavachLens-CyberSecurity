@@ -262,3 +262,4 @@ export interface SafetyResource {
   steps: string[];
   /** Whether the helpline operates 24x7. */
   available24x7?: boolean;
+}
