@@ -246,3 +246,4 @@ describe('KavachLens Core Engine', () => {
       expect(metrics.precision).toBe(1);
       expect(metrics.recall).toBe(1);
       expect(metrics.f1).toBe(1);
+      expect(metrics.falsePositiveRate).toBe(0);
