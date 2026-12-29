@@ -102,3 +102,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     patterns: [
       '(?:electricity|power\\s+supply)\\s+(?:will\\s+be\\s+)?disconnected\\s+(?:tonight|today|at\\s+\\d)',
       '(?:electricity|discom|bescom|msedcl|tata\\s+power)\\s+(?:officer|helpline|support)',
+    ],
