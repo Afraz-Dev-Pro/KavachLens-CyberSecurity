@@ -145,3 +145,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     category: 'reward_lure',
     weight: 28,
     enabled: true,
+    description: 'Detects fake KBC lottery, PM scheme, or surprise cashback reward claims.',
