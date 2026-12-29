@@ -47,3 +47,4 @@ const RISKY_TLDS = new Set([
   'cfd',
   'sbs',
   'cyou',
+  'monster',
