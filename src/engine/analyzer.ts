@@ -458,3 +458,4 @@ function buildCharAnomalyFindings(
           : `${item.name} (${item.codePoint}) hidden inside token`,
       });
     }
+  }
