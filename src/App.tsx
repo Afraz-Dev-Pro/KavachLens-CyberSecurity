@@ -64,6 +64,7 @@ export function App() {
 
   const analysisResult = useMemo(
     () => analyzeMessage(inputText, activeRules),
+    [inputText, activeRules]
 
   const handleToggleRule = (ruleId: string) => {
     setRules((prev) =>
