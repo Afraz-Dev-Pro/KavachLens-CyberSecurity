@@ -38,3 +38,4 @@ export const SCAM_RULES: ScamRule[] = [
 ];
 
 export const rules: ScamRule[] = SCAM_RULES;
+export default SCAM_RULES;
