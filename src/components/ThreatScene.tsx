@@ -112,6 +112,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
       'No malicious links, deceptive URL shorteners, APK payloads, or screen-sharing app demands were detected.',
   },
   'payload-action': {
+    attackerGoal:
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
