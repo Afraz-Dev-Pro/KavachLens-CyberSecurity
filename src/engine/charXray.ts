@@ -226,3 +226,4 @@ function buildTokenMap(text: string): TokenInfo[] {
     for (const ch of raw) {
       const cp = ch.codePointAt(0);
       if (cp === undefined) continue;
+      if (INVISIBLE_CHARS[cp]) continue;
