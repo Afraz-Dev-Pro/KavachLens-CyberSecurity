@@ -291,3 +291,4 @@ function collectRuleRegexMatches(
 ): void {
   let match: RegExpExecArray | null;
   while ((match = regex.exec(normalized)) !== null) {
+    if (match[0].length === 0) {
