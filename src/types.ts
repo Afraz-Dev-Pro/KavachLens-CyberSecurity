@@ -231,3 +231,5 @@ export interface EvalMetrics {
   confusionMatrix: ConfusionMatrix;
   perSampleResults: EvalSampleResult[];
 }
+
+/** Supported language options for Member 3's shareable family & community alert drafts. */
