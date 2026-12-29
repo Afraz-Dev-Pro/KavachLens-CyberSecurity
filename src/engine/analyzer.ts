@@ -843,3 +843,4 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
   let fp = 0;
   let tn = 0;
   let fn = 0;
+  let totalLatencyMs = 0;
