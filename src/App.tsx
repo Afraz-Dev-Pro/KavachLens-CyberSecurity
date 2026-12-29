@@ -15,6 +15,7 @@ import { ScannerLab } from './components/ScannerLab';
 import { ThreatScene } from './components/ThreatScene';
 import defaultScamRules from './data/rules';
 import { analyzeMessage } from './engine/index';
+import type { AppTab, RiskLevel, ScamRule } from './types';
 
   return {
     score: 0,
