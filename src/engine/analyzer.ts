@@ -808,3 +808,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
   const legitContext = assessLegitContext(text, {
     urls,
+    charAnomalies,
