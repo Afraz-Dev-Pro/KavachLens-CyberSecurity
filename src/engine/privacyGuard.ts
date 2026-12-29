@@ -9,3 +9,4 @@ export interface GuardableGlobal {
   fetch?: (...args: unknown[]) => unknown;
   navigator?: {
     sendBeacon?: (url: string | URL, data?: unknown) => boolean;
+  };
