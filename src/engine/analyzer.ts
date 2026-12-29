@@ -849,3 +849,5 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
     const result = analyzeMessage(sample.text, rules);
     const predicted = result.score >= 50 ? 'scam' : 'legit';
     const correct = predicted === sample.label;
+
+    if (sample.label === 'scam' && predicted === 'scam') tp += 1;
