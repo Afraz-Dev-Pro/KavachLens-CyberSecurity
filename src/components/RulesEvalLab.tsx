@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   X,
+  XCircle,
 } from 'lucide-react';
 import datasetJson from '../data/dataset.json';
 import failureCases from '../data/failureCases';
