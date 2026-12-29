@@ -450,3 +450,4 @@ function buildCharAnomalyFindings(
         start: bounds.start,
         end: bounds.end,
         text: text.slice(bounds.start, bounds.end),
+        ruleId: cfg.ruleId,
