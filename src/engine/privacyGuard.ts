@@ -74,3 +74,4 @@ export function installPrivacyGuard(
     }) as GuardableGlobal['fetch'];
 
     if (scope.navigator && typeof scope.navigator.sendBeacon === 'function') {
+      scope.navigator.sendBeacon = (url: string | URL) => {
