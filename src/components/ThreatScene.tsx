@@ -187,6 +187,7 @@ function detectWebGLSupport(): boolean {
 interface ErrorBoundaryProps {
   onError?: () => void;
   fallback: ReactNode;
+  children: ReactNode;
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
