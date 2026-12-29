@@ -665,3 +665,4 @@ function buildSummary(
     return `Caution (${score}/100): partial risk signals detected (${matchedRules.length} rule match). Double-check sender authenticity.`;
   }
   return safeSignalCount > 0
+    ? `Low risk (${score}/100): ${safeSignalCount} transparent legitimacy cue(s) observed with no active phishing traps.`
