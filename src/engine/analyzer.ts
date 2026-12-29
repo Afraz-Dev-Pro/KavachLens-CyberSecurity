@@ -164,3 +164,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     category: 'impersonation',
     weight: 32,
     enabled: true,
+    description: 'Flags fake FedEx, DHL, BlueDart, or India Post customs seizure alerts.',
