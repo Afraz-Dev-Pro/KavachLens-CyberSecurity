@@ -834,6 +834,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 return (
                   <button
                     key={pill.key}
+                    type="button"
           </div>
 
           {/* Recessed Sample List */}
