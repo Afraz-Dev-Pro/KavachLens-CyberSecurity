@@ -87,3 +87,5 @@ const TABS: { id: AppTab; label: string; icon: typeof Activity }[] = [
   { id: 'eval', label: 'Rules & Eval Lab', icon: FlaskConical },
   { id: 'action', label: 'India Action Kit', icon: ShieldAlert },
 ];
+
+export function App() {
