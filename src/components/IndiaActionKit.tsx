@@ -789,7 +789,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
             <div className="flex items-center gap-2">
-              <FileText className="h-4 w-4 text-sky-400" aria-hidden="true" />
+              <FileText className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
               <div>
                 <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
                   1930 / NCRP Complaint Summary Generator
