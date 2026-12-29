@@ -473,6 +473,7 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
   const isNarrow = size.height > 0 && size.width / size.height < 1.15;
 
   useEffect(() => {
+    const targetPos = isNarrow ? MOBILE_CAMERA_POS : DEFAULT_CAMERA_POS;
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
