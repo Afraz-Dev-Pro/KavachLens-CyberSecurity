@@ -34,3 +34,4 @@ export const SCAM_RULES: ScamRule[] = [
     keywords: ['digital arrest', 'cbi officer', 'narcotics parcel', 'aadhaar linked to crime'],
     patterns: ['(?:cbi|ed|ncb|cyber\\s+cell).*(?:arrest|warrant|parcel)'],
     indianContext: 'Targets Indian citizens with fake Skype/video interrogation and escrow transfer demands.',
+  },
