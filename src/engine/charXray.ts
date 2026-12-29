@@ -347,3 +347,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
  * equivalents so downstream URL and keyword detectors resist obfuscation.
  */
 export function normalizeObfuscatedText(text: string): string {
+  if (!text) return '';
