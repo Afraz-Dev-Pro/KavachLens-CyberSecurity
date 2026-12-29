@@ -273,3 +273,4 @@ function isNegatedCredentialMatch(
   normalizedText: string,
   matchStart: number
 ): boolean {
+  if (rule.category !== 'credential_harvest') return false;
