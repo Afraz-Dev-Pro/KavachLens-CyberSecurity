@@ -189,3 +189,4 @@ export interface FailureCase {
   id: string;
   /** Short descriptive case title. */
   title: string;
+  /** Exact input text demonstrating the edge case. */
