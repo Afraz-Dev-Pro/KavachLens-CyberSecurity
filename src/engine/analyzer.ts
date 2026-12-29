@@ -470,3 +470,4 @@ function buildCharAnomalyFindings(
 function buildUrlFindings(
   text: string,
   extractedUrls: ExtractedUrlSpan[]
+): { matchedRules: MatchedRule[]; highlights: HighlightSpan[]; totalScore: number } {
