@@ -912,7 +912,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
                           Score {result.score}
                         </span>
