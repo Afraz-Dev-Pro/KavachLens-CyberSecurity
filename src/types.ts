@@ -193,3 +193,4 @@ export interface FailureCase {
   sampleText: string;
   /** Ground-truth label expected by human reviewers. */
   expected: SampleLabel;
+  /** Label predicted by naive or earlier heuristics. */
