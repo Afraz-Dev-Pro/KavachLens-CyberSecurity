@@ -1125,6 +1125,7 @@ export const ScannerLab = memo(function ScannerLab({
             Organize your 12-digit UTR, bank freeze helpline, and 1930 / cybercrime.gov.in checklist locally.
           </p>
         </div>
+        {onNavigateTab && (
     </div>
   );
 });
