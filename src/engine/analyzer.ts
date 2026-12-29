@@ -379,3 +379,4 @@ function buildCharAnomalyFindings(
     { ruleId: string; name: string; base: number; perItem: number; cap: number; severity: Severity }
   > = {
     homoglyph: {
+      ruleId: 'TECH_CHAR_HOMOGLYPH',
