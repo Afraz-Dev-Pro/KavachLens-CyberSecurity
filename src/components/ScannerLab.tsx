@@ -54,7 +54,7 @@ const DEMO_SAMPLES: DemoSample[] = [
     id: 'courier-customs',
     label: 'Courier Customs',
     badge: 'IP Host',
-    text: 'India Post Alert: Your parcel could not be delivered due to unpaid customs fee of Rs. 299. Pay now within 12 hrs at http://103.24.55.12/pay or package will be returned.',
+    text: 'India Post Alert: Your parcel could not be delivered due to unpaid customs fee of Rs. 299. Pay now within 12 hrs at http://198.51.100.42/pay or package will be returned.',
   },
   {
     id: 'legit-bank-debit',
