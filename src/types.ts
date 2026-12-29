@@ -287,3 +287,5 @@ export interface AnalysisResult {
   /** Concise human-readable verdict summary for cards and alert generators. */
   summary: string;
 }
+
+/** Top-level workspace navigation tabs across the 4 KavachLens modules. */
