@@ -186,3 +186,4 @@ export interface DatasetSample {
 /** Documented edge-case or false-positive/false-negative study in `src/data/failureCases.ts`. */
 export interface FailureCase {
   /** Unique failure case identifier. */
+  id: string;
