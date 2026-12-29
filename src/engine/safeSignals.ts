@@ -12,3 +12,4 @@ export interface LegitContextAssessment {
   hasDltHeader: boolean;
   dltHeaderMatch: string | null;
   hasOfficialDomain: boolean;
+  officialDomains: string[];
