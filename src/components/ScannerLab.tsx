@@ -727,16 +727,7 @@ export function ScannerLab({
                         : 'border-emerald-500/35 bg-emerald-500/15 text-emerald-200'
                     }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="select-all break-all font-mono text-xs font-semibold text-amber-200 sm:text-sm">
-                        {defangUrl(u.raw)}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          void handleCopyDefanged(u.raw, idx);
-                        }}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-cyan-400/60"
+                    {hasRiskyUrl ? 'Links neutralized' : 'Official domain verified'}
                       >
                         <Copy className="h-3 w-3" />
                         {copiedUrlIdx === idx ? 'Copied!' : 'Copy Defanged'}
