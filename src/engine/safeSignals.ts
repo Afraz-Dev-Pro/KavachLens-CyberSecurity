@@ -125,3 +125,4 @@ export function assessLegitContext(
 
   let mitigationPoints = 0;
   if (!conflictingHighRisk) {
+    if (hasDltHeader) mitigationPoints += 12;
