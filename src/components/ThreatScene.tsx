@@ -900,6 +900,7 @@ export function ThreatScene({
                 Matched Rules ({stageMatchedRules.length || selectedStage.matchedRules.length})
               </p>
               {stageMatchedRules.length > 0 ? (
+                <ul className="mt-1.5 space-y-1.5">
     </section>
   );
 }
