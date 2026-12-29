@@ -318,3 +318,4 @@ npm run dev
 ### Verification & Quality Gates
 
 ```bash
+npx tsc --noEmit               # Strict TypeScript type-check (0 errors)
