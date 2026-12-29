@@ -536,3 +536,4 @@ function buildAttackPath(
       ...(charAnomalies.length > 0 ? ['TECH_CHAR_XRAY'] : []),
       ...extractedUrls
         .filter((u) =>
+          u.anatomy.flags.some(
