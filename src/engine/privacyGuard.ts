@@ -99,3 +99,4 @@ export function resetPrivacyGuardState(): void {
   installed = false;
   blockedAttempts = 0;
   lastBlockedTarget = null;
+}
