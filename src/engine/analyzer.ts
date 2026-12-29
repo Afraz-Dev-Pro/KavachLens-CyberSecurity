@@ -208,3 +208,5 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   if (defaultCatalogRules.length > 5) {
     return defaultCatalogRules;
   }
+
+  const merged = [...defaultCatalogRules];
