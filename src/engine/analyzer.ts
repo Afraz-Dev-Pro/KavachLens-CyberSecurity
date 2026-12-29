@@ -390,3 +390,4 @@ function buildCharAnomalyFindings(
       ruleId: 'TECH_CHAR_INVISIBLE',
       name: 'Zero-Width / Invisible Character Evasion',
       base: 16,
+      perItem: 5,
