@@ -189,3 +189,5 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     indianContext: 'Legitimate Indian banks use 1800/shortcodes rather than 10-digit personal mobile numbers.',
   },
 ];
+
+const SEVERITY_RANK: Record<Severity, number> = {
