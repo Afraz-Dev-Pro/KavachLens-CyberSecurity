@@ -221,3 +221,4 @@ function buildTokenMap(text: string): TokenInfo[] {
   while ((match = tokenRegex.exec(text)) !== null) {
     const raw = match[0];
     let hasAscii = false;
+    let normalized = '';
