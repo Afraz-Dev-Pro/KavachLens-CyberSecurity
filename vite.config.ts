@@ -10,3 +10,4 @@ function devServerCspPlugin(): Plugin {
   return {
     name: 'kavachlens-dev-csp',
     apply: 'serve',
+    transformIndexHtml(html) {
