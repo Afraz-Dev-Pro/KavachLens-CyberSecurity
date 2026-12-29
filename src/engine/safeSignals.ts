@@ -27,3 +27,4 @@ const DLT_CASE_INSENSITIVE_ENTITY_REGEX =
   /(?:^|[\s([\]])([A-Z]{2}-(?:SBIINB|SBICRD|SBIUPI|HDFCBK|ICICIB|AXISBK|KOTAKB|PAYTMB|AIRTEL|JIOINF|IRCTCi?|UIDAIA|NPCIIN|NICGOV|CYBERG|INDPST|BESCOM|MSEDCL)[A-Z0-9]{0,3}(?:-[STGP])?)(?=$|[\s:,.\])\-])/;
 
 const ANTI_FRAUD_DISCLAIMER_PATTERNS = [
+  /\b(?:never|do\s+not|don't)\s+share\s+(?:your\s+)?(?:otp|pin|cvv|mpin|upi\s+pin|password)\b/i,
