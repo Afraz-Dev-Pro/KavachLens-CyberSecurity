@@ -258,3 +258,4 @@ flowchart LR
   Analyzer --> Tab4["IndiaActionKit.tsx (1930 · NCRP Generator · Multilingual WhatsApp)"]
   Eval["RulesEvalLab.tsx (60-Sample Corpus · Toggles · Confusion Matrix)"] --> Analyzer
   CSP["CSP connect-src 'none' + privacyGuard.ts"] -. "Enforces 0 Bytes Egress" .-> Tab1
+```
