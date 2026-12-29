@@ -149,3 +149,5 @@ export function assessLegitContext(
         detail: `Referenced domain (${officialDomains.join(', ')}) matches an authentic Indian bank, utility, or .gov.in/.nic.in registry without spoofing.`,
       });
     }
+
+    if (hasSecurityDisclaimer) {
