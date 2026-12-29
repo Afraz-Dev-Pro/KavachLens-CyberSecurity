@@ -518,6 +518,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
   }, [fullReportForDownload]);
 
   const handleClearDetails = useCallback(() => {
+    setDateTime('');
   return (
     <div className="space-y-5">
       {/* Top Emergency Portals Strip */}
