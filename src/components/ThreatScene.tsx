@@ -102,6 +102,7 @@ const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote:
   'deception-layer': {
     attackerGoal:
       'Disguises identity using RBI/SBI/CBI authority claims, lookalike subdomains, or invisible Unicode homoglyphs to bypass filters.',
+    safeNote:
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
