@@ -734,3 +734,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
             rawEndMap,
             text,
             severity,
+            matchedStrings,
