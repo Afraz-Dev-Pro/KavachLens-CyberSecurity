@@ -78,3 +78,4 @@ const URL_SHORTENERS = new Set([
 ]);
 
 const OFFICIAL_DOMAINS = new Set([
+  'sbi.co.in',
