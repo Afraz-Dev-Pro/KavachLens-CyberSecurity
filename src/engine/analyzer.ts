@@ -17,3 +17,5 @@ import type {
 import { inspectCharAnomalies, normalizeTextWithOffsetMap } from './charXray';
 import { assessLegitContext } from './safeSignals';
 import { extractUrlsWithSpans, type ExtractedUrlSpan } from './urlAnatomy';
+
+const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
