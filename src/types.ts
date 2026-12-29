@@ -84,3 +84,4 @@ export interface CharAnomaly {
   codePoint: string;
   /** Descriptive Unicode/forensic character name. */
   name: string;
+  /** Classification of evasion technique. */
