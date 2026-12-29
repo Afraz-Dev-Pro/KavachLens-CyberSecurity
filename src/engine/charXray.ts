@@ -256,3 +256,4 @@ function buildTokenMap(text: string): TokenInfo[] {
  * BiDi directional overrides, control characters, and cross-script homoglyphs.
  */
 export function inspectCharAnomalies(text: string): CharAnomaly[] {
+  if (!text) return [];
