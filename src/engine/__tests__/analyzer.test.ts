@@ -92,3 +92,4 @@ describe('KavachLens Core Engine', () => {
 
       expect(result.score).toBeLessThan(25);
       expect(result.level).toBe('safe');
+      expect(result.safeSignals.length).toBeGreaterThanOrEqual(3);
