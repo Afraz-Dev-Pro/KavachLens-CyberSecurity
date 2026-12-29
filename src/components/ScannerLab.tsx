@@ -733,6 +733,7 @@ export function ScannerLab({
 
                 <div className="space-y-3" data-testid="url-breakdown-section">
                   {analysis.urls.map((u, idx) => {
+                    const isCleanUrl = u.riskContribution === 0;
                       >
                         <Copy className="h-3 w-3" />
                         {copiedUrlIdx === idx ? 'Copied!' : 'Copy Defanged'}
