@@ -218,6 +218,7 @@ export function App() {
           const isActive = activeTab === id;
           return (
             <button
+              key={id}
     </div>
   );
 }
