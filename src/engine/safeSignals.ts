@@ -119,3 +119,5 @@ export function assessLegitContext(
   const hasTransactionalPattern = TRANSACTIONAL_LEGIT_PATTERNS.some((re) => re.test(text));
   const hasCoercionOrTrap =
     hasNonNegatedCredentialAsk(text) || COERCION_OR_TRAP_PATTERNS.some((re) => re.test(text));
+
+  const conflictingHighRisk =
