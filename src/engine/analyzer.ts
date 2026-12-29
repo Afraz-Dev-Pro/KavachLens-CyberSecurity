@@ -518,3 +518,4 @@ function classifyRiskLevel(score: number): RiskLevel {
   if (score >= 50) return 'suspicious';
   if (score >= 25) return 'caution';
   return 'safe';
+}
