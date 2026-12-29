@@ -171,3 +171,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 
 - **Verified Indian Official Response Channels:** Direct links to **Dial 1930** (I4C Golden-Hour Helpline), **cybercrime.gov.in** (National Cyber Crime Reporting Portal / NCRP), **Sanchar Saathi Chakshu** (DoT fraud reporting when no money is lost), and **sancharsaathi.gov.in** (TAFCOP & CEIR).
 - **Quick Stress-Safe Triage:** Guides victims step-by-step depending on whether money was debited, OTP/PIN/CVV was shared, or AnyDesk/an APK was installed.
+- **1930 / NCRP Complaint Summary Generator:** Pre-fills category, local score, defanged suspicious URL (`dot`), date/time, suspect ID, amount, and 12-digit UTR **100% locally** — featuring **NCRP-Safe Redaction** (strips disallowed `# $ @ ^ *` characters), a live **`200`-char NCRP minimum length badge**, **Copy Summary**, one-click client-side **Download `.txt` Report**, and a **Read-Aloud 1930 Call Script**.
