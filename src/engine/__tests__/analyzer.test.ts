@@ -47,3 +47,4 @@ describe('KavachLens Core Engine', () => {
     });
 
     it('detects Digital Arrest / CBI narcotics parcel coercion scam', () => {
+      const msg =
