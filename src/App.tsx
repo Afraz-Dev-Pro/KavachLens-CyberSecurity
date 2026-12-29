@@ -171,6 +171,7 @@ export function App() {
         <span className="inline-flex items-center gap-1 font-mono text-slate-400">
           <Gauge className="h-3.5 w-3.5 text-cyan-400" />
           {analysisResult.latencyMs.toFixed(2)} ms · {enabledRuleCount} rules
+        </span>
         {activeTab === 'scanner' && (
           <ScannerLab
             inputText={inputText}
