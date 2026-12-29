@@ -24,6 +24,7 @@ import {
 import type {
   AnalysisResult,
   AttackStage,
+  AttackStageStatus,
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
