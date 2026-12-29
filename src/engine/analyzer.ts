@@ -84,3 +84,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'digital\\s+arrest',
     ],
     indianContext: 'Targets Indian citizens with fake Skype/video interrogation and escrow demands.',
+  },
