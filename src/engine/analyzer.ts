@@ -377,3 +377,4 @@ function buildCharAnomalyFindings(
   const configs: Record<
     CharAnomaly['type'],
     { ruleId: string; name: string; base: number; perItem: number; cap: number; severity: Severity }
+  > = {
