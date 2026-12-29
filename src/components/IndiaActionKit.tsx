@@ -92,6 +92,7 @@ export function IndiaActionKit({
   const primaryUrl = analysis.urls[0]?.raw;
   const category = analysis.matchedRules[0]?.name ?? 'Suspected Online Fraud';
   const summaryLine = inputText.trim()
+    ? analysis.summary
 
   const complaintInput = useMemo(
     () => ({
