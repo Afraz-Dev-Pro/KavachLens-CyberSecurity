@@ -123,6 +123,7 @@ export function App() {
             className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2.5"
           >
             <div className="flex items-center gap-2">
+              {TABS.map(({ id, label, icon: Icon }) => {
               >
                 <Icon className="h-4 w-4" />
                 {label}
