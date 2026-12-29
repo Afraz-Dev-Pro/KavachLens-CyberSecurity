@@ -107,3 +107,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                 <WifiOff className="h-3.5 w-3.5 text-emerald-400" />
                 {guardStatus.cspEnforced ? "connect-src 'none'" : 'Guard Enforced'}
               </dd>
+            </div>
