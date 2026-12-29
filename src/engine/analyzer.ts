@@ -700,3 +700,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
   for (const rule of activeRules) {
     const matchedStrings = new Set<string>();
+    const ruleSpans: HighlightSpan[] = [];
