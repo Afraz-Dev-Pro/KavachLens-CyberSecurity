@@ -378,3 +378,4 @@ export function normalizeObfuscatedText(text: string): string {
 
     const homoglyph = lookupHomoglyph(cp);
     if (homoglyph) {
+      out += homoglyph.looksLike;
