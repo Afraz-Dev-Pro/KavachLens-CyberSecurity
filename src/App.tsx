@@ -3,3 +3,4 @@ import { Activity, Box, FlaskConical, ShieldAlert, ShieldCheck } from 'lucide-re
 import { IndiaActionKit } from './components/IndiaActionKit';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
+import { ThreatScene } from './components/ThreatScene';
