@@ -1,5 +1,6 @@
 import {
   Component,
+  useEffect,
 import { OrbitControls } from '@react-three/drei';
 import type { ThreatSceneProps } from '../types';
 
