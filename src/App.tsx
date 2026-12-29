@@ -25,6 +25,7 @@ interface TabConfig {
 }
 
 const TABS: TabConfig[] = [
+  { id: 'scanner', label: 'Scanner Lab', mobileLabel: 'Scanner', icon: Activity },
 ];
 
 export function App() {
