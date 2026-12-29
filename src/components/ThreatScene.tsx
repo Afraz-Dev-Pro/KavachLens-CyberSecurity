@@ -697,6 +697,7 @@ export function ThreatScene({
   const selectedStage =
     hoveredStage ?? stages.find((stage) => stage.id === selectedStageId) ?? stages[0];
   const selectedTheme = STATUS_THEME[selectedStage.status];
+  const stageMatchedRules = resolveStageMatchedRules(selectedStage, activeResult);
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
