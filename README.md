@@ -202,3 +202,5 @@ Built with a responsive bottom navigation dock, `>= 44 px` touch targets across 
 </div>
 
 ---
+
+## Detection Engine & 14-Rule Catalog
