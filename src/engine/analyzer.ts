@@ -459,3 +459,5 @@ function buildCharAnomalyFindings(
       });
     }
   }
+
+  return {
