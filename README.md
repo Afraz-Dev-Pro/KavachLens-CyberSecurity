@@ -353,3 +353,4 @@ B.Tech CSE (IoT, Cybersecurity & Blockchain), Heritage Institute of Technology, 
 - 🐙 **GitHub Profile:** **[https://github.com/Afraz-Dev-Pro](https://github.com/Afraz-Dev-Pro)** (`@Afraz-Dev-Pro`)
 - 💼 **LinkedIn:** **[https://www.linkedin.com/in/afraz-ahamed-94601442b/](https://www.linkedin.com/in/afraz-ahamed-94601442b/)**
 - 💻 **LeetCode:** **[https://leetcode.com/u/xCa0myvmUz/](https://leetcode.com/u/xCa0myvmUz/)**
+- ⚡ **Codeforces:** **[https://codeforces.com/profile/afrazvonlifa](https://codeforces.com/profile/afrazvonlifa)**
