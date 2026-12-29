@@ -73,3 +73,4 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 
 1. **Strict Content-Security-Policy ([index.html](index.html)):**
    ```text
+   default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
