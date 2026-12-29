@@ -104,3 +104,4 @@ const OFFICIAL_DOMAINS = new Set([
   'pay.google.com',
   'irctc.co.in',
   'indianrail.gov.in',
+  'uidai.gov.in',
