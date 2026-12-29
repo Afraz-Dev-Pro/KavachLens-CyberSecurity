@@ -299,3 +299,4 @@ function detectBrandInText(haystack: string): string | undefined {
   for (const brand of INDIAN_BRAND_KEYWORDS) {
     if (tokens.includes(brand)) return brand;
     if (brand.length >= 4 && lower.includes(brand)) return brand;
+  }
