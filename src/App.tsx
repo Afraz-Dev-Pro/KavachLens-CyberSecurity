@@ -162,3 +162,4 @@ export function App() {
             rules={rules}
             onNavigateTab={setActiveTab}
           />
+        )}
