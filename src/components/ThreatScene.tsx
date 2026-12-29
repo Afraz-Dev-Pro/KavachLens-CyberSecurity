@@ -269,6 +269,8 @@ function createStageLabelTexture(
   texture.needsUpdate = true;
   return texture;
 }
+
+function StageSpriteLabel({
   return (
     <mesh rotation={[0.35, 0.6, 0]}>
       <icosahedronGeometry args={[1.25, 1]} />
