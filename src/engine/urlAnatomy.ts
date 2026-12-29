@@ -482,3 +482,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     !defanged &&
     rawAnomalies.length === 0 &&
     !/\.apk/i.test(path)
+  ) {
