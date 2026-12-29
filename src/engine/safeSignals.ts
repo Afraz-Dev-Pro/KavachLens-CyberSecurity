@@ -74,3 +74,4 @@ function extractDltHeader(text: string): string | null {
   if (!generic) return null;
 
   const candidate = generic[1];
+  const entityPart = candidate.split('-')[1] ?? '';
