@@ -630,6 +630,8 @@ function AttackPath2DFlowchart({
                     <span className="text-slate-500">{isSelected ? 'Inspecting' : 'Select'}</span>
                   </div>
                 </button>
+
+                {/* Mobile vertical connector */}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
