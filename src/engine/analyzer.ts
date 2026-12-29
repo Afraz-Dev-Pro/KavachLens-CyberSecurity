@@ -597,3 +597,4 @@ function buildAttackPath(
       matchedRules: stage1Rules,
     },
     {
+      id: 'deception-layer',
