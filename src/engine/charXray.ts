@@ -360,3 +360,4 @@ export function normalizeObfuscatedText(text: string): string {
 
     const invisible = INVISIBLE_CHARS[cp];
     if (invisible) {
+      const prevCp = i > 0 ? codePoints[i - 1] : undefined;
