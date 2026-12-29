@@ -218,3 +218,5 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   }
   return merged;
 }
+
+function escapeRegExp(literal: string): string {
