@@ -114,3 +114,5 @@ export function assessLegitContext(
     .filter((u) => u.riskContribution === 0 && u.flags.includes('verified_official_domain'))
     .map((u) => u.domain);
   const hasOfficialDomain = officialDomains.length > 0;
+
+  const hasSecurityDisclaimer = ANTI_FRAUD_DISCLAIMER_PATTERNS.some((re) => re.test(text));
