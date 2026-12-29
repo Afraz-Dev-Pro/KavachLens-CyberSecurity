@@ -186,3 +186,4 @@ const LURE_TOKENS = [
   'support',
   'care',
   'helpdesk',
+  'portal',
