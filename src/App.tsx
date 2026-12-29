@@ -51,6 +51,7 @@ const RISK_STYLES: Record<
     label: 'Suspicious',
   },
   critical: {
+    badge: 'border-rose-500/50 bg-rose-500/15 text-rose-200',
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
   const [inputText, setInputText] = useState<string>('');
