@@ -22,3 +22,4 @@ describe('privacyGuard', () => {
         sendBeacon: () => true,
       },
       document: {
+        querySelector: () => ({
