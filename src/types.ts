@@ -82,3 +82,4 @@ export interface CharAnomaly {
   char: string;
   /** Formatted Unicode code point (e.g., `U+0430`, `U+200B`, `U+202E`). */
   codePoint: string;
+  /** Descriptive Unicode/forensic character name. */
