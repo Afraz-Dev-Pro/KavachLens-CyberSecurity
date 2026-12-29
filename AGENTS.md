@@ -29,3 +29,4 @@ KavachLens is an offline-first, zero-latency Indian phishing and scam detector b
 
 ### Member 3 — Scanner Workbench & India Action Kit
 - `src/components/ScannerLab.tsx` (Tab 1: Live Scam Scanner, inline highlight spans, URL anatomy breakdown, Unicode anomalies, "Why Safe?" signals)
+- `src/components/IndiaActionKit.tsx` (Tab 4: Interactive response playbook & multilingual alert generator)
