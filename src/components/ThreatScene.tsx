@@ -745,6 +745,7 @@ export function ThreatScene({
           )}
 
           <button
+            type="button"
       </div>
 
       <div className="h-80 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950/90">
