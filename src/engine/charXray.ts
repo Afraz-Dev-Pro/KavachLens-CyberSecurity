@@ -200,3 +200,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
   }
 
   return undefined;
+}
