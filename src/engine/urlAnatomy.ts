@@ -69,3 +69,4 @@ const URL_SHORTENERS = new Set([
   'tiny.cc',
   'rebrand.ly',
   'buff.ly',
+  'v.gd',
