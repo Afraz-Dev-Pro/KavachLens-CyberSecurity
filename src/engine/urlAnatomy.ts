@@ -473,3 +473,5 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     flags.push('upi_intent_link');
     riskContribution += 18;
   }
+
+  // Genuine official links with zero deception flags earn 0 risk
