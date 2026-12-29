@@ -211,3 +211,4 @@ interface TokenInfo {
   end: number;
   hasAscii: boolean;
   normalizedAscii: string;
+}
