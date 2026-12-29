@@ -877,7 +877,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 </p>
               </div>
             ) : (
-              filteredSamples.map(({ sample, result, quadrant }) => {
+              filteredSamples.map(({ sample, result, predictedScam, quadrant }) => {
                 const qMeta = QUADRANT_META[quadrant];
                 const isExpanded = Boolean(expandedSampleIds[sample.id]);
                 return (
