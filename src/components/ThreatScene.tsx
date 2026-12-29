@@ -701,6 +701,7 @@ export function ThreatScene({
   const stageHighlights = resolveStageHighlights(selectedStage, activeResult);
   const explanation = STAGE_PLAIN_EXPLANATIONS[selectedStage.id] ?? {
     attackerGoal: selectedStage.description,
+    safeNote: selectedStage.description,
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
