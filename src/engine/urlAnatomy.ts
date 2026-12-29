@@ -533,3 +533,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
 
   let match: RegExpExecArray | null;
   while ((match = urlRegex.exec(normalized)) !== null) {
+    const cleanedCandidate = stripTrailingPunctuation(match[0]);
