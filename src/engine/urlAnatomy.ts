@@ -150,3 +150,4 @@ const INDIAN_BRAND_KEYWORDS = [
   'pan',
   'irctc',
   'epfo',
+  'incometax',
