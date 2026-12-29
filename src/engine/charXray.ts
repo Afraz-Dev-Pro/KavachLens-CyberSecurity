@@ -149,3 +149,4 @@ function isEmojiJoinContext(prevCp: number | undefined, nextCp: number | undefin
 function isAsciiAlphaNum(cp: number): boolean {
   return (
     (cp >= 0x30 && cp <= 0x39) ||
+    (cp >= 0x41 && cp <= 0x5a) ||
