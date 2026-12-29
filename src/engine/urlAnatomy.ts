@@ -358,3 +358,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   }
 
   host = host.toLowerCase().replace(/\.+$/, '');
+  if (!host) return null;
