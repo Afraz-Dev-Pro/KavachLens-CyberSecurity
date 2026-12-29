@@ -127,3 +127,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
     indianContext: 'Attackers use screen-sharing or malicious APKs to harvest banking SMS OTPs.',
   },
   {
+    id: 'IN_CREDENTIAL_HARVEST',
