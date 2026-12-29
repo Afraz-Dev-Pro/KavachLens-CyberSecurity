@@ -310,3 +310,4 @@ export interface ThreatSceneProps {
 export interface RulesEvalLabProps {
   rules: ScamRule[];
   onToggleRule: (ruleId: string) => void;
+  onUpdateRuleWeight?: (ruleId: string, weight: number) => void;
