@@ -590,3 +590,4 @@ function buildAttackPath(
       step: 1,
       title: 'Lure & Channel',
       description:
+        stage1Rules.length > 0
