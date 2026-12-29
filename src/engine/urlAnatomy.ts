@@ -377,3 +377,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 
   let subdomain = '';
   let domain = host;
+  let tld = '';
