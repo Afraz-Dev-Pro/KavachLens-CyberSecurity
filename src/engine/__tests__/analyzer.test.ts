@@ -269,3 +269,4 @@ describe('KavachLens Core Engine', () => {
         );
         expect(result.latencyMs).toBeLessThan(50);
         expect(fetchSpy).not.toHaveBeenCalled();
+        expect(xhrSpy).not.toHaveBeenCalled();
