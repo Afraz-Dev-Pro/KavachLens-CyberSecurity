@@ -298,3 +298,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
           index: utf16Index,
           char: ch,
           codePoint: formatCodePoint(cp),
+          name: invisible.name,
