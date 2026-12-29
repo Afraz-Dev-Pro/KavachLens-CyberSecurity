@@ -207,3 +207,4 @@ function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   // Once Member 2 expands src/data/rules.ts beyond the Phase 1 stub, honor it directly.
   if (defaultCatalogRules.length > 5) {
     return defaultCatalogRules;
+  }
