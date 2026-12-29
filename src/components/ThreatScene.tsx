@@ -602,6 +602,7 @@ function AttackPath2DFlowchart({
                 <button
                   type="button"
                   onClick={() => onSelect(stage)}
+                  onMouseEnter={() => onHover(stage)}
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
