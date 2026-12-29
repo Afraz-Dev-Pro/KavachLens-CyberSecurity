@@ -7,3 +7,5 @@
 *Detect UPI collect traps, fake bank KYC expiry threats, cross-script Unicode homoglyphs, Digital Arrest coercion, and spoofed URLs **100% inside your browser** — with zero bytes ever leaving your device.*
 
 <br />
+
+[![Live App](https://img.shields.io/badge/LIVE_DEMO-kavachlens.cybersecuritytool.workers.dev-0ea5e9?style=for-the-badge&logo=cloudflare&logoColor=white)](https://kavachlens.cybersecuritytool.workers.dev/)
