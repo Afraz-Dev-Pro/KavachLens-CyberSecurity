@@ -237,3 +237,4 @@ function buildTokenMap(text: string): TokenInfo[] {
         normalized += homoglyph.looksLike;
       } else {
         normalized += ch;
+      }
