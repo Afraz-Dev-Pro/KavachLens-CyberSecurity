@@ -174,3 +174,4 @@ function lookupMathematicalOrFullwidth(cp: number): HomoglyphSpec | undefined {
   if (cp >= 0xff10 && cp <= 0xff19) {
     const ascii = String.fromCharCode(cp - 0xff10 + 48);
     return { looksLike: ascii, name: `Fullwidth Digit ${ascii}`, alwaysFlag: true };
+  }
