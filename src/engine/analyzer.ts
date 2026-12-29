@@ -462,3 +462,4 @@ function buildCharAnomalyFindings(
 
   return {
     matchedRules,
+    highlights,
