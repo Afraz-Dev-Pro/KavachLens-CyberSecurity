@@ -541,3 +541,4 @@ export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
     if (normStart >= rawStartMap.length || normEnd - 1 >= rawEndMap.length) continue;
 
     const rawStart = rawStartMap[normStart];
+    const rawEnd = rawEndMap[normEnd - 1];
