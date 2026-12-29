@@ -619,3 +619,4 @@ function buildAttackPath(
       matchedRules: stage3Rules,
     },
     {
+      id: 'payload-action',
