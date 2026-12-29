@@ -141,3 +141,5 @@ describe('KavachLens Core Engine', () => {
       for (const anomaly of anomalies) {
         expect(msg.slice(anomaly.index, anomaly.index + anomaly.char.length)).toBe(anomaly.char);
       }
+
+      expect(normalizeObfuscatedText('S\u0412I p\u0430ytm')).toBe('SBI paytm');
