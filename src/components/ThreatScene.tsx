@@ -751,6 +751,7 @@ export function ThreatScene({
             className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-200 transition hover:border-cyan-400/70 hover:bg-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {use2DMode ? <Box className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}
+            {use2DMode ? 'Switch to 3D View' : '2D Lite Mode'}
       </div>
 
       <div className="h-80 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950/90">
