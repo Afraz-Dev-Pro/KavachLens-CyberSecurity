@@ -98,3 +98,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'power supply will be disconnected',
       'electricity officer',
       'previous month bill not updated',
+    ],
