@@ -70,3 +70,5 @@ describe('KavachLens Core Engine', () => {
       const msg =
         'Urgent: SBI KYC expired! Approve collect request and enter UPI PIN to receive at http://sbi.kyc-fix.xyz/login';
       const result = analyzeMessage(msg);
+
+      expect(result.highlights.length).toBeGreaterThanOrEqual(2);
