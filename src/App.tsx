@@ -120,3 +120,4 @@ export function App() {
             <ShieldCheck className="h-6 w-6 text-cyan-400" />
             <div>
               <h1 className="text-lg font-semibold tracking-tight">KavachLens</h1>
+              <p className="text-xs text-slate-400">
