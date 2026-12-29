@@ -39,3 +39,4 @@ describe('KavachLens Core Engine', () => {
     it('detects late-night electricity disconnection SMS scam', () => {
       const msg =
         'Dear Consumer, your electricity power supply will be disconnected tonight at 9:30 PM because previous month bill not updated. Call electricity officer 9876543210.';
+      const result = analyzeMessage(msg);
