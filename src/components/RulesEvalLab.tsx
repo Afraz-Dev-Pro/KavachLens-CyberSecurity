@@ -1010,6 +1010,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                                     className="rounded-md border border-[#1E2536] bg-[#05070B] p-2.5"
                                   >
                                     <div className="flex flex-wrap items-center justify-between gap-2">
+                                      <span translate="no" className="font-mono text-[11px] font-semibold text-sky-300">
                             </div>
                           )}
                         </div>
