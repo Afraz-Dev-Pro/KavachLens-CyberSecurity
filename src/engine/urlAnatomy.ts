@@ -388,3 +388,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     // Guard against bogus bare non-domain strings like "Rs.500" or "v2.0"
     if (!protocol && !KNOWN_BARE_TLDS.has(tld) && !KNOWN_BARE_TLDS.has(tld.split('.').pop() ?? '')) {
       return null;
+    }
