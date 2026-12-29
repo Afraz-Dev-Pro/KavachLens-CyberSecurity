@@ -696,3 +696,4 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const urls = extractedUrls.map((entry) => entry.anatomy);
 
   const activeRules = getEffectiveRules(customRules).filter((rule) => rule.enabled);
+  const rawRuleMatches: Array<{ rule: ScamRule; matchedText: string[]; spans: HighlightSpan[] }> = [];
