@@ -506,6 +506,7 @@ function higherSeverityStatus(a: AttackStageStatus, b: AttackStageStatus): Attac
 function resolveStageHighlights(
   stage: AttackStage,
   result: AnalysisResult | null
+): HighlightSpan[] {
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
