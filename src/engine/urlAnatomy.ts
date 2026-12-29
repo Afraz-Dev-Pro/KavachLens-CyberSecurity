@@ -244,3 +244,4 @@ function stripTrailingPunctuation(token: string): string {
 function isValidIpv4(host: string): boolean {
   const parts = host.split('.');
   if (parts.length !== 4) return false;
+  return parts.every((part) => {
