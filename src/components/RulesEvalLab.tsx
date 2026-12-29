@@ -37,3 +37,4 @@ export function RulesEvalLab({
           <button
             key={rule.id}
             type="button"
+            onClick={() => onToggleRule(rule.id)}
