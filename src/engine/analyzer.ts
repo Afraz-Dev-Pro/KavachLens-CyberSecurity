@@ -341,3 +341,4 @@ function resolveNonOverlappingHighlights(spans: HighlightSpan[]): HighlightSpan[
 }
 
 function findEnclosingTokenBounds(text: string, index: number, charLen: number): {
+  start: number;
