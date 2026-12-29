@@ -67,3 +67,4 @@ describe('KavachLens Core Engine', () => {
     });
 
     it('produces strictly non-overlapping highlight spans with accurate offsets', () => {
+      const msg =
