@@ -107,3 +107,4 @@ describe('KavachLens Core Engine', () => {
       expect(result.urls).toHaveLength(1);
       expect(result.urls[0].riskContribution).toBe(0);
       expect(result.safeSignals.some((s) => s.id === 'safe-official-domain')).toBe(true);
+    });
