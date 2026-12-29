@@ -207,3 +207,4 @@ export function lookupHomoglyph(cp: number): HomoglyphSpec | undefined {
 }
 
 interface TokenInfo {
+  start: number;
