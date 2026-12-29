@@ -117,3 +117,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       'download anydesk',
       'install anydesk',
       'teamviewer quicksupport',
+      'download apk',
