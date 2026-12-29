@@ -437,3 +437,4 @@ function buildCharAnomalyFindings(
       reason: `Detected ${list.length} ${type} anomaly character(s): ${summaryTokens.slice(0, 3).join(', ')}.`,
       indianContext:
         'Scammers inject lookalike Cyrillic/Greek letters or zero-width spaces to bypass SMS filters and spoof bank URLs.',
+    });
