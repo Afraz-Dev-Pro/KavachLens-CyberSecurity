@@ -918,6 +918,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                           <strong className={sample.label === 'scam' ? 'text-rose-300' : 'text-emerald-300'}>
                             {sample.label}
                           </strong>
+                        </span>
                         <span className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
                           Score {result.score}
                         </span>
