@@ -4,6 +4,7 @@ import {
   Box,
   FlaskConical,
   Gauge,
+  Shield,
 import { IndiaActionKit } from './components/IndiaActionKit';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
