@@ -25,3 +25,5 @@ describe('KavachLens Core Engine', () => {
       expect(result.attackPath[4].status).toBe('critical');
       expect(result.safeSignals).toHaveLength(0);
     });
+
+    it('detects UPI Collect / QR receive money PIN trap even without a URL', () => {
