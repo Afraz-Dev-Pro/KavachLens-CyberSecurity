@@ -40,3 +40,4 @@ const RISKY_TLDS = new Set([
   'icu',
   'vip',
   'shop',
+  'work',
