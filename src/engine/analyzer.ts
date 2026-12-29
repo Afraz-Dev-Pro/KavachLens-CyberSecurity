@@ -486,3 +486,4 @@ function buildUrlFindings(
   const totalScore = Math.min(70, Math.round(strongest + secondarySum * 0.3));
 
   const allFlags = Array.from(new Set(riskySpans.flatMap((entry) => entry.anatomy.flags)));
+  const matchedRules: MatchedRule[] = [
