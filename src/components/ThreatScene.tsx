@@ -722,6 +722,7 @@ export function ThreatScene({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {!use2DMode && (
       </div>
 
       <div className="h-80 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950/90">
