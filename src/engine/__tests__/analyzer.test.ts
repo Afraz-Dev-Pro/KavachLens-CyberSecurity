@@ -156,3 +156,5 @@ describe('KavachLens Core Engine', () => {
       expect(anomalies).toHaveLength(0);
     });
   });
+
+  describe('URL anatomy slicer', () => {
