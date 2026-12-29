@@ -514,3 +514,4 @@ function buildUrlFindings(
 }
 
 function classifyRiskLevel(score: number): RiskLevel {
+  if (score >= 75) return 'critical';
