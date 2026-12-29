@@ -23,3 +23,4 @@ export function RulesEvalLab({
         </div>
         {onResetRules && (
           <button
+            type="button"
