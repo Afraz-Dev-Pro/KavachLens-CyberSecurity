@@ -10,7 +10,7 @@ import {
 } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import type { ThreatSceneProps } from '../types';
+import * as THREE from 'three';
 
 function ShieldCoreMesh({ score }: { score: number }) {
   const color =
