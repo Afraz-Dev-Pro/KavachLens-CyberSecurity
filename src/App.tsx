@@ -123,3 +123,4 @@ export function App() {
               <p className="text-xs text-slate-400">
                 Offline-First Zero-Latency Indian Scam &amp; Phishing Forensics
               </p>
+            </div>
