@@ -2,3 +2,4 @@
 import type { ScamRule } from '../types';
 
 export const SCAM_RULES: ScamRule[] = [
+  {
