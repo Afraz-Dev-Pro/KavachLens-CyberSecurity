@@ -314,3 +314,5 @@ npm install
 # 3. Start local dev server (HMR + dev CSP)
 npm run dev
 ```
+
+### Verification & Quality Gates
