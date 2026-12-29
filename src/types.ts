@@ -198,3 +198,4 @@ export interface FailureCase {
   /** Root cause analysis explaining why naive detection failed. */
   whyItFailed: string;
   /** Implemented or recommended rule/engine mitigation. */
+  mitigation: string;
