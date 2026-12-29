@@ -9,3 +9,4 @@ export function RulesEvalLab({
   rules,
   onToggleRule,
   onResetRules,
+}: RulesEvalLabProps) {
