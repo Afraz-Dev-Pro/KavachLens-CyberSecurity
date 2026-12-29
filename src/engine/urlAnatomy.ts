@@ -395,3 +395,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   const official = !isIpAddress && !isUpiDeepLink && isOfficialDomain(domain, tld);
 
   const flags: string[] = [];
+  let riskContribution = 0;
