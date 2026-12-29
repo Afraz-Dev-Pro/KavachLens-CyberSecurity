@@ -22,3 +22,4 @@ const MULTI_LEVEL_TLDS = new Set([
   'in.net',
   'co.uk',
   'org.uk',
+  'com.au',
