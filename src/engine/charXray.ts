@@ -233,3 +233,4 @@ function buildTokenMap(text: string): TokenInfo[] {
         continue;
       }
       const homoglyph = lookupHomoglyph(cp);
+      if (homoglyph) {
