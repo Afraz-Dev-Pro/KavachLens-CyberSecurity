@@ -63,3 +63,4 @@ const URL_SHORTENERS = new Set([
   'cutt.ly',
   'rb.gy',
   'is.gd',
+  'shorturl.at',
