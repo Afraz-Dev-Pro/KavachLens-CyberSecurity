@@ -120,3 +120,4 @@ export interface AttackStage {
 }
 
 /** Single configurable detection rule authored by Member 2 and evaluated by the engine. */
+export interface ScamRule {
