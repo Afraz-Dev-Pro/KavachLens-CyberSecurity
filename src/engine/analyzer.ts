@@ -454,3 +454,4 @@ function buildCharAnomalyFindings(
         category: 'obfuscation',
         severity: cfg.severity,
         reason: item.looksLike
+          ? `${item.name} (${item.codePoint}) spoofing ASCII '${item.looksLike}'`
