@@ -230,3 +230,4 @@ function buildTokenMap(text: string): TokenInfo[] {
       if (isAsciiAlphaNum(cp)) {
         hasAscii = true;
         normalized += ch;
+        continue;
