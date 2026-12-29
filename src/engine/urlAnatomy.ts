@@ -471,3 +471,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
 
   if (isUpiDeepLink) {
     flags.push('upi_intent_link');
+    riskContribution += 18;
