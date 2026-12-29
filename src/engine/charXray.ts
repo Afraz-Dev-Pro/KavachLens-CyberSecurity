@@ -260,3 +260,4 @@ export function inspectCharAnomalies(text: string): CharAnomaly[] {
 
   const anomalies: CharAnomaly[] = [];
   const tokens = buildTokenMap(text);
+  let tokenCursor = 0;
