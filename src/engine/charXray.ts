@@ -217,3 +217,5 @@ function buildTokenMap(text: string): TokenInfo[] {
   const tokens: TokenInfo[] = [];
   const tokenRegex = /\S+/g;
   let match: RegExpExecArray | null;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
