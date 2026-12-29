@@ -127,6 +127,7 @@ export function App() {
                 const isActive = activeTab === id;
                 return (
                   <button
+                    key={id}
               >
                 <Icon className="h-4 w-4" />
                 {label}
