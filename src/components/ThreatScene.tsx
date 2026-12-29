@@ -349,6 +349,7 @@ function StageNodeMesh({
       ref={groupRef}
       position={position}
       onClick={(event) => {
+        event.stopPropagation();
         <div>
           <h2 className="text-lg font-semibold text-slate-100">
             3D Attack-Path Visualizer (Phase 1 Scaffold)
