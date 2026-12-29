@@ -350,3 +350,4 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       if (portPart.startsWith(':')) port = portPart.slice(1);
     }
   } else {
+    const colonIdx = hostPort.lastIndexOf(':');
