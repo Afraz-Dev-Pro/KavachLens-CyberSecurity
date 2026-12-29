@@ -357,3 +357,5 @@ export function normalizeObfuscatedText(text: string): string {
     const ch = chars[i];
     const cp = codePoints[i];
     if (cp === undefined) continue;
+
+    const invisible = INVISIBLE_CHARS[cp];
