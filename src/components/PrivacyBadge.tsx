@@ -128,3 +128,4 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               type="button"
               onClick={() => setShowExecutionDetails((prev) => !prev)}
               className="w-full rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-3 py-2 text-left text-xs font-medium text-cyan-200 transition hover:border-cyan-400/60 hover:bg-cyan-500/15"
+            >
