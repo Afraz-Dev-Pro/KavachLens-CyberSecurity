@@ -646,3 +646,4 @@ function buildAttackPath(
 }
 
 function buildSummary(
+  level: RiskLevel,
