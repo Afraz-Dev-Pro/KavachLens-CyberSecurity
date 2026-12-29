@@ -42,3 +42,4 @@
 - [Feature Walkthrough & Live Screenshots](#feature-walkthrough--live-screenshots)
   - [Tab 1 — Threat Forensics Scanner (`ScannerLab`)](#tab-1--threat-forensics-scanner-scannerlab)
   - [Tab 2 — 3D Attack-Path Visualizer & 2D Lite Mode (`ThreatScene`)](#tab-2--3d-attack-path-visualizer--2d-lite-mode-threatscene)
+  - [Tab 3 — Rules & Evaluation Lab (`RulesEvalLab`)](#tab-3--rules--evaluation-lab-rulesevallab)
