@@ -101,3 +101,5 @@ export function App() {
       prev.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule))
     );
   };
+
+  const handleUpdateRuleWeight = (ruleId: string, weight: number) => {
