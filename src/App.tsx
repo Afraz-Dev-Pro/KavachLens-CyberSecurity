@@ -137,3 +137,4 @@ export function App() {
             return (
               <button
                 key={id}
+                type="button"
