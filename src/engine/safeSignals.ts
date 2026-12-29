@@ -99,3 +99,4 @@ export function assessLegitContext(
       hasCoercionOrTrap: false,
       mitigationPoints: 0,
       safeSignals: [],
+    };
