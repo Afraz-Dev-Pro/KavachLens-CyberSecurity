@@ -124,3 +124,4 @@ const FALLBACK_INDIAN_SCAM_RULES: ScamRule[] = [
       '\\b(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid)\\b',
       '\\b[\\w.-]+\\.apk\\b',
     ],
+    indianContext: 'Attackers use screen-sharing or malicious APKs to harvest banking SMS OTPs.',
