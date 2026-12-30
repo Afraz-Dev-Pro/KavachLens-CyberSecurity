@@ -54,6 +54,7 @@ Status definitions: **Verified** means repository evidence and an executed check
 | ASVS V8 data protection / minimization | Verified | `index.html` has `connect-src 'none'`; `src/engine/privacyGuard.ts` blocks network APIs; Playwright smoke test monitors requests. This verifies app behavior in tested browser flows, not host-side request-log configuration. |
 | ASVS V14 HTTP security headers | Verified (local preview) | Playwright checks Vite preview response headers; `public/_headers` contains the corresponding Cloudflare static-asset rules. Actual Cloudflare deployment headers have not been independently fetched in this run. |
 | ASVS V15 secure coding / dependency inventory | Not Yet Verified | npm audit was run and package manifests are tracked, but no generated SBOM or component provenance attestation exists. |
+| Synthetic held-out set independence | Not Yet Verified | `src/data/holdoutDataset.json` contains 36 labeled samples and the UI evaluates it separately, but the repository does not provide a freeze date or evidence that rules were kept blind to it. |
 | ASVS V2 authentication and session management | N/A | No user accounts, sessions, or authentication are implemented. |
 | ASVS V4 access control | N/A | No server-side application data or authenticated resources are exposed by this static SPA. |
 | ASVS V13 API and web service | N/A | The application has no application API. Static asset delivery remains a network service provided by Cloudflare. |
@@ -92,7 +93,9 @@ Release checks run on this source state on 2026-12-30 UTC:
 | `npm run test:e2e -- --workers=1` | Playwright reported 1 test passed. On this Windows host the test runner session remained open after reporting `ok` and was interrupted during child-server cleanup; no natural process exit status was captured. |
 | `npx wrangler deploy --dry-run` | Passed; 25 static assets read, dry run exited without deployment. |
 
-The development corpus (`src/data/dataset.json`, 60 synthetic samples, score threshold 50) measured precision `1.0000`, recall `0.9250`, FPR `0.0000`, F1 `0.9610`, and mean latency `1.029 ms` in the local run. Confusion counts: TP 37, FN 3, FP 0, TN 20. This is a curated development measurement, not a held-out result or production accuracy claim. No held-out set is present.
+At score threshold 50, `src/data/dataset.json` (development, N=60) measured precision `1.0000`, recall `0.9250`, FPR `0.0000`, F1 `0.9610`, and mean latency `1.077 ms`. Counts: TP 37, FN 3, FP 0, TN 20.
+
+`src/data/holdoutDataset.json` (labeled held-out, N=36) measured precision `1.0000`, recall `0.6667`, FPR `0.0000`, F1 `0.8000`, and mean latency `0.239 ms`. Counts: TP 16, FN 8, FP 0, TN 12. Language recall was EN `0.8750`, HI `0.2500`, and Hinglish `0.8750`. These are synthetic diagnostic results. Since independent freezing and tuning separation are not evidenced, the held-out label should not be treated as independently validated accuracy.
 
 ## Vulnerability reporting
 

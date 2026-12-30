@@ -32,7 +32,7 @@
 
 **[🌐 Launch Live App](https://kavachlens.cybersecuritytool.workers.dev/) · [📦 Repository](https://github.com/Afraz-Dev-Pro/KavachLens-CyberSecurity) · [👤 @Afraz-Dev-Pro](https://github.com/Afraz-Dev-Pro) · [🤝 @tejashdarknorth-creator](https://github.com/tejashdarknorth-creator) · [🤝 @danishhossain12345-pixel](https://github.com/danishhossain12345-pixel) · [💼 LinkedIn](https://www.linkedin.com/in/afraz-ahamed-94601442b/)**
 
-**Security scope and current evidence:** see [SECURITY.md](SECURITY.md). No held-out evaluation set is present in this repository; do not infer held-out metrics from the development corpus.
+**Security scope and current evidence:** see [SECURITY.md](SECURITY.md). The UI includes a separate synthetic held-out corpus, but its independence from prior rule tuning is not independently attested here.
 
 <br />
 
@@ -55,7 +55,7 @@
   - [Tab 4 — India Cyber-Response Action Kit (`IndiaActionKit`)](#tab-4--india-cyber-response-action-kit-indiaactionkit)
   - [Mobile-First Ergonomics (`375×812`)](#mobile-first-ergonomics-375812)
 - [Detection Engine, Scoring & 14-Rule Catalog](#detection-engine-scoring--14-rule-catalog)
-- [Evaluation Benchmark & Honest Engineering Limits](#evaluation-benchmark--honest-engineering-limits)
+- [Development Evaluation & Honest Engineering Limits](#development-evaluation--honest-engineering-limits)
 - [Design System & Accessibility Engineering](#design-system--accessibility-engineering)
 - [Architecture & Project Structure](#architecture--project-structure)
 - [Local Development & Verification](#local-development--verification)
@@ -87,7 +87,7 @@ KavachLens performs heuristic analysis of messages, URLs, and selected file stru
 | **"No Known Signals" Context Guard** | TRAI DLT header cues (`VM-SBIINB`, `AX-HDFCBK`), `.gov.in` / `.nic.in` / bank format checks, negation-aware anti-fraud disclaimers, masked account/PNR/timed-OTP recognition (explicitly labeled as unverified local heuristic cues) | `safeSignals.ts`, `ScannerLab.tsx` |
 | **Offline File & APK X-Ray** | Drag-and-drop & file picker (`25 MB` deep-scan cap), magic-byte sniffer (`PK`, `MZ`, `%PDF`, `\x7FELF`, scripts, media), double-extension traps (`.pdf.apk`, `.pdf.exe`), pure-JS ZIP Central Directory parser exposing APK markers (`AndroidManifest.xml`, `classes*.dex`, `resources.arsc`, `META-INF/*.RSA`), Web Crypto `SHA-256` & opt-in VT lookup (`INSPECTION LIMITED` guard when partial) | `fileXray.ts`, `vtLinks.ts`, `FileXrayPanel.tsx` |
 | **3D Attack-Path Gallery** | Lazy-loaded React Three Fiber / Three.js 5-stage sculptural kill-chain on bronze stems & plinths, `Auto-Orbit`, `Reset Camera`, `WebGLErrorBoundary`, `prefers-reduced-motion`, GPU disposal, & **`2D Lite Mode`** SVG schematic + conditional Stage Forensics HUD | `ThreatScene.tsx`, `analyzer.ts`, `fileXray.ts` |
-| **Rules & Evaluation Studio** | Development-corpus KPI display, rule toggles and weight sliders, documented failure studies | `RulesEvalLab.tsx`, `rules.ts`, `dataset.json`, `failureCases.ts` |
+| **Rules & Evaluation Studio** | Development (`N=60`) and labeled held-out (`N=36`) synthetic corpus KPI views, rule toggles and weight sliders, per-language/category slices, documented failure studies | `RulesEvalLab.tsx`, `rules.ts`, `dataset.json`, `holdoutDataset.json`, `failureCases.ts` |
 | **India Action Kit** | 4 response cards (`1930`, `cybercrime.gov.in`, `Chakshu`, `TAFCOP/CEIR`) with explicit **External Link** disclosures, neutral-default Quick Triage, Cream Stationery NCRP Dossier (`#$@^*` idempotent redaction, synchronized `.txt` export, file SHA-256 evidence), `EN`/`हिन्दी`/`Hinglish` WhatsApp Alert Card, 7-item Checklist | `IndiaActionKit.tsx`, `safetyResources.ts` |
 | **Local Scan Privacy Boundary** | `connect-src 'none'` CSP, runtime network API guard, Cloudflare static-delivery metadata disclosure, and optional user-triggered external handoffs | `index.html`, `public/_headers`, `privacyGuard.ts`, `PrivacyBadge.tsx`, [SECURITY.md](SECURITY.md) |
 
@@ -100,7 +100,7 @@ KavachLens does not send scanned message text, URLs, or file bytes to its origin
 1. **Content-Security-Policy ([public/_headers](public/_headers), [index.html](index.html)):**
    ```text
    default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
-   img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:;
+   img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:;
    connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';
    ```
 2. **Runtime Privacy Guard ([src/engine/privacyGuard.ts](src/engine/privacyGuard.ts)):** Blocks app calls through `fetch()`, `XMLHttpRequest`, `WebSocket`, `EventSource`, and `navigator.sendBeacon()` in production. CSP also blocks connection destinations.
@@ -108,7 +108,7 @@ KavachLens does not send scanned message text, URLs, or file bytes to its origin
 4. **Explicit handoffs:** VirusTotal URL/domain/IP links, WhatsApp share links, and official reporting links open only after a user click. See the exact data in [SECURITY.md](SECURITY.md).
 
 <div align="center">
-  <img src="docs/screenshots/v2-06-privacy-telemetry-popover.png" alt="0 Scan Bytes Uploaded Vault Telemetry Inspector Popover showing connect-src none, 0 Outbound scan API calls, live local asset telemetry, and offline verification proof" width="95%" />
+  <img src="docs/screenshots/v2-06-privacy-telemetry-popover.png" alt="Privacy popover disclosing local scan processing and Cloudflare static asset delivery metadata" width="95%" />
   <br />
   <sub><em><b>Vault Telemetry Inspector:</b> Global sticky header popover confirming <code>connect-src 'none'</code> enforcement, <code>0 Outbound</code> scan calls, dynamic local bundle asset telemetry, and verification proof.</em></sub>
 </div>
@@ -198,17 +198,17 @@ Switch seamlessly to **`File / APK X-Ray`** in Tab 1 to inspect suspicious attac
 
 ---
 
-### Tab 3 — Rules Calibration & Development Evaluation (`RulesEvalLab`)
+### Tab 3 — Rules Calibration & Synthetic Evaluation (`RulesEvalLab`)
 
-- **Development corpus:** The current UI evaluates the curated development dataset. There is no held-out dataset in this repository, so no held-out results are reported.
+- **Two labeled corpora:** The UI displays a 60-sample development corpus and a 36-sample corpus labeled held-out, with language and category breakdowns. Independence from rule tuning is not independently attested in repository provenance.
 - **Real-Time Calibration Controls:** Toggle each of the 14 rules ON/OFF, drag scoring weight sliders (`5–60 pts`), or adjust the global **Decision Cutoff (`20–85 / 100`)** to watch Precision, Recall, False Positive Rate, F1 & Speed, and baseline parity deltas recalculate offline in real time (`React.useDeferredValue`).
 - **Clickable `2×2` Confusion Matrix (`TP`, `FN`, `FP`, `TN`):** Filter the corpus by outcome quadrant, search samples by ID/channel/keyword, inspect per-sample `Curator Note`, `Engine Summary`, and `MATCHED RULE REASONING`, or send any sample straight into Tab 1 (`Scanner ↗`).
 - **Transparent Failure Disclosure:** Documents **5 honest False Negative & Near-Miss Case Studies (`FC_001`–`FC_005`)** detailing root causes and proposed mitigations.
 
 <div align="center">
-  <img src="docs/screenshots/v2-09-eval-lab-matrix.png" alt="Rules and Evaluation Lab showing a development corpus KPI strip and 2x2 Confusion Matrix" width="95%" />
+  <img src="docs/screenshots/v2-09-eval-lab-matrix.png" alt="Development and held-out synthetic corpus metrics with a 2 by 2 confusion matrix and per-language and per-category slices" width="95%" />
   <br />
-  <sub><em><b>Development Evaluation Studio:</b> KPI summary, synthetic-corpus notice, interactive <code>2×2</code> Confusion Matrix, and sample drill-down.</em></sub>
+  <sub><em><b>Synthetic Evaluation Studio:</b> Current local production-preview capture with labeled development and held-out views.</em></sub>
 </div>
 
 <br />
@@ -286,8 +286,9 @@ Built with a sticky compact telemetry ribbon, bottom architectural navigation do
 
 ## Development Evaluation & Honest Engineering Limits
 
-- **Held-out evaluation:** Not available. No held-out dataset or held-out precision, recall, FPR, or latency results are present in this repository.
-- **Development evaluation (60 synthetic samples, cutoff 50; measured 2026-12-30 UTC):** precision `1.0000` (37 TP, 0 FP), recall `0.9250` (37 TP, 3 FN), FPR `0.0000` (0 FP, 20 TN), F1 `0.9610`, mean analysis latency `1.029 ms` in the local run. These are curated rule-tuning results, not independent validation or production accuracy; latency depends on the runtime and device.
+- **Development (`N=60`, cutoff 50; measured 2026-12-30 UTC):** precision `1.0000` (37 TP, 0 FP), recall `0.9250` (37 TP, 3 FN), FPR `0.0000` (0 FP, 20 TN), F1 `0.9610`, mean analysis latency `1.077 ms` in the recorded local run.
+- **Labeled held-out (`N=36`, cutoff 50; measured 2026-12-30 UTC):** precision `1.0000` (16 TP, 0 FP), recall `0.6667` (16 TP, 8 FN), FPR `0.0000` (0 FP, 12 TN), F1 `0.8000`, mean analysis latency `0.239 ms`. Language recall: EN `0.8750`, HI `0.2500`, Hinglish `0.8750`.
+- These are synthetic-corpus diagnostics, not production accuracy. The repository labels one set held-out, but the data does not include a documented freeze date or tuning-separation evidence, so independence is unverified. Latency varies by runtime and device.
 - **Known Limitations ([src/data/failureCases.ts](src/data/failureCases.ts)):**
   - `FC_001` (`SCAM_016`) & `FC_002` (`SCAM_018`): Single-turn zero-link polite Telegram task / IPO lures score `32/100` (`caution`) because explicit payment traps occur in follow-up messages.
   - `FC_003` (`SCAM_032`): Zero-link formal PAN-discrepancy notice scores `24/100` by avoiding standard "blocked/expired" phrasing.
@@ -399,6 +400,7 @@ npm test                       # Runs Vitest unit and React rendering tests
 npm run build                  # Type-checks and builds production bundle into dist/
 npm run preview                # Serves production dist/ locally for verification
 npm run test:e2e               # Playwright production-preview smoke and CSP test
+npm run screenshots:update     # Refresh the privacy and evaluation screenshots
 npx wrangler deploy --dry-run  # Validates Cloudflare Workers Static Assets packaging
 npx playwright install chromium # One-time local browser install for E2E
 ```
