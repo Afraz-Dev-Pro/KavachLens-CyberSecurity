@@ -1,0 +1,970 @@
+import type {
+  DemoFileSampleKind,
+  FileXrayFlag,
+  FileXrayResult,
+  RiskLevel,
+} from '../types';
+import { inspectCharAnomalies } from './charXray';
+import { buildVtFileUrl } from './vtLinks';
+
+/** Safe upper limit (25 MB) for full local buffer hashing and ZIP Central Directory parsing. */
+export const MAX_LOCAL_INSPECT_BYTES = 25 * 1024 * 1024;
+const MAGIC_HEX_PREVIEW_LIMIT = 12;
+const HEADER_READ_LIMIT_OVERSIZED = 64 * 1024;
+
+type MagicFormatKind =
+  | 'zip'
+  | 'pe'
+  | 'pdf'
+  | 'elf'
+  | 'png'
+  | 'jpeg'
+  | 'gif'
+  | 'rar'
+  | 'sevenzip'
+  | 'script'
+  | 'text'
+  | 'empty'
+  | 'unknown';
+
+interface MagicSignatureMatch {
+  kind: MagicFormatKind;
+  label: string;
+}
+
+interface ZipInspectionSummary {
+  entryNames: string[];
+  apkMarkersFound: string[];
+  nestedExecutables: string[];
+  isOfficeContainer: boolean;
+  isJarContainer: boolean;
+  isApkLike: boolean;
+}
+
+export interface DemoFileSample {
+  kind: DemoFileSampleKind;
+  fileName: string;
+  mimeType: string;
+  bytes: Uint8Array;
+}
+
+const DECOY_EXTENSIONS = new Set([
+  'pdf',
+  'doc',
+  'docx',
+  'xls',
+  'xlsx',
+  'ppt',
+  'pptx',
+  'txt',
+  'rtf',
+  'csv',
+  'jpg',
+  'jpeg',
+  'png',
+  'gif',
+  'webp',
+  'bmp',
+  'svg',
+  'mp4',
+  'mp3',
+  'wav',
+]);
+
+const HIGH_RISK_FINAL_EXTENSIONS = new Set([
+  'apk',
+  'exe',
+  'msi',
+  'bat',
+  'cmd',
+  'scr',
+  'com',
+  'pif',
+  'vbs',
+  'vbe',
+  'js',
+  'jse',
+  'ps1',
+  'psm1',
+  'hta',
+  'jar',
+  'sh',
+  'deb',
+  'rpm',
+  'dmg',
+  'pkg',
+  'iso',
+  'img',
+  'lnk',
+  'elf',
+  'bin',
+  'dll',
+  'sys',
+]);
+
+const NESTED_EXECUTABLE_EXTENSIONS = new Set([
+  'apk',
+  'exe',
+  'dll',
+  'msi',
+  'bat',
+  'cmd',
+  'scr',
+  'com',
+  'pif',
+  'vbs',
+  'vbe',
+  'js',
+  'jse',
+  'ps1',
+  'hta',
+  'jar',
+  'sh',
+  'elf',
+]);
+
+const DOCUMENT_OR_MEDIA_EXTENSIONS = new Set([
+  '.pdf',
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.gif',
+  '.webp',
+  '.bmp',
+  '.txt',
+  '.csv',
+  '.doc',
+  '.rtf',
+]);
+
+const OFFICE_ZIP_EXTENSIONS = new Set(['.docx', '.xlsx', '.pptx', '.odt', '.ods', '.odp']);
+
+const EXPECTED_EXTENSIONS_BY_FORMAT: Record<MagicFormatKind, Set<string>> = {
+  zip: new Set(['.zip', '.apk', '.jar', '.docx', '.xlsx', '.pptx', '.odt', '.ods', '.odp', '.epub']),
+  pe: new Set(['.exe', '.dll', '.sys', '.scr', '.ocx', '.cpl', '.efi']),
+  pdf: new Set(['.pdf']),
+  elf: new Set(['.elf', '.so', '.bin', '.out', '']),
+  png: new Set(['.png']),
+  jpeg: new Set(['.jpg', '.jpeg', '.jfif']),
+  gif: new Set(['.gif']),
+  rar: new Set(['.rar', '.cbr']),
+  sevenzip: new Set(['.7z']),
+  script: new Set(['.sh', '.bash', '.ps1', '.psm1', '.html', '.htm', '.js', '.mjs', '.vbs', '.bat', '.cmd', '.svg', '.xml']),
+  text: new Set(['.txt', '.csv', '.log', '.md', '.json', '.xml', '.html', '.htm', '.js', '.ts', '.sh', '.ps1', '.bat', '.yml', '.yaml', '.ini', '.conf']),
+  empty: new Set(),
+  unknown: new Set(),
+};
+
+function classifyRiskLevel(score: number): RiskLevel {
+  if (score >= 75) return 'critical';
+  if (score >= 50) return 'suspicious';
+  if (score >= 25) return 'caution';
+  return 'safe';
+}
+
+function getBaseFileName(rawName: string): string {
+  const parts = rawName.trim().split(/[/\\]/);
+  return parts[parts.length - 1] ?? '';
+}
+
+function extractReportedExtension(baseName: string): string {
+  const cleaned = baseName.trim();
+  const dotIdx = cleaned.lastIndexOf('.');
+  if (dotIdx <= 0 || dotIdx === cleaned.length - 1) {
+    return '';
+  }
+  return cleaned.slice(dotIdx).toLowerCase();
+}
+
+function detectDoubleExtension(baseName: string): {
+  isDoubleExtension: boolean;
+  decoyExt?: string;
+  finalExt?: string;
+} {
+  const cleaned = baseName.trim();
+  if (!cleaned) return { isDoubleExtension: false };
+
+  const segments = cleaned.split('.').map((s) => s.trim().toLowerCase());
+  if (segments.length < 3) {
+    return { isDoubleExtension: false };
+  }
+
+  // Ignore leading empty segment for hidden dotfiles like ".config.json"
+  const meaningful = segments[0] === '' ? segments.slice(1) : segments;
+  if (meaningful.length < 3) {
+    return { isDoubleExtension: false };
+  }
+
+  const finalExt = meaningful[meaningful.length - 1];
+  if (!HIGH_RISK_FINAL_EXTENSIONS.has(finalExt)) {
+    return { isDoubleExtension: false };
+  }
+
+  for (let i = 1; i < meaningful.length - 1; i += 1) {
+    const candidate = meaningful[i];
+    if (DECOY_EXTENSIONS.has(candidate) && candidate !== finalExt) {
+      return {
+        isDoubleExtension: true,
+        decoyExt: `.${candidate}`,
+        finalExt: `.${finalExt}`,
+      };
+    }
+  }
+
+  return { isDoubleExtension: false };
+}
+
+function toHexPreview(bytes: Uint8Array, limit = MAGIC_HEX_PREVIEW_LIMIT): string {
+  if (bytes.length === 0) return '';
+  const sliceLen = Math.min(bytes.length, limit);
+  const parts: string[] = [];
+  for (let i = 0; i < sliceLen; i += 1) {
+    parts.push(bytes[i].toString(16).toUpperCase().padStart(2, '0'));
+  }
+  return parts.join(' ');
+}
+
+function bytesMatchPrefix(bytes: Uint8Array, signature: number[], offset = 0): boolean {
+  if (bytes.length < offset + signature.length) return false;
+  for (let i = 0; i < signature.length; i += 1) {
+    if (bytes[offset + i] !== signature[i]) return false;
+  }
+  return true;
+}
+
+function decodeLeadingAsciiText(bytes: Uint8Array, maxBytes = 512): { text: string; mostlyPrintable: boolean } {
+  if (bytes.length === 0) return { text: '', mostlyPrintable: false };
+
+  let start = 0;
+  // Skip UTF-8 BOM if present
+  if (bytesMatchPrefix(bytes, [0xef, 0xbb, 0xbf])) {
+    start = 3;
+  }
+
+  const end = Math.min(bytes.length, start + maxBytes);
+  let printableCount = 0;
+  let totalCount = 0;
+  let text = '';
+
+  for (let i = start; i < end; i += 1) {
+    const b = bytes[i];
+    totalCount += 1;
+    if (b === 0x00) {
+      return { text, mostlyPrintable: false };
+    }
+    const isWhitespace = b === 0x09 || b === 0x0a || b === 0x0d;
+    const isPrintableAscii = b >= 0x20 && b <= 0x7e;
+    const isUtf8Multibyte = b >= 0x80;
+    if (isWhitespace || isPrintableAscii || isUtf8Multibyte) {
+      printableCount += 1;
+    }
+    text += String.fromCharCode(b);
+  }
+
+  const ratio = totalCount > 0 ? printableCount / totalCount : 0;
+  return { text, mostlyPrintable: ratio >= 0.9 };
+}
+
+function sniffMagicSignature(bytes: Uint8Array): MagicSignatureMatch {
+  if (bytes.length === 0) {
+    return { kind: 'empty', label: 'Empty File (0 bytes)' };
+  }
+
+  // ZIP / APK / DOCX / JAR (Local File Header, Empty Archive EOCD, Spanned Archive)
+  if (
+    bytesMatchPrefix(bytes, [0x50, 0x4b, 0x03, 0x04]) ||
+    bytesMatchPrefix(bytes, [0x50, 0x4b, 0x05, 0x06]) ||
+    bytesMatchPrefix(bytes, [0x50, 0x4b, 0x07, 0x08])
+  ) {
+    return { kind: 'zip', label: 'ZIP / PK Container' };
+  }
+
+  // Windows PE / EXE / DLL (MZ)
+  if (bytesMatchPrefix(bytes, [0x4d, 0x5a])) {
+    return { kind: 'pe', label: 'Windows PE Executable (MZ)' };
+  }
+
+  // PDF (%PDF)
+  if (bytesMatchPrefix(bytes, [0x25, 0x50, 0x44, 0x46])) {
+    return { kind: 'pdf', label: 'PDF Document (%PDF)' };
+  }
+
+  // ELF Executable (\x7FELF)
+  if (bytesMatchPrefix(bytes, [0x7f, 0x45, 0x4c, 0x46])) {
+    return { kind: 'elf', label: 'ELF Linux / Native Binary' };
+  }
+
+  // PNG (\x89PNG)
+  if (bytesMatchPrefix(bytes, [0x89, 0x50, 0x4e, 0x47])) {
+    return { kind: 'png', label: 'PNG Image' };
+  }
+
+  // JPEG (\xFF\xD8\xFF)
+  if (bytesMatchPrefix(bytes, [0xff, 0xd8, 0xff])) {
+    return { kind: 'jpeg', label: 'JPEG Image' };
+  }
+
+  // GIF (GIF8)
+  if (bytesMatchPrefix(bytes, [0x47, 0x49, 0x46, 0x38])) {
+    return { kind: 'gif', label: 'GIF Image' };
+  }
+
+  // RAR (Rar!)
+  if (bytesMatchPrefix(bytes, [0x52, 0x61, 0x72, 0x21])) {
+    return { kind: 'rar', label: 'RAR Archive' };
+  }
+
+  // 7-Zip (7z\xBC\xAF\x27\x1C)
+  if (bytesMatchPrefix(bytes, [0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c])) {
+    return { kind: 'sevenzip', label: '7-Zip Archive' };
+  }
+
+  // Script or plain-text header checks
+  const { text, mostlyPrintable } = decodeLeadingAsciiText(bytes);
+  const trimmed = text.trimStart();
+  const lower = trimmed.toLowerCase();
+
+  if (trimmed.startsWith('#!')) {
+    return { kind: 'script', label: 'Shell / Shebang Script (#!)' };
+  }
+  if (lower.startsWith('<script') || /<script[\s>]/i.test(lower)) {
+    return { kind: 'script', label: 'HTML / Script Payload (<script>)' };
+  }
+  if (
+    /\b(?:powershell(?:\.exe)?|invoke-expression|invoke-webrequest|new-object\s+net\.webclient|frombase64string)\b/i.test(
+      lower
+    )
+  ) {
+    return { kind: 'script', label: 'PowerShell Script Header' };
+  }
+  if (mostlyPrintable && trimmed.length > 0) {
+    return { kind: 'text', label: 'Plain Text / UTF-8 Document' };
+  }
+
+  return { kind: 'unknown', label: 'Unrecognized Binary Stream' };
+}
+
+function readUint16LE(bytes: Uint8Array, offset: number): number {
+  return bytes[offset] | (bytes[offset + 1] << 8);
+}
+
+function readUint32LE(bytes: Uint8Array, offset: number): number {
+  return (
+    (bytes[offset] |
+      (bytes[offset + 1] << 8) |
+      (bytes[offset + 2] << 16) |
+      (bytes[offset + 3] << 24)) >>>
+    0
+  );
+}
+
+/**
+ * Pure-JS ZIP Central Directory parser (with Local File Header fallback for truncated archives).
+ * Extracts entry names directly from the Uint8Array without inflating entries.
+ */
+export function parseZipEntryNames(bytes: Uint8Array): string[] {
+  if (bytes.length < 22) return [];
+
+  const decoder = new TextDecoder('utf-8', { fatal: false });
+  const names: string[] = [];
+  const seen = new Set<string>();
+
+  const pushName = (rawName: string) => {
+    const normalized = rawName.replace(/\\/g, '/').trim();
+    if (normalized && !seen.has(normalized)) {
+      seen.add(normalized);
+      names.push(normalized);
+    }
+  };
+
+  // Search backwards for End of Central Directory (PK\x05\x06) within max comment window
+  const minEocdOffset = Math.max(0, bytes.length - (22 + 65535));
+  let eocdOffset = -1;
+  for (let i = bytes.length - 22; i >= minEocdOffset; i -= 1) {
+    if (
+      bytes[i] === 0x50 &&
+      bytes[i + 1] === 0x4b &&
+      bytes[i + 2] === 0x05 &&
+      bytes[i + 3] === 0x06
+    ) {
+      const commentLen = readUint16LE(bytes, i + 20);
+      if (i + 22 + commentLen <= bytes.length) {
+        eocdOffset = i;
+        break;
+      }
+    }
+  }
+
+  if (eocdOffset >= 0) {
+    const entryCount = readUint16LE(bytes, eocdOffset + 10);
+    const cdSize = readUint32LE(bytes, eocdOffset + 12);
+    const cdOffset = readUint32LE(bytes, eocdOffset + 16);
+
+    if (
+      cdOffset < bytes.length &&
+      cdOffset + cdSize <= bytes.length &&
+      entryCount !== 0xffff
+    ) {
+      let cursor = cdOffset;
+      const cdEnd = cdOffset + cdSize;
+      let parsed = 0;
+
+      while (cursor + 46 <= cdEnd && parsed < entryCount) {
+        if (
+          bytes[cursor] !== 0x50 ||
+          bytes[cursor + 1] !== 0x4b ||
+          bytes[cursor + 2] !== 0x01 ||
+          bytes[cursor + 3] !== 0x02
+        ) {
+          break;
+        }
+        const nameLen = readUint16LE(bytes, cursor + 28);
+        const extraLen = readUint16LE(bytes, cursor + 30);
+        const commentLen = readUint16LE(bytes, cursor + 32);
+        const nameStart = cursor + 46;
+        const nameEnd = nameStart + nameLen;
+        if (nameEnd > cdEnd) break;
+
+        pushName(decoder.decode(bytes.subarray(nameStart, nameEnd)));
+        cursor = nameEnd + extraLen + commentLen;
+        parsed += 1;
+      }
+
+      if (names.length > 0) {
+        return names;
+      }
+    }
+  }
+
+  // Fallback: walk Local File Headers (PK\x03\x04) if EOCD is missing or truncated
+  let offset = 0;
+  let scanned = 0;
+  while (offset + 30 <= bytes.length && scanned < 2048) {
+    if (
+      bytes[offset] === 0x50 &&
+      bytes[offset + 1] === 0x4b &&
+      bytes[offset + 2] === 0x03 &&
+      bytes[offset + 3] === 0x04
+    ) {
+      const flags = readUint16LE(bytes, offset + 6);
+      const compSize = readUint32LE(bytes, offset + 18);
+      const nameLen = readUint16LE(bytes, offset + 26);
+      const extraLen = readUint16LE(bytes, offset + 28);
+      const nameStart = offset + 30;
+      const nameEnd = nameStart + nameLen;
+      if (nameEnd > bytes.length) break;
+
+      pushName(decoder.decode(bytes.subarray(nameStart, nameEnd)));
+      scanned += 1;
+
+      const hasDataDescriptor = (flags & 0x08) !== 0;
+      if (hasDataDescriptor && compSize === 0) {
+        // Cannot safely jump unknown compressed payload length without EOCD
+        break;
+      }
+      const nextOffset = nameEnd + extraLen + compSize;
+      if (nextOffset <= offset) break;
+      offset = nextOffset;
+    } else {
+      break;
+    }
+  }
+
+  return names;
+}
+
+function inspectZipContainer(bytes: Uint8Array): ZipInspectionSummary {
+  const entryNames = parseZipEntryNames(bytes);
+  const apkMarkersFound: string[] = [];
+  const nestedExecutables: string[] = [];
+  let hasManifestOrDex = false;
+  let isOfficeContainer = false;
+  let isJarContainer = false;
+
+  for (const entry of entryNames) {
+    const lower = entry.toLowerCase();
+    const base = lower.split('/').pop() ?? lower;
+
+    if (lower === 'androidmanifest.xml' || lower.endsWith('/androidmanifest.xml')) {
+      apkMarkersFound.push(entry);
+      hasManifestOrDex = true;
+    } else if (/^(?:.*\/)?classes\d*\.dex$/i.test(lower)) {
+      apkMarkersFound.push(entry);
+      hasManifestOrDex = true;
+    } else if (lower === 'resources.arsc' || lower.endsWith('/resources.arsc')) {
+      apkMarkersFound.push(entry);
+    } else if (/^meta-inf\/.+\.(?:rsa|sf|dsa|ec)$/i.test(lower)) {
+      apkMarkersFound.push(entry);
+    } else if (/^lib\/[^/]+\/.+\.so$/i.test(lower)) {
+      apkMarkersFound.push(entry);
+    } else if (
+      lower === 'word/document.xml' ||
+      lower === 'xl/workbook.xml' ||
+      lower === 'ppt/presentation.xml'
+    ) {
+      isOfficeContainer = true;
+    } else if (lower === 'meta-inf/manifest.mf') {
+      isJarContainer = true;
+    }
+
+    const dotIdx = base.lastIndexOf('.');
+    if (dotIdx > 0) {
+      const ext = base.slice(dotIdx + 1);
+      if (NESTED_EXECUTABLE_EXTENSIONS.has(ext) && !lower.startsWith('lib/')) {
+        nestedExecutables.push(entry);
+      }
+    }
+  }
+
+  return {
+    entryNames,
+    apkMarkersFound: Array.from(new Set(apkMarkersFound)),
+    nestedExecutables: Array.from(new Set(nestedExecutables)),
+    isOfficeContainer,
+    isJarContainer,
+    isApkLike: hasManifestOrDex,
+  };
+}
+
+function toExactArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  if (
+    bytes.buffer instanceof ArrayBuffer &&
+    bytes.byteOffset === 0 &&
+    bytes.byteLength === bytes.buffer.byteLength
+  ) {
+    return bytes.buffer;
+  }
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  return copy.buffer;
+}
+
+/**
+ * Computes lowercase 64-char SHA-256 hex digest using Web Crypto `crypto.subtle.digest`.
+ */
+export async function computeSha256Hex(bytes: Uint8Array): Promise<string> {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) {
+    throw new Error('Web Crypto subtle.digest is unavailable in this environment.');
+  }
+  const digest = await subtle.digest('SHA-256', toExactArrayBuffer(bytes));
+  const hashBytes = new Uint8Array(digest);
+  let hex = '';
+  for (let i = 0; i < hashBytes.length; i += 1) {
+    hex += hashBytes[i].toString(16).padStart(2, '0');
+  }
+  return hex;
+}
+
+function formatByteCount(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function resolveDetectedTypeLabel(
+  signature: MagicSignatureMatch,
+  zipSummary: ZipInspectionSummary | null
+): string {
+  if (signature.kind !== 'zip' || !zipSummary) {
+    return signature.label;
+  }
+  if (zipSummary.isApkLike) {
+    return 'Android Package (APK / ZIP Archive)';
+  }
+  if (zipSummary.isOfficeContainer) {
+    return 'Office Open XML Document (DOCX/XLSX/PPTX)';
+  }
+  if (zipSummary.isJarContainer) {
+    return 'Java Archive (JAR / ZIP)';
+  }
+  return 'ZIP Archive (PK Container)';
+}
+
+function evaluateExtensionMismatch(
+  reportedExtension: string,
+  signature: MagicSignatureMatch,
+  zipSummary: ZipInspectionSummary | null
+): boolean {
+  if (!reportedExtension || signature.kind === 'empty' || signature.kind === 'unknown') {
+    return false;
+  }
+
+  if (zipSummary?.isApkLike && reportedExtension !== '.apk') {
+    return true;
+  }
+
+  if (signature.kind === 'zip') {
+    if (OFFICE_ZIP_EXTENSIONS.has(reportedExtension)) {
+      return Boolean(zipSummary && !zipSummary.isOfficeContainer && zipSummary.entryNames.length > 0);
+    }
+    return !EXPECTED_EXTENSIONS_BY_FORMAT.zip.has(reportedExtension);
+  }
+
+  const allowed = EXPECTED_EXTENSIONS_BY_FORMAT[signature.kind];
+  if (allowed.size === 0) return false;
+  return !allowed.has(reportedExtension);
+}
+
+/**
+ * Inspects a local file buffer (Uint8Array or ArrayBuffer) 100% locally inside the browser.
+ */
+export async function inspectFileBuffer(
+  input: Uint8Array | ArrayBuffer,
+  fileName: string,
+  options?: { totalSizeBytes?: number; oversizedNotice?: string }
+): Promise<FileXrayResult> {
+  const startMs = performance.now();
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  const baseName = getBaseFileName(fileName) || 'unnamed_file';
+  const reportedExtension = extractReportedExtension(baseName);
+  const totalSizeBytes = options?.totalSizeBytes ?? bytes.byteLength;
+  const isOversizedBuffer =
+    Boolean(options?.oversizedNotice) || bytes.byteLength > MAX_LOCAL_INSPECT_BYTES;
+
+  const sizeCapNotice =
+    options?.oversizedNotice ??
+    (bytes.byteLength > MAX_LOCAL_INSPECT_BYTES
+      ? `File (${formatByteCount(totalSizeBytes)}) exceeds the ${formatByteCount(MAX_LOCAL_INSPECT_BYTES)} browser deep-scan cap. Magic-byte header and filename checks ran locally; full ZIP entry enumeration and SHA-256 hashing were skipped to protect memory.`
+      : undefined);
+
+  const sha256 = isOversizedBuffer ? '' : await computeSha256Hex(bytes);
+  const signature = sniffMagicSignature(bytes);
+  const magicHex = toHexPreview(bytes);
+
+  const doubleExt = detectDoubleExtension(baseName);
+  const isDoubleExtension = doubleExt.isDoubleExtension;
+
+  const zipSummary =
+    signature.kind === 'zip' && !isOversizedBuffer ? inspectZipContainer(bytes) : null;
+
+  const apkMarkersFound = zipSummary?.apkMarkersFound ?? [];
+  const isApkLike = Boolean(zipSummary?.isApkLike) || reportedExtension === '.apk';
+  const isExtensionMismatch = evaluateExtensionMismatch(
+    reportedExtension,
+    signature,
+    zipSummary
+  );
+  const detectedType = resolveDetectedTypeLabel(signature, zipSummary);
+
+  const flags: FileXrayFlag[] = [];
+  let riskScore = 0;
+
+  // 1. Filename BiDi / Invisible Character Spoofing
+  const fileNameAnomalies = inspectCharAnomalies(baseName);
+  if (fileNameAnomalies.length > 0) {
+    riskScore += 40;
+    flags.push({
+      id: 'FILENAME_UNICODE_SPOOF',
+      severity: 'critical',
+      title: 'Filename Unicode / BiDi Spoofing Detected',
+      detail: `Contains ${fileNameAnomalies.length} adversarial code point(s) (${fileNameAnomalies.map((a) => a.codePoint).join(', ')}) used to reverse or disguise true file extensions.`,
+    });
+  }
+
+  // 2. Double-Extension Masquerading (.pdf.apk, .jpg.apk, .pdf.exe)
+  if (isDoubleExtension) {
+    riskScore += 45;
+    flags.push({
+      id: 'DOUBLE_EXTENSION_MASQUERADE',
+      severity: 'critical',
+      title: `Double-Extension Trap (${doubleExt.decoyExt} → ${doubleExt.finalExt})`,
+      detail: `Filename "${baseName}" uses a trusted decoy extension (${doubleExt.decoyExt}) before an executable or sideload package extension (${doubleExt.finalExt}) — a classic Indian RTO e-Challan, wedding invite, and KYC phishing lure.`,
+    });
+  }
+
+  // 3. Magic-Byte Extension Mismatch
+  if (isExtensionMismatch) {
+    const disguisedPayload =
+      signature.kind === 'pe' ||
+      signature.kind === 'elf' ||
+      Boolean(zipSummary?.isApkLike) ||
+      (signature.kind === 'zip' && DOCUMENT_OR_MEDIA_EXTENSIONS.has(reportedExtension));
+
+    const pts = disguisedPayload ? 50 : 30;
+    riskScore += pts;
+    flags.push({
+      id: 'MAGIC_EXTENSION_MISMATCH',
+      severity: disguisedPayload ? 'critical' : 'suspicious',
+      title: `Format Mismatch: Claims ${reportedExtension} but Header Is ${detectedType}`,
+      detail: `Leading magic bytes (${magicHex || 'none'}) reveal "${detectedType}" even though the filename claims "${reportedExtension}". Attackers rename APKs or executables as documents/images to trick victims.`,
+    });
+  }
+
+  // 4. Android APK Internals or Sideloaded APK
+  if (zipSummary?.isApkLike) {
+    riskScore += 45;
+    flags.push({
+      id: 'ANDROID_APK_INTERNALS',
+      severity: 'critical',
+      title: 'Android APK Executable Package Detected',
+      detail: `ZIP Central Directory exposes Android runtime markers (${apkMarkersFound.slice(0, 5).join(', ')}). Sideloaded APKs outside Google Play can request SMS/Accessibility permissions to intercept banking OTPs.`,
+    });
+  } else if (reportedExtension === '.apk') {
+    riskScore += 35;
+    flags.push({
+      id: 'SIDELOAD_APK_EXTENSION',
+      severity: 'suspicious',
+      title: 'Android Application Package (.apk) Extension',
+      detail:
+        'Sideloaded .apk files distributed over WhatsApp or SMS are the primary delivery vector for Indian banking trojans (fake RTO e-Challan, PM Kisan, and bank KYC apps).',
+    });
+  }
+
+  // 5. Native Binary Executable (Windows PE / ELF)
+  if (signature.kind === 'pe' || signature.kind === 'elf') {
+    riskScore += 45;
+    flags.push({
+      id: 'NATIVE_EXECUTABLE_BINARY',
+      severity: 'critical',
+      title: `${detectedType} Header (${magicHex.slice(0, 5)})`,
+      detail:
+        'Contains executable machine-code headers capable of running programs directly on a desktop or Linux/Android host. Never open executables received via email, WhatsApp, or SMS.',
+    });
+  }
+
+  // 6. Nested Executables Inside ZIP Archive
+  if (zipSummary && zipSummary.nestedExecutables.length > 0) {
+    riskScore += 40;
+    flags.push({
+      id: 'ZIP_NESTED_EXECUTABLE',
+      severity: 'critical',
+      title: `Executable Payload Inside Archive (${zipSummary.nestedExecutables.length})`,
+      detail: `Archive contains executable entries: ${zipSummary.nestedExecutables.slice(0, 4).join(', ')}. Extracting and launching archive contents bypasses browser download warnings.`,
+    });
+  }
+
+  // 7. Embedded / Leading Script Headers
+  if (signature.kind === 'script') {
+    riskScore += 35;
+    flags.push({
+      id: 'SCRIPT_PAYLOAD_HEADER',
+      severity: 'suspicious',
+      title: `Active Script Header (${detectedType})`,
+      detail:
+        'Leading file bytes contain executable script directives (#!, <script>, or PowerShell commands).',
+    });
+  }
+
+  // 8. Generic Archive Caution (only when not already flagged for APK/nested/mismatch)
+  if (
+    (signature.kind === 'zip' || signature.kind === 'rar' || signature.kind === 'sevenzip') &&
+    !zipSummary?.isApkLike &&
+    !zipSummary?.isOfficeContainer &&
+    (zipSummary?.nestedExecutables.length ?? 0) === 0 &&
+    !isExtensionMismatch
+  ) {
+    riskScore += 15;
+    flags.push({
+      id: 'ARCHIVE_CONTAINER_CAUTION',
+      severity: 'caution',
+      title: `Compressed Archive Container (${detectedType})`,
+      detail:
+        zipSummary && zipSummary.entryNames.length > 0
+          ? `Inspected ${zipSummary.entryNames.length} archive entry name(s) locally with no executable extensions found. Verify sender identity before extracting.`
+          : 'Compressed archive format detected; verify the sender before extracting contents.',
+    });
+  }
+
+  // 9. Oversized File Advisory
+  if (sizeCapNotice) {
+    flags.push({
+      id: 'LOCAL_SIZE_CAP_NOTICE',
+      severity: riskScore >= 25 ? 'suspicious' : 'caution',
+      title: 'Deep Archive Inspection Capped at 25 MB',
+      detail: sizeCapNotice,
+    });
+    if (riskScore < 25) {
+      riskScore = 25;
+    }
+  }
+
+  const normalizedScore = Math.max(0, Math.min(100, Math.round(riskScore)));
+  const level = classifyRiskLevel(normalizedScore);
+  const vtFileUrl = sha256 ? buildVtFileUrl(sha256) : '';
+  const latencyMs = Number((performance.now() - startMs).toFixed(3));
+
+  return {
+    fileName: baseName,
+    sizeBytes: totalSizeBytes,
+    reportedExtension,
+    detectedType,
+    magicHex,
+    sha256,
+    isDoubleExtension,
+    isExtensionMismatch,
+    isApkLike,
+    apkMarkersFound,
+    riskScore: normalizedScore,
+    level,
+    flags,
+    latencyMs,
+    vtFileUrl,
+    sizeCapNotice,
+  };
+}
+
+/**
+ * Inspects a browser `File` object completely offline, enforcing a 25 MB safe read cap.
+ */
+export async function inspectFile(file: File): Promise<FileXrayResult> {
+  if (file.size > MAX_LOCAL_INSPECT_BYTES) {
+    const headBuffer = await file.slice(0, HEADER_READ_LIMIT_OVERSIZED).arrayBuffer();
+    return inspectFileBuffer(headBuffer, file.name, {
+      totalSizeBytes: file.size,
+      oversizedNotice: `File (${formatByteCount(file.size)}) exceeds the ${formatByteCount(MAX_LOCAL_INSPECT_BYTES)} local deep-scan cap. Magic-byte header (${formatByteCount(headBuffer.byteLength)} slice) and filename checks ran locally; full ZIP entry parsing and SHA-256 hashing were skipped to keep browser memory safe.`,
+    });
+  }
+
+  const buffer = await file.arrayBuffer();
+  return inspectFileBuffer(buffer, file.name, { totalSizeBytes: file.size });
+}
+
+function writeUint16LE(view: DataView, offset: number, value: number): void {
+  view.setUint16(offset, value & 0xffff, true);
+}
+
+function writeUint32LE(view: DataView, offset: number, value: number): void {
+  view.setUint32(offset, value >>> 0, true);
+}
+
+/**
+ * Builds a tiny, completely harmless spec-compliant synthetic ZIP archive in memory
+ * containing only benign placeholder bytes and the requested entry names.
+ */
+export function buildSyntheticZipBuffer(
+  entries: Array<{ name: string; content?: string }>
+): Uint8Array {
+  const encoder = new TextEncoder();
+
+  interface BuiltEntry {
+    nameBytes: Uint8Array;
+    dataBytes: Uint8Array;
+    localHeaderOffset: number;
+  }
+
+  const builtEntries: BuiltEntry[] = [];
+  let localAreaSize = 0;
+
+  for (const entry of entries) {
+    const nameBytes = encoder.encode(entry.name);
+    const dataBytes = encoder.encode(
+      entry.content ?? `KavachLens harmless synthetic entry: ${entry.name}`
+    );
+    builtEntries.push({
+      nameBytes,
+      dataBytes,
+      localHeaderOffset: localAreaSize,
+    });
+    localAreaSize += 30 + nameBytes.length + dataBytes.length;
+  }
+
+  let cdAreaSize = 0;
+  for (const entry of builtEntries) {
+    cdAreaSize += 46 + entry.nameBytes.length;
+  }
+
+  const totalSize = localAreaSize + cdAreaSize + 22;
+  const output = new Uint8Array(totalSize);
+  const view = new DataView(output.buffer);
+
+  // Local File Headers + Data
+  for (const entry of builtEntries) {
+    const o = entry.localHeaderOffset;
+    writeUint32LE(view, o, 0x04034b50); // PK\x03\x04
+    writeUint16LE(view, o + 4, 20); // Version needed
+    writeUint16LE(view, o + 6, 0x0800); // UTF-8 filename flag
+    writeUint16LE(view, o + 8, 0); // Store (no compression)
+    writeUint16LE(view, o + 10, 0);
+    writeUint16LE(view, o + 12, 0);
+    writeUint32LE(view, o + 14, 0); // Placeholder CRC for harmless demo
+    writeUint32LE(view, o + 18, entry.dataBytes.length);
+    writeUint32LE(view, o + 22, entry.dataBytes.length);
+    writeUint16LE(view, o + 26, entry.nameBytes.length);
+    writeUint16LE(view, o + 28, 0);
+    output.set(entry.nameBytes, o + 30);
+    output.set(entry.dataBytes, o + 30 + entry.nameBytes.length);
+  }
+
+  // Central Directory File Headers
+  let cdCursor = localAreaSize;
+  for (const entry of builtEntries) {
+    writeUint32LE(view, cdCursor, 0x02014b50); // PK\x01\x02
+    writeUint16LE(view, cdCursor + 4, 20);
+    writeUint16LE(view, cdCursor + 6, 20);
+    writeUint16LE(view, cdCursor + 8, 0x0800);
+    writeUint16LE(view, cdCursor + 10, 0);
+    writeUint16LE(view, cdCursor + 12, 0);
+    writeUint16LE(view, cdCursor + 14, 0);
+    writeUint32LE(view, cdCursor + 16, 0);
+    writeUint32LE(view, cdCursor + 20, entry.dataBytes.length);
+    writeUint32LE(view, cdCursor + 24, entry.dataBytes.length);
+    writeUint16LE(view, cdCursor + 28, entry.nameBytes.length);
+    writeUint16LE(view, cdCursor + 30, 0);
+    writeUint16LE(view, cdCursor + 32, 0);
+    writeUint16LE(view, cdCursor + 34, 0);
+    writeUint16LE(view, cdCursor + 36, 0);
+    writeUint32LE(view, cdCursor + 38, 0);
+    writeUint32LE(view, cdCursor + 42, entry.localHeaderOffset);
+    output.set(entry.nameBytes, cdCursor + 46);
+    cdCursor += 46 + entry.nameBytes.length;
+  }
+
+  // End of Central Directory (PK\x05\x06)
+  writeUint32LE(view, cdCursor, 0x06054b50);
+  writeUint16LE(view, cdCursor + 4, 0);
+  writeUint16LE(view, cdCursor + 6, 0);
+  writeUint16LE(view, cdCursor + 8, builtEntries.length);
+  writeUint16LE(view, cdCursor + 10, builtEntries.length);
+  writeUint32LE(view, cdCursor + 12, cdAreaSize);
+  writeUint32LE(view, cdCursor + 16, localAreaSize);
+  writeUint16LE(view, cdCursor + 20, 0);
+
+  return output;
+}
+
+/**
+ * Generates harmless synthetic in-memory sample files for instant File & APK X-Ray testing.
+ */
+export function createDemoFileSample(kind: DemoFileSampleKind): DemoFileSample {
+  const encoder = new TextEncoder();
+
+  if (kind === 'fake-apk') {
+    return {
+      kind,
+      fileName: 'RTO_EChallan_Notice.pdf.apk',
+      mimeType: 'application/vnd.android.package-archive',
+      bytes: buildSyntheticZipBuffer([
+        { name: 'AndroidManifest.xml', content: 'SYNTHETIC_HARMLESS_MANIFEST_PLACEHOLDER' },
+        { name: 'classes.dex', content: 'SYNTHETIC_HARMLESS_DEX_PLACEHOLDER' },
+        { name: 'resources.arsc', content: 'SYNTHETIC_HARMLESS_RESOURCES_PLACEHOLDER' },
+        { name: 'META-INF/CERT.RSA', content: 'SYNTHETIC_HARMLESS_CERT_PLACEHOLDER' },
+      ]),
+    };
+  }
+
+  if (kind === 'fake-pdf-exe') {
+    const header = new Uint8Array([0x4d, 0x5a, 0x90, 0x00]); // MZ header
+    const note = encoder.encode(
+      ' KavachLens harmless synthetic PE header demo - non-executable simulation.'
+    );
+    const combined = new Uint8Array(header.length + note.length);
+    combined.set(header, 0);
+    combined.set(note, header.length);
+    return {
+      kind,
+      fileName: 'Bank_Statement_2026.pdf.exe',
+      mimeType: 'application/octet-stream',
+      bytes: combined,
+    };
+  }
+
+  const pdfBody =
+    '%PDF-1.4\n% KavachLens harmless synthetic verified receipt\n1 0 obj << /Type /Catalog >> endobj\n%%EOF\n';
+  return {
+    kind: 'legit-pdf',
+    fileName: 'Sample_Verified_Receipt.pdf',
+    mimeType: 'application/pdf',
+    bytes: encoder.encode(pdfBody),
+  };
+}

@@ -1,6 +1,7 @@
 import { memo, useCallback, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowUpRight,
   Check,
   CheckCheck,
   CheckCircle2,
@@ -15,6 +16,7 @@ import {
   ShieldCheck,
   Volume2,
 } from 'lucide-react';
+import { VT_UPLOAD_HOME_URL } from '../engine';
 import {
   EVIDENCE_CHECKLIST,
   FAMILY_ALERT_TEMPLATES,
@@ -662,6 +664,28 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 Audit SIM cards issued in your name (TAFCOP) or block stolen phones via CEIR.
               </p>
             </div>
+          </a>
+        </div>
+
+        {/* Understated External Second-Opinion Tools Strip */}
+        <div className="mt-4 flex flex-col justify-between gap-3 rounded-md border border-[#9B8662]/26 bg-[#141313]/90 px-4 py-3 sm:flex-row sm:items-center">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-[#EAE7DF]">
+              External Second-Opinion Tools
+            </p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-[#B8B2A7]">
+              Optional external multi-engine lookup after reporting to 1930 or Chakshu. Never upload private KYC, Aadhaar, or bank statements.
+            </p>
+          </div>
+
+          <a
+            href={VT_UPLOAD_HOME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kl-pressable inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded border border-[#9B8662]/35 bg-[#1D1C1C] px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#EAE7DF] transition-[border-color,color,background-color,transform] duration-200 hover:border-[#DFC69B] hover:text-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[38px]"
+          >
+            <span>Open VirusTotal Website</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C7A67B]" aria-hidden="true" />
           </a>
         </div>
       </section>

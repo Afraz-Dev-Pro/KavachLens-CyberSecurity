@@ -322,3 +322,34 @@ export interface IndiaActionKitProps {
   inputText: string;
   resources?: SafetyResource[];
 }
+
+/** Individual forensic finding flagged during offline File & APK X-Ray inspection. */
+export interface FileXrayFlag {
+  id: string;
+  severity: RiskLevel;
+  title: string;
+  detail: string;
+}
+
+/** Synthetic harmless demo specimen identifiers for one-click File & APK X-Ray testing. */
+export type DemoFileSampleKind = 'fake-apk' | 'fake-pdf-exe' | 'legit-pdf';
+
+/** Complete client-side forensic report for an inspected local file or synthetic buffer. */
+export interface FileXrayResult {
+  fileName: string;
+  sizeBytes: number;
+  reportedExtension: string;
+  detectedType: string;
+  magicHex: string;
+  sha256: string;
+  isDoubleExtension: boolean;
+  isExtensionMismatch: boolean;
+  isApkLike: boolean;
+  apkMarkersFound: string[];
+  riskScore: number;
+  level: RiskLevel;
+  flags: FileXrayFlag[];
+  latencyMs: number;
+  vtFileUrl: string;
+  sizeCapNotice?: string;
+}
