@@ -1,124 +1,224 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: dark;
-  --kl-bg: #07090e;
-  --kl-surface-1: #0d111a;
-  --kl-surface-2: #121826;
-  --kl-recessed: #05070b;
-  --kl-border: #1e2536;
-  --kl-border-strong: #2c3752;
-  --kl-text: #f4f4f5;
-  --kl-text-secondary: #a1a1aa;
-  --kl-text-muted: #71717a;
-  --kl-accent: #38bdf8;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --dur-press: 150ms;
-  --dur-ui: 180ms;
-  --dur-gauge: 220ms;
+@theme {
+  --color-obsidian: #141313;
+  --color-atelier: #1d1c1c;
+  --color-charcoal: #282728;
+  --color-forest: #214231;
+  --color-sage: #8ba38c;
+  --color-tan: #cfa681;
+  --color-light-gold: #dfc69b;
+  --color-antique-gold: #c7a67b;
+  --color-bronze: #9b8662;
+  --color-burgundy: #7b2a3b;
+  --color-chestnut: #6d3628;
+  --color-terracotta: #c76b53;
+  --color-cream: #eae7df;
+  --color-marble: #e7e3dc;
+  --color-stone: #b8b2a7;
+  --color-rose-burgundy: #d97888;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-html {
-  scrollbar-gutter: stable;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(56, 189, 248, 0.14);
-}
+@layer base {
+  :root {
+    color-scheme: dark;
+    /* Core Heritage Luxury Palette */
+    --charcoal-surface: #282728;
+    --forest-green: #214231;
+    --sage-mint: #8ba38c;
+    --warm-tan: #cfa681;
+    --light-gold: #dfc69b;
+    --antique-gold: #c7a67b;
+    --brushed-bronze: #9b8662;
+    --deep-burgundy: #7b2a3b;
+    --chestnut-brown: #6d3628;
+    --terracotta: #c76b53;
+    --off-white: #eae7df;
+    --marble-white: #e7e3dc;
 
-html,
-body,
-#root {
-  min-height: 100%;
-  background-color: var(--kl-bg);
-  color: var(--kl-text);
-}
+    /* Derived Contrast Companions */
+    --obsidian-canvas: #141313;
+    --atelier-elevated: #1d1c1c;
+    --warm-stone: #b8b2a7;
+    --rose-burgundy: #d97888;
 
-body {
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    "Noto Sans Devanagari",
-    sans-serif;
-  background-image:
-    radial-gradient(ellipse 80% 42% at 50% -10%, rgba(56, 189, 248, 0.08), transparent),
-    radial-gradient(ellipse 50% 35% at 88% 0%, rgba(16, 185, 129, 0.045), transparent);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+    /* Architectural Motion & Hairlines */
+    --kl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --kl-bronze-border: rgba(155, 134, 98, 0.26);
+    --kl-bronze-border-strong: rgba(199, 166, 123, 0.45);
+    --kl-gold-highlight: rgba(223, 198, 155, 0.08);
+  }
 
-h1,
-h2,
-h3,
-.kl-display {
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
+  html {
+    background-color: var(--obsidian-canvas);
+    color: var(--off-white);
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-p {
-  text-wrap: pretty;
-}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--obsidian-canvas);
+    background-image:
+      radial-gradient(ellipse 72% 42% at 50% -6%, rgba(33, 66, 49, 0.22), transparent 72%),
+      radial-gradient(circle at 86% 12%, rgba(199, 166, 123, 0.06), transparent 44%),
+      radial-gradient(circle at 12% 76%, rgba(109, 54, 40, 0.06), transparent 48%);
+    color: var(--off-white);
+  }
 
-code,
-pre,
-.font-mono {
-  font-family:
-    ui-monospace,
-    "SFMono-Regular",
-    Menlo,
-    Monaco,
-    Consolas,
-    "Liberation Mono",
-    "Courier New",
-    monospace;
-}
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+  /* Custom Luxury Range Sliders (Zero Browser-Default Blue) */
+  input[type="range"].kl-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--charcoal-surface);
+    border: 1px solid rgba(155, 134, 98, 0.34);
+    cursor: pointer;
+  }
 
-.kavach-grid-bg {
-  background-color: var(--kl-recessed);
-  background-image: radial-gradient(
-    ellipse 70% 60% at 50% 45%,
-    rgba(56, 189, 248, 0.045),
-    transparent
-  );
-}
+  input[type="range"].kl-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    background: var(--antique-gold);
+    border: 2px solid var(--obsidian-canvas);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    transition: transform 160ms var(--kl-ease), background-color 160ms ease;
+  }
 
-.kavach-hairline {
-  border: 1px solid var(--kl-border);
-}
+  input[type="range"].kl-range::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    background: var(--antique-gold);
+    border: 2px solid var(--obsidian-canvas);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    transition: transform 160ms var(--kl-ease), background-color 160ms ease;
+  }
 
-/* Tactile press & explicit non-all surface transition */
-.kl-pressable {
-  transition:
-    transform var(--dur-press) var(--ease-out),
-    border-color var(--dur-ui) ease,
-    background-color var(--dur-ui) ease,
-    color var(--dur-ui) ease,
-    box-shadow var(--dur-ui) ease,
-    opacity var(--dur-ui) ease;
-}
+  input[type="range"].kl-range:focus-visible {
+    outline: 2px solid var(--light-gold);
+    outline-offset: 3px;
+  }
 
-.kl-pressable:active:not(:disabled) {
-  transform: scale(0.98);
-}
+  @media (hover: hover) and (pointer: fine) {
+    input[type="range"].kl-range:hover::-webkit-slider-thumb {
+      background: var(--light-gold);
+      transform: scale(1.1);
+    }
 
-@media (hover: hover) and (pointer: fine) {
-  .kl-hover-lift:hover:not(:disabled) {
-    border-color: var(--kl-border-strong);
+    input[type="range"].kl-range:hover::-moz-range-thumb {
+      background: var(--light-gold);
+      transform: scale(1.1);
+    }
   }
 }
 
-/* Tab & panel entry transition (transform + opacity only) */
-@keyframes kl-panel-in {
+/* ============================================================================
+   Heritage Editorial Typography & Architectural Surfaces
+   ============================================================================ */
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-feature-settings: "lnum" 1, "tnum" 1, "liga" 1, "kern" 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.kl-micro-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+}
+
+.kl-atelier-card {
+  background-color: var(--atelier-elevated);
+  border: 1px solid var(--kl-bronze-border);
+  box-shadow: inset 0 1px 0 var(--kl-gold-highlight);
+}
+
+.kl-charcoal-card {
+  background-color: var(--charcoal-surface);
+  border: 1px solid rgba(155, 134, 98, 0.3);
+  box-shadow: inset 0 1px 0 rgba(223, 198, 155, 0.09);
+}
+
+.kl-recessed {
+  background-color: var(--obsidian-canvas);
+  border: 1px solid rgba(155, 134, 98, 0.2);
+}
+
+.kl-dossier-paper {
+  background-color: var(--off-white);
+  color: var(--charcoal-surface);
+  border: 1px solid rgba(155, 134, 98, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.kl-vault-sanctuary {
+  background-color: #172d22;
+  border: 1px solid rgba(139, 163, 140, 0.36);
+  box-shadow: inset 0 1px 0 rgba(139, 163, 140, 0.12);
+}
+
+/* ============================================================================
+   Silk Architectural Motion & Tactile Feedback
+   ============================================================================ */
+
+.kl-pressable {
+  transition:
+    transform 200ms var(--kl-ease),
+    background-color 200ms var(--kl-ease),
+    border-color 200ms var(--kl-ease),
+    color 200ms var(--kl-ease),
+    box-shadow 200ms var(--kl-ease),
+    opacity 200ms var(--kl-ease);
+  transform-origin: center;
+}
+
+.kl-pressable:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.kl-hover-lift {
+  transition:
+    transform 240ms var(--kl-ease),
+    border-color 220ms var(--kl-ease),
+    background-color 220ms var(--kl-ease),
+    box-shadow 240ms var(--kl-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kl-hover-lift:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes klPanelEnter {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -127,46 +227,61 @@ pre,
 }
 
 .kl-panel-enter {
-  animation: kl-panel-in var(--dur-ui) var(--ease-out) both;
+  animation: klPanelEnter 280ms var(--kl-ease) both;
 }
 
-/* Anchored popover entry */
-.kl-popover {
-  transform-origin: top right;
-  opacity: 1;
-  transform: scale(1) translateY(0);
-  transition:
-    opacity var(--dur-ui) var(--ease-out),
-    transform var(--dur-ui) var(--ease-out);
-}
-
-@starting-style {
-  .kl-popover {
+@keyframes klPopoverIn {
+  from {
     opacity: 0;
-    transform: scale(0.96) translateY(-4px);
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Risk Gauge arc transition */
-.kl-gauge-arc {
-  transition:
-    stroke-dashoffset var(--dur-gauge) var(--ease-out),
-    stroke var(--dur-ui) ease;
+.kl-popover {
+  animation: klPopoverIn 220ms var(--kl-ease) both;
+  transform-origin: top right;
 }
 
-/* CSS Grid GPU-friendly accordion reveal (zero layout jump inside panels) */
+@keyframes klLivePulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.kl-sage-pulse {
+  animation: klLivePulse 3.2s var(--kl-ease) infinite;
+}
+
+/* Horology Risk Dial Transitions */
+.kl-gauge-arc {
+  transition:
+    stroke-dashoffset 480ms var(--kl-ease),
+    stroke 320ms ease;
+}
+
+.kl-gauge-needle {
+  transition: transform 520ms var(--kl-ease);
+}
+
+/* Smooth Collapsible Disclosure Accordion */
 .kl-accordion-grid {
   display: grid;
   grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 200ms var(--ease-out),
-    opacity var(--dur-ui) var(--ease-out);
+  transition: grid-template-rows 260ms var(--kl-ease);
 }
 
 .kl-accordion-grid[data-open="true"] {
   grid-template-rows: 1fr;
-  opacity: 1;
 }
 
 .kl-accordion-inner {
@@ -174,9 +289,9 @@ pre,
   min-height: 0;
 }
 
-@keyframes kavach-dash-flow {
+@keyframes kavachFlowDash {
   from {
-    stroke-dashoffset: 24;
+    stroke-dashoffset: 36;
   }
   to {
     stroke-dashoffset: 0;
@@ -184,68 +299,65 @@ pre,
 }
 
 .kavach-flow-line {
-  stroke-dasharray: 6 6;
-  animation: kavach-dash-flow 1.1s linear infinite;
+  stroke-dasharray: 8 6;
+  animation: kavachFlowDash 1.9s linear infinite;
 }
 
-/* Precision obsidian scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--kl-recessed);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #273147;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #384664;
-}
-
-@keyframes kl-fade-only {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
+/* Accessible Reduced Motion Overrides */
 @media (prefers-reduced-motion: reduce) {
-  .kavach-flow-line {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 
-  .kl-panel-enter {
-    animation: kl-fade-only var(--dur-ui) ease both;
+  .kl-pressable,
+  .kl-hover-lift,
+  .kl-gauge-arc,
+  .kl-gauge-needle,
+  .kl-accordion-grid {
+    transition-duration: 0.01ms !important;
   }
 
-  .kl-pressable:active:not(:disabled) {
-    transform: none;
+  .kl-pressable:active:not(:disabled),
+  .kl-hover-lift:hover {
+    transform: none !important;
   }
 
-  .kl-popover {
-    transition: opacity 150ms ease;
-  }
-
-  @starting-style {
-    .kl-popover {
+  @keyframes klPanelEnterReduced {
+    from {
       opacity: 0;
-      transform: none;
+    }
+    to {
+      opacity: 1;
     }
   }
 
-  .kl-gauge-arc,
-  .kl-accordion-grid {
-    transition: none;
+  .kl-panel-enter,
+  .kl-popover {
+    animation: klPanelEnterReduced 120ms ease both !important;
+    transform: none !important;
   }
 
-  .kl-status-ping {
+  .kavach-flow-line,
+  .kl-sage-pulse {
     animation: none !important;
   }
+}
+
+/* Architectural Charcoal & Bronze Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--obsidian-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 134, 98, 0.42);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(199, 166, 123, 0.68);
 }
