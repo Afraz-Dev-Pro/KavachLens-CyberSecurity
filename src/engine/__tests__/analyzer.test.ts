@@ -10,6 +10,31 @@ import {
 import type { DatasetSample, ScamRule } from '../../types';
 
 describe('KavachLens Core Engine', () => {
+  it('does not trust official hosts with redirect, embedded URL, APK, or plain HTTP indicators', () => {
+    for (const candidate of [
+      'https://sbi.co.in/?redirect=https://evil.site/a.apk',
+      'https://sbi.co.in/?next=evil.apk',
+      'http://sbi.co.in/account',
+    ]) {
+      const url = analyzeUrls(candidate)[0];
+      expect(url.riskContribution).toBeGreaterThan(0);
+      expect(url.flags).not.toContain('known_official_domain_format');
+    }
+  });
+
+  it('recognizes multi-label official hosts and common bare domains without substring brand false positives', () => {
+    expect(analyzeUrls('https://pay.google.com')[0]?.riskContribution).toBe(0);
+    expect(analyzeUrls('sbikyc.site/login')[0]?.riskContribution).toBeGreaterThan(0);
+    expect(analyzeUrls('maxis.com')[0]?.flags).not.toContain('brand_lookalike_domain:axis');
+  });
+
+  it('marks overlong message analysis as limited after the 20,000 character cap', () => {
+    const result = analyzeMessage(`${'a'.repeat(20_001)} https://evil.site`);
+    expect(result.inspectionLimited).toBe(true);
+    expect(result.inspectionLimitReason).toMatch(/20,000/);
+    expect(result.urls).toHaveLength(0);
+  });
+
   describe('Indian scam detection', () => {
     it('flags urgent SBI KYC phishing SMS with spoofed subdomain as critical', () => {
       const msg =

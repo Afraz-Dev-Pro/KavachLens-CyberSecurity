@@ -111,7 +111,7 @@ export function assessLegitContext(
   const hasDltHeader = dltHeaderMatch !== null;
 
   const officialDomains = urls
-    .filter((u) => u.riskContribution === 0 && u.flags.includes('verified_official_domain'))
+    .filter((u) => u.riskContribution === 0 && u.flags.includes('known_official_domain_format'))
     .map((u) => u.domain);
   const hasOfficialDomain = officialDomains.length > 0;
 
@@ -137,16 +137,16 @@ export function assessLegitContext(
     if (hasDltHeader && dltHeaderMatch) {
       safeSignals.push({
         id: 'safe-dlt-header',
-        label: `Official DLT Header (${dltHeaderMatch})`,
-        detail: `Matches TRAI DLT registered sender format "${dltHeaderMatch}" with no suspicious links or Unicode anomalies.`,
+        label: `Unverified Context Cue: Matches DLT Sender Format (${dltHeaderMatch}; Sender Not Authenticated)`,
+        detail: `Text matches a DLT-style sender format "${dltHeaderMatch}". This does not authenticate the sender.`,
       });
     }
 
     if (hasOfficialDomain) {
       safeSignals.push({
         id: 'safe-official-domain',
-        label: `Verified Official Domain (${officialDomains[0]})`,
-        detail: `Referenced domain (${officialDomains.join(', ')}) matches an authentic Indian bank, utility, or .gov.in/.nic.in registry without spoofing.`,
+        label: `Unverified Context Cue: Matches Known Bank Domain Format (${officialDomains[0]})`,
+        detail: `Referenced domain format matches a known domain (${officialDomains.join(', ')}); this cue alone is not proof of message safety.`,
       });
     }
 

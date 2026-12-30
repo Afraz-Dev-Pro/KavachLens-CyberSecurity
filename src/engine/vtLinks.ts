@@ -46,7 +46,9 @@ export function buildVtFileUrl(sha256: string): string {
  * Builds a VirusTotal domain details URL.
  */
 export function buildVtDomainUrl(domain: string): string {
-  const normalized = domain.trim().toLowerCase().replace(/\.+$/, '');
+  const trimmed = domain.trim().replace(/\.+$/, '');
+  let normalized = trimmed;
+  try { normalized = new URL(`http://${trimmed}`).hostname; } catch { /* preserve caller text */ }
   return `https://www.virustotal.com/gui/domain/${encodeURIComponent(normalized)}/details`;
 }
 
@@ -80,5 +82,11 @@ export function normalizeUrlForVt(rawUrl: string): string {
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(cleaned)) {
     cleaned = `http://${cleaned}`;
   }
-  return cleaned;
+  try {
+    const parsed = new URL(cleaned);
+    // URL.hostname preserves the ASCII Punycode form of IDNs for reporting.
+    return parsed.href;
+  } catch {
+    return cleaned;
+  }
 }

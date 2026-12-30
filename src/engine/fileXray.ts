@@ -801,6 +801,8 @@ export async function inspectFileBuffer(
     latencyMs,
     vtFileUrl,
     sizeCapNotice,
+    inspectionLimited: isOversizedBuffer,
+    inspectionLimitReason: sizeCapNotice,
   };
 }
 

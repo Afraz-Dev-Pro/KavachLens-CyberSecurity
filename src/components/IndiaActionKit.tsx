@@ -518,7 +518,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
 
   const handleDownloadReport = useCallback(() => {
     const stamp = new Date().toISOString().slice(0, 10);
-    downloadTextReport(`kavachlens-incident-${stamp}.txt`, fullReportForDownload);
+    downloadTextReport(`kavachlens-incident-${stamp}.txt`, fullReportForDownload, ncrpSafe);
     setDownloadedNotice(true);
     window.setTimeout(() => setDownloadedNotice(false), 2200);
   }, [fullReportForDownload]);

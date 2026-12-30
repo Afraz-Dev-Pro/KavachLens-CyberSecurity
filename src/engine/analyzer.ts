@@ -684,6 +684,12 @@ function buildSummary(
  * Deterministic, zero-network, synchronous Indian scam & phishing analyzer.
  */
 export function analyzeMessage(text: string, customRules?: ScamRule[]): AnalysisResult {
+  const MAX_ANALYSIS_LENGTH = 20_000;
+  const inspectionLimited = text.length > MAX_ANALYSIS_LENGTH;
+  const inspectionLimitReason = inspectionLimited
+    ? 'Input exceeded 20,000 characters and was safely truncated.'
+    : undefined;
+  if (inspectionLimited) text = text.slice(0, MAX_ANALYSIS_LENGTH);
   const startMs = performance.now();
 
   if (!text || !text.trim()) {
@@ -698,6 +704,8 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
       safeSignals: [],
       attackPath: buildAttackPath(0, [], [], []),
       summary: 'Enter an SMS, WhatsApp forward, UPI prompt, or URL to inspect it locally.',
+      inspectionLimited,
+      inspectionLimitReason,
     };
   }
 
@@ -842,6 +850,8 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
     safeSignals: legitContext.safeSignals,
     attackPath,
     summary,
+    inspectionLimited,
+    inspectionLimitReason,
   };
 }
 

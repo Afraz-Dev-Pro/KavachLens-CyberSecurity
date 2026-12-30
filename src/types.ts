@@ -286,6 +286,10 @@ export interface AnalysisResult {
   attackPath: AttackStage[];
   /** Concise human-readable verdict summary for cards and alert generators. */
   summary: string;
+  /** True when analysis was capped or otherwise incomplete; never represents a clean verdict. */
+  inspectionLimited: boolean;
+  /** Human-readable reason that analysis was incomplete. */
+  inspectionLimitReason?: string;
 }
 
 /** Top-level workspace navigation tabs across the 4 KavachLens modules. */
@@ -304,6 +308,7 @@ export interface ScannerLabProps {
 export interface ThreatSceneProps {
   analysis: AnalysisResult;
   inputText?: string;
+  onNavigateTab?: (tab: AppTab) => void;
 }
 
 /** Shared component props contract for Member 2's Tab 3 Rules & Evaluation Lab. */
@@ -352,4 +357,7 @@ export interface FileXrayResult {
   latencyMs: number;
   vtFileUrl: string;
   sizeCapNotice?: string;
+  /** True when only partial or structurally incomplete inspection was possible. */
+  inspectionLimited: boolean;
+  inspectionLimitReason?: string;
 }

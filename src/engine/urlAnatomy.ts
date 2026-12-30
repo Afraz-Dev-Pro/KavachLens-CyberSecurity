@@ -217,6 +217,7 @@ const KNOWN_BARE_TLDS = new Set([
   'dev',
   'ai',
   'biz',
+  'site', 'store', 'pro', 'link', 'space', 'cloud', 'ru', 'cn',
   ...RISKY_TLDS,
 ]);
 
@@ -286,9 +287,9 @@ function splitRegistrableDomain(host: string): {
   };
 }
 
-function isOfficialDomain(domain: string, tld: string): boolean {
-  const lower = domain.toLowerCase();
-  if (OFFICIAL_DOMAINS.has(lower)) return true;
+function isOfficialDomain(domain: string, tld: string, fullHost = domain): boolean {
+  const lower = fullHost.toLowerCase();
+  if ([...OFFICIAL_DOMAINS].some((official) => lower === official || lower.endsWith(`.${official}`))) return true;
   if (tld === 'gov.in' || tld === 'nic.in') return true;
   return false;
 }
@@ -298,7 +299,11 @@ function detectBrandInText(haystack: string): string | undefined {
   const tokens = lower.split(/[^a-z0-9]+/).filter(Boolean);
   for (const brand of INDIAN_BRAND_KEYWORDS) {
     if (tokens.includes(brand)) return brand;
-    if (brand.length >= 4 && lower.includes(brand)) return brand;
+    // Concatenated brand+lure labels (sbikyc, upirefund) are suspicious;
+    // arbitrary interior substrings (maxis containing "axis") are not.
+    if (brand.length >= 3 && lower.startsWith(brand) && hasLureKeyword(lower.slice(brand.length))) {
+      return brand;
+    }
   }
   return undefined;
 }
@@ -392,7 +397,7 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
   }
 
   const isShortener = URL_SHORTENERS.has(domain);
-  const official = !isIpAddress && !isUpiDeepLink && isOfficialDomain(domain, tld);
+  const official = !isIpAddress && !isUpiDeepLink && isOfficialDomain(domain, tld, host);
 
   const flags: string[] = [];
   let riskContribution = 0;
@@ -459,9 +464,14 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     }
   }
 
-  if ((protocol === 'http:' || protocol === 'hxxp:') && !official) {
+  if ((protocol === 'http:' || protocol === 'hxxp:')) {
     flags.push('insecure_http');
     riskContribution += 8;
+  }
+
+  if (/\.apk\b|https?:\/\/|(?:^|[?&])(?:redirect|next|url|target|u)=/i.test(query)) {
+    flags.push('suspicious_redirect_or_embedded_url');
+    riskContribution += 28;
   }
 
   if (port && port !== '80' && port !== '443') {
@@ -481,7 +491,9 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
     !isPunycode &&
     !defanged &&
     rawAnomalies.length === 0 &&
-    !/\.apk/i.test(path)
+    !/\.apk/i.test(path) &&
+    !/\.apk\b|https?:\/\/|(?:^|[?&])(?:redirect|next|url|target|u)=/i.test(query) &&
+    protocol !== 'http:'
   ) {
     return {
       raw,
@@ -492,7 +504,7 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
       tld,
       path,
       query,
-      flags: ['verified_official_domain'],
+      flags: ['known_official_domain_format'],
       isIpAddress: false,
       isPunycode: false,
       isShortener: false,

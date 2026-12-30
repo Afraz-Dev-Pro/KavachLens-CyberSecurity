@@ -218,7 +218,14 @@ export const FAMILY_ALERT_TEMPLATES: Record<AlertLanguage, SafetyAlertTemplate> 
 };
 
 export function sanitizeForNcrpPortal(text: string): string {
-  return text.replace(/[#$@^*]/g, '').replace(/[ \t]{2,}/g, ' ').trim();
+  const defang = (value: string) => value
+    .replace(/^https?:\/\//i, (scheme) => scheme.toLowerCase().startsWith('https') ? 'hxxps://' : 'hxxp://')
+    .replace(/\./g, '[.]');
+  return text
+    .replace(/(?:https?:\/\/|hxxps?:\/\/)[^\s<>"']+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi, (url) => defang(url))
+    .replace(/@/g, ' at ')
+    .replace(/[#$^*]/g, '')
+    .replace(/[ \t]{2,}/g, ' ').trim();
 }
 
 export function buildComplaintSummary(
@@ -227,7 +234,7 @@ export function buildComplaintSummary(
 ): string {
   const safeUrl = data.primaryUrl
     ? options.ncrpSafe
-      ? data.primaryUrl.replace(/\./g, ' dot ')
+      ? sanitizeForNcrpPortal(data.primaryUrl)
       : defangForAlert(data.primaryUrl)
     : 'None detected';
 
@@ -257,7 +264,7 @@ export function buildComplaintSummary(
   const trimmedOriginal = data.originalMessage.trim();
   if (trimmedOriginal) {
     const processedOriginal = options.ncrpSafe
-      ? trimmedOriginal.replace(/\./g, ' dot ')
+      ? sanitizeForNcrpPortal(trimmedOriginal)
       : trimmedOriginal;
     lines.push('');
     lines.push('Original Message Text:');
@@ -283,8 +290,9 @@ export function buildWhatsAppShareUrl(message: string): string {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
-export function downloadTextReport(filename: string, content: string): void {
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+export function downloadTextReport(filename: string, content: string, ncrpSafe: boolean): void {
+  const report = ncrpSafe ? sanitizeForNcrpPortal(content) : content;
+  const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
