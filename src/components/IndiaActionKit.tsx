@@ -99,24 +99,26 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
   return (
     <section
       aria-label="WhatsApp Family Alert Card"
-      className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+      className="kl-dossier-paper rounded-lg p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
-        <div className="flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9B8662]/35 pb-3.5">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#214231]/30 bg-[#214231] text-[#EAE7DF]">
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </div>
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-zinc-100">
+            <h3 className="font-serif-display text-lg font-semibold leading-tight text-[#141313]">
               WhatsApp Family Alert Card
             </h3>
-            <p className="text-xs text-zinc-400">Warn parents &amp; relatives in 1 tap.</p>
+            <p className="text-xs text-[#282728]">Warn parents &amp; relatives in 1 tap.</p>
           </div>
         </div>
 
-        {/* Language Segmented Switcher */}
+        {/* Antique Gold / Forest Language Switcher */}
         <div
           role="group"
           aria-label="Select Family Alert Language"
-          className="inline-flex rounded-lg border border-[#1E2536] bg-[#05070B] p-1"
+          className="inline-flex rounded-md border border-[#9B8662]/45 bg-[#E7E3DC] p-1"
         >
           {ALERT_LANGUAGES.map((lang) => {
             const active = alertLang === lang.id;
@@ -126,10 +128,10 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelectLang(lang.id)}
-                className={`kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md px-3 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px] sm:min-w-[44px] sm:px-2.5 ${
+                className={`kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded px-3 py-1 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231] sm:min-h-[34px] sm:min-w-[44px] sm:px-2.5 ${
                   active
-                    ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-[#C7A67B] text-[#141313] shadow-[0_1px_2px_rgba(0,0,0,0.12)]'
+                    : 'text-[#282728] hover:bg-[#EAE7DF]'
                 }`}
               >
                 {lang.label}
@@ -139,54 +141,54 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
         </div>
       </div>
 
-      {/* Realistic Dark-Mode WhatsApp Bubble Mock */}
-      <div className="mt-4 overflow-hidden rounded-xl border border-[#1E2536] bg-[#0B141A]">
-        <div className="flex items-center justify-between border-b border-[#1B2A33] bg-[#111B21] px-3.5 py-2.5">
-          <div className="flex items-center gap-2">
+      {/* Warm Marble Editorial WhatsApp Preview */}
+      <div className="mt-4 overflow-hidden rounded-md border border-[#9B8662]/40 bg-[#E7E3DC]">
+        <div className="flex items-center justify-between border-b border-[#9B8662]/30 bg-[#214231] px-4 py-2.5 text-[#EAE7DF]">
+          <div className="flex items-center gap-2.5">
             <span
               translate="no"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-300"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DFC69B]/55 bg-[#172D22] font-mono text-xs font-bold text-[#DFC69B]"
             >
               KL
             </span>
             <div>
-              <p className="text-xs font-semibold text-zinc-100">KavachLens Family Group</p>
-              <p className="text-[11px] text-emerald-400">
+              <p className="text-xs font-semibold text-[#EAE7DF]">KavachLens Family Dispatch</p>
+              <p className="text-[11px] text-[#DFC69B]">
                 Local Advisory &middot;{' '}
                 {ALERT_LANGUAGES.find((l) => l.id === alertLang)?.badge}
               </p>
             </div>
           </div>
-          <span className="rounded bg-[#1F2C34] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+          <span className="rounded border border-[#DFC69B]/40 bg-[#172D22] px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#DFC69B]">
             PREVIEW
           </span>
         </div>
 
-        <div className="p-3.5">
-          <div className="break-words rounded-lg rounded-tl-none border border-[#1D594B]/60 bg-[#005C4B]/35 p-3 text-xs leading-relaxed whitespace-pre-wrap text-zinc-100">
+        <div className="p-4">
+          <div className="break-words rounded-md border border-[#214231]/30 bg-[#EAE7DF] p-3.5 text-xs leading-relaxed whitespace-pre-wrap text-[#282728]">
             {familyAlertText}
-            <div className="mt-2 flex items-center justify-end gap-1 font-mono text-[11px] text-emerald-300/90">
+            <div className="mt-2.5 flex items-center justify-end gap-1 font-mono text-[11px] font-medium text-[#214231]">
               <span>Offline Verified</span>
-              <CheckCheck className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
+              <CheckCheck className="h-3.5 w-3.5 shrink-0 text-[#214231]" aria-hidden="true" />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <button
           type="button"
           onClick={onCopyAlert}
-          className={`kl-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+          className={`kl-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231] ${
             alertCopied
-              ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-200'
-              : 'border-[#283249] bg-[#121826] text-zinc-100 hover:border-emerald-400/50'
+              ? 'border-[#214231] bg-[#214231] text-[#EAE7DF]'
+              : 'border-[#9B8662]/50 bg-[#E7E3DC] text-[#282728] hover:border-[#214231] hover:bg-[#DFC69B]/45'
           }`}
         >
           {alertCopied ? (
-            <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 shrink-0 text-[#8BA38C]" aria-hidden="true" />
           ) : (
-            <ClipboardCopy className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+            <ClipboardCopy className="h-3.5 w-3.5 shrink-0 text-[#214231]" aria-hidden="true" />
           )}
           <span>{alertCopied ? 'Copied ✓' : 'Copy Alert'}</span>
         </button>
@@ -195,9 +197,9 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
           href={buildWhatsAppShareUrl(familyAlertText)}
           target="_blank"
           rel="noopener noreferrer"
-          className="kl-pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+          className="kl-pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#214231] bg-[#214231] px-3 py-2 text-xs font-semibold text-[#EAE7DF] hover:bg-[#172D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231]"
         >
-          <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
           <span>Share on WhatsApp</span>
         </a>
       </div>
@@ -214,19 +216,19 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <section
         aria-label="Verified Indian Safety Resources"
-        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-7"
+        className="kl-atelier-card rounded-lg p-5 sm:p-6 lg:col-span-7"
       >
-        <div className="border-b border-[#1E2536] pb-3">
-          <h3 className="text-base font-semibold tracking-tight text-zinc-100">
+        <div className="border-b border-[#9B8662]/22 pb-3.5">
+          <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
             Verified Indian Safety &amp; Banking Channels ({resources.length})
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-400">
-            All external links are strictly verified `.gov.in`, NPCI, RBI, or `1930` official
-            destinations.
+          <p className="mt-0.5 text-xs text-[#B8B2A7]">
+            Every destination targets verified &lsquo;.gov.in&rsquo;, NPCI, RBI, or &lsquo;1930&rsquo;
+            channels.
           </p>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {resources.map((res: SafetyResource) => {
             const safeHref = getResourceHref(res);
             const isExternal = Boolean(safeHref && safeHref.startsWith('https://'));
@@ -234,27 +236,27 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
             return (
               <div
                 key={res.id}
-                className="flex flex-col justify-between rounded-lg border border-[#171D2B] bg-[#05070B] p-3.5 transition-colors duration-150 hover:border-[#2C3752]"
+                className="flex flex-col justify-between rounded-md border border-[#9B8662]/26 bg-[#141313] p-4 transition-colors duration-150 hover:border-[#C7A67B]/65"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] text-sky-300">
+                    <span className="rounded border border-[#9B8662]/30 bg-[#1D1C1C] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#DFC69B]">
                       {res.category.replace(/_/g, ' ')}
                     </span>
                     {res.available24x7 && (
-                      <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+                      <span className="rounded border border-[#8BA38C]/40 bg-[#214231] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#EAE7DF]">
                         24&times;7
                       </span>
                     )}
                   </div>
-                  <h4 className="mt-2 text-xs font-semibold text-zinc-100 sm:text-sm">
+                  <h4 className="mt-2.5 text-xs font-semibold text-[#EAE7DF] sm:text-sm">
                     {res.title}
                   </h4>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-[#B8B2A7]">
                     {res.description}
                   </p>
                   {res.steps.length > 0 && (
-                    <ul className="mt-2 space-y-1 border-t border-[#171D2B] pt-2 text-[11px] text-zinc-300">
+                    <ul className="mt-2.5 space-y-1 border-t border-[#9B8662]/18 pt-2 text-[11px] text-[#EAE7DF]/85">
                       {res.steps.slice(0, 2).map((step) => (
                         <li key={step} className="line-clamp-1">
                           &bull; {step}
@@ -263,10 +265,11 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
                     </ul>
                   )}
                 </div>
-                <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#171D2B] pt-2">
+
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#9B8662]/18 pt-2.5">
                   <span
                     translate="no"
-                    className="truncate font-mono text-[11px] font-medium text-emerald-300"
+                    className="truncate font-mono text-[11px] font-medium text-[#8BA38C]"
                   >
                     {res.contact}
                   </span>
@@ -275,7 +278,7 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
                       href={safeHref}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className="kl-pressable inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded border border-[#283249] bg-[#121826] px-3 py-1 font-mono text-[11px] font-medium text-sky-300 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[30px] sm:px-2.5"
+                      className="kl-pressable inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded border border-[#9B8662]/40 bg-[#282728] px-3 py-1 font-mono text-[11px] font-medium text-[#DFC69B] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
                     >
                       <span>{isExternal ? 'Open' : 'Call'}</span>
                       <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -290,25 +293,29 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
 
       <section
         aria-label="5 Golden Cyber Safety Rules"
-        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-5"
+        className="kl-vault-sanctuary rounded-lg p-5 sm:p-6 lg:col-span-5"
       >
-        <div className="flex items-center gap-2 border-b border-[#1E2536] pb-3">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+        <div className="flex items-start gap-3 border-b border-[#8BA38C]/28 pb-3.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#8BA38C]/45 bg-[#214231] text-[#8BA38C]">
+            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </div>
           <div>
-            <h3 className="text-base font-semibold tracking-tight text-zinc-100">
+            <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
               5 Golden Anti-Scam Habits
             </h3>
-            <p className="text-xs text-zinc-400">Core digital hygiene for Indian UPI &amp; banking.</p>
+            <p className="text-xs text-[#EAE7DF]/85">
+              Core digital hygiene for Indian UPI &amp; netbanking.
+            </p>
           </div>
         </div>
 
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-4 space-y-2.5">
           {GOLDEN_SAFETY_RULES.map((rule, idx) => (
             <li
               key={rule}
-              className="flex items-start gap-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] p-3 text-xs leading-relaxed text-zinc-300"
+              className="flex items-start gap-3 rounded-md border border-[#8BA38C]/26 bg-[#141313]/85 p-3 text-xs leading-relaxed text-[#EAE7DF]"
             >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-emerald-500/35 bg-emerald-500/10 font-mono text-[11px] font-bold text-emerald-300 tabular-nums">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#DFC69B]/45 bg-[#214231] font-mono text-[11px] font-bold text-[#DFC69B] tabular-nums">
                 {idx + 1}
               </span>
               <span>{rule}</span>
@@ -316,12 +323,12 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
           ))}
         </ul>
 
-        <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] p-3 text-[11px] leading-relaxed text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+        <div className="mt-4 flex items-start gap-2.5 rounded-md border border-[#CFA681]/35 bg-[#141313]/80 p-3 text-[11px] leading-relaxed text-[#CFA681]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA681]" aria-hidden="true" />
           <span>
-            KavachLens generates complaint text offline for convenience. Always submit reports
-            yourself directly at <span className="font-mono font-semibold">cybercrime.gov.in</span>{' '}
-            or by calling <span className="font-mono font-semibold">1930</span>.
+            KavachLens prepares complaint text offline for speed and accuracy. Always file reports
+            directly at <span className="font-mono font-semibold text-[#EAE7DF]">cybercrime.gov.in</span>{' '}
+            or by dialing <span className="font-mono font-semibold text-[#EAE7DF]">1930</span>.
           </span>
         </div>
       </section>
@@ -334,12 +341,10 @@ export const IndiaActionKit = memo(function IndiaActionKit({
   inputText,
   resources = defaultSafetyResources,
 }: IndiaActionKitProps) {
-  // Quick incident triage state
   const [moneyDebited, setMoneyDebited] = useState<boolean>(true);
   const [sharedOtp, setSharedOtp] = useState<boolean>(false);
   const [installedRemote, setInstalledRemote] = useState<boolean>(false);
 
-  // Incident form fields (100% local in-memory state)
   const [dateTime, setDateTime] = useState<string>('');
   const [suspectContact, setSuspectContact] = useState<string>('');
   const [amountInr, setAmountInr] = useState<string>('');
@@ -347,7 +352,6 @@ export const IndiaActionKit = memo(function IndiaActionKit({
   const [bankOrApp, setBankOrApp] = useState<string>('');
   const [ncrpSafe, setNcrpSafe] = useState<boolean>(true);
 
-  // Action feedback & checklist state
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [showCallScript, setShowCallScript] = useState<boolean>(false);
   const [alertLang, setAlertLang] = useState<AlertLanguage>('hinglish');
@@ -529,63 +533,63 @@ export const IndiaActionKit = memo(function IndiaActionKit({
   const meetsNcrpMin = summaryCharCount >= 200;
 
   return (
-    <div className="space-y-5">
-      {/* Top Emergency Portals Strip (All 4 Official Indian Channels) */}
+    <div className="space-y-6">
+      {/* Top Sovereign Response Portals */}
       <section
         aria-label="Official Indian Cyber Response Channels"
-        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+        className="kl-atelier-card rounded-lg p-5 sm:p-6"
       >
-        <div className="flex flex-col gap-3 border-b border-[#1E2536] pb-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#9B8662]/24 pb-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D97888]/45 bg-[#7B2A3B] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#EAE7DF]">
                 <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 INDIA ACTION KIT
               </span>
-              <span className="rounded-md border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-zinc-300 tabular-nums">
+              <span className="rounded border border-[#9B8662]/30 bg-[#141313] px-2.5 py-0.5 font-mono text-[11px] text-[#DFC69B] tabular-nums">
                 Active Threat: {category} ({analysis.score}/100)
               </span>
               {primaryUrl && (
                 <span
                   translate="no"
-                  className="max-w-xs truncate rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-200"
+                  className="max-w-xs truncate rounded border border-[#CFA681]/40 bg-[#282728] px-2 py-0.5 font-mono text-[11px] text-[#CFA681]"
                 >
                   {defangPreview(primaryUrl)}
                 </span>
               )}
             </div>
-            <h2 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-zinc-50 sm:text-2xl">
+            <h2 className="font-serif-display mt-2 text-2xl font-semibold tracking-tight text-[#EAE7DF] sm:text-3xl">
               Rapid Fraud Response, Reporting &amp; Family Protection
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-              Built for calm execution under stress. Generate an NCRP-ready complaint draft offline
-              and reach verified Indian authorities directly.
+            <p className="mt-1 text-xs leading-relaxed text-[#B8B2A7] sm:text-sm">
+              Engineered for calm precision under pressure. Prepare an NCRP-ready complaint dossier
+              offline and contact official Indian authorities directly.
             </p>
           </div>
         </div>
 
-        {/* 4 Official Action Portal Cards (1930, cybercrime.gov.in, Chakshu, Sanchar Saathi TAFCOP/CEIR) */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {/* 4 Official Action Portal Cards */}
+        <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
           <a
             href="tel:1930"
-            className={`kl-pressable group flex min-h-[120px] flex-col justify-between rounded-xl border p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 ${
+            className={`kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
               moneyDebited
-                ? 'border-rose-500/60 bg-rose-500/[0.11] hover:border-rose-400'
-                : 'border-rose-500/35 bg-rose-500/[0.06] hover:border-rose-400/70'
+                ? 'border-[#D97888]/65 bg-[#7B2A3B]/80 hover:border-[#EAE7DF]'
+                : 'border-[#D97888]/40 bg-[#7B2A3B]/45 hover:border-[#D97888]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-200">
+              <span className="rounded-full border border-[#DFC69B]/40 bg-[#141313]/65 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#DFC69B]">
                 24&times;7 GOLDEN HOUR
               </span>
-              <PhoneCall className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+              <PhoneCall className="h-4 w-4 shrink-0 text-[#EAE7DF]" aria-hidden="true" />
             </div>
             <div className="mt-3">
-              <p className="font-mono text-2xl font-bold tracking-tight text-zinc-50 tabular-nums">
+              <p className="font-serif-display text-3xl font-semibold leading-none tracking-tight text-[#EAE7DF] tabular-nums">
                 Dial 1930
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
-                National Cybercrime Helpline (I4C) · Freeze stolen UPI / bank transfers fast.
+              <p className="mt-1.5 text-xs leading-relaxed text-[#EAE7DF]/85">
+                National Cybercrime Helpline (I4C) &middot; Freeze stolen UPI / bank transfers fast.
               </p>
             </div>
           </a>
@@ -594,19 +598,19 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             href="https://cybercrime.gov.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="kl-pressable group flex min-h-[120px] flex-col justify-between rounded-xl border border-sky-500/35 bg-sky-500/[0.07] p-4 hover:border-sky-400 hover:bg-sky-500/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border border-[#C7A67B]/45 bg-[#282728] p-4 hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-200">
+              <span className="rounded-full border border-[#C7A67B]/45 bg-[#141313] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#DFC69B]">
                 OFFICIAL MHA NCRP
               </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4 shrink-0 text-[#DFC69B]" aria-hidden="true" />
             </div>
             <div className="mt-3">
-              <p translate="no" className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
+              <p translate="no" className="font-mono text-base font-bold tracking-tight text-[#EAE7DF] sm:text-lg">
                 cybercrime.gov.in
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#B8B2A7]">
                 Upload ID (.jpg/.png &le; 5 MB) &amp; 200+ char summary without #$@^* symbols.
               </p>
             </div>
@@ -616,23 +620,23 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             href="https://sancharsaathi.gov.in/sfc/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`kl-pressable group flex min-h-[120px] flex-col justify-between rounded-xl border p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+            className={`kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
               !moneyDebited
-                ? 'border-emerald-500/60 bg-emerald-500/[0.11] hover:border-emerald-400'
-                : 'border-emerald-500/35 bg-emerald-500/[0.06] hover:border-emerald-400/70'
+                ? 'border-[#8BA38C]/65 bg-[#214231] hover:border-[#DFC69B]'
+                : 'border-[#8BA38C]/40 bg-[#172D22] hover:border-[#8BA38C]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-200">
+              <span className="rounded-full border border-[#8BA38C]/45 bg-[#141313]/85 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8BA38C]">
                 DOT CHAKSHU
               </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4 shrink-0 text-[#EAE7DF]" aria-hidden="true" />
             </div>
             <div className="mt-3">
-              <p className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
+              <p className="font-mono text-base font-bold tracking-tight text-[#EAE7DF] sm:text-lg">
                 Sanchar Saathi Chakshu
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#EAE7DF]/85">
                 Report scam SMS headers, WhatsApp accounts, and spoofed caller numbers.
               </p>
             </div>
@@ -642,19 +646,19 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             href="https://sancharsaathi.gov.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="kl-pressable group flex min-h-[120px] flex-col justify-between rounded-xl border border-[#283249] bg-[#121826]/70 p-4 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border border-[#9B8662]/35 bg-[#141313] p-4 hover:border-[#C7A67B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded border border-[#2C3752] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-200">
+              <span className="rounded-full border border-[#9B8662]/35 bg-[#1D1C1C] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8B2A7]">
                 TAFCOP &amp; CEIR
               </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-zinc-300" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4 shrink-0 text-[#C7A67B]" aria-hidden="true" />
             </div>
             <div className="mt-3">
-              <p translate="no" className="font-mono text-base font-bold tracking-tight text-zinc-50 sm:text-lg">
+              <p translate="no" className="font-mono text-base font-bold tracking-tight text-[#EAE7DF] sm:text-lg">
                 sancharsaathi.gov.in
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#B8B2A7]">
                 Audit SIM cards issued in your name (TAFCOP) or block stolen phones via CEIR.
               </p>
             </div>
@@ -665,22 +669,22 @@ export const IndiaActionKit = memo(function IndiaActionKit({
       {/* Quick Situation Triage + Priority Action Sequence */}
       <section
         aria-label="Quick Incident Triage and Priority Steps"
-        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+        className="kl-atelier-card rounded-lg p-5 sm:p-6"
       >
-        <div className="flex flex-col gap-3 border-b border-[#1E2536] pb-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#9B8662]/22 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+            <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
               Quick Triage &mdash; What Just Happened?
             </h3>
-            <p className="mt-0.5 text-xs text-zinc-400">
-              Select what occurred to tailor your immediate checklist.
+            <p className="mt-0.5 text-xs text-[#B8B2A7]">
+              Select what occurred to tailor your immediate sequence of steps.
             </p>
           </div>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold ${
               triageMode === 'loss'
-                ? 'border-rose-500/45 bg-rose-500/15 text-rose-200'
-                : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                ? 'border-[#D97888]/50 bg-[#7B2A3B] text-[#EAE7DF]'
+                : 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]'
             }`}
           >
             {triageMode === 'loss' ? 'MODE: ACTIVE LOSS RESPONSE' : 'MODE: PREVENTIVE REPORT'}
@@ -710,18 +714,18 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           ].map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-3 rounded-lg border border-[#171D2B] bg-[#05070B] p-3.5"
+              className="flex flex-col justify-between gap-3 rounded-md border border-[#9B8662]/24 bg-[#141313] p-4"
             >
-              <span className="text-xs font-medium text-zinc-200">{item.question}</span>
+              <span className="text-xs font-medium text-[#EAE7DF]">{item.question}</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   aria-pressed={item.value}
                   onClick={() => item.setter(true)}
-                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[38px] ${
+                  className={`kl-pressable min-h-[44px] cursor-pointer rounded border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[38px] ${
                     item.value
-                      ? 'border-rose-500/55 bg-rose-500/15 text-rose-200'
-                      : 'border-[#1E2536] bg-[#0D111A] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
+                      ? 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]'
+                      : 'border-[#9B8662]/26 bg-[#1D1C1C] text-[#B8B2A7] hover:border-[#C7A67B]'
                   }`}
                 >
                   Yes
@@ -730,10 +734,10 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                   type="button"
                   aria-pressed={!item.value}
                   onClick={() => item.setter(false)}
-                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[38px] ${
+                  className={`kl-pressable min-h-[44px] cursor-pointer rounded border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[38px] ${
                     !item.value
-                      ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-200'
-                      : 'border-[#1E2536] bg-[#0D111A] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
+                      ? 'border-[#8BA38C]/50 bg-[#214231] text-[#EAE7DF]'
+                      : 'border-[#9B8662]/26 bg-[#1D1C1C] text-[#B8B2A7] hover:border-[#C7A67B]'
                   }`}
                 >
                   No
@@ -744,35 +748,37 @@ export const IndiaActionKit = memo(function IndiaActionKit({
         </div>
 
         {/* Do These Steps First */}
-        <div className="mt-4 space-y-2">
-          <p className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400">
-            DO THESE STEPS FIRST
+        <div className="mt-5 space-y-2.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#C7A67B]">
+            Do These Steps First
           </p>
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {prioritySteps.map((step, index) => (
               <div
                 key={step.id}
-                className="flex items-start gap-3 rounded-lg border border-[#1E2536] bg-[#121826]/65 p-3.5"
+                className="flex items-start gap-3 rounded-md border border-[#9B8662]/24 bg-[#282728]/70 p-4"
               >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-sky-500/40 bg-sky-500/15 font-mono text-xs font-bold text-sky-300 tabular-nums">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[#C7A67B]/45 bg-[#141313] font-mono text-xs font-bold text-[#DFC69B] tabular-nums">
                   {index + 1}
                 </span>
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
+                      className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase ${
                         step.urgency === 'IMMEDIATE'
-                          ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
+                          ? 'border-[#D97888]/45 bg-[#7B2A3B] text-[#EAE7DF]'
                           : step.urgency === 'PREVENT'
-                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                            : 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                            ? 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]'
+                            : 'border-[#CFA681]/45 bg-[#6D3628] text-[#EAE7DF]'
                       }`}
                     >
                       {step.urgency}
                     </span>
-                    <h4 className="text-xs font-semibold text-zinc-100 sm:text-sm">{step.title}</h4>
+                    <h4 className="text-xs font-semibold text-[#EAE7DF] sm:text-sm">
+                      {step.title}
+                    </h4>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">{step.detail}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#B8B2A7]">{step.detail}</p>
                 </div>
               </div>
             ))}
@@ -780,22 +786,24 @@ export const IndiaActionKit = memo(function IndiaActionKit({
         </div>
       </section>
 
-      {/* Main Split: Left Complaint Studio (7 cols) + Right Family Alert & Directory (5 cols) */}
+      {/* Main Signature Luxury Stationery Split: Left Warm Cream NCRP Dossier (7 cols) + Right Family Alert & Checklist (5 cols) */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        {/* Left: Incident Form + NCRP Complaint Generator + Call Script */}
+        {/* Left: Warm Cream & Marble Tactile Dossier for 1930 / NCRP Complaint Generator */}
         <section
           aria-label="Cybercrime Complaint Generator"
-          className="space-y-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 xl:col-span-7"
+          className="kl-dossier-paper space-y-4 rounded-lg p-5 sm:p-6 xl:col-span-7"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
-            <div className="flex items-center gap-2">
-              <FileText className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#9B8662]/35 pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#214231]/35 bg-[#214231] text-[#EAE7DF]">
+                <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </div>
               <div>
-                <h3 className="text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+                <h3 className="font-serif-display text-lg font-semibold leading-tight text-[#141313] sm:text-xl">
                   1930 / NCRP Complaint Summary Generator
                 </h3>
-                <p className="text-xs text-zinc-400">
-                  Formatted purely on your device &mdash; ready to copy or download as `.txt`.
+                <p className="text-xs text-[#282728]">
+                  Prepared cleanly on cream stationery for direct portal submission.
                 </p>
               </div>
             </div>
@@ -805,7 +813,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 <button
                   type="button"
                   onClick={handleClearDetails}
-                  className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-[#283249] bg-[#121826] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:border-sky-400/50 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px]"
+                  className="kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded border border-[#9B8662]/55 bg-[#E7E3DC] px-2.5 py-1 text-xs font-semibold text-[#282728] hover:border-[#282728] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231] sm:min-h-[34px]"
                 >
                   Clear details
                 </button>
@@ -816,14 +824,14 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 role="switch"
                 aria-checked={ncrpSafe}
                 onClick={() => setNcrpSafe((prev) => !prev)}
-                className={`kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-3 ${
+                className={`kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231] sm:min-h-[34px] ${
                   ncrpSafe
-                    ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
-                    : 'border-amber-500/45 bg-amber-500/15 text-amber-200'
+                    ? 'border-[#214231] bg-[#214231] text-[#EAE7DF]'
+                    : 'border-[#6D3628] bg-[#6D3628] text-[#EAE7DF]'
                 }`}
               >
                 <span
-                  className={`h-2 w-2 rounded-full ${ncrpSafe ? 'bg-emerald-400' : 'bg-amber-400'}`}
+                  className={`h-2 w-2 rounded-full ${ncrpSafe ? 'bg-[#8BA38C]' : 'bg-[#CFA681]'}`}
                   aria-hidden="true"
                 />
                 {ncrpSafe ? 'NCRP-Safe Redaction: ON' : 'Raw Unmasked View'}
@@ -831,10 +839,15 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             </div>
           </div>
 
-          {/* Structured Form Grid */}
+          <p className="text-xs text-[#282728]/85">
+            Formatted locally inside your browser &mdash; ready to copy cleanly or download as a
+            portable <span className="font-mono font-semibold">.txt</span> file.
+          </p>
+
+          {/* Marble Recessed Inputs */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="kit-datetime" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="kit-datetime" className="block text-xs font-semibold text-[#282728]">
                 Date &amp; Time of Incident
               </label>
               <input
@@ -846,12 +859,12 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 value={dateTime}
                 onChange={(e) => setDateTime(e.target.value)}
                 placeholder="e.g. 29 Dec 2026, 14:20 IST"
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
+                className="mt-1 min-h-[42px] w-full rounded border border-[#9B8662]/55 bg-[#E7E3DC] px-3 text-xs text-[#141313] placeholder:text-[#282728]/55 focus:border-[#214231] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231]"
               />
             </div>
 
             <div>
-              <label htmlFor="kit-contact" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="kit-contact" className="block text-xs font-semibold text-[#282728]">
                 Suspect Phone / SMS Header / UPI ID
               </label>
               <input
@@ -863,12 +876,12 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 value={suspectContact}
                 onChange={(e) => setSuspectContact(e.target.value)}
                 placeholder="e.g. +91-98XXXXXX10 or VM-FAKE"
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
+                className="mt-1 min-h-[42px] w-full rounded border border-[#9B8662]/55 bg-[#E7E3DC] px-3 text-xs text-[#141313] placeholder:text-[#282728]/55 focus:border-[#214231] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231]"
               />
             </div>
 
             <div>
-              <label htmlFor="kit-amount" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="kit-amount" className="block text-xs font-semibold text-[#282728]">
                 Amount Lost (INR ₹)
               </label>
               <input
@@ -881,12 +894,12 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 value={amountInr}
                 onChange={(e) => setAmountInr(e.target.value)}
                 placeholder="e.g. 12500 (or 0 if prevented)"
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
+                className="mt-1 min-h-[42px] w-full rounded border border-[#9B8662]/55 bg-[#E7E3DC] px-3 font-mono text-xs text-[#141313] placeholder:text-[#282728]/55 focus:border-[#214231] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231]"
               />
             </div>
 
             <div>
-              <label htmlFor="kit-utr" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="kit-utr" className="block text-xs font-semibold text-[#282728]">
                 UTR / Bank Reference Number
               </label>
               <input
@@ -898,12 +911,12 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 value={utrNumber}
                 onChange={(e) => setUtrNumber(e.target.value)}
                 placeholder="12-digit UPI / IMPS / NEFT Ref"
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
+                className="mt-1 min-h-[42px] w-full rounded border border-[#9B8662]/55 bg-[#E7E3DC] px-3 font-mono text-xs text-[#141313] placeholder:text-[#282728]/55 focus:border-[#214231] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="kit-bank" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="kit-bank" className="block text-xs font-semibold text-[#282728]">
                 Your Bank / Payment App
               </label>
               <input
@@ -915,26 +928,26 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 value={bankOrApp}
                 onChange={(e) => setBankOrApp(e.target.value)}
                 placeholder="e.g. SBI YONO, HDFC UPI, PhonePe, Google Pay"
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] px-3 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px]"
+                className="mt-1 min-h-[42px] w-full rounded border border-[#9B8662]/55 bg-[#E7E3DC] px-3 text-xs text-[#141313] placeholder:text-[#282728]/55 focus:border-[#214231] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231]"
               />
             </div>
           </div>
 
-          {/* Recessed Complaint Draft Preview + NCRP 200-char Readiness */}
-          <div className="rounded-lg border border-[#171D2B] bg-[#05070B] p-3.5">
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold text-zinc-400">
+          {/* Recessed Marble Complaint Preview + NCRP 200-char Indicator */}
+          <div className="rounded-md border border-[#9B8662]/45 bg-[#E7E3DC] p-3.5">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#9B8662]/28 pb-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#282728]">
                 COMPLAINT SUMMARY PREVIEW
               </span>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
+                <span className="font-mono text-[11px] font-medium text-[#282728] tabular-nums">
                   {summaryCharCount} / 200 min chars for NCRP
                 </span>
                 <span
-                  className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                  className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
                     meetsNcrpMin
-                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                      : 'border-amber-500/35 bg-amber-500/10 text-amber-200'
+                      ? 'bg-[#214231] text-[#EAE7DF]'
+                      : 'bg-[#6D3628] text-[#EAE7DF]'
                   }`}
                 >
                   {meetsNcrpMin ? 'Ready for Portal' : 'Add more detail'}
@@ -943,7 +956,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             </div>
             <pre
               aria-label="Generated complaint summary"
-              className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-zinc-200"
+              className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-[#141313]"
             >
               {displayedSummary}
             </pre>
@@ -956,16 +969,16 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               onClick={() => {
                 void handleCopySummary();
               }}
-              className={`kl-pressable inline-flex min-h-[44px] min-w-[144px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:flex-initial ${
+              className={`kl-pressable inline-flex min-h-[44px] min-w-[144px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231] sm:flex-initial ${
                 summaryCopied
-                  ? 'border border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                  : 'bg-sky-500 text-slate-950 hover:bg-sky-400'
+                  ? 'border-[#214231] bg-[#172D22] text-[#DFC69B]'
+                  : 'border-[#214231] bg-[#214231] text-[#EAE7DF] hover:bg-[#172D22]'
               }`}
             >
               {summaryCopied ? (
-                <Check className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                <Check className="h-4 w-4 shrink-0 text-[#8BA38C]" aria-hidden="true" />
               ) : (
-                <ClipboardCopy className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ClipboardCopy className="h-4 w-4 shrink-0 text-[#DFC69B]" aria-hidden="true" />
               )}
               <span>{summaryCopied ? 'Copied ✓' : 'Copy Summary'}</span>
             </button>
@@ -973,43 +986,43 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             <button
               type="button"
               onClick={handleDownloadReport}
-              className={`kl-pressable inline-flex min-h-[44px] min-w-[168px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex-initial ${
+              className={`kl-pressable inline-flex min-h-[44px] min-w-[172px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231] sm:flex-initial ${
                 downloadedNotice
-                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-                  : 'border-[#283249] bg-[#121826] text-zinc-100 hover:border-sky-400/50 hover:bg-[#172033]'
+                  ? 'border-[#214231] bg-[#214231] text-[#EAE7DF]'
+                  : 'border-[#282728] bg-[#282728] text-[#EAE7DF] hover:bg-[#141313]'
               }`}
             >
               {downloadedNotice ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8BA38C]" aria-hidden="true" />
               ) : (
-                <Download className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0 text-[#DFC69B]" aria-hidden="true" />
               )}
               <span>{downloadedNotice ? 'Downloaded ✓' : 'Download .txt Report'}</span>
             </button>
           </div>
 
-          {/* Collapsible 1930 Read-Aloud Script */}
-          <div className="rounded-lg border border-[#1E2536] bg-[#121826]/60">
+          {/* Collapsible 1930 Read-Aloud Call Script */}
+          <div className="rounded-md border border-[#9B8662]/45 bg-[#E7E3DC]">
             <button
               type="button"
               aria-expanded={showCallScript}
               onClick={() => setShowCallScript((prev) => !prev)}
-              className="kl-pressable flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="kl-pressable flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-[#141313] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#214231]"
             >
               <span className="flex items-center gap-2">
-                <Volume2 className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                <Volume2 className="h-4 w-4 shrink-0 text-[#6D3628]" aria-hidden="true" />
                 Read-Aloud Call Script (1930 / Bank)
               </span>
               <ChevronDown
                 aria-hidden="true"
-                className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-150 ${
-                  showCallScript ? 'rotate-180 text-zinc-100' : ''
+                className={`h-4 w-4 shrink-0 text-[#282728] transition-transform duration-150 ${
+                  showCallScript ? 'rotate-180' : ''
                 }`}
               />
             </button>
             <div className="kl-accordion-grid" data-open={showCallScript ? 'true' : 'false'}>
               <div className="kl-accordion-inner">
-                <div className="border-t border-[#1E2536] px-3.5 py-3 text-xs leading-relaxed text-zinc-300">
+                <div className="border-t border-[#9B8662]/30 px-3.5 py-3 text-xs leading-relaxed text-[#282728]">
                   {callScript}
                 </div>
               </div>
@@ -1017,7 +1030,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           </div>
         </section>
 
-        {/* Right: WhatsApp Family Alert Card + Evidence Checklist */}
+        {/* Right: Cream WhatsApp Family Alert Card + Charcoal Evidence Checklist */}
         <div className="space-y-5 xl:col-span-5">
           <WhatsAppAlertCard
             alertLang={alertLang}
@@ -1032,20 +1045,20 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           {/* Evidence Preservation Checklist */}
           <section
             aria-label="Evidence Preservation Checklist"
-            className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+            className="kl-atelier-card rounded-lg p-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold tracking-tight text-zinc-100">
+              <h3 className="font-serif-display text-lg font-semibold text-[#EAE7DF]">
                 Evidence Preservation Checklist
               </h3>
-              <span className="font-mono text-xs font-semibold text-sky-300 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#DFC69B] tabular-nums">
                 {checkedCount} / {EVIDENCE_CHECKLIST.length}
               </span>
             </div>
 
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#05070B]">
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#141313]">
               <div
-                className="h-full w-full origin-left rounded-full bg-sky-400 transition-transform duration-200 ease-out"
+                className="h-full w-full origin-left rounded-full bg-[#C7A67B] transition-transform duration-200 ease-out"
                 style={{
                   transform: `scaleX(${
                     EVIDENCE_CHECKLIST.length > 0
@@ -1056,41 +1069,41 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               />
             </div>
 
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3.5 space-y-2">
               {EVIDENCE_CHECKLIST.map((item) => {
                 const checked = Boolean(checkedItems[item.id]);
                 return (
                   <li key={item.id}>
                     <label
-                      className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-2.5 text-xs transition-colors duration-150 ${
+                      className={`flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-xs transition-colors duration-150 ${
                         checked
-                          ? 'border-emerald-500/35 bg-emerald-500/[0.08] text-zinc-200'
-                          : 'border-[#171D2B] bg-[#05070B] text-zinc-300 hover:border-[#242D42]'
+                          ? 'border-[#8BA38C]/45 bg-[#172D22]/75 text-[#EAE7DF]'
+                          : 'border-[#9B8662]/24 bg-[#141313] text-[#EAE7DF] hover:border-[#C7A67B]/65'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleChecklist(item.id)}
-                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-emerald-400"
+                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#C7A67B]"
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center justify-between gap-2">
                           <strong
                             className={`font-medium ${
-                              checked ? 'line-through text-zinc-400' : 'text-zinc-100'
+                              checked ? 'line-through text-[#8BA38C]' : 'text-[#EAE7DF]'
                             }`}
                           >
                             {item.label}
                           </strong>
                           {item.requiredForLoss && (
-                            <span className="shrink-0 rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-200">
+                            <span className="shrink-0 rounded-full border border-[#CFA681]/45 bg-[#6D3628]/75 px-2 py-0.5 font-mono text-[11px] font-medium text-[#EAE7DF]">
                               Needed if money lost
                             </span>
                           )}
                         </span>
                         {item.detail ? (
-                          <span className="mt-0.5 block text-[11px] text-zinc-400">
+                          <span className="mt-0.5 block text-[11px] text-[#B8B2A7]">
                             {item.detail}
                           </span>
                         ) : null}
@@ -1107,7 +1120,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
       {/* Verified Helplines Directory + 5 Golden Safety Rules */}
       <VerifiedResourcesPanel resources={resources} />
 
-      <footer className="text-center text-xs text-zinc-400">
+      <footer className="border-t border-[#9B8662]/20 pt-4 text-center text-xs text-[#B8B2A7]">
         KavachLens is an educational triage and reporting-prep tool &mdash; not legal advice, and it
         does not submit complaints to government portals automatically.
       </footer>
