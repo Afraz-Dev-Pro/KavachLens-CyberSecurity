@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-30T13:29:55.930Z",
+        "reason": "Explicitly requested by user design brief alongside Cormorant Garamond and JetBrains Mono"
+      }
+    ]
+  }
+}
