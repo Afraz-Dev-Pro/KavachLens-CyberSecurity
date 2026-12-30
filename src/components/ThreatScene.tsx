@@ -17,7 +17,9 @@ import {
   AlertTriangle,
   ArrowRight,
   Box,
-  Layers,
+  Cpu,
+  Eye,
+  GitBranch,
   Pause,
   Play,
   RotateCcw,
@@ -29,8 +31,6 @@ import type {
   AppTab,
   AttackStage,
   AttackStageStatus,
-  HighlightSpan,
-  MatchedRule,
 } from '../types';
 
 export interface ThreatSceneComponentProps {
@@ -40,94 +40,102 @@ export interface ThreatSceneComponentProps {
   onSelectStage?: (stage: AttackStage) => void;
   /** Compatibility alias if caller passes `analysis` instead of `result`. */
   analysis?: AnalysisResult;
-  /** Optional raw text length indicator. */
+  /** Optional raw message buffer to show clear idle guidance. */
   inputText?: string;
-  /** Optional callback to navigate between top-level tabs. */
+  /** Optional tab navigation shortcut. */
   onNavigateTab?: (tab: AppTab) => void;
 }
 
 const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.35, 9.5];
-const MOBILE_CAMERA_POS: [number, number, number] = [0, 2.8, 16.6];
+const MOBILE_CAMERA_POS: [number, number, number] = [0, 3.0, 20.2];
 
 const STAGE_POSITIONS: [number, number, number][] = [
-  [-4.4, 0.35, 0.35],
-  [-2.2, -0.3, -0.35],
-  [0, 0.45, 0.4],
-  [2.2, -0.3, -0.35],
-  [4.4, 0.35, 0.35],
+  [-5.2, 0.35, 0],
+  [-2.6, -0.45, 0.65],
+  [0, 0.55, -0.35],
+  [2.6, -0.45, 0.65],
+  [5.2, 0.35, 0],
 ];
 
 const STATUS_THEME: Record<
   AttackStageStatus,
   {
-    primary: string;
+    hex: string;
     emissive: string;
-    beam: string;
-    badge: string;
-    border: string;
-    text: string;
+    ringHex: string;
+    plaqueBorder: string;
     label: string;
+    badgeClass: string;
+    cardBorder: string;
+    cardBg: string;
+    dotClass: string;
   }
 > = {
   clear: {
-    primary: '#10b981',
-    emissive: '#059669',
-    beam: '#38bdf8',
-    badge: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-    border: 'border-[#1E2536] hover:border-sky-400/50',
-    text: 'text-emerald-300',
-    label: 'Clear',
+    hex: '#8BA38C',
+    emissive: '#214231',
+    ringHex: '#9B8662',
+    plaqueBorder: '#8BA38C',
+    label: 'CLEAR',
+    badgeClass: 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]',
+    cardBorder: 'border-[#8BA38C]/45',
+    cardBg: 'bg-[#1D1C1C]',
+    dotClass: 'bg-[#8BA38C]',
   },
   triggered: {
-    primary: '#f59e0b',
-    emissive: '#d97706',
-    beam: '#fbbf24',
-    badge: 'border-amber-500/45 bg-amber-500/15 text-amber-300',
-    border: 'border-amber-500/45 hover:border-amber-400/75',
-    text: 'text-amber-300',
-    label: 'Triggered',
+    hex: '#CFA681',
+    emissive: '#C76B53',
+    ringHex: '#DFC69B',
+    plaqueBorder: '#CFA681',
+    label: 'TRIGGERED',
+    badgeClass: 'border-[#CFA681]/50 bg-[#6D3628]/75 text-[#EAE7DF]',
+    cardBorder: 'border-[#CFA681]/50',
+    cardBg: 'bg-[#1D1C1C]',
+    dotClass: 'bg-[#CFA681]',
   },
   critical: {
-    primary: '#ef4444',
-    emissive: '#dc2626',
-    beam: '#f87171',
-    badge: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
-    border: 'border-rose-500/50 hover:border-rose-400/80',
-    text: 'text-rose-300',
-    label: 'Critical',
+    hex: '#D97888',
+    emissive: '#7B2A3B',
+    ringHex: '#DFC69B',
+    plaqueBorder: '#D97888',
+    label: 'CRITICAL',
+    badgeClass: 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]',
+    cardBorder: 'border-[#D97888]/55',
+    cardBg: 'bg-[#1D1C1C]',
+    dotClass: 'bg-[#D97888]',
   },
 };
 
 const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote: string }> = {
   'lure-channel': {
     attackerGoal:
-      'Creates artificial panic (KYC expiry, night-time power cut, or lottery cashback) so the target reacts quickly without verifying.',
+      'Fabricates artificial deadlines (KYC expiry, disconnected power, or customs hold) to trigger panic before verification.',
     safeNote:
-      'No panic deadline, false urgency, or suspicious prize/refund bait was detected in the opening hook.',
+      'No manufactured deadline, fear trigger, or coercive pressure was detected in the opening lure.',
   },
   'deception-layer': {
     attackerGoal:
-      'Disguises identity using RBI/SBI/CBI authority claims, lookalike subdomains, or invisible Unicode homoglyphs to bypass filters.',
+      'Abuses authority impersonation (SBI, CBI, RBI, courier brands) or Cyrillic/invisible Unicode characters to mimic trusted senders.',
     safeNote:
-      'No fake government/bank impersonation or hidden Cyrillic/zero-width obfuscation characters were detected.',
+      'Sender posture and Unicode encoding remain clean — zero homoglyphs or zero-width evasion tricks found.',
   },
   'delivery-vector': {
     attackerGoal:
-      'Pushes the target toward an unverified shortener, spoofed login portal, sideloaded .apk drop, or remote-access tool like AnyDesk.',
+      'Routes the victim away from official portals via IP literals, URL shorteners, `@` traps, risky TLDs, or malicious APK downloads.',
     safeNote:
-      'No malicious links, deceptive URL shorteners, APK payloads, or screen-sharing app demands were detected.',
+      'No weaponized redirector, spoofed brand subdomain, or rogue APK / remote-access link appeared.',
   },
   'payload-action': {
     attackerGoal:
-      'Harvests sensitive OTP/CVV/PIN secrets or tricks the user into approving a UPI Collect Request thinking they will receive money.',
+      'Extracts immediate value via OTP/CVV capture, "enter UPI PIN to receive" collect traps, or live screen-mirroring access.',
     safeNote:
-      'No demand for OTP, ATM/UPI PIN entry, or payment collect approval was found.',
+      'No OTP harvesting request, UPI collect PIN demand, or remote-control payload was identified.',
   },
   'impact-defense': {
     attackerGoal:
-      'Completes unauthorized debit or account takeover unless intercepted prior to link click or PIN entry.',
+      'Completes silent account drainage once credentials, PIN authorization, or remote access grant full fund movement.',
     safeNote:
-      'Attack chain halted or absent; message aligns with safe local baseline checks.',
+      'KavachLens defense corridor blocks financial exfiltration locally before any action occurs.',
   },
 };
 
@@ -137,7 +145,7 @@ function createIdleAttackPath(): AttackStage[] {
       id: 'lure-channel',
       step: 1,
       title: 'Lure & Channel',
-      description: 'Inspects urgency, fear, or prize hooks across SMS, WhatsApp, and UPI.',
+      description: 'Inspecting psychological urgency and arrival channel cues.',
       status: 'clear',
       matchedRules: [],
     },
@@ -145,7 +153,7 @@ function createIdleAttackPath(): AttackStage[] {
       id: 'deception-layer',
       step: 2,
       title: 'Deception Layer',
-      description: 'Checks brand impersonation, authority claims, and Unicode homoglyphs.',
+      description: 'Checking impersonation, Unicode homoglyphs, and ZWSP cloaking.',
       status: 'clear',
       matchedRules: [],
     },
@@ -153,7 +161,7 @@ function createIdleAttackPath(): AttackStage[] {
       id: 'delivery-vector',
       step: 3,
       title: 'Delivery Vector',
-      description: 'Dissects URLs, subdomains, shorteners, APKs, and fake callback numbers.',
+      description: 'Dissecting URL anatomy, shorteners, raw IPs, and APK traps.',
       status: 'clear',
       matchedRules: [],
     },
@@ -161,7 +169,7 @@ function createIdleAttackPath(): AttackStage[] {
       id: 'payload-action',
       step: 4,
       title: 'Payload / Action',
-      description: 'Flags OTP/PIN harvesting, UPI collect lures, and AnyDesk takeover.',
+      description: 'Detecting UPI collect PIN asks, OTP scraping, or RAT tools.',
       status: 'clear',
       matchedRules: [],
     },
@@ -169,7 +177,7 @@ function createIdleAttackPath(): AttackStage[] {
       id: 'impact-defense',
       step: 5,
       title: 'Impact & Defense',
-      description: 'Evaluates net financial loss exposure versus local KavachLens block.',
+      description: 'Mapping financial risk vs local 100% client-side interception.',
       status: 'clear',
       matchedRules: [],
     },
@@ -186,7 +194,7 @@ function usePrefersReducedMotion(): boolean {
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return undefined;
+      return;
     }
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
@@ -204,7 +212,7 @@ function useDocumentHidden(): boolean {
   });
 
   useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
+    if (typeof document === 'undefined') return;
     const onVisibilityChange = () => setHidden(document.hidden);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -214,14 +222,14 @@ function useDocumentHidden(): boolean {
 }
 
 function detectWebGLSupport(): boolean {
-  if (typeof document === 'undefined') return false;
   try {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return false;
-    const loseExt = (gl as WebGLRenderingContext).getExtension?.('WEBGL_lose_context');
-    loseExt?.loseContext();
-    return true;
+    if (gl && 'getExtension' in gl) {
+      const loseExt = (gl as WebGLRenderingContext).getExtension?.('WEBGL_lose_context');
+      loseExt?.loseContext();
+    }
+    return Boolean(gl);
   } catch {
     return false;
   }
@@ -244,11 +252,11 @@ class WebGLErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryStat
     return { hasError: true };
   }
 
-  componentDidCatch(_error: Error, _info: ErrorInfo): void {
+  componentDidCatch(_err: Error, _info: ErrorInfo) {
     this.props.onError?.();
   }
 
-  render(): ReactNode {
+  render() {
     if (this.state.hasError) {
       return this.props.fallback;
     }
@@ -276,35 +284,42 @@ function createStageLabelTexture(
   const y = 16;
   const w = 488;
   const h = 80;
-  const r = 18;
+  const r = 10;
+
+  ctx.fillStyle = isSelected ? '#282728' : '#1D1C1C';
+  ctx.strokeStyle = isSelected ? '#DFC69B' : theme.plaqueBorder;
+  ctx.lineWidth = isSelected ? 3.2 : 2.2;
+
   ctx.beginPath();
   ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
   ctx.closePath();
-
-  ctx.fillStyle = isSelected ? 'rgba(18, 24, 38, 0.96)' : 'rgba(5, 7, 11, 0.92)';
   ctx.fill();
-  ctx.lineWidth = isSelected ? 3.5 : 2;
-  ctx.strokeStyle = isSelected ? '#38bdf8' : theme.beam;
   ctx.stroke();
 
+  ctx.fillStyle = theme.hex;
   ctx.beginPath();
-  ctx.arc(48, 56, 9, 0, Math.PI * 2);
-  ctx.fillStyle = theme.primary;
+  ctx.arc(38, 56, 7.5, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.font = '600 26px ui-sans-serif, system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#f4f4f5';
+  ctx.fillStyle = '#EAE7DF';
+  ctx.font = '600 22px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`0${step} · ${title}`, 74, 57, 404);
+  ctx.fillText(`0${step} · ${title}`, 58, 46);
+
+  ctx.fillStyle = isSelected ? '#DFC69B' : theme.hex;
+  ctx.font = '600 15px "JetBrains Mono", ui-monospace, monospace';
+  ctx.fillText(theme.label, 58, 72);
 
   const texture = new THREE.CanvasTexture(canvas);
-  texture.minFilter = THREE.LinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  texture.generateMipmaps = false;
+  texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
   return texture;
 }
@@ -334,7 +349,7 @@ function StageSpriteLabel({
   if (!texture) return null;
 
   return (
-    <sprite position={[0, 1.08, 0]} scale={[2.15, 0.47, 1]}>
+    <sprite position={[0, 1.38, 0]} scale={[2.65, 0.58, 1]}>
       <spriteMaterial map={texture} transparent depthWrite={false} />
     </sprite>
   );
@@ -365,7 +380,7 @@ const StageNodeMesh = memo(function StageNodeMesh({
   const theme = STATUS_THEME[stage.status];
 
   useFrame((state, delta) => {
-    const targetScale = isSelected ? 1.2 : isHovered ? 1.1 : 1.0;
+    const targetScale = isSelected ? 1.18 : isHovered ? 1.09 : 1.0;
 
     if (reducedMotion) {
       if (groupRef.current) {
@@ -376,85 +391,114 @@ const StageNodeMesh = memo(function StageNodeMesh({
     }
 
     const t = state.clock.elapsedTime;
-    const speedFactor = stage.status === 'critical' ? 1.7 : stage.status === 'triggered' ? 1.15 : 0.55;
+    const speedFactor =
+      stage.status === 'critical' ? 1.15 : stage.status === 'triggered' ? 0.78 : 0.42;
 
     if (groupRef.current) {
-      const nextScale = THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.14);
+      const nextScale = THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.12);
       groupRef.current.scale.setScalar(nextScale);
-      groupRef.current.position.y = position[1] + Math.sin(t * 1.3 + stage.step) * 0.07;
+      groupRef.current.position.y = position[1] + Math.sin(t * 1.15 + stage.step) * 0.09;
     }
-
     if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.5 * speedFactor;
-      coreRef.current.rotation.x += delta * 0.2 * speedFactor;
+      coreRef.current.rotation.y += delta * 0.42 * speedFactor;
+      coreRef.current.rotation.x = Math.sin(t * 0.65 + stage.step) * 0.1;
     }
-
     if (ringRef.current) {
-      ringRef.current.rotation.z -= delta * 0.65 * speedFactor;
+      ringRef.current.rotation.z -= delta * 0.55 * speedFactor;
     }
   });
 
+  const renderCoreGeometry = () => {
+    switch (stage.step) {
+      case 1:
+        return <icosahedronGeometry args={[0.52, 0]} />;
+      case 2:
+        return <octahedronGeometry args={[0.55, 0]} />;
+      case 3:
+        return <cylinderGeometry args={[0.38, 0.48, 0.88, 8]} />;
+      case 4:
+        return <torusKnotGeometry args={[0.35, 0.12, 72, 12]} />;
+      case 5:
+      default:
+        return <cylinderGeometry args={[0.52, 0.52, 0.42, 6]} />;
+    }
+  };
+
   return (
-    <group
-      ref={groupRef}
-      position={position}
-      onClick={(event) => {
-        event.stopPropagation();
-        onSelect(stage);
-      }}
-      onPointerOver={(event) => {
-        event.stopPropagation();
-        onHover(stage);
-      }}
-      onPointerOut={(event) => {
-        event.stopPropagation();
-        onHover(null);
-      }}
-    >
-      <mesh ref={coreRef}>
-        {stage.step === 5 ? (
-          <dodecahedronGeometry args={[0.47, 0]} />
-        ) : stage.step % 2 === 0 ? (
-          <octahedronGeometry args={[0.45, 0]} />
-        ) : (
-          <icosahedronGeometry args={[0.45, 0]} />
-        )}
-        <meshStandardMaterial
-          color={theme.primary}
-          emissive={theme.emissive}
-          emissiveIntensity={isSelected ? 1.25 : stage.status === 'critical' ? 0.95 : 0.5}
-          roughness={0.22}
-          metalness={0.78}
-        />
-      </mesh>
+    <group position={position}>
+      {/* Architectural Plinth on Exhibition Floor */}
+      <group position={[0, -position[1] - 1.98, 0]}>
+        <mesh>
+          <cylinderGeometry args={[0.68, 0.76, 0.1, 32]} />
+          <meshStandardMaterial color="#282728" metalness={0.35} roughness={0.65} />
+        </mesh>
+        <mesh position={[0, 0.052, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.62, 0.67, 32]} />
+          <meshStandardMaterial
+            color={isSelected ? '#DFC69B' : '#9B8662'}
+            metalness={0.85}
+            roughness={0.22}
+          />
+        </mesh>
+      </group>
 
-      <mesh ref={ringRef} rotation={[Math.PI / 2.6, 0.2, 0]}>
-        <torusGeometry args={[0.68, 0.028, 12, 44]} />
-        <meshStandardMaterial
-          color={isSelected ? '#38bdf8' : theme.beam}
-          emissive={theme.emissive}
-          emissiveIntensity={isSelected ? 1.0 : 0.45}
-          roughness={0.2}
-          metalness={0.85}
-        />
-      </mesh>
+      <group
+        ref={groupRef}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect(stage);
+        }}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          document.body.style.cursor = 'pointer';
+          onHover(stage);
+        }}
+        onPointerOut={() => {
+          document.body.style.cursor = 'auto';
+          onHover(null);
+        }}
+      >
+        <mesh ref={coreRef} castShadow>
+          {renderCoreGeometry()}
+          <meshStandardMaterial
+            color={theme.hex}
+            emissive={theme.emissive}
+            emissiveIntensity={isSelected ? 0.55 : isHovered ? 0.4 : 0.25}
+            metalness={0.72}
+            roughness={0.24}
+          />
+        </mesh>
 
-      <mesh position={[0, -0.78, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.32, 0.52, 28]} />
-        <meshBasicMaterial
-          color={isSelected ? '#38bdf8' : theme.beam}
-          transparent
-          opacity={isSelected ? 0.6 : 0.22}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
+        {/* Brushed Bronze Equatorial Horizon Ring */}
+        <mesh ref={ringRef} rotation={[Math.PI / 2.25, 0.2, 0]}>
+          <torusGeometry args={[0.8, 0.026, 16, 64]} />
+          <meshStandardMaterial
+            color={isSelected ? '#DFC69B' : theme.ringHex}
+            emissive="#9B8662"
+            emissiveIntensity={isSelected ? 0.45 : 0.15}
+            metalness={0.88}
+            roughness={0.2}
+          />
+        </mesh>
 
-      <StageSpriteLabel
-        step={stage.step}
-        title={stage.title}
-        status={stage.status}
-        isSelected={isSelected}
-      />
+        {/* Subtle Exhibition Selector Halo */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.78, 0]}>
+          <ringGeometry args={[0.62, isSelected ? 0.78 : 0.7, 36]} />
+          <meshBasicMaterial
+            color={isSelected ? '#DFC69B' : theme.hex}
+            transparent
+            opacity={isSelected ? 0.85 : 0.3}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+
+        <StageSpriteLabel
+          step={stage.step}
+          title={stage.title}
+          status={stage.status}
+          isSelected={isSelected}
+        />
+      </group>
     </group>
   );
 });
@@ -475,17 +519,20 @@ const ConduitBeam = memo(function ConduitBeam({
   reducedMotion,
 }: ConduitBeamProps) {
   const pulseRef = useRef<THREE.Mesh>(null);
-  const scratchPoint = useRef(new THREE.Vector3());
   const theme = STATUS_THEME[status];
 
   const { curve, tubeGeo } = useMemo(() => {
-    const startVec = new THREE.Vector3(...from);
-    const endVec = new THREE.Vector3(...to);
-    const mid = startVec.clone().add(endVec).multiplyScalar(0.5);
-    mid.y += 0.35;
-    const catmull = new THREE.CatmullRomCurve3([startVec, mid, endVec]);
-    const geometry = new THREE.TubeGeometry(catmull, 24, 0.032, 8, false);
-    return { curve: catmull, tubeGeo: geometry };
+    const start = new THREE.Vector3(...from);
+    const end = new THREE.Vector3(...to);
+    const midY = (start.y + end.y) * 0.5 + 0.52;
+    const midZ = (start.z + end.z) * 0.5;
+    const bezier = new THREE.QuadraticBezierCurve3(
+      start,
+      new THREE.Vector3((start.x + end.x) * 0.5, midY, midZ),
+      end
+    );
+    const geometry = new THREE.TubeGeometry(bezier, 32, 0.034, 8, false);
+    return { curve: bezier, tubeGeo: geometry };
   }, [from, to]);
 
   useEffect(() => {
@@ -497,28 +544,36 @@ const ConduitBeam = memo(function ConduitBeam({
   useFrame((state) => {
     if (!pulseRef.current) return;
     if (reducedMotion) {
-      curve.getPointAt(0.5, scratchPoint.current);
-      pulseRef.current.position.copy(scratchPoint.current);
+      pulseRef.current.position.copy(curve.getPointAt(0.5));
       return;
     }
-    const speed = status === 'critical' ? 0.65 : status === 'triggered' ? 0.45 : 0.24;
-    const progress = (state.clock.elapsedTime * speed + offsetSeed * 0.22) % 1;
-    curve.getPointAt(progress, scratchPoint.current);
-    pulseRef.current.position.copy(scratchPoint.current);
+    const speed = status === 'critical' ? 0.44 : status === 'triggered' ? 0.32 : 0.18;
+    const progress = (state.clock.elapsedTime * speed + offsetSeed * 0.27) % 1;
+    pulseRef.current.position.copy(curve.getPointAt(progress));
   });
 
   return (
     <group>
       <mesh geometry={tubeGeo}>
-        <meshBasicMaterial
-          color={theme.beam}
+        <meshStandardMaterial
+          color={status === 'clear' ? '#9B8662' : theme.hex}
+          emissive={theme.emissive}
+          emissiveIntensity={status === 'clear' ? 0.12 : 0.32}
+          metalness={0.78}
+          roughness={0.28}
           transparent
-          opacity={status === 'clear' ? 0.32 : 0.72}
+          opacity={status === 'clear' ? 0.52 : 0.9}
         />
       </mesh>
       <mesh ref={pulseRef}>
-        <sphereGeometry args={[status === 'clear' ? 0.075 : 0.105, 12, 12]} />
-        <meshBasicMaterial color={theme.primary} />
+        <sphereGeometry args={[0.095, 16, 16]} />
+        <meshStandardMaterial
+          color={status === 'critical' ? '#D97888' : '#DFC69B'}
+          emissive={status === 'critical' ? '#7B2A3B' : '#C7A67B'}
+          emissiveIntensity={0.7}
+          metalness={0.85}
+          roughness={0.18}
+        />
       </mesh>
     </group>
   );
@@ -532,65 +587,50 @@ interface CameraControllerProps {
 function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
   const { camera, size } = useThree();
-  const isNarrow = size.height > 0 && size.width / size.height < 1.15;
+  const initializedRef = useRef(false);
 
-  useEffect(() => {
-    const targetPos = isNarrow ? MOBILE_CAMERA_POS : DEFAULT_CAMERA_POS;
+  const applyFittedCamera = useCallback(() => {
+    const isNarrowViewport = size.width < 640;
+    const targetPos = isNarrowViewport ? MOBILE_CAMERA_POS : DEFAULT_CAMERA_POS;
     camera.position.set(...targetPos);
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.fov = isNarrowViewport ? 50 : 42;
+      camera.updateProjectionMatrix();
+    }
+    camera.lookAt(0, 0.1, 0);
     if (controlsRef.current) {
-      controlsRef.current.target.set(0, 0, 0);
+      controlsRef.current.target.set(0, 0.1, 0);
       controlsRef.current.update();
     }
-  }, [resetCounter, isNarrow, camera]);
+  }, [camera, size.width]);
+
+  useEffect(() => {
+    if (!initializedRef.current) {
+      applyFittedCamera();
+      initializedRef.current = true;
+    }
+  }, [applyFittedCamera]);
+
+  useEffect(() => {
+    if (resetCounter === 0) return;
+    applyFittedCamera();
+  }, [resetCounter, applyFittedCamera]);
 
   return (
     <OrbitControls
       ref={controlsRef}
+      makeDefault
       enablePan={false}
-      enableDamping
-      dampingFactor={0.07}
       minDistance={5.5}
       maxDistance={20}
-      minPolarAngle={Math.PI * 0.18}
-      maxPolarAngle={Math.PI * 0.64}
+      minPolarAngle={Math.PI / 5}
+      maxPolarAngle={Math.PI / 2.05}
       autoRotate={autoRotate}
-      autoRotateSpeed={0.6}
+      autoRotateSpeed={0.5}
+      enableDamping
+      dampingFactor={0.07}
     />
   );
-}
-
-function higherSeverityStatus(a: AttackStageStatus, b: AttackStageStatus): AttackStageStatus {
-  if (a === 'critical' || b === 'critical') return 'critical';
-  if (a === 'triggered' || b === 'triggered') return 'triggered';
-  return 'clear';
-}
-
-function resolveStageHighlights(
-  stage: AttackStage,
-  result: AnalysisResult | null
-): HighlightSpan[] {
-  if (!result) return [];
-  const stageRuleIds = new Set(stage.matchedRules);
-  return result.highlights.filter((span) => {
-    if (stageRuleIds.has(span.ruleId)) return true;
-    if (stage.id === 'deception-layer' && span.category === 'obfuscation') return true;
-    if (stage.id === 'delivery-vector' && span.category === 'link_deception') return true;
-    return false;
-  });
-}
-
-function resolveStageMatchedRules(
-  stage: AttackStage,
-  result: AnalysisResult | null
-): MatchedRule[] {
-  if (!result) return [];
-  const stageRuleIds = new Set(stage.matchedRules);
-  return result.matchedRules.filter((rule) => {
-    if (stageRuleIds.has(rule.ruleId)) return true;
-    if (stage.id === 'deception-layer' && rule.category === 'obfuscation') return true;
-    if (stage.id === 'delivery-vector' && rule.category === 'link_deception') return true;
-    return false;
-  });
 }
 
 interface Fallback2DFlowProps {
@@ -601,7 +641,7 @@ interface Fallback2DFlowProps {
   reason?: string;
 }
 
-function AttackPath2DFlowchart({
+const AttackPath2DFlowchart = memo(function AttackPath2DFlowchart({
   stages,
   selectedId,
   onSelect,
@@ -609,116 +649,112 @@ function AttackPath2DFlowchart({
   reason,
 }: Fallback2DFlowProps) {
   return (
-    <div className="kavach-grid-bg relative flex min-h-[21rem] flex-col justify-between rounded-lg border border-[#1E2536] bg-[#05070B] p-4 sm:p-5">
+    <div className="relative overflow-hidden rounded-lg border border-[#9B8662]/30 bg-[#141313] p-5 sm:p-6">
       {reason && (
-        <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-md border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-xs text-amber-200">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <div className="mb-5 flex items-center gap-2 rounded border border-[#9B8662]/35 bg-[#1D1C1C] px-3.5 py-2 text-xs text-[#DFC69B]">
+          <GitBranch className="h-3.5 w-3.5 shrink-0 text-[#C7A67B]" aria-hidden="true" />
           <span>{reason}</span>
         </div>
       )}
 
-      <div className="relative my-auto">
+      {/* Architectural SVG Conduit Rail */}
+      <div className="relative">
         <svg
           aria-hidden="true"
-          viewBox="0 0 1000 80"
+          viewBox="0 0 1000 32"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute top-1/2 hidden h-16 w-full -translate-y-1/2 md:block"
+          className="pointer-events-none mb-4 hidden h-6 w-full lg:block"
         >
+          <line
+            x1="85"
+            y1="16"
+            x2="915"
+            y2="16"
+            stroke="rgba(155, 134, 98, 0.3)"
+            strokeWidth="2"
+          />
           {stages.slice(0, -1).map((stage, idx) => {
-            const x1 = 100 + idx * 200;
-            const x2 = 100 + (idx + 1) * 200;
-            const linkStatus = higherSeverityStatus(stage.status, stages[idx + 1].status);
-            const strokeColor = STATUS_THEME[linkStatus].beam;
+            const x1 = 90 + idx * 205;
+            const x2 = 90 + (idx + 1) * 205;
+            const nextStatus = stages[idx + 1]?.status ?? stage.status;
+            const activeStatus: AttackStageStatus =
+              stage.status === 'critical' || nextStatus === 'critical'
+                ? 'critical'
+                : stage.status === 'triggered' || nextStatus === 'triggered'
+                  ? 'triggered'
+                  : 'clear';
+            const color = STATUS_THEME[activeStatus].hex;
+
             return (
-              <g key={stage.id}>
-                <line
-                  x1={x1}
-                  y1={40}
-                  x2={x2}
-                  y2={40}
-                  stroke={strokeColor}
-                  strokeOpacity={0.2}
-                  strokeWidth={4}
-                />
-                <line
-                  x1={x1}
-                  y1={40}
-                  x2={x2}
-                  y2={40}
-                  stroke={strokeColor}
-                  strokeWidth={2.2}
-                  className="kavach-flow-line"
-                />
-              </g>
+              <line
+                key={stage.id}
+                x1={x1}
+                y1="16"
+                x2={x2}
+                y2="16"
+                stroke={color}
+                strokeWidth="2.5"
+                className={activeStatus === 'clear' ? '' : 'kavach-flow-line'}
+              />
             );
           })}
         </svg>
 
-        <div className="relative z-10 grid gap-3 md:grid-cols-5">
-          {stages.map((stage, index) => {
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          {stages.map((stage) => {
             const theme = STATUS_THEME[stage.status];
             const isSelected = stage.id === selectedId;
             return (
-              <div key={stage.id} className="relative flex flex-col">
-                <button
-                  type="button"
-                  onClick={() => onSelect(stage)}
-                  onMouseEnter={() => onHover(stage)}
-                  onMouseLeave={() => onHover(null)}
-                  className={`kl-pressable flex h-full cursor-pointer flex-col justify-between rounded-lg border bg-[#0D111A] p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                    isSelected
-                      ? 'border-sky-400/75 bg-[#121826] ring-1 ring-sky-400/35'
-                      : theme.border
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-zinc-400 tabular-nums">
-                        STAGE 0{stage.step}
-                      </span>
-                      <span
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${theme.badge}`}
-                      >
-                        {theme.label}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-sm font-semibold text-zinc-100">{stage.title}</h3>
-                    <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-zinc-400">
-                      {stage.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between border-t border-[#1E2536] pt-2 font-mono text-[11px] tabular-nums">
-                    <span className={theme.text}>
-                      {stage.matchedRules.length} signal{stage.matchedRules.length === 1 ? '' : 's'}
+              <button
+                key={stage.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => onSelect(stage)}
+                onMouseEnter={() => onHover(stage)}
+                onMouseLeave={() => onHover(null)}
+                className={`kl-pressable kl-hover-lift group relative flex flex-col justify-between rounded-md border p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                  isSelected
+                    ? 'border-[#C7A67B] bg-[#282728] shadow-[inset_0_1px_0_rgba(223,198,155,0.16)]'
+                    : `${theme.cardBorder} ${theme.cardBg} hover:border-[#C7A67B]/75`
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-[#C7A67B] tabular-nums">
+                      STAGE 0{stage.step}
                     </span>
-                    <span className="text-zinc-400">{isSelected ? 'Selected' : 'Inspect'}</span>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider ${theme.badgeClass}`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${theme.dotClass}`}
+                        aria-hidden="true"
+                      />
+                      {theme.label}
+                    </span>
                   </div>
-                </button>
 
-                {index < stages.length - 1 && (
-                  <div
-                    aria-hidden="true"
-                    className="mx-auto my-1 h-4 w-0.5 rounded-full md:hidden"
-                    style={{
-                      backgroundColor:
-                        STATUS_THEME[higherSeverityStatus(stage.status, stages[index + 1].status)]
-                          .beam,
-                    }}
-                  />
-                )}
-              </div>
+                  <h4 className="font-serif-display mt-2.5 text-lg font-semibold leading-tight text-[#EAE7DF]">
+                    {stage.title}
+                  </h4>
+                  <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#B8B2A7]">
+                    {stage.description}
+                  </p>
+                </div>
+
+                <div className="mt-3.5 border-t border-[#9B8662]/20 pt-2.5 font-mono text-[11px] text-[#C7A67B] tabular-nums">
+                  {stage.matchedRules.length > 0
+                    ? `${stage.matchedRules.length} vector${stage.matchedRules.length > 1 ? 's' : ''} active`
+                    : 'Zero threat signals'}
+                </div>
+              </button>
             );
           })}
         </div>
       </div>
-
-      <p className="mt-3 font-mono text-[11px] text-zinc-400">
-        2D Lite Mode · SVG vector kill-chain graph with zero WebGL overhead.
-      </p>
     </div>
   );
-}
+});
 
 export function ThreatScene({
   result,
@@ -729,60 +765,49 @@ export function ThreatScene({
 }: ThreatSceneComponentProps) {
   const activeResult = result ?? analysis ?? null;
   const stages = useMemo(
-    () => (activeResult?.attackPath.length ? activeResult.attackPath : createIdleAttackPath()),
+    () => (activeResult?.attackPath?.length ? activeResult.attackPath : createIdleAttackPath()),
     [activeResult]
   );
 
-  const webglAvailable = useMemo(() => detectWebGLSupport(), []);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const documentHidden = useDocumentHidden();
-  const [liteMode, setLiteMode] = useState<boolean>(() => !webglAvailable);
-  const [webglCrashed, setWebglCrashed] = useState(false);
-  const [autoRotate, setAutoRotate] = useState<boolean>(() => !prefersReducedMotion);
-  const [resetCounter, setResetCounter] = useState(0);
+  const [webglAvailable] = useState<boolean>(() => detectWebGLSupport());
+  const [forceLite, setForceLite] = useState<boolean>(false);
+  const [webglCrashed, setWebglCrashed] = useState<boolean>(false);
+  const [autoRotate, setAutoRotate] = useState<boolean>(false);
+  const [resetCounter, setResetCounter] = useState<number>(0);
   const [selectedStageId, setSelectedStageId] = useState<string>(stages[0].id);
   const [hoveredStage, setHoveredStage] = useState<AttackStage | null>(null);
-  const webglResourcesRef = useRef<{
-    gl: THREE.WebGLRenderer;
-    scene: THREE.Scene;
-    abortController: AbortController;
-  } | null>(null);
+  const webglHandlesRef = useRef<{ gl: THREE.WebGLRenderer; scene: THREE.Scene } | null>(null);
+  const intentionalUnmountRef = useRef<boolean>(false);
 
-  useEffect(() => {
-    const highest =
-      stages.find((s) => s.status === 'critical') ??
-      stages.find((s) => s.status === 'triggered') ??
-      stages[0];
-    setSelectedStageId(highest.id);
-  }, [activeResult, stages]);
+  const reducedMotion = usePrefersReducedMotion();
+  const documentHidden = useDocumentHidden();
 
-  useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    document.body.style.cursor = hoveredStage ? 'pointer' : 'auto';
-    return () => {
-      document.body.style.cursor = 'auto';
-    };
-  }, [hoveredStage]);
+  const liteMode = forceLite || webglCrashed || !webglAvailable;
 
   const disposeWebGLResources = useCallback(() => {
-    const active = webglResourcesRef.current;
+    const active = webglHandlesRef.current;
     if (!active) return;
-    active.abortController.abort();
+    intentionalUnmountRef.current = true;
+
     active.scene.traverse((obj) => {
-      if (obj instanceof THREE.Mesh || obj instanceof THREE.Sprite) {
+      if (obj instanceof THREE.Mesh) {
         obj.geometry?.dispose();
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        for (const mat of mats) {
+        const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const mat of materials) {
           if (!mat) continue;
           const map = (mat as THREE.MeshStandardMaterial).map;
           map?.dispose();
           mat.dispose();
         }
+      } else if (obj instanceof THREE.Sprite) {
+        obj.material?.map?.dispose();
+        obj.material?.dispose();
       }
     });
+
     active.gl.renderLists?.dispose();
     active.gl.dispose();
-    webglResourcesRef.current = null;
+    webglHandlesRef.current = null;
   }, []);
 
   useEffect(() => {
@@ -797,6 +822,18 @@ export function ThreatScene({
     };
   }, [disposeWebGLResources]);
 
+  useEffect(() => {
+    const firstActive = stages.find((s) => s.status !== 'clear') ?? stages[0];
+    setSelectedStageId((prev) => (stages.some((s) => s.id === prev) ? prev : firstActive.id));
+  }, [stages]);
+
+  useEffect(() => {
+    const firstHotStage = stages.find((s) => s.status !== 'clear');
+    if (firstHotStage) {
+      setSelectedStageId(firstHotStage.id);
+    }
+  }, [activeResult?.score, stages]);
+
   const handleSelectStage = useCallback(
     (stage: AttackStage) => {
       setSelectedStageId(stage.id);
@@ -805,336 +842,355 @@ export function ThreatScene({
     [onSelectStage]
   );
 
-  const selectedStage =
-    hoveredStage ?? stages.find((stage) => stage.id === selectedStageId) ?? stages[0];
-  const selectedTheme = STATUS_THEME[selectedStage.status];
-  const stageMatchedRules = resolveStageMatchedRules(selectedStage, activeResult);
-  const stageHighlights = resolveStageHighlights(selectedStage, activeResult);
-  const explanation = STAGE_PLAIN_EXPLANATIONS[selectedStage.id] ?? {
-    attackerGoal: selectedStage.description,
-    safeNote: selectedStage.description,
-  };
+  const displayedStage =
+    hoveredStage ?? stages.find((s) => s.id === selectedStageId) ?? stages[0];
 
-  const use2DMode = liteMode || webglCrashed || !webglAvailable;
-  const effectiveAutoRotate = autoRotate && !prefersReducedMotion;
-  const canvasFrameloop: 'always' | 'demand' | 'never' = documentHidden
-    ? 'never'
-    : prefersReducedMotion && !effectiveAutoRotate
-      ? 'demand'
-      : 'always';
+  const hasAnalyzedText = inputText.trim().length > 0;
+  const stageKnowledge = STAGE_PLAIN_EXPLANATIONS[displayedStage.id];
+  const displayedTheme = STATUS_THEME[displayedStage.status];
+
+  const overallBadgeClass =
+    activeResult?.level === 'critical'
+      ? 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]'
+      : activeResult?.level === 'suspicious'
+        ? 'border-[#C76B53]/55 bg-[#6D3628] text-[#EAE7DF]'
+        : activeResult?.level === 'caution'
+          ? 'border-[#CFA681]/50 bg-[#282728] text-[#CFA681]'
+          : 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]';
 
   return (
-    <section className="space-y-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5">
-      {/* Header & Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-5">
+      {/* Exhibition Studio Header Bar */}
+      <section
+        aria-label="3D Attack-Path Controls"
+        className="kl-atelier-card flex flex-wrap items-center justify-between gap-4 rounded-lg p-5"
+      >
         <div>
-          <h2 className="text-[22px] font-semibold tracking-tight text-zinc-50 sm:text-2xl">
-            Attack-Path Forensics Visualizer
-          </h2>
-          <p className="mt-0.5 text-xs text-zinc-400 sm:text-sm">
-            {!inputText.trim()
-              ? 'No message scanned yet — showing baseline idle shield (paste text in Scanner Lab to trace an attack).'
-              : activeResult
-                ? `Score ${activeResult.score}/100 (${activeResult.level}) · Select or hover any stage node to inspect attacker tactics.`
-                : `Baseline idle shield · ${inputText.length} characters queued.`}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="font-serif-display text-xl font-semibold tracking-tight text-[#EAE7DF] sm:text-2xl">
+              5-Stage Interactive Social-Engineering Kill Chain
+            </h2>
+            <span
+              className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${overallBadgeClass}`}
+            >
+              Score: {activeResult?.score ?? 0}/100 ({(activeResult?.level ?? 'safe').toUpperCase()})
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-[#B8B2A7]">
+            Inspect how Indian scammers escalate from psychological urgency to financial capture.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {!use2DMode && (
+          {!liteMode && (
             <>
               <button
                 type="button"
-                disabled={prefersReducedMotion}
+                aria-pressed={autoRotate}
                 onClick={() => setAutoRotate((prev) => !prev)}
-                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[36px]"
+                className={`kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                  autoRotate
+                    ? 'border-[#C7A67B] bg-[#282728] text-[#DFC69B]'
+                    : 'border-[#9B8662]/35 bg-[#141313] text-[#B8B2A7] hover:border-[#C7A67B] hover:text-[#EAE7DF]'
+                }`}
               >
-                {effectiveAutoRotate ? (
-                  <Pause className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+                {autoRotate ? (
+                  <Pause className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Play className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 )}
-                {prefersReducedMotion ? 'Motion Reduced' : effectiveAutoRotate ? 'Pause Orbit' : 'Auto-Rotate'}
+                <span>{autoRotate ? 'Pause Orbit' : 'Auto-Orbit'}</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => setResetCounter((c) => c + 1)}
-                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px]"
+                onClick={() => setResetCounter((prev) => prev + 1)}
+                className="kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/35 bg-[#141313] px-3 py-1.5 text-xs font-medium text-[#EAE7DF] hover:border-[#C7A67B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
               >
-                <RotateCcw className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
-                Reset Camera
+                <RotateCcw className="h-3.5 w-3.5 shrink-0 text-[#C7A67B]" aria-hidden="true" />
+                <span>Reset Camera</span>
               </button>
             </>
           )}
 
           <button
             type="button"
+            aria-pressed={liteMode}
+            onClick={() => setForceLite((prev) => !prev)}
             disabled={!webglAvailable || webglCrashed}
-            onClick={() => setLiteMode((prev) => !prev)}
-            className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-200 hover:border-sky-400/70 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[36px]"
+            className="kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/50 bg-[#214231] px-3.5 py-1.5 text-xs font-semibold text-[#EAE7DF] hover:border-[#DFC69B] hover:bg-[#284e3b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] disabled:cursor-not-allowed disabled:opacity-55"
           >
-            {use2DMode ? (
-              <Box className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {liteMode ? (
+              <Box className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
             ) : (
-              <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Eye className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
             )}
-            {use2DMode ? 'Switch to 3D View' : '2D Lite Mode'}
+            <span>{liteMode ? 'Switch to 3D Gallery' : '2D Lite Mode'}</span>
           </button>
-
-          {onNavigateTab && (
-            <button
-              type="button"
-              onClick={() =>
-                onNavigateTab(activeResult && activeResult.score >= 25 ? 'action' : 'scanner')
-              }
-              className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[36px]"
-            >
-              <span>{activeResult && activeResult.score >= 25 ? 'Open Action Kit' : 'Scan Message'}</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </button>
-          )}
         </div>
-      </div>
+      </section>
 
-      {/* 3D Canvas OR Interactive 2D Flowchart */}
-      {use2DMode ? (
+      {!hasAnalyzedText && (
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#9B8662]/30 bg-[#1D1C1C] px-4 py-3 text-xs text-[#DFC69B]">
+          <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-[#C7A67B]" aria-hidden="true" />
+          <span>
+            No message entered in Scanner Lab yet — showing an idle safe baseline across all 5
+            architectural stages. Paste or select a sample message in Tab 1 to illuminate live
+            vectors.
+          </span>
+        </div>
+      )}
+
+      {/* Main 3D Architectural Viewport or Editorial 2D Fallback */}
+      {liteMode ? (
         <AttackPath2DFlowchart
           stages={stages}
-          selectedId={selectedStage.id}
+          selectedId={selectedStageId}
           onSelect={handleSelectStage}
           onHover={setHoveredStage}
           reason={
-            !webglAvailable
-              ? 'WebGL unavailable — displaying 2D Attack-Path Flowchart'
-              : webglCrashed
-                ? 'WebGL context recovered into 2D Lite Mode'
-                : undefined
+            webglCrashed
+              ? 'WebGL context became unavailable; rendering synchronized 2D architectural schematic.'
+              : !webglAvailable
+                ? 'Device WebGL hardware disabled; rendering synchronized 2D architectural schematic.'
+                : '2D Lite Schematic Mode enabled for low-power devices and instant stage inspection.'
           }
         />
       ) : (
-        <WebGLErrorBoundary
-          onError={() => setWebglCrashed(true)}
-          fallback={
-            <AttackPath2DFlowchart
-              stages={stages}
-              selectedId={selectedStage.id}
-              onSelect={handleSelectStage}
-              onHover={setHoveredStage}
-              reason="3D renderer switched cleanly to 2D fallback"
-            />
-          }
-        >
-          <div className="relative h-80 w-full overflow-hidden rounded-lg border border-[#1E2536] bg-[#05070B] sm:h-96">
+        <div className="relative h-[430px] overflow-hidden rounded-lg border border-[#9B8662]/32 bg-[#141313] sm:h-[490px]">
+          <WebGLErrorBoundary
+            onError={() => setWebglCrashed(true)}
+            fallback={
+              <AttackPath2DFlowchart
+                stages={stages}
+                selectedId={selectedStageId}
+                onSelect={handleSelectStage}
+                onHover={setHoveredStage}
+                reason="WebGL runtime tripped error boundary; gracefully switched to 2D schematic."
+              />
+            }
+          >
             <Canvas
-              frameloop={canvasFrameloop}
-              camera={{ position: DEFAULT_CAMERA_POS, fov: 44 }}
-              dpr={[1, 2]}
-              style={{ background: '#05070B' }}
-              gl={{
-                alpha: true,
-                antialias: true,
-                preserveDrawingBuffer: true,
-                powerPreference: 'default',
-              }}
+              dpr={[1, 1.5]}
+              frameloop={documentHidden ? 'never' : 'always'}
+              camera={{ position: DEFAULT_CAMERA_POS, fov: 42, near: 0.1, far: 80 }}
+              gl={{ antialias: true, powerPreference: 'default' }}
               onCreated={({ gl, scene }) => {
-                gl.setClearColor('#05070B', 1);
-                const abortController = new AbortController();
-                webglResourcesRef.current = { gl, scene, abortController };
-                const canvasEl = gl.domElement;
-                canvasEl.style.backgroundColor = '#05070B';
-                canvasEl.addEventListener(
+                intentionalUnmountRef.current = false;
+                webglHandlesRef.current = { gl, scene };
+                gl.domElement.addEventListener(
                   'webglcontextlost',
-                  (event) => {
-                    event.preventDefault();
-                    setWebglCrashed(true);
+                  (e) => {
+                    e.preventDefault();
+                    if (!intentionalUnmountRef.current) {
+                      setWebglCrashed(true);
+                    }
                   },
-                  { once: true, signal: abortController.signal }
+                  false
                 );
               }}
             >
-              <color attach="background" args={['#05070B']} />
-              <fog attach="fog" args={['#05070B', 11, 24]} />
-              <ambientLight intensity={0.55} />
-              <directionalLight position={[4, 8, 6]} intensity={1.45} color="#e0f2fe" />
-              <pointLight position={[5, 5, 5]} intensity={1.5} color="#38bdf8" />
-              <pointLight position={[-5, 3, -4]} intensity={0.9} color="#10b981" />
+              <color attach="background" args={['#141313']} />
+              <fog attach="fog" args={['#141313', 13, 28]} />
 
-              <gridHelper args={[16, 24, '#164e63', '#0f172a']} position={[0, -1.25, 0]} />
+              {/* Museum Gallery Warm Lighting */}
+              <ambientLight intensity={0.48} color="#EAE7DF" />
+              <hemisphereLight args={['#DFC69B', '#282728', 0.44]} />
+              <directionalLight position={[6, 9, 6]} intensity={1.35} color="#EAE7DF" />
+              <pointLight position={[-6, 4, 4]} intensity={0.88} color="#CFA681" />
+              <pointLight position={[6, -3, 3]} intensity={0.62} color="#8BA38C" />
 
-              {stages.slice(0, -1).map((stage, index) => (
-                <ConduitBeam
-                  key={`${stage.id}-beam`}
-                  from={STAGE_POSITIONS[index]}
-                  to={STAGE_POSITIONS[index + 1]}
-                  status={higherSeverityStatus(stage.status, stages[index + 1].status)}
-                  offsetSeed={index}
-                  reducedMotion={prefersReducedMotion}
-                />
-              ))}
+              {/* Quiet Architectural Floor Grid */}
+              <gridHelper args={[24, 24, '#9B8662', '#282728']} position={[0, -2.04, 0]} />
 
+              {/* Curved Brushed Bronze / Burgundy Conduits */}
+              {stages.slice(0, -1).map((stage, index) => {
+                const nextStage = stages[index + 1];
+                const beamStatus: AttackStageStatus =
+                  stage.status === 'critical' || nextStage.status === 'critical'
+                    ? 'critical'
+                    : stage.status === 'triggered' || nextStage.status === 'triggered'
+                      ? 'triggered'
+                      : 'clear';
+                return (
+                  <ConduitBeam
+                    key={`beam-${stage.id}-${nextStage.id}`}
+                    from={STAGE_POSITIONS[index]}
+                    to={STAGE_POSITIONS[index + 1]}
+                    status={beamStatus}
+                    offsetSeed={index}
+                    reducedMotion={reducedMotion}
+                  />
+                );
+              })}
+
+              {/* 5 Sculptural Horology / Vault Nodes */}
               {stages.map((stage, index) => (
                 <StageNodeMesh
                   key={stage.id}
                   stage={stage}
                   position={STAGE_POSITIONS[index]}
-                  isSelected={selectedStage.id === stage.id}
+                  isSelected={stage.id === selectedStageId}
                   isHovered={hoveredStage?.id === stage.id}
-                  reducedMotion={prefersReducedMotion}
+                  reducedMotion={reducedMotion}
                   onSelect={handleSelectStage}
                   onHover={setHoveredStage}
                 />
               ))}
 
-              <CameraController autoRotate={effectiveAutoRotate} resetCounter={resetCounter} />
+              <CameraController autoRotate={autoRotate && !reducedMotion} resetCounter={resetCounter} />
             </Canvas>
+          </WebGLErrorBoundary>
 
-            <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 rounded-md border border-[#1E2536] bg-[#07090E]/90 px-3 py-1.5 font-mono text-[11px] text-zinc-300 backdrop-blur-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" /> Clear
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" /> Triggered
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-rose-500" aria-hidden="true" /> Critical
-              </span>
-              <span className="hidden text-zinc-400 sm:inline">· Drag to orbit · Scroll to zoom</span>
-            </div>
+          {/* Subtle Gallery Legend HUD Pill */}
+          <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2 rounded-full border border-[#9B8662]/35 bg-[#1D1C1C]/90 px-3 py-1.5 font-mono text-[11px] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 text-[#8BA38C]">
+              <span className="h-2 w-2 rounded-full bg-[#8BA38C]" />
+              Clear
+            </span>
+            <span className="text-[#9B8662]">&middot;</span>
+            <span className="inline-flex items-center gap-1.5 text-[#CFA681]">
+              <span className="h-2 w-2 rounded-full bg-[#CFA681]" />
+              Triggered
+            </span>
+            <span className="text-[#9B8662]">&middot;</span>
+            <span className="inline-flex items-center gap-1.5 text-[#D97888]">
+              <span className="h-2 w-2 rounded-full bg-[#D97888]" />
+              Critical
+            </span>
           </div>
-        </WebGLErrorBoundary>
+
+          <div className="pointer-events-none absolute right-3 bottom-3 hidden rounded border border-[#9B8662]/30 bg-[#1D1C1C]/90 px-2.5 py-1 font-mono text-[11px] text-[#B8B2A7] sm:block">
+            Drag to orbit &middot; Scroll to zoom &middot; Click node to inspect
+          </div>
+        </div>
       )}
 
-      {/* Keyboard / Touch Quick Stage Selector */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {/* Stage Quick Selector Rail (5 Touch-Safe Buttons) */}
+      <div
+        role="tablist"
+        aria-label="Kill-Chain Stage Selector"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-5"
+      >
         {stages.map((stage) => {
+          const isSelected = stage.id === selectedStageId;
           const theme = STATUS_THEME[stage.status];
-          const active = stage.id === selectedStage.id;
           return (
             <button
               key={stage.id}
               type="button"
+              role="tab"
+              aria-selected={isSelected}
               onClick={() => handleSelectStage(stage)}
-              aria-pressed={active}
-              className={`kl-pressable min-h-[52px] cursor-pointer rounded-lg border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                active
-                  ? 'border-sky-400/70 bg-[#121826] text-zinc-50'
-                  : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
+              className={`kl-pressable flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                isSelected
+                  ? 'border-[#C7A67B] bg-[#282728] text-[#EAE7DF]'
+                  : 'border-[#9B8662]/26 bg-[#1D1C1C] text-[#B8B2A7] hover:border-[#C7A67B]/70 hover:text-[#EAE7DF]'
               }`}
             >
-              <div className="flex items-center justify-between gap-1 font-mono text-[11px] tabular-nums">
-                <span translate="no">STAGE 0{stage.step}</span>
-                <span className={`font-semibold ${theme.text}`}>{theme.label}</span>
-              </div>
-              <p className="mt-0.5 truncate font-medium text-zinc-100">{stage.title}</p>
+              <span className="truncate font-mono text-[11px]">
+                0{stage.step} {stage.title}
+              </span>
+              <span className={`h-2 w-2 shrink-0 rounded-full ${theme.dotClass}`} aria-hidden="true" />
             </button>
           );
         })}
       </div>
 
-      {/* Synchronized Stage Forensics HUD Detail Panel */}
-      <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1E2536] pb-3">
-          <div className="flex items-center gap-2.5">
-            {selectedStage.status === 'clear' ? (
-              <ShieldCheck className="h-5 w-5 text-emerald-400" aria-hidden="true" />
-            ) : (
-              <ShieldAlert
-                aria-hidden="true"
-                className={`h-5 w-5 ${
-                  selectedStage.status === 'critical' ? 'text-rose-400' : 'text-amber-400'
-                }`}
-              />
-            )}
+      {/* Selected Stage Forensics HUD Detail Card */}
+      <section
+        aria-label="Selected Attack Stage Details"
+        className={`kl-atelier-card rounded-lg p-5 sm:p-6 ${displayedTheme.cardBorder}`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#9B8662]/22 pb-4">
+          <div className="flex items-start gap-3">
+            <div
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded border ${
+                displayedStage.status === 'clear'
+                  ? 'border-[#8BA38C]/45 bg-[#214231] text-[#8BA38C]'
+                  : displayedStage.status === 'triggered'
+                    ? 'border-[#CFA681]/45 bg-[#6D3628] text-[#CFA681]'
+                    : 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]'
+              }`}
+            >
+              {displayedStage.status === 'clear' ? (
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : displayedStage.status === 'triggered' ? (
+                <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+            </div>
             <div>
-              <p className="font-mono text-[11px] text-zinc-400 tabular-nums">
-                STAGE 0{selectedStage.step}
-              </p>
-              <h3 className="text-base font-semibold text-zinc-100">{selectedStage.title}</h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
+                  Stage 0{displayedStage.step}: {displayedStage.title}
+                </h3>
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider ${displayedTheme.badgeClass}`}
+                >
+                  {displayedTheme.label}
+                </span>
+              </div>
             </div>
           </div>
 
-          <span
-            className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${selectedTheme.badge}`}
-          >
-            {selectedTheme.label}
+          {onNavigateTab && (
+            <button
+              type="button"
+              onClick={() => onNavigateTab('action')}
+              className="kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/45 bg-[#214231] px-3.5 py-1.5 text-xs font-semibold text-[#EAE7DF] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+            >
+              <span>Defend in Action Kit</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <p className="mt-4 text-sm leading-relaxed text-[#EAE7DF]">{displayedStage.description}</p>
+
+        {stageKnowledge && (
+          <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#9B8662]/20 pt-4 md:grid-cols-2">
+            <div className="rounded border border-[#9B8662]/24 bg-[#141313] p-3.5 text-xs">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#CFA681]">
+                Adversary Tradecraft Objective
+              </p>
+              <p className="mt-1.5 leading-relaxed text-[#B8B2A7]">
+                {stageKnowledge.attackerGoal}
+              </p>
+            </div>
+            <div className="rounded border border-[#8BA38C]/30 bg-[#172D22]/60 p-3.5 text-xs">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#8BA38C]">
+                Vault Verification Posture
+              </p>
+              <p className="mt-1.5 leading-relaxed text-[#EAE7DF]/90">
+                {stageKnowledge.safeNote}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[#B8B2A7]">
+            Matched Signals:
           </span>
+          {displayedStage.matchedRules.length === 0 ? (
+            <span className="rounded border border-[#9B8662]/25 bg-[#141313] px-2.5 py-0.5 font-mono text-[11px] text-[#8BA38C]">
+              None at this stage
+            </span>
+          ) : (
+            displayedStage.matchedRules.map((ruleId) => (
+              <span
+                key={ruleId}
+                className="rounded border border-[#C7A67B]/40 bg-[#282728] px-2.5 py-0.5 font-mono text-[11px] text-[#DFC69B]"
+              >
+                {ruleId}
+              </span>
+            ))
+          )}
         </div>
-
-        <div className="mt-3.5 grid gap-4 md:grid-cols-2">
-          <div className="space-y-2">
-            <p className="font-mono text-[11px] font-medium text-zinc-400">
-              FORENSIC INTERPRETATION
-            </p>
-            <p className="text-sm leading-relaxed text-zinc-200">
-              {selectedStage.status === 'clear' ? explanation.safeNote : explanation.attackerGoal}
-            </p>
-            <p className="text-xs leading-relaxed text-zinc-400">{selectedStage.description}</p>
-          </div>
-
-          <div className="space-y-3">
-            <div>
-              <p className="font-mono text-[11px] font-medium text-zinc-400 tabular-nums">
-                MATCHED RULES ({stageMatchedRules.length || selectedStage.matchedRules.length})
-              </p>
-              {stageMatchedRules.length > 0 ? (
-                <ul className="mt-1.5 space-y-1.5">
-                  {stageMatchedRules.map((rule) => (
-                    <li
-                      key={rule.ruleId}
-                      className="rounded-lg border border-[#1E2536] bg-[#0D111A] px-3 py-2 text-xs"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-medium text-zinc-100">{rule.name}</span>
-                        <span className="font-mono font-semibold text-sky-300 tabular-nums">
-                          +{rule.scoreContribution}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-zinc-400">{rule.indianContext}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : selectedStage.matchedRules.length > 0 ? (
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {selectedStage.matchedRules.map((ruleId) => (
-                    <span
-                      key={ruleId}
-                      translate="no"
-                      className="rounded border border-[#283249] bg-[#0D111A] px-2 py-0.5 font-mono text-xs text-sky-300"
-                    >
-                      {ruleId}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-1 text-xs text-zinc-400">No adversarial rules triggered here.</p>
-              )}
-            </div>
-
-            <div>
-              <p className="font-mono text-[11px] font-medium text-zinc-400 tabular-nums">
-                HIGHLIGHTED EVIDENCE ({stageHighlights.length})
-              </p>
-              {stageHighlights.length > 0 ? (
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {stageHighlights.map((span) => (
-                    <span
-                      key={`${span.start}-${span.end}-${span.ruleId}`}
-                      title={span.reason}
-                      className="rounded border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 font-mono text-xs text-rose-200"
-                    >
-                      {span.text}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-1 text-xs text-zinc-400">No suspicious spans tied to this stage.</p>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
