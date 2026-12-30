@@ -1,99 +1,91 @@
 import { Suspense, lazy, useCallback, useDeferredValue, useMemo, useState } from 'react';
-import {
-  Activity,
-  Box,
-  FlaskConical,
-  Gauge,
-  ShieldAlert,
-} from 'lucide-react';
-import { IndiaActionKit } from './components/IndiaActionKit';
+import { PhoneCall, Radar, Shield, SlidersHorizontal } from 'lucide-react';
+import { analyzeMessage } from './engine';
 import { PrivacyBadge } from './components/PrivacyBadge';
-import { RulesEvalLab } from './components/RulesEvalLab';
 import { ScannerLab } from './components/ScannerLab';
+import { RulesEvalLab } from './components/RulesEvalLab';
+import { IndiaActionKit } from './components/IndiaActionKit';
 import defaultScamRules from './data/rules';
-import { analyzeMessage } from './engine/index';
 import type { AppTab, RiskLevel, ScamRule } from './types';
 
-const ThreatScene = lazy(() => import('./components/ThreatScene'));
+const loadThreatScene = () => import('./components/ThreatScene');
+const ThreatScene = lazy(loadThreatScene);
 
 const preloadThreatScene = () => {
-  void import('./components/ThreatScene');
+  void loadThreatScene();
 };
 
 interface TabConfig {
   id: AppTab;
   label: string;
-  mobileLabel: string;
-  icon: typeof Activity;
+  shortLabel: string;
+  icon: typeof Shield;
 }
 
 const TABS: TabConfig[] = [
-  { id: 'scanner', label: 'Scanner Lab', mobileLabel: 'Scanner', icon: Activity },
-  { id: 'visualizer', label: '3D Attack Path', mobileLabel: '3D Path', icon: Box },
-  { id: 'eval', label: 'Rules & Eval Lab', mobileLabel: 'Rules', icon: FlaskConical },
-  { id: 'action', label: 'India Action Kit', mobileLabel: 'Action Kit', icon: ShieldAlert },
+  { id: 'scanner', label: 'Scanner Lab', shortLabel: 'Scanner', icon: Shield },
+  { id: 'visualizer', label: '3D Attack Path', shortLabel: '3D Path', icon: Radar },
+  { id: 'eval', label: 'Rules & Eval Lab', shortLabel: 'Eval Lab', icon: SlidersHorizontal },
+  { id: 'action', label: 'India Action Kit', shortLabel: 'Action Kit', icon: PhoneCall },
 ];
 
 const RISK_STYLES: Record<
   RiskLevel,
-  { badge: string; dot: string; label: string }
+  { badge: string; label: string; dot: string }
 > = {
   safe: {
-    badge: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300',
-    dot: 'bg-emerald-400',
-    label: 'Safe',
+    badge: 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]',
+    label: 'SAFE',
+    dot: 'bg-[#8BA38C]',
   },
   caution: {
-    badge: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
-    dot: 'bg-amber-400',
-    label: 'Caution',
+    badge: 'border-[#CFA681]/45 bg-[#282728] text-[#CFA681]',
+    label: 'CAUTION',
+    dot: 'bg-[#CFA681]',
   },
   suspicious: {
-    badge: 'border-orange-500/45 bg-orange-500/15 text-orange-300',
-    dot: 'bg-orange-400',
-    label: 'Suspicious',
+    badge: 'border-[#C76B53]/55 bg-[#6D3628]/70 text-[#EAE7DF]',
+    label: 'SUSPICIOUS',
+    dot: 'bg-[#C76B53]',
   },
   critical: {
-    badge: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
-    dot: 'bg-rose-500',
-    label: 'Critical',
+    badge: 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]',
+    label: 'CRITICAL',
+    dot: 'bg-[#D97888]',
   },
 };
 
 function KavachShieldMark() {
   return (
-    <svg
-      viewBox="0 0 36 36"
-      className="h-9 w-9 shrink-0"
-      aria-hidden="true"
-    >
-      <rect
-        x="1"
-        y="1"
-        width="34"
-        height="34"
-        rx="9"
-        fill="#0D111A"
-        stroke="#283249"
-        strokeWidth="1.2"
-      />
-      <path
-        d="M18 6.5L27 10.2V17.4C27 22.8 23.1 27.6 18 29.5C12.9 27.6 9 22.8 9 17.4V10.2L18 6.5Z"
-        fill="#081424"
-        stroke="#38BDF8"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="18"
-        cy="17.5"
-        r="4.2"
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#9B8662]/50 bg-[#214231] shadow-[inset_0_1px_0_rgba(223,198,155,0.22)]">
+      <svg
+        viewBox="0 0 36 36"
+        className="h-6 w-6"
         fill="none"
-        stroke="#10B981"
-        strokeWidth="1.5"
-      />
-      <circle cx="18" cy="17.5" r="1.5" fill="#38BDF8" />
-    </svg>
+        aria-hidden="true"
+      >
+        <path
+          d="M18 3.25L6.25 7.8V16.8C6.25 24.1 11.2 30.35 18 32.75C24.8 30.35 29.75 24.1 29.75 16.8V7.8L18 3.25Z"
+          fill="#172D22"
+          stroke="#DFC69B"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18 7.2L10 10.3V16.7C10 21.85 13.4 26.35 18 28.15C22.6 26.35 26 21.85 26 16.7V10.3L18 7.2Z"
+          stroke="#9B8662"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+        <circle cx="18" cy="17.5" r="3.4" stroke="#C7A67B" strokeWidth="1.4" />
+        <path
+          d="M18 11.8V13.8M18 21.2V23.2M12.3 17.5H14.3M21.7 17.5H23.7"
+          stroke="#DFC69B"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -101,22 +93,16 @@ function ThreatSceneSkeleton() {
   return (
     <div
       role="status"
-      aria-label="Loading 3D Attack Path Visualizer"
-      className="space-y-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+      aria-label="Loading 3D Attack-Path Visualizer"
+      className="flex min-h-[520px] flex-col items-center justify-center rounded-lg border border-[#9B8662]/28 bg-[#1D1C1C] p-6 text-center"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-2">
-          <div className="h-6 w-64 rounded bg-[#121826]" />
-          <div className="h-4 w-80 max-w-full rounded bg-[#090D15]" />
-        </div>
-        <div className="h-8 w-44 rounded-lg bg-[#121826]" />
-      </div>
-      <div className="kavach-grid-bg flex h-80 items-center justify-center rounded-lg border border-[#1E2536] bg-[#05070B] sm:h-96">
-        <div className="flex items-center gap-2 rounded-lg border border-[#1E2536] bg-[#0D111A] px-3.5 py-2 font-mono text-xs text-zinc-300">
-          <Box className="h-4 w-4 text-sky-400" aria-hidden="true" />
-          Initializing 3D / 2D Kill-Chain Renderer...
-        </div>
-      </div>
+      <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#C7A67B] border-t-transparent" />
+      <p className="font-serif-display mt-4 text-lg font-semibold text-[#EAE7DF]">
+        Preparing Architectural 3D Threat Vault
+      </p>
+      <p className="mt-1 text-xs text-[#B8B2A7]">
+        Zero network requests &middot; Local Three.js WebGL context
+      </p>
     </div>
   );
 }
@@ -168,33 +154,34 @@ export function App() {
   const riskStyle = RISK_STYLES[analysisResult.level];
 
   return (
-    <div className="min-h-screen bg-[#07090E] pb-24 text-zinc-100 md:pb-12">
+    <div className="relative flex min-h-screen flex-col text-[#EAE7DF]">
       <a
-        href="#main-content"
-        className="kl-pressable pointer-events-none fixed left-4 top-3 z-50 min-h-[44px] -translate-y-24 rounded-lg border border-sky-400 bg-[#0D111A] px-4 py-2.5 text-xs font-semibold text-zinc-50 opacity-0 shadow-lg focus:pointer-events-auto focus:translate-y-0 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+        href="#kavachlens-main"
+        className="fixed top-3 left-3 z-50 -translate-y-24 rounded border border-[#DFC69B] bg-[#214231] px-3.5 py-2 text-xs font-semibold text-[#EAE7DF] opacity-0 transition-transform duration-150 focus:translate-y-0 focus:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
       >
-        Skip to main content
+        Skip to workspace content
       </a>
 
-      {/* Precision Obsidian Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[#1E2536] bg-[#07090E]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      {/* Atelier Sticky Global Header */}
+      <header className="sticky top-0 z-40 border-b border-[#9B8662]/30 bg-[#141313]/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <KavachShieldMark />
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1
+              <div className="flex items-center gap-2.5">
+                <span
                   translate="no"
-                  className="truncate text-base font-semibold tracking-tight text-zinc-50 sm:text-lg"
+                  className="font-serif-display truncate text-xl font-semibold tracking-tight text-[#EAE7DF] sm:text-2xl"
                 >
                   KavachLens
-                </h1>
-                <span className="hidden rounded border border-[#283249] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-300 sm:inline-block">
-                  OFFLINE ENGINE
+                </span>
+                <span className="hidden rounded border border-[#9B8662]/40 bg-[#1D1C1C] px-2 py-0.5 font-mono text-[11px] font-medium text-[#C7A67B] sm:inline-flex">
+                  v1.0 OFFLINE
                 </span>
               </div>
-              <p className="truncate text-xs text-zinc-400">
-                Client-Side Indian Scam Shield
+              <p className="truncate text-xs tracking-wide text-[#B8B2A7]">
+                <span className="sm:hidden">Offline Scam Shield</span>
+                <span className="hidden sm:inline">Private Client-Side Indian Scam Shield</span>
               </p>
             </div>
           </div>
@@ -205,13 +192,10 @@ export function App() {
           />
         </div>
 
-        {/* Desktop Tactile Segmented Tab Navigation + Telemetry Strip */}
-        <div className="hidden border-t border-[#161B28] md:block">
-          <nav
-            aria-label="Workspace Tabs"
-            className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2"
-          >
-            <div className="inline-flex items-center gap-1 rounded-xl border border-[#1E2536] bg-[#05070B] p-1">
+        {/* Desktop Underlined Atelier Tab Bar + Live Telemetry Strip */}
+        <div className="hidden border-t border-[#9B8662]/20 bg-[#1D1C1C]/75 md:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 lg:px-8">
+            <nav aria-label="Workspace Tabs" className="flex items-center gap-1">
               {TABS.map(({ id, label, icon: Icon }) => {
                 const isActive = activeTab === id;
                 const isVisualizer = id === 'visualizer';
@@ -219,61 +203,74 @@ export function App() {
                   <button
                     key={id}
                     type="button"
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setActiveTab(id)}
                     onMouseEnter={isVisualizer ? preloadThreatScene : undefined}
                     onFocus={isVisualizer ? preloadThreatScene : undefined}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`kl-pressable inline-flex min-h-[34px] cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    className={`kl-pressable relative inline-flex min-h-[46px] cursor-pointer items-center gap-2 px-4 py-2 text-xs font-medium tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
                       isActive
-                        ? 'border border-[#2C3752] bg-[#121826] text-zinc-50 shadow-sm'
-                        : 'border border-transparent text-zinc-400 hover:bg-[#0D111A] hover:text-zinc-200'
+                        ? 'text-[#DFC69B]'
+                        : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
                     }`}
                   >
                     <Icon
+                      className={`h-3.5 w-3.5 shrink-0 ${
+                        isActive ? 'text-[#C7A67B]' : 'text-[#9B8662]'
+                      }`}
                       aria-hidden="true"
-                      className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-sky-400' : 'text-zinc-400'}`}
                     />
                     <span>{label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[#C7A67B]"
+                      />
+                    )}
                   </button>
                 );
               })}
-            </div>
+            </nav>
 
-            <div className="flex items-center gap-2 text-xs">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono font-medium tabular-nums ${riskStyle.badge}`}
+            <div className="flex items-center gap-2.5 text-xs">
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-medium tabular-nums ${riskStyle.badge}`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${riskStyle.dot}`} aria-hidden="true" />
-                {riskStyle.label} · {analysisResult.score}/100
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1E2536] bg-[#0D111A] px-2.5 py-1 font-mono text-zinc-300 tabular-nums">
-                <Gauge className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+                <span>Score: {analysisResult.score}/100</span>
+                <span className="opacity-50" aria-hidden="true">
+                  &middot;
+                </span>
+                <span>{riskStyle.label}</span>
+              </div>
+              <div className="rounded-full border border-[#9B8662]/30 bg-[#141313] px-3 py-1 font-mono text-xs text-[#B8B2A7] tabular-nums">
                 {analysisResult.latencyMs.toFixed(2)} ms
-              </span>
+              </div>
             </div>
-          </nav>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Compact Telemetry Strip */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 pt-3 text-xs md:hidden">
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono font-medium tabular-nums ${riskStyle.badge}`}
-        >
-          <span className={`h-1.5 w-1.5 rounded-full ${riskStyle.dot}`} aria-hidden="true" />
-          {riskStyle.label} ({analysisResult.score}/100)
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-zinc-400 tabular-nums">
-          <Gauge className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-          {analysisResult.latencyMs.toFixed(2)} ms · {enabledRuleCount} rules
-        </span>
+      {/* Mobile Compact Telemetry Ribbon */}
+      <div className="border-b border-[#9B8662]/20 bg-[#1D1C1C] px-3 py-2 md:hidden">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 text-xs">
+          <div
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${riskStyle.badge}`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${riskStyle.dot}`} aria-hidden="true" />
+            <span>
+              {analysisResult.score}/100 &middot; {riskStyle.label}
+            </span>
+          </div>
+          <span className="font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+            {analysisResult.latencyMs.toFixed(2)} ms &middot; Offline Engine
+          </span>
+        </div>
       </div>
 
-      {/* Main Workspace */}
+      {/* Main Responsive Workspace */}
       <main
-        id="main-content"
-        tabIndex={-1}
-        className="mx-auto max-w-7xl px-4 py-4 focus:outline-none sm:px-6 sm:py-6"
+        id="kavachlens-main"
+        className="mx-auto w-full max-w-7xl flex-1 px-3 pt-5 pb-28 sm:px-6 sm:pt-7 lg:px-8 md:pb-12"
       >
         <div key={activeTab} className="kl-panel-enter">
           {activeTab === 'scanner' && (
@@ -313,33 +310,36 @@ export function App() {
         </div>
       </main>
 
-      {/* Mobile Bottom Instrument Dock */}
+      {/* Mobile Bottom Architectural Navigation Dock */}
       <nav
         aria-label="Mobile Navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[#1E2536] bg-[#07090E]/95 backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[#9B8662]/35 bg-[#141313]/95 backdrop-blur-sm md:hidden"
       >
-        {TABS.map(({ id, mobileLabel, icon: Icon }) => {
+        {TABS.map(({ id, shortLabel, icon: Icon }) => {
           const isActive = activeTab === id;
           const isVisualizer = id === 'visualizer';
           return (
             <button
               key={id}
               type="button"
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => setActiveTab(id)}
               onTouchStart={isVisualizer ? preloadThreatScene : undefined}
-              onFocus={isVisualizer ? preloadThreatScene : undefined}
-              aria-current={isActive ? 'page' : undefined}
-              className={`kl-pressable flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-t-2 px-1 py-2 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 ${
-                isActive
-                  ? 'border-sky-400 bg-[#0D111A] text-zinc-50'
-                  : 'border-transparent text-zinc-400 hover:text-zinc-200'
+              className={`kl-pressable relative flex min-h-[58px] cursor-pointer flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFC69B] ${
+                isActive ? 'bg-[#1D1C1C] text-[#DFC69B]' : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
               }`}
             >
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-3 top-0 h-[2px] rounded-full bg-[#C7A67B]"
+                />
+              )}
               <Icon
+                className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#C7A67B]' : 'text-[#9B8662]'}`}
                 aria-hidden="true"
-                className={`h-4 w-4 shrink-0 ${isActive ? 'text-sky-400' : 'text-zinc-400'}`}
               />
-              <span className="truncate">{mobileLabel}</span>
+              <span className="truncate">{shortLabel}</span>
             </button>
           );
         })}
