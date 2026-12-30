@@ -6,14 +6,11 @@ import {
   CheckCircle2,
   ChevronDown,
   Filter,
-  FlaskConical,
   Gauge,
   RotateCcw,
   Search,
-  ShieldAlert,
-  ShieldCheck,
   SlidersHorizontal,
-  X,
+  Sparkles,
   XCircle,
 } from 'lucide-react';
 import datasetJson from '../data/dataset.json';
@@ -28,8 +25,8 @@ import type {
   ScamRule,
 } from '../types';
 
-type MatrixQuadrant = 'tp' | 'fp' | 'fn' | 'tn';
-type MatrixFilter = MatrixQuadrant | 'all';
+type MatrixQuadrant = 'TP' | 'FP' | 'FN' | 'TN';
+type MatrixFilter = 'all' | MatrixQuadrant;
 
 interface SampleEvaluation {
   sample: DatasetSample;
@@ -46,20 +43,20 @@ const HIGH_IMPACT_CATEGORIES = new Set<string>([
   'upi_payment',
   'remote_access',
   'credential_harvest',
-  'authority',
+  'link_deception',
 ]);
 
 const CATEGORY_LABELS: Record<string, string> = {
   urgency: 'Urgency & Fear',
   impersonation: 'Brand / Authority',
   authority: 'Police / Govt',
-  upi_payment: 'UPI / Collect Trap',
-  remote_access: 'Remote APK / RAT',
+  upi_payment: 'UPI Collect & QR',
+  link_deception: 'URL Deception',
   credential_harvest: 'Credential / KYC',
-  link_deception: 'Link / Domain Spoof',
-  obfuscation: 'Char / Script Spoof',
-  social_engineering: 'Social Engineering',
-  reward_bait: 'Reward / Refund Bait',
+  remote_access: 'Remote APK / RAT',
+  reward_lure: 'Lottery / Reward',
+  obfuscation: 'Unicode / ZWSP',
+  safe_context: 'Safe Context',
 };
 
 const QUADRANT_META: Record<
@@ -67,48 +64,48 @@ const QUADRANT_META: Record<
   {
     code: string;
     label: string;
-    sublabel: string;
-    badge: string;
-    tile: string;
-    activeTile: string;
+    subtitle: string;
+    pillClass: string;
+    cellBg: string;
+    selectedRing: string;
     textAccent: string;
   }
 > = {
-  tp: {
+  TP: {
     code: 'TP',
     label: 'True Positive',
-    sublabel: 'Scam caught accurately',
-    badge: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-    tile: 'border-emerald-500/30 bg-emerald-500/[0.07] hover:border-emerald-400/60 hover:bg-emerald-500/[0.12]',
-    activeTile: 'border-emerald-400 bg-emerald-500/[0.16] ring-2 ring-emerald-400/40',
-    textAccent: 'text-emerald-300',
+    subtitle: 'Scam caught cleanly',
+    pillClass: 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]',
+    cellBg: 'border-[#8BA38C]/40 bg-[#172D22]/85 hover:border-[#8BA38C]',
+    selectedRing: 'ring-2 ring-[#DFC69B] border-[#DFC69B]',
+    textAccent: 'text-[#8BA38C]',
   },
-  fn: {
-    code: 'FN',
-    label: 'False Negative',
-    sublabel: 'Missed scam (evasion)',
-    badge: 'border-rose-500/45 bg-rose-500/12 text-rose-300',
-    tile: 'border-rose-500/30 bg-rose-500/[0.07] hover:border-rose-400/60 hover:bg-rose-500/[0.12]',
-    activeTile: 'border-rose-400 bg-rose-500/[0.16] ring-2 ring-rose-400/40',
-    textAccent: 'text-rose-300',
-  },
-  fp: {
+  FP: {
     code: 'FP',
     label: 'False Positive',
-    sublabel: 'Legit alert over-flagged',
-    badge: 'border-amber-500/45 bg-amber-500/12 text-amber-300',
-    tile: 'border-amber-500/30 bg-amber-500/[0.07] hover:border-amber-400/60 hover:bg-amber-500/[0.12]',
-    activeTile: 'border-amber-400 bg-amber-500/[0.16] ring-2 ring-amber-400/40',
-    textAccent: 'text-amber-300',
+    subtitle: 'Legit flagged as scam',
+    pillClass: 'border-[#CFA681]/50 bg-[#6D3628]/75 text-[#EAE7DF]',
+    cellBg: 'border-[#CFA681]/40 bg-[#6D3628]/35 hover:border-[#CFA681]',
+    selectedRing: 'ring-2 ring-[#CFA681] border-[#CFA681]',
+    textAccent: 'text-[#CFA681]',
   },
-  tn: {
+  FN: {
+    code: 'FN',
+    label: 'False Negative',
+    subtitle: 'Scam missed below cutoff',
+    pillClass: 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]',
+    cellBg: 'border-[#D97888]/45 bg-[#7B2A3B]/45 hover:border-[#D97888]',
+    selectedRing: 'ring-2 ring-[#D97888] border-[#D97888]',
+    textAccent: 'text-[#D97888]',
+  },
+  TN: {
     code: 'TN',
     label: 'True Negative',
-    sublabel: 'Legit cleared cleanly',
-    badge: 'border-sky-500/40 bg-sky-500/10 text-sky-300',
-    tile: 'border-sky-500/30 bg-sky-500/[0.07] hover:border-sky-400/60 hover:bg-sky-500/[0.12]',
-    activeTile: 'border-sky-400 bg-sky-500/[0.16] ring-2 ring-sky-400/40',
-    textAccent: 'text-sky-300',
+    subtitle: 'Legit alert cleared',
+    pillClass: 'border-[#8BA38C]/45 bg-[#214231]/80 text-[#EAE7DF]',
+    cellBg: 'border-[#9B8662]/35 bg-[#1D1C1C] hover:border-[#C7A67B]',
+    selectedRing: 'ring-2 ring-[#DFC69B] border-[#DFC69B]',
+    textAccent: 'text-[#DFC69B]',
   },
 };
 
@@ -118,7 +115,7 @@ function formatCategoryLabel(category: string): string {
   }
   return category
     .split('_')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .map((part) => (part ? `${part[0].toUpperCase()}${part.slice(1)}` : ''))
     .join(' ');
 }
 
@@ -128,12 +125,13 @@ function formatPercent(ratio: number): string {
 
 function computeBenchmarkSummary(evalRules: ScamRule[], cutoff: number) {
   const defaultMap = new Map<string, ScamRule>(
-    defaultCatalogRules.map((r) => [r.id, r])
+    defaultCatalogRules.map((rule) => [rule.id, rule])
   );
+
   let tp = 0;
   let fp = 0;
-  let tn = 0;
   let fn = 0;
+  let tn = 0;
   let totalLatencyMs = 0;
 
   const evaluations: SampleEvaluation[] = DATASET.map((sample) => {
@@ -144,16 +142,16 @@ function computeBenchmarkSummary(evalRules: ScamRule[], cutoff: number) {
 
     let quadrant: MatrixQuadrant;
     if (isScam && predictedScam) {
-      quadrant = 'tp';
+      quadrant = 'TP';
       tp += 1;
-    } else if (isScam && !predictedScam) {
-      quadrant = 'fn';
-      fn += 1;
     } else if (!isScam && predictedScam) {
-      quadrant = 'fp';
+      quadrant = 'FP';
       fp += 1;
+    } else if (isScam && !predictedScam) {
+      quadrant = 'FN';
+      fn += 1;
     } else {
-      quadrant = 'tn';
+      quadrant = 'TN';
       tn += 1;
     }
 
@@ -165,20 +163,23 @@ function computeBenchmarkSummary(evalRules: ScamRule[], cutoff: number) {
   const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
   const falsePositiveRate = fp + tn > 0 ? fp / (fp + tn) : 0;
   const avgLatencyMs = evaluations.length > 0 ? totalLatencyMs / evaluations.length : 0;
+  const modifiedRules = evalRules.filter((rule) => {
+    const def = defaultMap.get(rule.id);
+    return def && (def.enabled !== rule.enabled || def.weight !== rule.weight);
+  }).length;
 
   return {
     evaluations,
     tp,
     fp,
-    tn,
     fn,
+    tn,
     precision,
     recall,
     f1,
     falsePositiveRate,
-    totalLatencyMs,
     avgLatencyMs,
-    defaultMap,
+    modifiedRules,
   };
 }
 
@@ -201,101 +202,95 @@ const RuleCatalogCard = memo(function RuleCatalogCard({
     (defaultRule.enabled !== rule.enabled || defaultRule.weight !== rule.weight);
 
   return (
-    <div
-      className={`rounded-xl border p-4 transition-[border-color,background-color,opacity] duration-150 ${
+    <article
+      className={`rounded-md border p-4 transition-colors duration-150 ${
         rule.enabled
-          ? 'border-[#242D42] bg-[#121826]/70'
-          : 'border-[#171D2B] bg-[#05070B] opacity-75'
+          ? 'border-[#9B8662]/30 bg-[#141313] hover:border-[#C7A67B]/60'
+          : 'border-[#9B8662]/15 bg-[#141313]/55 opacity-75'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span translate="no" className="font-mono text-[11px] font-semibold text-sky-300">
-              {rule.id}
-            </span>
-            <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 text-[11px] text-zinc-300">
+            <span
+              className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${
+                isHighImpact
+                  ? 'border-[#D97888]/45 bg-[#7B2A3B] text-[#EAE7DF]'
+                  : 'border-[#CFA681]/40 bg-[#282728] text-[#CFA681]'
+              }`}
+            >
               {formatCategoryLabel(rule.category)}
             </span>
-            {isHighImpact && (
-              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-300">
-                &middot; 1.6&times; High Impact
-              </span>
-            )}
+            <span className="font-mono text-[11px] text-[#B8B2A7]">{rule.id}</span>
             {isModified && (
-              <span className="rounded border border-sky-500/35 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] text-sky-300">
-                Tuned
+              <span className="rounded border border-[#DFC69B]/45 bg-[#282728] px-1.5 py-0.5 font-mono text-[11px] text-[#DFC69B]">
+                Edited
               </span>
             )}
           </div>
-          <h4 className="mt-1.5 text-sm font-semibold text-zinc-100">{rule.name}</h4>
+          <h4 className="mt-2 text-sm font-semibold text-[#EAE7DF]">{rule.name}</h4>
         </div>
 
+        {/* Heritage Luxury Toggle Switch (Forest Green + Light Gold Thumb) */}
         <button
           type="button"
           role="switch"
           aria-checked={rule.enabled}
           aria-label={`Toggle ${rule.name}`}
           onClick={() => onToggleRule?.(rule.id)}
-          className={`kl-pressable inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-3 ${
+          className={`kl-pressable relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
             rule.enabled
-              ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
-              : 'border-[#242D42] bg-[#0D111A] text-zinc-400'
+              ? 'border-[#8BA38C]/60 bg-[#214231]'
+              : 'border-[#9B8662]/35 bg-[#282728]'
           }`}
         >
           <span
-            className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-150 ${
-              rule.enabled ? 'bg-emerald-400' : 'bg-zinc-500'
+            className={`inline-block h-5 w-5 rounded-full transition-transform duration-200 ${
+              rule.enabled
+                ? 'translate-x-5 bg-[#DFC69B]'
+                : 'translate-x-0.5 bg-[#9B8662]'
             }`}
-            aria-hidden="true"
           />
-          {rule.enabled ? 'ON' : 'OFF'}
         </button>
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-zinc-400">{rule.description}</p>
+      <p className="mt-2 text-xs leading-relaxed text-[#B8B2A7]">{rule.description}</p>
 
-      <div className="mt-2.5 rounded-lg border border-[#171D2B] bg-[#05070B] px-3 py-2 text-xs leading-relaxed text-zinc-300">
-        <span className="font-mono text-[11px] font-semibold text-zinc-400">
-          INDIA CONTEXT:{' '}
-        </span>
+      {/* Weight Calibration Slider */}
+      <div className="mt-3.5 border-t border-[#9B8662]/20 pt-3">
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <label htmlFor={`weight-${rule.id}`} className="font-mono text-[11px] text-[#B8B2A7]">
+            Scoring Weight
+          </label>
+          <span className="font-mono text-xs font-semibold text-[#DFC69B] tabular-nums">
+            +{rule.weight} pts
+          </span>
+        </div>
+        <input
+          id={`weight-${rule.id}`}
+          type="range"
+          min={5}
+          max={60}
+          step={1}
+          value={rule.weight}
+          disabled={!onUpdateRuleWeight}
+          onChange={(e) => onUpdateRuleWeight?.(rule.id, Number(e.target.value))}
+          className="kl-range mt-2 w-full"
+        />
+      </div>
+
+      <p className="mt-3 border-t border-[#9B8662]/18 pt-2.5 text-xs leading-relaxed text-[#B8B2A7]">
+        <strong className="mr-1 font-mono text-[11px] uppercase tracking-wider text-[#C7A67B]">
+          India Context:
+        </strong>
         {rule.indianContext}
-      </div>
+      </p>
 
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <div className="flex-1">
-          <div className="flex items-center justify-between text-xs">
-            <label htmlFor={`weight-${rule.id}`} className="text-zinc-400">
-              Rule Weight
-            </label>
-            <span className="font-mono font-semibold text-zinc-100 tabular-nums">
-              {rule.weight}
-              {defaultRule && defaultRule.weight !== rule.weight ? (
-                <span className="ml-1 text-[11px] text-zinc-400">
-                  (def {defaultRule.weight})
-                </span>
-              ) : null}
-            </span>
-          </div>
-          <input
-            id={`weight-${rule.id}`}
-            type="range"
-            min={0}
-            max={100}
-            step={5}
-            disabled={!rule.enabled}
-            value={rule.weight}
-            onChange={(e) => onUpdateRuleWeight?.(rule.id, Number(e.target.value))}
-            className="mt-1.5 min-h-[28px] w-full cursor-pointer accent-sky-400 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[22px]"
-          />
-        </div>
-
-        <div className="shrink-0 text-right font-mono text-[11px] text-zinc-400 tabular-nums">
-          <div>{rule.keywords?.length ?? 0} kw</div>
-          <div>{rule.patterns?.length ?? 0} regex</div>
-        </div>
+      <div className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+        <span>{rule.keywords?.length ?? 0} kw</span>
+        <span>{rule.patterns?.length ?? 0} regex</span>
       </div>
-    </div>
+    </article>
   );
 });
 
@@ -316,26 +311,24 @@ export const RulesEvalLab = memo(function RulesEvalLab({
     FC_001: true,
   });
 
-  // Keep sliders & toggles 60fps by deferring the 60-sample corpus re-evaluation
   const deferredRules = useDeferredValue(rules);
   const deferredThreshold = useDeferredValue(threshold);
   const deferredEvaluateText = useDeferredValue(evaluateText);
 
-  // Baseline against unmodified catalog defaults at threshold 50 for instant delta readout
   const baseline = useMemo(
     () => computeBenchmarkSummary(defaultCatalogRules, DEFAULT_THRESHOLD),
     []
   );
 
-  // Live benchmark over all 60 dataset samples using deferred rules & threshold
   const liveEval = useMemo(() => {
     const defaultMap = new Map<string, ScamRule>(
-      defaultCatalogRules.map((r) => [r.id, r])
+      defaultCatalogRules.map((rule) => [rule.id, rule])
     );
+
     let tp = 0;
     let fp = 0;
-    let tn = 0;
     let fn = 0;
+    let tn = 0;
     let totalLatencyMs = 0;
 
     const evaluations: SampleEvaluation[] = DATASET.map((sample) => {
@@ -343,21 +336,22 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         ? deferredEvaluateText(sample.text)
         : analyzeMessage(sample.text, deferredRules);
       totalLatencyMs += result.latencyMs;
+
       const predictedScam = result.score >= deferredThreshold;
       const isScam = sample.label === 'scam';
 
       let quadrant: MatrixQuadrant;
       if (isScam && predictedScam) {
-        quadrant = 'tp';
+        quadrant = 'TP';
         tp += 1;
-      } else if (isScam && !predictedScam) {
-        quadrant = 'fn';
-        fn += 1;
       } else if (!isScam && predictedScam) {
-        quadrant = 'fp';
+        quadrant = 'FP';
         fp += 1;
+      } else if (isScam && !predictedScam) {
+        quadrant = 'FN';
+        fn += 1;
       } else {
-        quadrant = 'tn';
+        quadrant = 'TN';
         tn += 1;
       }
 
@@ -369,512 +363,365 @@ export const RulesEvalLab = memo(function RulesEvalLab({
     const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
     const falsePositiveRate = fp + tn > 0 ? fp / (fp + tn) : 0;
     const avgLatencyMs = evaluations.length > 0 ? totalLatencyMs / evaluations.length : 0;
+    const modifiedRules = deferredRules.filter((rule) => {
+      const def = defaultMap.get(rule.id);
+      return def && (def.enabled !== rule.enabled || def.weight !== rule.weight);
+    }).length;
 
     return {
       evaluations,
       tp,
       fp,
-      tn,
       fn,
+      tn,
       precision,
       recall,
       f1,
       falsePositiveRate,
-      totalLatencyMs,
       avgLatencyMs,
-      defaultMap,
+      modifiedRules,
     };
   }, [deferredEvaluateText, deferredRules, deferredThreshold]);
 
+  const defaultRuleMap = useMemo(
+    () => new Map<string, ScamRule>(defaultCatalogRules.map((rule) => [rule.id, rule])),
+    []
+  );
+
   const categories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const rule of rules) {
-      counts.set(rule.category, (counts.get(rule.category) ?? 0) + 1);
-    }
-    return Array.from(counts.entries());
+    const unique = Array.from(new Set(rules.map((r) => r.category)));
+    return ['all', ...unique];
   }, [rules]);
 
   const filteredRules = useMemo(() => {
-    if (categoryFilter === 'all') {
-      return rules;
-    }
+    if (categoryFilter === 'all') return rules;
     return rules.filter((r) => r.category === categoryFilter);
-  }, [categoryFilter, rules]);
+  }, [rules, categoryFilter]);
 
   const filteredSamples = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    return liveEval.evaluations.filter((entry) => {
-      if (matrixFilter !== 'all' && entry.quadrant !== matrixFilter) {
+    const q = searchQuery.trim().toLowerCase();
+    return liveEval.evaluations.filter((ev) => {
+      if (matrixFilter !== 'all' && ev.quadrant !== matrixFilter) {
         return false;
       }
-      if (!query) {
-        return true;
-      }
+      if (!q) return true;
       return (
-        entry.sample.id.toLowerCase().includes(query) ||
-        entry.sample.category.toLowerCase().includes(query) ||
-        entry.sample.channel.toLowerCase().includes(query) ||
-        entry.sample.text.toLowerCase().includes(query) ||
-        entry.sample.notes.toLowerCase().includes(query)
+        ev.sample.id.toLowerCase().includes(q) ||
+        ev.sample.category.toLowerCase().includes(q) ||
+        ev.sample.channel.toLowerCase().includes(q) ||
+        ev.sample.text.toLowerCase().includes(q)
       );
     });
   }, [liveEval.evaluations, matrixFilter, searchQuery]);
 
-  const enabledRulesCount = useMemo(
-    () => rules.filter((r) => r.enabled).length,
-    [rules]
-  );
+  const handleToggleSample = useCallback((id: string) => {
+    setExpandedSampleIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  }, []);
 
-  const modifiedRulesCount = useMemo(() => {
-    return rules.filter((rule) => {
-      const def = liveEval.defaultMap.get(rule.id);
-      if (!def) return false;
-      return def.enabled !== rule.enabled || def.weight !== rule.weight;
-    }).length;
-  }, [liveEval.defaultMap, rules]);
-
-  const handleToggleQuadrant = useCallback((quadrant: MatrixQuadrant) => {
-    setMatrixFilter((prev) => (prev === quadrant ? 'all' : quadrant));
+  const handleToggleFailure = useCallback((id: string) => {
+    setExpandedFailureIds((prev) => ({ ...prev, [id]: !prev[id] }));
   }, []);
 
   const handleResetAll = useCallback(() => {
     setThreshold(DEFAULT_THRESHOLD);
-    setCategoryFilter('all');
-    setMatrixFilter('all');
-    setSearchQuery('');
     onResetRules?.();
   }, [onResetRules]);
 
-  const toggleSampleExpanded = useCallback((id: string) => {
-    setExpandedSampleIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  const handleClearFilters = useCallback(() => {
+    setMatrixFilter('all');
+    setSearchQuery('');
   }, []);
 
-  const toggleFailureExpanded = useCallback((id: string) => {
-    setExpandedFailureIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  }, []);
-
-  const precisionDelta = (liveEval.precision - baseline.precision) * 100;
-  const recallDelta = (liveEval.recall - baseline.recall) * 100;
-  const fprDelta = (liveEval.falsePositiveRate - baseline.falsePositiveRate) * 100;
+  const hasCustomized = liveEval.modifiedRules > 0 || threshold !== DEFAULT_THRESHOLD;
+  const f1Delta = liveEval.f1 - baseline.f1;
 
   return (
-    <div className="space-y-5">
-      {/* Studio Header & Threshold Calibration Strip */}
+    <div className="space-y-6">
+      {/* Executive Private-Bank Analytics Studio Header & Decision Cutoff */}
       <section
         aria-label="Evaluation Studio Controls"
-        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+        className="kl-atelier-card rounded-lg p-5 sm:p-6"
       >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-sky-500/35 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-300">
-                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                ML EVALUATION STUDIO
+        <div className="flex flex-col gap-4 border-b border-[#9B8662]/24 pb-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#EAE7DF]">
+                Deterministic Rules, Calibration &amp; Confusion Matrix
+              </h2>
+              <span className="rounded-full border border-[#8BA38C]/40 bg-[#214231] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#EAE7DF] tabular-nums">
+                {DATASET.length} Curated Messages &middot; {rules.length} Rules
               </span>
-              <span className="rounded-md border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-zinc-400 tabular-nums">
-                {DATASET.length} Labeled Samples (40 Scam · 20 Legit)
-              </span>
-              {modifiedRulesCount > 0 || threshold !== DEFAULT_THRESHOLD ? (
-                <span className="rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-300 tabular-nums">
-                  {modifiedRulesCount} rule{modifiedRulesCount === 1 ? '' : 's'} tuned
-                </span>
-              ) : null}
             </div>
-            <h2 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-zinc-50 sm:text-2xl">
-              Rules Engine &amp; Benchmark Confusion Matrix
-            </h2>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-400 sm:text-sm">
-              Toggle rules, adjust category weights, or calibrate the scam cutoff score to observe
-              live precision/recall tradeoffs across the entire offline Indian scam corpus.
+            <p className="mt-1 text-xs text-[#B8B2A7]">
+              Adjust individual rule weights or the classification cutoff below — live precision,
+              recall, FPR, and sample verdicts recalculate strictly offline in milliseconds.
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-lg border border-[#171D2B] bg-[#05070B] p-3 sm:flex-row sm:items-center sm:gap-4">
-            <div className="min-w-0 flex-1 sm:w-56">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="min-w-[230px] rounded-md border border-[#9B8662]/28 bg-[#141313] px-3.5 py-2.5">
               <div className="flex items-center justify-between gap-2 text-xs">
-                <label htmlFor="eval-threshold-slider" className="font-medium text-zinc-300">
+                <label htmlFor="eval-cutoff-slider" className="font-mono text-[11px] text-[#B8B2A7]">
                   Decision Cutoff
                 </label>
-                <span className="font-mono font-semibold text-sky-300 tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#DFC69B] tabular-nums">
                   &ge; {threshold} / 100
                 </span>
               </div>
               <input
-                id="eval-threshold-slider"
+                id="eval-cutoff-slider"
                 type="range"
                 min={20}
                 max={85}
                 step={5}
                 value={threshold}
                 onChange={(e) => setThreshold(Number(e.target.value))}
-                className="mt-2 min-h-[28px] w-full cursor-pointer accent-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[22px]"
+                className="kl-range mt-2 w-full"
               />
-              <div className="mt-1 flex justify-between font-mono text-[11px] text-zinc-400 tabular-nums">
-                <span>20 Sensitive</span>
-                <span>50 Balanced</span>
-                <span>85 Strict</span>
-              </div>
             </div>
 
             <button
               type="button"
               onClick={handleResetAll}
-              className="kl-pressable inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-[#3A4867] hover:bg-[#172033] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px] sm:px-3"
+              disabled={!hasCustomized}
+              className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/40 bg-[#282728] px-3.5 py-2 text-xs font-medium text-[#EAE7DF] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <RotateCcw className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5 shrink-0 text-[#C7A67B]" aria-hidden="true" />
               <span>Reset Defaults</span>
             </button>
           </div>
         </div>
-      </section>
 
-      {/* Executive KPI Ribbon */}
-      <section aria-label="Live Evaluation KPIs" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="flex flex-col justify-between rounded-xl border border-[#1E2536] bg-[#0D111A] p-3.5 sm:p-4">
-          <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="text-xs font-medium text-zinc-400">Precision</span>
-            {Math.abs(precisionDelta) >= 0.05 ? (
-              <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
-                  precisionDelta > 0
-                    ? 'bg-emerald-500/15 text-emerald-300'
-                    : 'bg-rose-500/15 text-rose-300'
-                }`}
-              >
-                {precisionDelta > 0 ? '+' : ''}
-                {precisionDelta.toFixed(1)}%
+        {/* Private-Bank KPI Strip with Brushed Bronze Dividers */}
+        <div className="mt-5 grid grid-cols-2 divide-y divide-[#9B8662]/22 overflow-hidden rounded-md border border-[#9B8662]/28 bg-[#141313] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8B2A7]">
+                Precision
               </span>
-            ) : (
-              <span className="whitespace-nowrap rounded bg-[#121826] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
-                BASELINE
-              </span>
-            )}
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C7A67B]" aria-hidden="true" />
+            </div>
+            <p className="font-serif-display mt-2 text-3xl font-semibold leading-none text-[#EAE7DF] tabular-nums sm:text-4xl">
+              {formatPercent(liveEval.precision)}
+            </p>
+            <p className="mt-2 font-mono text-[11px] text-[#8BA38C] tabular-nums">
+              {liveEval.tp} TP / {liveEval.tp + liveEval.fp} predicted scam
+            </p>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tracking-tight text-zinc-50 tabular-nums sm:text-[28px]">
-            {formatPercent(liveEval.precision)}
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-zinc-400 tabular-nums">
-            {liveEval.tp}/{liveEval.tp + liveEval.fp} flagged scam
-          </p>
-        </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-[#1E2536] bg-[#0D111A] p-3.5 sm:p-4">
-          <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="text-xs font-medium text-zinc-400">Recall</span>
-            {Math.abs(recallDelta) >= 0.05 ? (
-              <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
-                  recallDelta > 0
-                    ? 'bg-emerald-500/15 text-emerald-300'
-                    : 'bg-rose-500/15 text-rose-300'
-                }`}
-              >
-                {recallDelta > 0 ? '+' : ''}
-                {recallDelta.toFixed(1)}%
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8B2A7]">
+                Recall
               </span>
-            ) : (
-              <span className="whitespace-nowrap rounded bg-[#121826] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
-                CATCH RATE
-              </span>
-            )}
+              <Activity className="h-3.5 w-3.5 shrink-0 text-[#8BA38C]" aria-hidden="true" />
+            </div>
+            <p className="font-serif-display mt-2 text-3xl font-semibold leading-none text-[#EAE7DF] tabular-nums sm:text-4xl">
+              {formatPercent(liveEval.recall)}
+            </p>
+            <p className="mt-2 font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+              {liveEval.tp} of {liveEval.tp + liveEval.fn} true scams caught
+            </p>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tracking-tight text-zinc-50 tabular-nums sm:text-[28px]">
-            {formatPercent(liveEval.recall)}
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-zinc-400 tabular-nums">
-            {liveEval.tp}/{liveEval.tp + liveEval.fn} scams caught
-          </p>
-        </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-[#1E2536] bg-[#0D111A] p-3.5 sm:p-4">
-          <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="text-xs font-medium text-zinc-400">False Positive</span>
-            {Math.abs(fprDelta) >= 0.05 ? (
-              <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
-                  fprDelta < 0
-                    ? 'bg-emerald-500/15 text-emerald-300'
-                    : 'bg-amber-500/15 text-amber-300'
-                }`}
-              >
-                {fprDelta > 0 ? '+' : ''}
-                {fprDelta.toFixed(1)}%
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8B2A7]">
+                False Positive Rate
               </span>
-            ) : (
-              <span
-                className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[11px] ${
-                  liveEval.falsePositiveRate <= 0.05
-                    ? 'bg-emerald-500/15 text-emerald-300'
-                    : 'bg-amber-500/15 text-amber-300'
-                }`}
-              >
-                {liveEval.falsePositiveRate <= 0.05 ? 'LOW NOISE' : 'ELEVATED'}
-              </span>
-            )}
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#CFA681]" aria-hidden="true" />
+            </div>
+            <p className="font-serif-display mt-2 text-3xl font-semibold leading-none text-[#DFC69B] tabular-nums sm:text-4xl">
+              {formatPercent(liveEval.falsePositiveRate)}
+            </p>
+            <p className="mt-2 font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+              {liveEval.fp} false alarms on {liveEval.fp + liveEval.tn} legit alerts
+            </p>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tracking-tight text-zinc-50 tabular-nums sm:text-[28px]">
-            {formatPercent(liveEval.falsePositiveRate)}
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-zinc-400 tabular-nums">
-            {liveEval.fp}/{liveEval.fp + liveEval.tn} legit misfired
-          </p>
-        </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-[#1E2536] bg-[#0D111A] p-3.5 sm:p-4">
-          <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="text-xs font-medium text-zinc-400">F1 &amp; Speed</span>
-            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded bg-sky-500/10 px-1.5 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums">
-              <Gauge className="h-3 w-3 shrink-0" aria-hidden="true" />
-              {liveEval.avgLatencyMs.toFixed(2)} ms
-            </span>
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8B2A7]">
+                F1 &amp; Speed
+              </span>
+              <Gauge className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
+            </div>
+            <p className="font-serif-display mt-2 text-3xl font-semibold leading-none text-[#EAE7DF] tabular-nums sm:text-4xl">
+              {formatPercent(liveEval.f1)}
+            </p>
+            <p className="mt-2 font-mono text-[11px] text-[#DFC69B] tabular-nums">
+              {liveEval.avgLatencyMs.toFixed(2)} ms avg &middot;{' '}
+              {f1Delta === 0
+                ? 'baseline parity'
+                : `${f1Delta > 0 ? '+' : ''}${(f1Delta * 100).toFixed(1)}% vs base`}
+            </p>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tracking-tight text-zinc-50 tabular-nums sm:text-[28px]">
-            {formatPercent(liveEval.f1)}
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-zinc-400 tabular-nums">
-            {liveEval.totalLatencyMs.toFixed(1)} ms · {enabledRulesCount}/{rules.length} rules
-          </p>
         </div>
       </section>
 
-      {/* Main Split: Confusion Matrix (5 cols) + Sample Drill-Down Inspector (7 cols) */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        {/* Left: Interactive 2x2 Confusion Matrix */}
+      {/* Interactive 2x2 Confusion Matrix + Live Sample Drill-Down */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Left: 2x2 Confusion Matrix */}
         <section
           aria-label="Interactive Confusion Matrix"
-          className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 xl:col-span-5"
+          className="kl-atelier-card rounded-lg p-5 sm:p-6 lg:col-span-5"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
-            <div>
-              <h3 className="text-base font-semibold tracking-tight text-zinc-100">
-                2&times;2 Confusion Matrix
-              </h3>
-              <p className="mt-0.5 text-xs text-zinc-400">
-                Click any quadrant cell to inspect its matching samples.
-              </p>
-            </div>
-            {matrixFilter !== 'all' && (
-              <button
-                type="button"
-                onClick={() => setMatrixFilter('all')}
-                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-[#283249] bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[32px]"
-              >
-                <X className="h-3 w-3 shrink-0 text-sky-400" aria-hidden="true" />
-                Show All ({DATASET.length})
-              </button>
-            )}
+          <div className="border-b border-[#9B8662]/22 pb-3.5">
+            <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
+              2&times;2 Confusion Matrix ({DATASET.length} Samples)
+            </h3>
+            <p className="mt-0.5 text-xs text-[#B8B2A7]">
+              Select any cell to isolate matching scam or tricky legitimate alerts.
+            </p>
           </div>
 
           <div className="mt-4">
-            <div className="grid grid-cols-[3.75rem_1fr_1fr] gap-2 text-center sm:grid-cols-[5.5rem_1fr_1fr] sm:gap-2.5">
-              <div aria-hidden="true" />
-              <div className="rounded-md border border-[#171D2B] bg-[#05070B] px-2 py-1.5 font-mono text-[11px] font-medium text-zinc-300">
-                Pred: SCAM
-              </div>
-              <div className="rounded-md border border-[#171D2B] bg-[#05070B] px-2 py-1.5 font-mono text-[11px] font-medium text-zinc-300">
-                Pred: LEGIT
-              </div>
-
-              {/* Row 1: Actual SCAM */}
-              <div className="flex items-center justify-center rounded-md border border-[#171D2B] bg-[#05070B] px-1.5 py-2 text-center font-mono text-[11px] font-medium text-zinc-300">
-                Actual SCAM
-              </div>
-              {(['tp', 'fn'] as MatrixQuadrant[]).map((quad) => {
-                const count = quad === 'tp' ? liveEval.tp : liveEval.fn;
-                const meta = QUADRANT_META[quad];
-                const isSelected = matrixFilter === quad;
-                return (
-                  <button
-                    key={quad}
-                    type="button"
-                    onClick={() => handleToggleQuadrant(quad)}
-                    aria-pressed={isSelected}
-                    className={`kl-pressable flex min-h-[112px] cursor-pointer flex-col justify-between rounded-xl border p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                      isSelected ? meta.activeTile : meta.tile
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1">
-                      <span
-                        translate="no"
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${meta.badge}`}
-                      >
-                        {meta.code}
-                      </span>
-                      <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
-                        {((count / DATASET.length) * 100).toFixed(0)}%
-                      </span>
-                    </div>
-                    <div className="mt-2">
-                      <p className={`font-mono text-2xl font-bold tabular-nums sm:text-3xl ${meta.textAccent}`}>
-                        {count}
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium text-zinc-200">{meta.label}</p>
-                      <p className="text-[11px] text-zinc-400">{meta.sublabel}</p>
-                    </div>
-                  </button>
-                );
-              })}
-
-              {/* Row 2: Actual LEGIT */}
-              <div className="flex items-center justify-center rounded-md border border-[#171D2B] bg-[#05070B] px-1.5 py-2 text-center font-mono text-[11px] font-medium text-zinc-300">
-                Actual LEGIT
-              </div>
-              {(['fp', 'tn'] as MatrixQuadrant[]).map((quad) => {
-                const count = quad === 'fp' ? liveEval.fp : liveEval.tn;
-                const meta = QUADRANT_META[quad];
-                const isSelected = matrixFilter === quad;
-                return (
-                  <button
-                    key={quad}
-                    type="button"
-                    onClick={() => handleToggleQuadrant(quad)}
-                    aria-pressed={isSelected}
-                    className={`kl-pressable flex min-h-[112px] cursor-pointer flex-col justify-between rounded-xl border p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                      isSelected ? meta.activeTile : meta.tile
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1">
-                      <span
-                        translate="no"
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${meta.badge}`}
-                      >
-                        {meta.code}
-                      </span>
-                      <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
-                        {((count / DATASET.length) * 100).toFixed(0)}%
-                      </span>
-                    </div>
-                    <div className="mt-2">
-                      <p className={`font-mono text-2xl font-bold tabular-nums sm:text-3xl ${meta.textAccent}`}>
-                        {count}
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium text-zinc-200">{meta.label}</p>
-                      <p className="text-[11px] text-zinc-400">{meta.sublabel}</p>
-                    </div>
-                  </button>
-                );
-              })}
+            <div className="mb-2 grid grid-cols-2 gap-2.5 text-center font-mono text-[11px] font-semibold uppercase tracking-wider text-[#C7A67B]">
+              <span>Actual: Scam</span>
+              <span>Actual: Legit</span>
             </div>
 
-            {/* Active Quadrant Bar */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#171D2B] bg-[#05070B] px-3 py-2 text-xs">
-              <div className="flex items-center gap-2 text-zinc-300">
-                <Filter className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-                <span>
-                  Active Slice:{' '}
-                  <strong className="font-semibold text-zinc-100">
-                    {matrixFilter === 'all' ? 'All Corpus Samples' : QUADRANT_META[matrixFilter].label}
-                  </strong>
-                </span>
-              </div>
-              <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
-                {filteredSamples.length} / {DATASET.length} visible
-              </span>
+            <div className="grid grid-cols-2 gap-2.5">
+              {(['TP', 'FP'] as const).map((quad) => {
+                const count = quad === 'TP' ? liveEval.tp : liveEval.fp;
+                const meta = QUADRANT_META[quad];
+                const isSelected = matrixFilter === quad;
+                return (
+                  <button
+                    key={quad}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setMatrixFilter((prev) => (prev === quad ? 'all' : quad))}
+                    className={`kl-pressable flex min-h-[112px] cursor-pointer flex-col justify-between rounded-md border p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                      meta.cellBg
+                    } ${isSelected ? meta.selectedRing : ''}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-[#EAE7DF]">
+                        {meta.code}
+                      </span>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#B8B2A7]">
+                        Pred Scam
+                      </span>
+                    </div>
+                    <p
+                      className={`font-serif-display text-3xl font-semibold tabular-nums ${meta.textAccent}`}
+                    >
+                      {count}
+                    </p>
+                    <p className="text-[11px] text-[#B8B2A7]">{meta.subtitle}</p>
+                  </button>
+                );
+              })}
+
+              {(['FN', 'TN'] as const).map((quad) => {
+                const count = quad === 'FN' ? liveEval.fn : liveEval.tn;
+                const meta = QUADRANT_META[quad];
+                const isSelected = matrixFilter === quad;
+                return (
+                  <button
+                    key={quad}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setMatrixFilter((prev) => (prev === quad ? 'all' : quad))}
+                    className={`kl-pressable flex min-h-[112px] cursor-pointer flex-col justify-between rounded-md border p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                      meta.cellBg
+                    } ${isSelected ? meta.selectedRing : ''}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-[#EAE7DF]">
+                        {meta.code}
+                      </span>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#B8B2A7]">
+                        Pred Legit
+                      </span>
+                    </div>
+                    <p
+                      className={`font-serif-display text-3xl font-semibold tabular-nums ${meta.textAccent}`}
+                    >
+                      {count}
+                    </p>
+                    <p className="text-[11px] text-[#B8B2A7]">{meta.subtitle}</p>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* Right: Sample Evaluation Inspector Drawer/Panel */}
+        {/* Right: Sample Drill-Down Drawer */}
         <section
-          aria-label="Dataset Sample Drill-Down Inspector"
-          className="flex flex-col rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 xl:col-span-7"
+          aria-label="Evaluation Dataset Sample Drill-Down"
+          className="kl-atelier-card flex flex-col rounded-lg p-5 sm:p-6 lg:col-span-7"
         >
-          <div className="flex flex-col gap-3 border-b border-[#1E2536] pb-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9B8662]/22 pb-3.5">
             <div>
-              <h3 className="text-base font-semibold tracking-tight text-zinc-100">
-                Dataset Sample Drill-Down
+              <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
+                Inspect {filteredSamples.length} of {DATASET.length} Messages &middot;{' '}
+                <strong className="font-semibold text-[#DFC69B]">
+                  {matrixFilter === 'all' ? 'All Corpus Samples' : QUADRANT_META[matrixFilter].label}
+                </strong>
               </h3>
-              <p className="mt-0.5 text-xs text-zinc-400">
-                Inspect scores, matched heuristics, and jump any sample directly into Tab 1.
+              <p className="text-xs text-[#B8B2A7]">
+                Click Details to inspect rule attribution or send any message directly to Scanner Lab.
               </p>
             </div>
 
-            <div className="relative w-full sm:w-56">
-              <Search
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
-              />
-              <input
-                type="search"
-                name="sampleSearch"
-                autoComplete="off"
-                spellCheck={false}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search ID, SMS, WhatsApp…"
-                aria-label="Filter evaluation samples"
-                className="min-h-[44px] w-full rounded-lg border border-[#1E2536] bg-[#05070B] pr-10 pl-8 text-xs text-zinc-100 placeholder:text-zinc-400 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[38px]"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search query"
-                  className="kl-pressable absolute top-1/2 right-1.5 inline-flex min-h-[36px] min-w-[36px] -translate-y-1/2 cursor-pointer items-center justify-center rounded text-zinc-400 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Quadrant Pill Bar + Clear Filters */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by confusion quadrant">
-              {(
-                [
-                  { key: 'all', label: `All (${DATASET.length})` },
-                  { key: 'tp', label: `TP (${liveEval.tp})` },
-                  { key: 'fn', label: `FN (${liveEval.fn})` },
-                  { key: 'fp', label: `FP (${liveEval.fp})` },
-                  { key: 'tn', label: `TN (${liveEval.tn})` },
-                ] as { key: MatrixFilter; label: string }[]
-              ).map((pill) => {
-                const active = matrixFilter === pill.key;
-                return (
-                  <button
-                    key={pill.key}
-                    type="button"
-                    onClick={() => setMatrixFilter(pill.key)}
-                    aria-pressed={active}
-                    className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 font-mono text-[11px] font-medium tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
-                      active
-                        ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
-                        : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
-                    }`}
-                  >
-                    {pill.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {(matrixFilter !== 'all' || searchQuery.trim() !== '') && (
+            {(matrixFilter !== 'all' || searchQuery.trim().length > 0) && (
               <button
                 type="button"
-                onClick={() => {
-                  setMatrixFilter('all');
-                  setSearchQuery('');
-                }}
-                className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-[#283249] bg-[#121826] px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px]"
+                onClick={handleClearFilters}
+                className="kl-pressable cursor-pointer rounded border border-[#9B8662]/40 bg-[#282728] px-3 py-1.5 font-mono text-[11px] font-medium text-[#DFC69B] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
               >
-                <X className="h-3 w-3 shrink-0 text-sky-400" aria-hidden="true" />
-                <span>Clear Filters</span>
+                Clear Filters
               </button>
             )}
           </div>
 
-          {/* Recessed Sample List */}
-          <div className="mt-3 max-h-[430px] space-y-2 overflow-y-auto rounded-lg border border-[#171D2B] bg-[#05070B] p-2.5">
+          {/* Search & Quadrant Filter Pills */}
+          <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative flex-1">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#9B8662]"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                aria-label="Filter corpus samples"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search sample ID, category, SMS/UPI text..."
+                className="kl-recessed min-h-[40px] w-full rounded-md py-1.5 pr-3 pl-9 text-xs text-[#EAE7DF] placeholder:text-[#B8B2A7]/70 focus:border-[#C7A67B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {(['all', 'TP', 'FN', 'FP', 'TN'] as const).map((pill) => {
+                const active = matrixFilter === pill;
+                return (
+                  <button
+                    key={pill}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setMatrixFilter(pill)}
+                    className={`kl-pressable cursor-pointer rounded border px-2.5 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                      active
+                        ? 'border-[#C7A67B] bg-[#282728] text-[#DFC69B]'
+                        : 'border-[#9B8662]/26 bg-[#141313] text-[#B8B2A7] hover:border-[#C7A67B]/60'
+                    }`}
+                  >
+                    {pill === 'all' ? 'All' : pill}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-4 max-h-[440px] space-y-2.5 overflow-y-auto pr-1">
             {filteredSamples.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <ShieldCheck className="h-8 w-8 text-zinc-400" aria-hidden="true" />
-                <p className="mt-2 text-xs font-medium text-zinc-200">
-                  No dataset samples match this filter
-                </p>
-                <p className="mt-1 text-xs text-zinc-400">
-                  Clear your search query or select a different confusion matrix cell.
-                </p>
+              <div className="rounded border border-[#9B8662]/22 bg-[#141313] p-5 text-center text-xs text-[#B8B2A7]">
+                No dataset records match your current filter. Click Clear Filters to restore all{' '}
+                {DATASET.length} samples.
               </div>
             ) : (
               filteredSamples.map(({ sample, result, predictedScam, quadrant }) => {
@@ -886,143 +733,123 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 return (
                   <div
                     key={sample.id}
-                    className="rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 transition-colors duration-150 hover:border-[#2C3752]"
+                    className="rounded-md border border-[#9B8662]/25 bg-[#141313] p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <span
-                          translate="no"
-                          className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${qMeta.badge}`}
+                          className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${qMeta.pillClass}`}
                         >
-                          {isCorrect ? (
-                            <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <XCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          )}
                           {qMeta.code}
                         </span>
-                        <span translate="no" className="font-mono text-xs font-semibold text-zinc-100">
+                        <span className="font-mono text-xs font-semibold text-[#DFC69B]">
                           {sample.id}
                         </span>
-                        <span className="rounded border border-[#242D42] bg-[#121826] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+                        <span className="rounded border border-[#9B8662]/25 bg-[#1D1C1C] px-2 py-0.5 font-mono text-[11px] text-[#B8B2A7]">
                           {sample.channel}
                         </span>
-                        <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-[11px] text-zinc-300">
-                          {sample.category}
-                        </span>
+                        <span className="text-xs font-medium text-[#EAE7DF]">{sample.category}</span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
-                          True:{' '}
-                          <strong className={sample.label === 'scam' ? 'text-rose-300' : 'text-emerald-300'}>
-                            {sample.label}
-                          </strong>
+                      <div className="flex items-center gap-2">
+                        {isCorrect ? (
+                          <CheckCircle2
+                            className="h-4 w-4 shrink-0 text-[#8BA38C]"
+                            aria-label="Prediction matches label"
+                          />
+                        ) : (
+                          <XCircle
+                            className="h-4 w-4 shrink-0 text-[#D97888]"
+                            aria-label="Prediction mismatch"
+                          />
+                        )}
+                        <span className="font-mono text-xs font-semibold text-[#DFC69B] tabular-nums">
+                          {result.score}/100
                         </span>
-                        <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+                      </div>
+                    </div>
+
+                    <p className="mt-2 line-clamp-2 font-mono text-[11px] leading-relaxed text-[#B8B2A7]">
+                      {sample.text}
+                    </p>
+
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#9B8662]/16 pt-2">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                        <span className="rounded border border-[#9B8662]/25 bg-[#1D1C1C] px-2 py-0.5 text-[#B8B2A7]">
+                          True:{' '}
+                          <strong className="text-[#EAE7DF] uppercase">{sample.label}</strong>
+                        </span>
+                        <span className="rounded border border-[#9B8662]/25 bg-[#1D1C1C] px-2 py-0.5 text-[#B8B2A7]">
                           Pred:{' '}
-                          <strong className={predictedScam ? 'text-rose-300' : 'text-emerald-300'}>
+                          <strong
+                            className={`uppercase ${
+                              predictedScam ? 'text-[#D97888]' : 'text-[#8BA38C]'
+                            }`}
+                          >
                             {predictedLabel}
                           </strong>
                         </span>
-                        <span className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
-                          {result.score}/100
-                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => onLoadInScanner?.(sample.text)}
-                          className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[32px] sm:text-[11px]"
-                        >
-                          <span>Scanner</span>
-                          <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => toggleSampleExpanded(sample.id)}
+                          onClick={() => handleToggleSample(sample.id)}
                           aria-expanded={isExpanded}
-                          aria-label={isExpanded ? `Collapse ${sample.id}` : `Expand ${sample.id}`}
-                          className="kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[32px] sm:min-w-[32px]"
+                          className="kl-pressable inline-flex cursor-pointer items-center gap-1 rounded border border-[#9B8662]/30 bg-[#1D1C1C] px-2.5 py-1 font-mono text-[11px] text-[#B8B2A7] hover:border-[#C7A67B] hover:text-[#EAE7DF]"
                         >
+                          <span>{isExpanded ? 'Hide Details' : 'Details'}</span>
                           <ChevronDown
                             aria-hidden="true"
-                            className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                            className={`h-3 w-3 transition-transform duration-150 ${
                               isExpanded ? 'rotate-180' : ''
                             }`}
                           />
                         </button>
+
+                        {onLoadInScanner && (
+                          <button
+                            type="button"
+                            onClick={() => onLoadInScanner(sample.text)}
+                            className="kl-pressable inline-flex cursor-pointer items-center gap-1 rounded border border-[#9B8662]/45 bg-[#214231] px-2.5 py-1 font-mono text-[11px] font-medium text-[#EAE7DF] hover:border-[#DFC69B]"
+                          >
+                            <span>Scanner</span>
+                            <ArrowUpRight className="h-3 w-3 text-[#DFC69B]" aria-hidden="true" />
+                          </button>
+                        )}
                       </div>
                     </div>
 
-                    <p
-                      className={`mt-2 break-words font-mono text-[11px] leading-relaxed text-zinc-300 ${
-                        isExpanded ? '' : 'line-clamp-2'
-                      }`}
-                    >
-                      {sample.text}
-                    </p>
-
-                    {!isExpanded && result.matchedRules.length > 0 && (
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {result.matchedRules.slice(0, 3).map((mr) => (
-                          <span
-                            key={`${sample.id}-preview-${mr.ruleId}`}
-                            translate="no"
-                            className="rounded border border-[#242D42] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums"
-                          >
-                            {mr.ruleId} (+{mr.scoreContribution})
-                          </span>
-                        ))}
-                        {result.matchedRules.length > 3 && (
-                          <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-zinc-400 tabular-nums">
-                            +{result.matchedRules.length - 3} more
-                          </span>
-                        )}
-                      </div>
-                    )}
-
                     <div className="kl-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
                       <div className="kl-accordion-inner">
-                        <div className="mt-3 space-y-2.5 border-t border-[#1E2536] pt-2.5 text-xs">
-                          <div className="grid gap-2 md:grid-cols-2">
-                            <p className="text-zinc-300">
-                              <strong className="font-medium text-zinc-100">Curator Note:</strong>{' '}
-                              {sample.notes}
-                            </p>
-                            <p className="text-zinc-300">
-                              <strong className="font-medium text-zinc-100">Engine Summary:</strong>{' '}
-                              {result.summary} ({result.latencyMs.toFixed(2)} ms)
-                            </p>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 text-zinc-300 tabular-nums">
-                              URLs: {result.urls.length} · Char Anomalies: {result.charAnomalies.length}
-                            </span>
-                          </div>
+                        <div className="mt-2.5 space-y-2 border-t border-[#9B8662]/20 pt-2.5 text-xs">
+                          <p className="text-[#B8B2A7]">
+                            <strong className="mr-1 font-mono text-[11px] uppercase text-[#C7A67B]">
+                              Curator Note:
+                            </strong>
+                            {sample.notes}
+                          </p>
+                          <p className="text-[#EAE7DF]">
+                            <strong className="mr-1 font-mono text-[11px] uppercase text-[#C7A67B]">
+                              Engine Summary:
+                            </strong>
+                            {result.summary}
+                          </p>
                           {result.matchedRules.length > 0 && (
-                            <div className="space-y-1.5 pt-0.5">
-                              <p className="font-mono text-[11px] font-semibold text-zinc-400">
-                                MATCHED RULE REASONING ({result.matchedRules.length})
+                            <div>
+                              <p className="mb-1 font-mono text-[11px] font-semibold tracking-wider uppercase text-[#C7A67B]">
+                                MATCHED RULE REASONING
                               </p>
-                              <ul className="space-y-1.5">
+                              <div className="flex flex-wrap gap-1.5">
                                 {result.matchedRules.map((mr) => (
-                                  <li
-                                    key={`${sample.id}-detail-${mr.ruleId}`}
-                                    className="rounded-md border border-[#1E2536] bg-[#05070B] p-2.5"
+                                  <span
+                                    key={mr.ruleId}
+                                    className="rounded border border-[#C7A67B]/35 bg-[#282728] px-2 py-0.5 font-mono text-[11px] text-[#DFC69B]"
                                   >
-                                    <div className="flex flex-wrap items-center justify-between gap-2">
-                                      <span translate="no" className="font-mono text-[11px] font-semibold text-sky-300">
-                                        {mr.ruleId} &middot; {mr.name}
-                                      </span>
-                                      <span className="font-mono text-[11px] font-semibold text-emerald-300 tabular-nums">
-                                        +{mr.scoreContribution} pts
-                                      </span>
-                                    </div>
-                                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">
-                                      {mr.reason}
-                                    </p>
-                                  </li>
+                                    {mr.ruleId} (+{mr.scoreContribution})
+                                  </span>
                                 ))}
-                              </ul>
+                              </div>
                             </div>
                           )}
                         </div>
@@ -1036,65 +863,50 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         </section>
       </div>
 
-      {/* Rule Weight & Toggle Studio */}
-      <section
-        aria-label="Rule Weight and Toggle Controls"
-        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
-      >
-        <div className="flex flex-col gap-3 border-b border-[#1E2536] pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
-              <h3 className="text-base font-semibold tracking-tight text-zinc-100">
-                Deterministic Rule Catalog ({enabledRulesCount}/{rules.length} Active)
+      {/* Live Ruleset Catalog (Toggle + Weight Slider per Rule) */}
+      <section aria-label="Detection Rule Catalog" className="kl-atelier-card rounded-lg p-5 sm:p-6">
+        <div className="flex flex-col gap-3 border-b border-[#9B8662]/22 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#C7A67B]" aria-hidden="true" />
+            <div>
+              <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
+                Active Rule Catalog ({filteredRules.length} of {rules.length})
               </h3>
+              <p className="text-xs text-[#B8B2A7]">
+                Toggle individual scam detectors or adjust weights cleanly.
+              </p>
             </div>
-            <p className="mt-1 text-xs text-zinc-400">
-              Changes sync immediately to Tab 1 (Scanner Lab), Tab 2 (3D Attack Path), and live
-              confusion matrix metrics above.
-            </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter rules by category">
-            <button
-              type="button"
-              onClick={() => setCategoryFilter('all')}
-              aria-pressed={categoryFilter === 'all'}
-              className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
-                categoryFilter === 'all'
-                  ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
-                  : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
-              }`}
-            >
-              All ({rules.length})
-            </button>
-            {categories.map(([cat, count]) => {
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Filter className="mr-1 h-3.5 w-3.5 text-[#9B8662]" aria-hidden="true" />
+            {categories.map((cat) => {
               const active = categoryFilter === cat;
               return (
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setCategoryFilter(cat)}
                   aria-pressed={active}
-                  className={`kl-pressable min-h-[44px] cursor-pointer rounded-md border px-3 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5 ${
+                  onClick={() => setCategoryFilter(cat)}
+                  className={`kl-pressable cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
                     active
-                      ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
-                      : 'border-[#1E2536] bg-[#05070B] text-zinc-400 hover:border-[#2C3752] hover:text-zinc-200'
+                      ? 'border-[#C7A67B] bg-[#282728] text-[#DFC69B]'
+                      : 'border-[#9B8662]/26 bg-[#141313] text-[#B8B2A7] hover:border-[#C7A67B]/60'
                   }`}
                 >
-                  {formatCategoryLabel(cat)} ({count})
+                  {cat === 'all' ? 'All Categories' : formatCategoryLabel(cat)}
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {filteredRules.map((rule) => (
             <RuleCatalogCard
               key={rule.id}
               rule={rule}
-              defaultRule={liveEval.defaultMap.get(rule.id)}
+              defaultRule={defaultRuleMap.get(rule.id)}
               onToggleRule={onToggleRule}
               onUpdateRuleWeight={onUpdateRuleWeight}
             />
@@ -1102,97 +914,75 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         </div>
       </section>
 
-      {/* Honest Limitations & Failure Case Explorer */}
+      {/* Documented Edge & Failure Cases */}
       <section
-        aria-label="Honest Limitations and Failure Case Explorer"
-        className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5"
+        aria-label="Documented Failure Cases"
+        className="kl-atelier-card rounded-lg p-5 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2536] pb-3">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-            <h3 className="text-base font-semibold tracking-tight text-zinc-100">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#9B8662]/22 pb-3.5">
+          <div>
+            <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
               Documented Failure Cases &amp; Engineering Limits ({FAILURES.length})
             </h3>
+            <p className="text-xs text-[#B8B2A7]">
+              Edge-case red-team studies and implemented mitigations.
+            </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1E2536] bg-[#05070B] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-            <Activity className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
-            100% Honest Heuristic Disclosure
+          <span className="inline-flex items-center gap-1.5 rounded border border-[#9B8662]/30 bg-[#141313] px-2.5 py-1 font-mono text-[11px] text-[#B8B2A7]">
+            Red-teamed Edge Studies
           </span>
         </div>
 
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-2.5">
           {FAILURES.map((fc) => {
             const isOpen = Boolean(expandedFailureIds[fc.id]);
             return (
               <div
                 key={fc.id}
-                className="rounded-xl border border-[#1E2536] bg-[#05070B] p-3.5 transition-colors duration-150 hover:border-[#2C3752]"
+                className="rounded-md border border-[#9B8662]/28 bg-[#141313]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      translate="no"
-                      className="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300"
-                    >
-                      {fc.id}
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => handleToggleFailure(fc.id)}
+                  className="kl-pressable flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+                >
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-semibold text-[#C7A67B]">{fc.id}</span>
+                    <span className="text-sm font-semibold text-[#EAE7DF]">{fc.title}</span>
+                    <span className="rounded border border-[#8BA38C]/35 bg-[#214231]/65 px-2 py-0.5 font-mono text-[11px] text-[#EAE7DF] uppercase">
+                      Expected: {fc.expected}
                     </span>
-                    <h4 className="text-sm font-semibold text-zinc-100">{fc.title}</h4>
+                    <span className="rounded border border-[#D97888]/40 bg-[#7B2A3B]/65 px-2 py-0.5 font-mono text-[11px] text-[#EAE7DF] uppercase">
+                      Naive: {fc.predicted}
+                    </span>
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
-                      Expected: <strong className="text-emerald-300">{fc.expected}</strong>
-                    </span>
-                    <span className="rounded border border-[#242D42] bg-[#0D111A] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
-                      Predicted: <strong className="text-rose-300">{fc.predicted}</strong>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onLoadInScanner?.(fc.sampleText)}
-                      className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:px-2.5"
-                    >
-                      <span>Test Live</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleFailureExpanded(fc.id)}
-                      aria-expanded={isOpen}
-                      aria-label={isOpen ? `Collapse ${fc.id}` : `Expand ${fc.id}`}
-                      className="kl-pressable inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md border border-[#1E2536] bg-[#121826] text-zinc-300 hover:border-[#2C3752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] sm:min-w-[34px]"
-                    >
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={`h-4 w-4 transition-transform duration-150 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                  </div>
-                </div>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-4 w-4 shrink-0 text-[#C7A67B] transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
 
                 <div className="kl-accordion-grid" data-open={isOpen ? 'true' : 'false'}>
                   <div className="kl-accordion-inner">
-                    <div className="mt-3 space-y-2.5 border-t border-[#171D2B] pt-3">
-                      <div className="break-words rounded-lg border border-[#1E2536] bg-[#0D111A] p-3 font-mono text-xs leading-relaxed text-zinc-200">
+                    <div className="space-y-2.5 border-t border-[#9B8662]/20 px-4 py-3.5 text-xs">
+                      <div className="rounded border border-[#9B8662]/20 bg-[#1D1C1C] p-3 font-mono text-[11px] leading-relaxed text-[#EAE7DF]">
                         {fc.sampleText}
                       </div>
-                      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                        <div className="rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3 text-xs">
-                          <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-rose-300">
-                            <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            WHY THE ENGINE MISSED / STRUGGLED
-                          </p>
-                          <p className="mt-1.5 leading-relaxed text-zinc-300">{fc.whyItFailed}</p>
-                        </div>
-                        <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.06] p-3 text-xs">
-                          <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-emerald-300">
-                            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            PLANNED MITIGATION
-                          </p>
-                          <p className="mt-1.5 leading-relaxed text-zinc-300">{fc.mitigation}</p>
-                        </div>
-                      </div>
+                      <p className="leading-relaxed text-[#B8B2A7]">
+                        <strong className="mr-1 font-mono uppercase text-[#CFA681]">
+                          Root Cause:
+                        </strong>
+                        {fc.whyItFailed}
+                      </p>
+                      <p className="rounded border border-[#8BA38C]/30 bg-[#172D22]/65 p-2.5 leading-relaxed text-[#EAE7DF]">
+                        <strong className="mr-1 font-mono uppercase text-[#8BA38C]">
+                          Mitigation:
+                        </strong>
+                        {fc.mitigation}
+                      </p>
                     </div>
                   </div>
                 </div>
