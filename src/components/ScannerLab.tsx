@@ -92,80 +92,87 @@ const RISK_META: Record<
 > = {
   safe: {
     label: 'SAFE',
-    ring: '#10B981',
-    badge: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-    dot: 'bg-emerald-400',
-    accentBorder: 'border-emerald-500/30',
+    ring: '#8BA38C',
+    badge: 'border-[#8BA38C]/50 bg-[#214231] text-[#EAE7DF]',
+    dot: 'bg-[#8BA38C]',
+    accentBorder: 'border-[#8BA38C]/40',
   },
   caution: {
     label: 'CAUTION',
-    ring: '#F59E0B',
-    badge: 'border-amber-500/45 bg-amber-500/10 text-amber-300',
-    dot: 'bg-amber-400',
-    accentBorder: 'border-amber-500/35',
+    ring: '#CFA681',
+    badge: 'border-[#CFA681]/50 bg-[#282728] text-[#CFA681]',
+    dot: 'bg-[#CFA681]',
+    accentBorder: 'border-[#CFA681]/45',
   },
   suspicious: {
-    label: 'HIGH RISK',
-    ring: '#F97316',
-    badge: 'border-orange-500/50 bg-orange-500/15 text-orange-300',
-    dot: 'bg-orange-400',
-    accentBorder: 'border-orange-500/40',
+    label: 'SUSPICIOUS',
+    ring: '#C76B53',
+    badge: 'border-[#C76B53]/55 bg-[#6D3628]/75 text-[#EAE7DF]',
+    dot: 'bg-[#C76B53]',
+    accentBorder: 'border-[#C76B53]/50',
   },
   critical: {
     label: 'CRITICAL',
-    ring: '#EF4444',
-    badge: 'border-rose-500/55 bg-rose-500/15 text-rose-300',
-    dot: 'bg-rose-500',
-    accentBorder: 'border-rose-500/45',
+    ring: '#D97888',
+    badge: 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]',
+    dot: 'bg-[#D97888]',
+    accentBorder: 'border-[#7B2A3B]',
   },
 };
 
-const SEVERITY_STYLE: Record<Severity, { pill: string; mark: string; border: string }> = {
+const SEVERITY_STYLE: Record<
+  Severity,
+  { pill: string; mark: string; border: string; activeRing: string }
+> = {
   low: {
-    pill: 'border-sky-500/40 bg-sky-500/10 text-sky-300',
-    mark: 'bg-sky-500/20 text-sky-100 border-b-2 border-sky-400',
-    border: 'border-sky-500/40',
+    pill: 'border-[#9B8662]/40 bg-[#282728] text-[#EAE7DF]',
+    mark: 'bg-[#282728] text-[#EAE7DF] border-b-2 border-[#9B8662]',
+    border: 'border-[#9B8662]/30',
+    activeRing: 'ring-2 ring-[#DFC69B]',
   },
   medium: {
-    pill: 'border-amber-500/45 bg-amber-500/15 text-amber-200',
-    mark: 'bg-amber-500/25 text-amber-50 border-b-2 border-amber-400',
-    border: 'border-amber-500/45',
+    pill: 'border-[#CFA681]/45 bg-[#282728] text-[#CFA681]',
+    mark: 'bg-[#CFA681]/20 text-[#EAE7DF] border-b-2 border-[#CFA681]',
+    border: 'border-[#CFA681]/40',
+    activeRing: 'ring-2 ring-[#CFA681]',
   },
   high: {
-    pill: 'border-orange-500/50 bg-orange-500/15 text-orange-200',
-    mark: 'bg-orange-500/25 text-orange-50 border-b-2 border-orange-400',
-    border: 'border-orange-500/50',
+    pill: 'border-[#C76B53]/55 bg-[#6D3628]/75 text-[#EAE7DF]',
+    mark: 'bg-[#6D3628]/80 text-[#EAE7DF] border-b-2 border-[#C76B53]',
+    border: 'border-[#C76B53]/45',
+    activeRing: 'ring-2 ring-[#C76B53]',
   },
   critical: {
-    pill: 'border-rose-500/55 bg-rose-500/20 text-rose-200',
-    mark: 'bg-rose-500/30 text-white border-b-2 border-rose-400',
-    border: 'border-rose-500/55',
+    pill: 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]',
+    mark: 'bg-[#7B2A3B] text-[#EAE7DF] border-b-2 border-[#D97888]',
+    border: 'border-[#D97888]/45',
+    activeRing: 'ring-2 ring-[#DFC69B]',
   },
 };
 
 const GAUGE_TICKS = Array.from({ length: 21 }, (_, i) => {
   const angle = Math.PI - (i / 20) * Math.PI;
   const isMajor = i % 5 === 0;
-  const rOuter = 93;
-  const rInner = isMajor ? 83 : 87;
+  const rOuter = 94;
+  const rInner = isMajor ? 83 : 88;
   return {
     i,
     isMajor,
-    x1: 105 + rInner * Math.cos(angle),
-    y1: 102 - rInner * Math.sin(angle),
-    x2: 105 + rOuter * Math.cos(angle),
-    y2: 102 - rOuter * Math.sin(angle),
+    x1: (105 + rInner * Math.cos(angle)).toFixed(2),
+    y1: (102 - rInner * Math.sin(angle)).toFixed(2),
+    x2: (105 + rOuter * Math.cos(angle)).toFixed(2),
+    y2: (102 - rOuter * Math.sin(angle)).toFixed(2),
   };
 });
 
 function clampToCodePointBoundary(text: string, idx: number, direction: 'floor' | 'ceil'): number {
-  let clamped = Math.max(0, Math.min(text.length, idx));
+  const clamped = Math.max(0, Math.min(text.length, idx));
   if (clamped > 0 && clamped < text.length) {
     const code = text.charCodeAt(clamped);
     const prevCode = text.charCodeAt(clamped - 1);
     const isSplitPair = code >= 0xdc00 && code <= 0xdfff && prevCode >= 0xd800 && prevCode <= 0xdbff;
     if (isSplitPair) {
-      clamped = direction === 'floor' ? clamped - 1 : clamped + 1;
+      return direction === 'floor' ? clamped - 1 : clamped + 1;
     }
   }
   return clamped;
@@ -223,21 +230,30 @@ async function copyPlainText(text: string): Promise<boolean> {
   }
 }
 
+function describeNonAsciiCodePoint(cp: number): string {
+  if (cp >= 0x0900 && cp <= 0x097f) return 'Devanagari Regional Character';
+  if (cp === 0x20b9) return 'Indian Rupee Sign (₹)';
+  if (cp >= 0x2000 && cp <= 0x206f) return 'Unicode Punctuation / Formatting Mark';
+  return 'Extended Unicode Character';
+}
+
 const RiskGauge = memo(function RiskGauge({ score, level }: { score: number; level: RiskLevel }) {
   const safeScore = Math.max(0, Math.min(100, Math.round(score)));
   const radius = 74;
   const circumference = Math.PI * radius;
   const strokeDashoffset = circumference * (1 - safeScore / 100);
+  const needleRotation = -90 + (safeScore / 100) * 180;
   const meta = RISK_META[level];
 
   return (
     <div className="flex flex-col items-center justify-center py-1">
       <svg
-        viewBox="0 0 210 120"
-        className="h-auto w-full max-w-[220px]"
+        viewBox="0 0 210 122"
+        className="h-auto w-full max-w-[228px]"
         role="img"
         aria-label={`Risk score ${safeScore} out of 100, ${meta.label}`}
       >
+        {/* Brushed Bronze Perimeter Calibrations */}
         {GAUGE_TICKS.map((tick) => (
           <line
             key={tick.i}
@@ -245,47 +261,65 @@ const RiskGauge = memo(function RiskGauge({ score, level }: { score: number; lev
             y1={tick.y1}
             x2={tick.x2}
             y2={tick.y2}
-            stroke={tick.isMajor ? '#52525B' : '#27272A'}
-            strokeWidth={tick.isMajor ? 1.8 : 1.1}
+            stroke={tick.isMajor ? '#C7A67B' : 'rgba(155, 134, 98, 0.36)'}
+            strokeWidth={tick.isMajor ? 1.8 : 1.05}
             strokeLinecap="round"
           />
         ))}
+
+        {/* Recessed Charcoal Dial Track */}
         <path
           d="M 31 102 A 74 74 0 0 1 179 102"
           fill="none"
-          stroke="#1E2536"
-          strokeWidth="11"
+          stroke="#282728"
+          strokeWidth="10"
           strokeLinecap="round"
         />
+
+        {/* Dynamic Semantic Arc */}
         <path
           d="M 31 102 A 74 74 0 0 1 179 102"
           fill="none"
           stroke={meta.ring}
-          strokeWidth="11"
+          strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           className="kl-gauge-arc"
         />
+
+        {/* Fine Horology Outer Bezel Marker (cleanly orbits above arc with zero text collision) */}
+        <g
+          className="kl-gauge-needle"
+          style={{
+            transform: `rotate(${needleRotation}deg)`,
+            transformOrigin: '105px 102px',
+          }}
+        >
+          <polygon points="105,25 101.4,16.5 108.6,16.5" fill="#DFC69B" />
+        </g>
+
+        {/* Central Editorial Serif Numeral */}
         <text
           x="105"
           y="85"
           textAnchor="middle"
-          className="fill-zinc-50 font-mono text-[34px] font-bold tabular-nums"
+          className="fill-[#EAE7DF] font-serif-display text-[40px] font-semibold tabular-nums"
         >
           {safeScore}
         </text>
         <text
           x="105"
-          y="104"
+          y="105"
           textAnchor="middle"
-          className="fill-zinc-400 font-mono text-[11px] font-medium tracking-[0.12em]"
+          className="fill-[#C7A67B] font-mono text-[11px] font-semibold tracking-[0.14em]"
         >
-          SCORE / 100
+          RISK INDEX / 100
         </text>
       </svg>
+
       <span
-        className={`mt-1 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider ${meta.badge}`}
+        className={`mt-1 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wider ${meta.badge}`}
       >
         <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} aria-hidden="true" />
         {meta.label}
@@ -316,10 +350,7 @@ export const ScannerLab = memo(function ScannerLab({
   useEffect(() => {
     setActiveIdx(0);
     setHoveredIdx(null);
-    if (analysis.charAnomalies.length > 0) {
-      setXrayOpen(true);
-    }
-  }, [inputText, safeHighlights.length, analysis.charAnomalies.length]);
+  }, [inputText, safeHighlights.length]);
 
   const focusedIdx = hoveredIdx ?? activeIdx;
   const activeHighlight = safeHighlights[focusedIdx] ?? safeHighlights[0] ?? null;
@@ -328,7 +359,7 @@ export const ScannerLab = memo(function ScannerLab({
   const riskMeta = RISK_META[analysis.level];
   const detectedPattern =
     analysis.matchedRules[0]?.name ??
-    (analysis.level === 'safe' ? 'No Threat Pattern' : 'Suspicious Signals');
+    (analysis.safeSignals.length > 0 && hasInput ? 'Verified Safe Context' : 'No Threats Detected');
 
   const handlePaste = useCallback(async () => {
     setPasteNotice(null);
@@ -337,23 +368,22 @@ export const ScannerLab = memo(function ScannerLab({
         const text = await navigator.clipboard.readText();
         if (text) {
           onInputChange(text);
-          setPasteNotice('Pasted and scanned locally in browser memory.');
-        } else {
-          setPasteNotice('Clipboard is empty. Copy a message first.');
+          return;
         }
+        setPasteNotice('Clipboard is empty — paste manually into the buffer.');
         return;
       } catch {
-        // Permission denied or unsupported context
+        // Fall through to focus prompt
       }
     }
-    setPasteNotice('Clipboard blocked by browser. Paste manually with Ctrl+V.');
+    setPasteNotice('Use Ctrl+V / Cmd+V in the message box below (clipboard access restricted).');
   }, [onInputChange]);
 
   const handleCopyDefanged = useCallback(async (raw: string, idx: number) => {
     const ok = await copyPlainText(defangUrl(raw));
     if (ok) {
       setCopiedUrlIdx(idx);
-      window.setTimeout(() => setCopiedUrlIdx(null), 1800);
+      window.setTimeout(() => setCopiedUrlIdx((prev) => (prev === idx ? null : prev)), 2000);
     }
   }, []);
 
@@ -375,12 +405,12 @@ export const ScannerLab = memo(function ScannerLab({
           kind: flagged.type,
           looksLike: flagged.looksLike,
         });
-      } else if (cp !== undefined && cp > 0x7f) {
+      } else if (cp !== undefined && (cp > 0x7e || cp < 0x20) && cp !== 0x0a && cp !== 0x0d && cp !== 0x09) {
         items.push({
           index: utf16Index,
           char: ch,
           codePoint: `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`,
-          name: 'Benign Non-ASCII Character (e.g. ₹ or Indic script)',
+          name: describeNonAsciiCodePoint(cp),
           kind: 'non-ascii',
         });
       }
@@ -388,754 +418,758 @@ export const ScannerLab = memo(function ScannerLab({
     }
 
     return items;
-  }, [inputText, analysis.charAnomalies]);
+  }, [analysis.charAnomalies, inputText]);
 
   const displayedAnomalies = useMemo<NonAsciiInspectionItem[]>(() => {
-    if (xrayFilter === 'anomalies') {
-      return analysis.charAnomalies.map((a) => ({
-        index: a.index,
-        char: a.char,
-        codePoint: a.codePoint,
-        name: a.name,
-        kind: a.type,
-        looksLike: a.looksLike,
-      }));
+    if (xrayFilter === 'non-ascii') {
+      return nonAsciiInventory;
     }
-    return nonAsciiInventory;
-  }, [analysis.charAnomalies, nonAsciiInventory, xrayFilter]);
+    return nonAsciiInventory.filter((item) => item.kind !== 'non-ascii');
+  }, [nonAsciiInventory, xrayFilter]);
 
   const showWhySafeBanner =
-    !hasInput ||
-    analysis.level === 'safe' ||
-    analysis.level === 'caution' ||
-    analysis.safeSignals.length > 0;
+    analysis.safeSignals.length > 0 &&
+    (analysis.level === 'safe' || analysis.level === 'caution' || analysis.score < 50);
 
   return (
-    <div className="space-y-5 text-zinc-100">
-      {/* Top Asymmetric Bento Row: Terminal Input (8 cols) + Live Risk Gauge Instrument (4 cols) */}
+    <div className="space-y-6">
+      {/* Editorial Asymmetric Top Bento: Forensic Input Terminal (8 cols) + Horology Telemetry (4 cols) */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <section className="flex flex-col justify-between rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-8">
+        {/* Left: Input Buffer & Heritage Scenario Chips */}
+        <section
+          aria-label="Message Forensic Input"
+          className="kl-atelier-card flex flex-col justify-between rounded-lg p-5 sm:p-6 lg:col-span-8"
+        >
           <div>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-[22px] font-semibold tracking-tight text-zinc-50 sm:text-2xl">
-                  Threat Forensics Scanner
-                </h2>
-                <p className="mt-0.5 text-xs text-zinc-400 sm:text-sm">
-                  Paste any SMS, WhatsApp forward, UPI request, or URL for instant offline inspection.
-                </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9B8662]/22 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#9B8662]/35 bg-[#282728] text-[#C7A67B]">
+                  <Terminal className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="font-serif-display text-xl font-semibold tracking-tight text-[#EAE7DF] sm:text-2xl">
+                    Forensic Message Inspection Buffer
+                  </h2>
+                  <p className="text-xs text-[#B8B2A7]">
+                    SMS, WhatsApp, email, or UPI payload evaluated 100% locally.
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
+
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     void handlePaste();
                   }}
-                  className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-1.5 text-xs font-medium text-zinc-100 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px]"
+                  className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/40 bg-[#282728] px-3 py-1.5 text-xs font-medium text-[#EAE7DF] hover:border-[#DFC69B] hover:text-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[36px]"
                 >
-                  <ClipboardPaste className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-                  Paste
+                  <ClipboardPaste className="h-3.5 w-3.5 shrink-0 text-[#C7A67B]" aria-hidden="true" />
+                  <span>Paste</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    setPasteNotice(null);
                     onInputChange('');
+                    setPasteNotice(null);
                   }}
-                  className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#1E2536] bg-[#05070B] px-3.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-[#2C3752] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[36px]"
+                  disabled={!hasInput}
+                  className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/30 bg-[#141313] px-3 py-1.5 text-xs font-medium text-[#B8B2A7] hover:border-[#C76B53]/70 hover:text-[#EAE7DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[36px]"
                 >
                   <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Clear
+                  <span>Clear</span>
                 </button>
               </div>
             </div>
 
-            {/* Terminal Recessed Input Strip */}
-            <div className="-mx-4 border-y border-[#171D2B] bg-[#05070B] px-4 transition-colors duration-150 focus-within:border-sky-400/50 sm:-mx-5 sm:px-5">
-              <div className="flex items-center justify-between border-b border-[#171D2B] py-2 font-mono text-[11px] text-zinc-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-                  LOCAL INPUT BUFFER
-                </span>
-                <span className="tabular-nums">
-                  {inputText.length.toLocaleString()} chars · {enabledRules} rules
-                </span>
-              </div>
-              <label htmlFor="kl-scanner-input" className="sr-only">
-                Paste suspicious message or URL
-              </label>
-              <textarea
-                id="kl-scanner-input"
-                name="messageInput"
-                autoComplete="off"
-                spellCheck={false}
-                value={inputText}
-                onChange={(e) => onInputChange(e.target.value)}
-                rows={4}
-                placeholder="URGENT: Dear SBI Customer, your YONO KYC will expire today. Update PAN immediately at http://sbі-kyc-update.top/verify…"
-                className="w-full resize-y bg-transparent py-3 font-mono text-base leading-relaxed text-zinc-100 placeholder:text-zinc-400 focus:outline-none sm:text-[13px]"
-              />
-            </div>
-
-            {/* 6 Scannable Bento Demo Sample Chips */}
-            <div className="mt-4">
-              <div className="mb-2 flex items-center justify-between">
-                <p className="font-mono text-[11px] font-medium text-zinc-400">
-                  SAMPLE SCENARIOS (ANONYMIZED INDIA CORPUS)
-                </p>
-              </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-                {DEMO_SAMPLES.map((sample) => {
-                  const active = inputText === sample.text;
-                  const dotClass =
-                    sample.tone === 'critical'
-                      ? 'bg-rose-400'
-                      : sample.tone === 'warning'
-                        ? 'bg-amber-400'
-                        : 'bg-emerald-400';
-                  const tagClass =
-                    sample.tone === 'safe'
-                      ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                      : sample.tone === 'warning'
-                        ? 'border-amber-500/35 bg-amber-500/10 text-amber-300'
-                        : 'border-rose-500/35 bg-rose-500/10 text-rose-300';
-
-                  return (
-                    <button
-                      key={sample.id}
-                      type="button"
-                      onClick={() => {
-                        setPasteNotice(null);
-                        onInputChange(sample.text);
-                      }}
-                      aria-pressed={active}
-                      className={`kl-pressable flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                        active
-                          ? 'border-sky-400/60 bg-[#121826] text-zinc-50'
-                          : 'border-[#1E2536] bg-[#05070B]/80 text-zinc-300 hover:border-[#2C3752] hover:bg-[#121826]/70 hover:text-zinc-100'
-                      }`}
-                    >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`} aria-hidden="true" />
-                        <span className="truncate">{sample.label}</span>
-                      </span>
-                      <span
-                        className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${tagClass}`}
-                      >
-                        {sample.tag}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#1E2536] pt-3">
-            <p role="status" className="text-xs text-zinc-400">
-              {pasteNotice ?? 'Zero bytes leave your browser · Synchronous deterministic matching.'}
-            </p>
-            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-              {hasInput && onNavigateTab && (
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab('visualizer')}
-                  className="kl-pressable inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#283249] bg-[#121826] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-sky-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[40px] sm:flex-initial"
-                >
-                  <Box className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-                  3D Attack Path
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  if (!hasInput && DEMO_SAMPLES[0]) {
-                    onInputChange(DEMO_SAMPLES[0].text);
-                  } else if (onNavigateTab) {
-                    onNavigateTab('action');
-                  }
-                }}
-                className="kl-pressable inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[40px] sm:flex-initial"
+            {pasteNotice && (
+              <p
+                role="status"
+                className="mt-3 rounded border border-[#CFA681]/40 bg-[#282728] px-3 py-2 text-xs text-[#CFA681]"
               >
-                <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{hasInput ? 'Action Kit & Report' : 'Try Sample & Scan'}</span>
-                {hasInput && <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-              </button>
-            </div>
-          </div>
-        </section>
+                {pasteNotice}
+              </p>
+            )}
 
-        {/* Right Bento Card: Risk Gauge Instrument */}
-        <section
-          className={`flex flex-col justify-between rounded-xl border bg-[#0D111A] p-4 sm:p-5 lg:col-span-4 ${
-            hasInput ? riskMeta.accentBorder : 'border-[#1E2536]'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-semibold text-zinc-100">Risk Telemetry</h3>
-            <span className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums">
-              {analysis.latencyMs.toFixed(2)} ms
-            </span>
+            <label htmlFor="kavach-message-input" className="sr-only">
+              Paste SMS, WhatsApp, email, or UPI message to analyze locally
+            </label>
+            <textarea
+              id="kavach-message-input"
+              value={inputText}
+              onChange={(e) => onInputChange(e.target.value)}
+              spellCheck={false}
+              rows={5}
+              placeholder="Paste any suspicious SMS, KYC warning, UPI refund message, courier fee notice, or official bank alert here for instant offline inspection..."
+              className="kl-recessed mt-4 w-full resize-y rounded-md p-4 font-mono text-xs leading-relaxed text-[#EAE7DF] placeholder:font-sans placeholder:text-[#B8B2A7]/70 focus:border-[#C7A67B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:text-[13px]"
+            />
           </div>
 
-          <RiskGauge score={analysis.score} level={analysis.level} />
-
-          <div className="space-y-2.5 border-t border-[#1E2536] pt-3">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="text-zinc-400">Primary Vector</span>
-              <span className="max-w-[65%] truncate rounded border border-[#283249] bg-[#121826] px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-100">
-                {hasInput ? detectedPattern : 'Awaiting Input'}
+          <div className="mt-5 border-t border-[#9B8662]/20 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#C7A67B]">
+                Curated Indian Scenarios (1-Tap Test)
+              </span>
+              <span className="font-mono text-xs text-[#B8B2A7] tabular-nums">
+                {inputText.length} chars &middot; {enabledRules} rules armed
               </span>
             </div>
 
-            <dl className="grid grid-cols-3 divide-x divide-[#171D2B] rounded-lg bg-[#05070B] py-2 text-center font-mono text-xs tabular-nums">
-              <div className="px-2">
-                <dt className="text-[11px] text-zinc-400">RULES</dt>
-                <dd className="font-semibold text-zinc-100">{analysis.matchedRules.length}</dd>
-              </div>
-              <div className="px-2">
-                <dt className="text-[11px] text-zinc-400">URLS</dt>
-                <dd className="font-semibold text-zinc-100">{analysis.urls.length}</dd>
-              </div>
-              <div className="px-2">
-                <dt className="text-[11px] text-zinc-400">X-RAY</dt>
-                <dd
-                  className={`font-semibold ${
-                    analysis.charAnomalies.length > 0 ? 'text-rose-300' : 'text-emerald-300'
-                  }`}
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {DEMO_SAMPLES.map((sample) => {
+                const active = inputText === sample.text;
+                const toneClasses =
+                  sample.tone === 'critical'
+                    ? {
+                        dot: 'bg-[#D97888]',
+                        badge: 'border-[#D97888]/40 bg-[#7B2A3B] text-[#EAE7DF]',
+                      }
+                    : sample.tone === 'warning'
+                      ? {
+                          dot: 'bg-[#CFA681]',
+                          badge: 'border-[#C76B53]/50 bg-[#6D3628] text-[#EAE7DF]',
+                        }
+                      : {
+                          dot: 'bg-[#8BA38C]',
+                          badge: 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]',
+                        };
+
+                return (
+                  <button
+                    key={sample.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onInputChange(sample.text)}
+                    className={`kl-pressable kl-hover-lift inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-left text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[36px] ${
+                      active
+                        ? 'border-[#C7A67B] bg-[#282728] text-[#EAE7DF] shadow-[inset_0_1px_0_rgba(223,198,155,0.16)]'
+                        : 'border-[#9B8662]/26 bg-[#141313] text-[#EAE7DF]/90 hover:border-[#C7A67B]/65 hover:bg-[#282728]/70'
+                    }`}
+                  >
+                    <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${toneClasses.dot}`} aria-hidden="true" />
+                    <span>{sample.label}</span>
+                    <span
+                      className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider uppercase ${toneClasses.badge}`}
+                    >
+                      {sample.tag}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {onNavigateTab && (
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab('visualizer')}
+                  className="kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/40 bg-[#282728] px-3 py-1.5 text-xs font-medium text-[#DFC69B] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
                 >
-                  {analysis.charAnomalies.length}
+                  <Box className="h-3.5 w-3.5 shrink-0 text-[#C7A67B]" aria-hidden="true" />
+                  <span>Inspect 3D Attack Path</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab('action')}
+                  className="kl-pressable inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded border border-[#9B8662]/40 bg-[#214231] px-3 py-1.5 text-xs font-medium text-[#EAE7DF] hover:border-[#DFC69B] hover:bg-[#284e3b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+                >
+                  <Shield className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
+                  <span>Open Action Kit &amp; 1930 Draft</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Right: Horology Threat Index Card */}
+        <section
+          aria-label="Threat Verdict and Telemetry"
+          className={`kl-atelier-card flex flex-col justify-between rounded-lg p-5 sm:p-6 lg:col-span-4 ${riskMeta.accentBorder}`}
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2 border-b border-[#9B8662]/22 pb-3">
+              <h2 className="font-serif-display text-xl font-semibold tracking-tight text-[#EAE7DF]">
+                Horology Threat Calibration
+              </h2>
+              <span className="rounded border border-[#9B8662]/30 bg-[#141313] px-2.5 py-0.5 font-mono text-xs text-[#B8B2A7] tabular-nums">
+                {analysis.latencyMs.toFixed(2)} ms
+              </span>
+            </div>
+
+            <div className="my-4 flex justify-center py-2">
+              <RiskGauge score={analysis.score} level={analysis.level} />
+            </div>
+
+            <dl className="grid grid-cols-2 divide-x divide-y divide-[#9B8662]/22 border-y border-[#9B8662]/22 text-xs">
+              <div className="py-3 pr-3">
+                <dt className="text-xs text-[#B8B2A7]">Rules Triggered</dt>
+                <dd className="mt-1 font-mono text-base font-semibold text-[#EAE7DF] tabular-nums">
+                  {analysis.matchedRules.length}
+                </dd>
+              </div>
+              <div className="py-3 pl-3">
+                <dt className="text-xs text-[#B8B2A7]">Links / Anomalies</dt>
+                <dd className="mt-1 font-mono text-base font-semibold text-[#DFC69B] tabular-nums">
+                  {analysis.urls.length} / {analysis.charAnomalies.length}
+                </dd>
+              </div>
+              <div className="col-span-2 pt-3 pb-2.5">
+                <dt className="text-xs text-[#B8B2A7]">Primary Classification</dt>
+                <dd className="mt-1 truncate text-sm font-semibold text-[#EAE7DF]">
+                  {detectedPattern}
                 </dd>
               </div>
             </dl>
-
-            <p className="text-xs leading-relaxed text-zinc-400">{analysis.summary}</p>
           </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-[#B8B2A7]">
+            {analysis.summary}
+          </p>
         </section>
       </div>
 
-      {/* Lower Asymmetric Bento Row (5 / 7) when input is present */}
+      {/* URL Anatomy Dissector (when links/domains are extracted) */}
+      {analysis.urls.length > 0 && (
+        <section
+          aria-label="URL Anatomy Dissector"
+          className="kl-atelier-card rounded-lg p-5 sm:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#9B8662]/22 pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <Link2Off className="h-4 w-4 shrink-0 text-[#C7A67B]" aria-hidden="true" />
+              <h3 className="font-serif-display text-lg font-semibold text-[#EAE7DF] sm:text-xl">
+                Defanged URL Anatomy Dissector ({analysis.urls.length})
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-[#B8B2A7]">
+              Auto-defanged (`hxxp` / `[.]`) &middot; Safe copy
+            </span>
+          </div>
+
+          <div className="mt-4 space-y-4">
+            {analysis.urls.map((u, idx) => {
+              const hasRisk = u.riskContribution > 0;
+              const isVerified = !hasRisk && u.flags.includes('verified_official_domain');
+              const isRiskyTld = u.flags.includes('risky_tld');
+              const isInsecureHttp = u.protocol === 'http:';
+
+              return (
+                <div
+                  key={`${u.raw}-${idx}`}
+                  className="rounded-md border border-[#9B8662]/26 bg-[#141313] p-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                      <code
+                        translate="no"
+                        className="max-w-full break-all font-mono text-xs font-medium text-[#EAE7DF]"
+                      >
+                        {defangUrl(u.raw)}
+                      </code>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                          hasRisk
+                            ? 'border-[#D97888]/45 bg-[#7B2A3B] text-[#EAE7DF]'
+                            : isVerified
+                              ? 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]'
+                              : 'border-[#9B8662]/35 bg-[#282728] text-[#DFC69B]'
+                        }`}
+                      >
+                        {hasRisk
+                          ? `+${u.riskContribution} pts Risk`
+                          : isVerified
+                            ? 'Verified Official'
+                            : 'Neutral Domain'}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void handleCopyDefanged(u.raw, idx);
+                      }}
+                      className={`kl-pressable inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded border px-3 py-1 font-mono text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                        copiedUrlIdx === idx
+                          ? 'border-[#8BA38C]/60 bg-[#214231] text-[#EAE7DF]'
+                          : 'border-[#9B8662]/35 bg-[#282728] text-[#DFC69B] hover:border-[#DFC69B]'
+                      }`}
+                    >
+                      <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>{copiedUrlIdx === idx ? 'Copied ✓' : 'Copy Defanged'}</span>
+                    </button>
+                  </div>
+
+                  {/* Proportional Architectural Anatomy Bar */}
+                  <div
+                    role="region"
+                    aria-label="Color-coded URL anatomy bar"
+                    className="mt-3 flex flex-wrap gap-1.5 rounded border border-[#9B8662]/20 bg-[#1D1C1C] p-2 font-mono text-[11px]"
+                  >
+                    {u.protocol && (
+                      <span
+                        className={`rounded border px-2 py-1 ${
+                          isInsecureHttp
+                            ? 'border-[#C76B53]/50 bg-[#6D3628]/75 text-[#EAE7DF]'
+                            : 'border-[#9B8662]/35 bg-[#282728] text-[#DFC69B]'
+                        }`}
+                      >
+                        <strong className="mr-1 text-[#C7A67B]">proto:</strong>
+                        {u.protocol}
+                      </span>
+                    )}
+                    {u.userinfo && (
+                      <span className="rounded border border-[#D97888]/50 bg-[#7B2A3B] px-2 py-1 text-[#EAE7DF]">
+                        <strong className="mr-1">userinfo@-trap:</strong>
+                        {u.userinfo}
+                      </span>
+                    )}
+                    {u.subdomain && (
+                      <span
+                        className={`rounded border px-2 py-1 ${
+                          u.flags.includes('brand_in_subdomain')
+                            ? 'border-[#D97888]/50 bg-[#7B2A3B] text-[#EAE7DF]'
+                            : 'border-[#CFA681]/40 bg-[#282728] text-[#CFA681]'
+                        }`}
+                      >
+                        <strong className="mr-1">sub:</strong>
+                        {u.subdomain}
+                      </span>
+                    )}
+                    {u.domain && (
+                      <span
+                        className={`rounded border px-2 py-1 ${
+                          hasRisk
+                            ? 'border-[#C76B53]/55 bg-[#6D3628]/80 text-[#EAE7DF]'
+                            : isVerified
+                              ? 'border-[#8BA38C]/50 bg-[#214231] text-[#EAE7DF]'
+                              : 'border-[#9B8662]/35 bg-[#282728] text-[#EAE7DF]'
+                        }`}
+                      >
+                        <strong className="mr-1">domain:</strong>
+                        {u.domain}
+                      </span>
+                    )}
+                    {u.path && u.path !== '/' && (
+                      <span className="max-w-xs truncate rounded border border-[#9B8662]/25 bg-[#141313] px-2 py-1 text-[#B8B2A7]">
+                        <strong className="mr-1 text-[#C7A67B]">path:</strong>
+                        {u.path}
+                      </span>
+                    )}
+                    {u.query && (
+                      <span className="max-w-xs truncate rounded border border-[#9B8662]/25 bg-[#141313] px-2 py-1 text-[#B8B2A7]">
+                        <strong className="mr-1 text-[#C7A67B]">query:</strong>
+                        {u.query}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* 4 Structural Dissection Columns (Flat Architectural Hairline Dividers) */}
+                  <div className="mt-3.5 grid grid-cols-1 divide-y divide-[#9B8662]/20 border-t border-[#9B8662]/20 pt-3 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+                    <div className="py-2 sm:pr-3">
+                      <p className="text-xs text-[#B8B2A7]">Protocol &amp; Auth Trap</p>
+                      <p className="mt-1 font-mono text-xs font-medium text-[#EAE7DF]">
+                        {u.protocol || 'none'}{' '}
+                        {u.userinfo ? `· userinfo: ${u.userinfo}` : ''}
+                      </p>
+                    </div>
+                    <div className="py-2 sm:px-3">
+                      <p className="text-xs text-[#B8B2A7]">Subdomain Vector</p>
+                      <p className="mt-1 truncate font-mono text-xs font-medium text-[#EAE7DF]">
+                        {u.subdomain || 'None (apex domain)'}
+                      </p>
+                    </div>
+                    <div className="py-2 sm:px-3">
+                      <p className="text-xs text-[#B8B2A7]">Domain &amp; TLD</p>
+                      <p
+                        className={`mt-1 truncate font-mono text-xs font-medium ${
+                          isRiskyTld ? 'text-[#D97888]' : 'text-[#EAE7DF]'
+                        }`}
+                      >
+                        {u.domain || u.raw} {u.tld ? `(.${u.tld})` : ''}
+                      </p>
+                    </div>
+                    <div className="py-2 sm:pl-3">
+                      <p className="text-xs text-[#B8B2A7]">Detected Flags</p>
+                      <p className="mt-1 truncate font-mono text-xs text-[#DFC69B]">
+                        {u.flags.length > 0 ? u.flags.join(', ') : 'Clean structural profile'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Inline Evidence Transcript & Rule Forensics */}
       {hasInput && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Left (5 cols): Color-Coded URL Anatomy Dissection */}
-          <section className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5 lg:col-span-5">
-            <div className="mb-3 flex items-start justify-between gap-2">
-              <div>
-                <h3 className="text-base font-semibold text-zinc-100">URL Anatomy Dissector</h3>
-                <p className="text-xs text-zinc-400">Defanged plain text · Never clickable</p>
-              </div>
-              <Link2Off className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+        <section
+          aria-label="Inline Highlight Forensics"
+          className="kl-atelier-card rounded-lg p-5 sm:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9B8662]/22 pb-3.5">
+            <div>
+              <h3 className="font-serif-display text-lg font-semibold text-[#EAE7DF] sm:text-xl">
+                Inline Evidence Highlighting ({safeHighlights.length})
+              </h3>
+              <p className="text-xs text-[#B8B2A7]">
+                Hover or step through flagged substrings to read India threat reasoning.
+              </p>
             </div>
 
-            {analysis.urls.length === 0 ? (
-              <div className="rounded-lg border border-[#1E2536] bg-[#05070B] p-4 text-xs text-zinc-400">
-                No URLs or domain links detected in this message.
-              </div>
-            ) : (
-              <div className="space-y-4" data-testid="url-breakdown-section">
-                {analysis.urls.map((u, idx) => {
-                  const hasRisk = u.riskContribution > 0;
-                  const isVerified = !hasRisk && u.flags.includes('verified_official_domain');
-                  const isRiskyTld = u.flags.includes('risky_tld');
-                  const isInsecureHttp =
-                    u.protocol.toLowerCase() === 'http:' || u.protocol.toLowerCase() === 'hxxp:';
-
-                  return (
-                    <div
-                      key={`${u.raw}-${idx}`}
-                      className="space-y-3 rounded-lg border border-[#171D2B] bg-[#05070B] p-3.5"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          translate="no"
-                          className="select-all break-all font-mono text-xs text-zinc-200"
-                        >
-                          {defangUrl(u.raw)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            void handleCopyDefanged(u.raw, idx);
-                          }}
-                          className={`kl-pressable inline-flex min-h-[44px] min-w-[84px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[30px] ${
-                            copiedUrlIdx === idx
-                              ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-                              : 'border-[#283249] bg-[#121826] text-zinc-200 hover:border-sky-400/50 hover:text-white'
-                          }`}
-                        >
-                          <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          <span>{copiedUrlIdx === idx ? 'Copied ✓' : 'Copy'}</span>
-                        </button>
-                      </div>
-
-                      {/* Color-Coded Proportional Dissection Bar */}
-                      <div
-                        className="flex flex-wrap items-center gap-1 rounded-md border border-[#171D2B] bg-[#090D15] p-1.5 font-mono text-[11px]"
-                        aria-label="Color-coded URL anatomy bar"
-                      >
-                        <span
-                          className={`rounded px-1.5 py-0.5 ${
-                            isInsecureHttp && !isVerified
-                              ? 'bg-amber-500/15 text-amber-300'
-                              : 'bg-zinc-800/80 text-zinc-300'
-                          }`}
-                        >
-                          {u.protocol || 'no-scheme'}
-                        </span>
-                        {u.userinfo && (
-                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-rose-200">
-                            {u.userinfo}@
-                          </span>
-                        )}
-                        {u.subdomain && (
-                          <span
-                            className={`rounded px-1.5 py-0.5 ${
-                              hasRisk ? 'bg-orange-500/20 text-orange-200' : 'bg-zinc-800/80 text-zinc-300'
-                            }`}
-                          >
-                            {u.subdomain}.
-                          </span>
-                        )}
-                        <span
-                          className={`rounded px-1.5 py-0.5 font-semibold ${
-                            isVerified
-                              ? 'bg-emerald-500/15 text-emerald-300'
-                              : hasRisk
-                                ? 'bg-rose-500/20 text-rose-200'
-                                : 'bg-zinc-800 text-zinc-100'
-                          }`}
-                        >
-                          {u.domain.replace(/\./g, '[.]')}
-                        </span>
-                        {u.path && (
-                          <span className="truncate rounded bg-zinc-900 px-1.5 py-0.5 text-zinc-400">
-                            {u.path}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* 2x2 Structural Cards */}
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <div
-                          className={`rounded-lg border p-2.5 ${
-                            isInsecureHttp && !isVerified
-                              ? 'border-amber-500/40 bg-amber-500/10'
-                              : 'border-[#1E2536] bg-[#0D111A]'
-                          }`}
-                        >
-                          <p className="break-all font-mono text-xs font-semibold text-zinc-100">
-                            {u.protocol || '(none)'}
-                          </p>
-                          <p
-                            className={`mt-0.5 text-[11px] ${
-                              isInsecureHttp && !isVerified ? 'text-amber-300' : 'text-zinc-400'
-                            }`}
-                          >
-                            {isInsecureHttp && !isVerified ? 'HTTP-only warning' : 'Protocol'}
-                          </p>
-                        </div>
-
-                        <div
-                          className={`rounded-lg border p-2.5 ${
-                            hasRisk
-                              ? 'border-rose-500/45 bg-rose-500/10'
-                              : isVerified
-                                ? 'border-emerald-500/40 bg-emerald-500/10'
-                                : 'border-[#1E2536] bg-[#0D111A]'
-                          }`}
-                        >
-                          <p className="break-all font-mono text-xs font-semibold text-zinc-100">
-                            {(u.subdomain ? `${u.subdomain}.` : '') + u.domain.replace(/\./g, '[.]')}
-                          </p>
-                          <p
-                            className={`mt-0.5 text-[11px] ${
-                              hasRisk
-                                ? 'text-rose-300'
-                                : isVerified
-                                  ? 'text-emerald-300'
-                                  : 'text-zinc-400'
-                            }`}
-                          >
-                            {isVerified
-                              ? 'Verified Official Domain'
-                              : u.isPunycode
-                                ? 'Punycode / Non-ASCII'
-                                : u.isIpAddress
-                                  ? 'Raw IP Host'
-                                  : u.isShortener
-                                    ? 'URL Shortener'
-                                    : u.flags[0] ?? 'Domain host'}
-                          </p>
-                        </div>
-
-                        <div
-                          className={`rounded-lg border p-2.5 ${
-                            isRiskyTld
-                              ? 'border-rose-500/45 bg-rose-500/10'
-                              : 'border-[#1E2536] bg-[#0D111A]'
-                          }`}
-                        >
-                          <p className="break-all font-mono text-xs font-semibold text-zinc-100">
-                            {u.tld ? `.${u.tld}` : '(none)'}
-                          </p>
-                          <p className={`mt-0.5 text-[11px] ${isRiskyTld ? 'text-rose-300' : 'text-zinc-400'}`}>
-                            {isRiskyTld ? 'Suspicious TLD' : 'Top-level domain'}
-                          </p>
-                        </div>
-
-                        <div className="rounded-lg border border-[#1E2536] bg-[#0D111A] p-2.5">
-                          <p className="break-all font-mono text-xs font-semibold text-zinc-100">
-                            {u.path || '/'}{u.query}
-                          </p>
-                          <p className="mt-0.5 text-[11px] text-zinc-400">Path &amp; query</p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+            {safeHighlights.length > 0 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous highlight"
+                  onClick={() =>
+                    setActiveIdx((prev) =>
+                      prev <= 0 ? safeHighlights.length - 1 : prev - 1
+                    )
+                  }
+                  className="kl-pressable flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-[#9B8662]/35 bg-[#282728] text-[#EAE7DF] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <span className="min-w-[48px] text-center font-mono text-xs font-medium text-[#DFC69B] tabular-nums">
+                  {activeIdx + 1} / {safeHighlights.length}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next highlight"
+                  onClick={() =>
+                    setActiveIdx((prev) =>
+                      prev >= safeHighlights.length - 1 ? 0 : prev + 1
+                    )
+                  }
+                  className="kl-pressable flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-[#9B8662]/35 bg-[#282728] text-[#EAE7DF] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
             )}
-          </section>
+          </div>
 
-          {/* Right (7 cols): Interactive Citations + Tooltip + Raw Char X-Ray */}
-          <div className="space-y-5 lg:col-span-7">
-            <section className="rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:p-5">
-              {/* Flag Stepper Bar */}
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={safeHighlights.length <= 1}
-                    onClick={() =>
-                      setActiveIdx((prev) => (prev <= 0 ? safeHighlights.length - 1 : prev - 1))
-                    }
-                    className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#283249] bg-[#121826] px-3 text-xs font-medium text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[34px] sm:px-2.5"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    Prev
-                  </button>
-                  <span className="px-1 font-mono text-xs text-zinc-300 tabular-nums">
-                    {safeHighlights.length > 0
-                      ? `Flag ${activeIdx + 1} of ${safeHighlights.length}`
-                      : '0 flagged spans'}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={safeHighlights.length <= 1}
-                    onClick={() =>
-                      setActiveIdx((prev) => (prev >= safeHighlights.length - 1 ? 0 : prev + 1))
-                    }
-                    className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#283249] bg-[#121826] px-3 text-xs font-medium text-zinc-200 hover:border-sky-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[34px] sm:px-2.5"
-                  >
-                    Next
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </button>
-                </div>
-
-                {activeHighlight && (
-                  <span
-                    className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${SEVERITY_STYLE[activeHighlight.severity].pill}`}
-                  >
-                    {activeHighlight.category.replace(/_/g, ' ')}
-                  </span>
-                )}
-              </div>
-
-              {/* Recessed Monospace Highlighted Evidence Well */}
-              <div className="whitespace-pre-wrap break-words rounded-lg border border-[#1E2536] bg-[#05070B] p-4 font-mono text-[13px] leading-relaxed text-zinc-100">
+          {safeHighlights.length === 0 ? (
+            <div className="mt-4 rounded border border-[#9B8662]/20 bg-[#141313] p-4 text-xs text-[#B8B2A7]">
+              No hostile keywords, spoofed URLs, or obfuscation spans matched the active ruleset.
+            </div>
+          ) : (
+            <div className="mt-4 space-y-4">
+              {/* Inline Highlighted Transcript */}
+              <div className="rounded-md border border-[#9B8662]/25 bg-[#141313] p-4 font-mono text-xs leading-loose text-[#EAE7DF] sm:text-[13px]">
                 {(() => {
                   const nodes: ReactNode[] = [];
                   let cursor = 0;
+
                   safeHighlights.forEach((h, i) => {
                     if (h.start > cursor) {
-                      nodes.push(<span key={`txt-${cursor}`}>{inputText.slice(cursor, h.start)}</span>);
+                      nodes.push(
+                        <span key={`plain-${cursor}`}>{inputText.slice(cursor, h.start)}</span>
+                      );
                     }
                     const style = SEVERITY_STYLE[h.severity];
                     const isActive = i === focusedIdx;
+
                     nodes.push(
-                      <mark
-                        key={`${h.ruleId}-${h.start}-${i}`}
-                        role="button"
-                        tabIndex={0}
-                        title={h.reason}
+                      <button
+                        key={`mark-${h.start}-${h.end}-${h.ruleId}`}
+                        type="button"
                         onClick={() => setActiveIdx(i)}
                         onMouseEnter={() => setHoveredIdx(i)}
                         onMouseLeave={() => setHoveredIdx(null)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setActiveIdx(i);
-                          }
-                        }}
-                        className={`kl-pressable cursor-pointer rounded px-1 py-0.5 ${style.mark} ${
-                          isActive ? 'ring-2 ring-sky-300/90' : 'opacity-90 hover:opacity-100'
+                        onFocus={() => setActiveIdx(i)}
+                        className={`inline cursor-pointer rounded px-1 py-0.5 text-left font-mono transition-shadow duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${style.mark} ${
+                          isActive ? style.activeRing : ''
                         }`}
                       >
                         {inputText.slice(h.start, h.end)}
-                      </mark>
+                      </button>
                     );
                     cursor = h.end;
                   });
+
                   if (cursor < inputText.length) {
-                    nodes.push(<span key={`tail-${cursor}`}>{inputText.slice(cursor)}</span>);
+                    nodes.push(<span key={`plain-end-${cursor}`}>{inputText.slice(cursor)}</span>);
                   }
                   return nodes;
                 })()}
               </div>
 
-              {/* Live Hover/Tap Forensic Tooltip Bar */}
+              {/* Active Span Forensic Callout */}
               {activeHighlight && (
-                <div
-                  role="status"
-                  className={`mt-2.5 flex items-start gap-2.5 rounded-lg border bg-[#05070B] px-3.5 py-2.5 text-xs ${SEVERITY_STYLE[activeHighlight.severity].border}`}
-                >
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <span className="font-mono font-semibold text-zinc-100">
-                      [{activeHighlight.ruleId}]
-                    </span>{' '}
-                    <span className="text-zinc-300">{activeHighlight.reason}</span>
+                <div className="rounded-md border border-[#C7A67B]/40 bg-[#282728] p-3.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase ${SEVERITY_STYLE[activeHighlight.severity].pill}`}
+                      >
+                        {activeHighlight.severity}
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-[#DFC69B]">
+                        {activeHighlight.ruleId}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+                      Span [{activeHighlight.start}..{activeHighlight.end}]
+                    </span>
                   </div>
+                  <p className="mt-2 leading-relaxed text-[#EAE7DF]">{activeHighlight.reason}</p>
                 </div>
               )}
 
-              {/* Accordion Finding Cards */}
-              {safeHighlights.length > 0 && (
-                <div className="mt-3.5 space-y-2">
-                  {safeHighlights.map((h, i) => {
-                    const isOpen = i === activeIdx;
-                    const style = SEVERITY_STYLE[h.severity];
-                    return (
-                      <div
-                        key={`${h.ruleId}-${h.start}-${i}`}
-                        className={`overflow-hidden rounded-lg border transition-[border-color,background-color] duration-150 ${
-                          isOpen
-                            ? `${style.border} bg-[#121826]`
-                            : 'border-[#1E2536] bg-[#05070B]/70 hover:border-[#2C3752]'
-                        }`}
+              {/* Clickable Highlight Reasoning Cards */}
+              <div className="space-y-2">
+                {safeHighlights.map((h, i) => {
+                  const isOpen = i === activeIdx;
+                  const style = SEVERITY_STYLE[h.severity];
+                  const matchedMeta = analysis.matchedRules.find((r) => r.ruleId === h.ruleId);
+
+                  return (
+                    <div
+                      key={`${h.ruleId}-${h.start}-${i}`}
+                      className={`rounded-md border bg-[#141313] transition-colors duration-150 ${
+                        isOpen ? 'border-[#C7A67B]/60' : style.border
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setActiveIdx(i)}
+                        className="kl-pressable flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
                       >
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          onClick={() => setActiveIdx(i)}
-                          className="kl-pressable flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
-                        >
-                          <div className="flex min-w-0 flex-wrap items-center gap-2">
-                            <code
-                              translate="no"
-                              className="rounded border border-[#1E2536] bg-[#05070B] px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-300"
-                            >
-                              {h.ruleId}
-                            </code>
-                            <span className="truncate text-xs font-semibold text-zinc-100 sm:text-sm">
-                              {h.text.length > 36 ? `${h.text.slice(0, 34)}…` : h.text}
-                            </span>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-2">
-                            <span
-                              className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase ${style.pill}`}
-                            >
-                              {h.severity}
-                            </span>
-                            <ChevronDown
-                              aria-hidden="true"
-                              className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-150 ${
-                                isOpen ? 'rotate-180 text-zinc-100' : ''
-                              }`}
-                            />
-                          </div>
-                        </button>
-                        <div className="kl-accordion-grid" data-open={isOpen ? 'true' : 'false'}>
-                          <div className="kl-accordion-inner">
-                            <div className="border-t border-[#1E2536] bg-[#05070B]/80 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
-                              {h.reason}
-                            </div>
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
+                          <span
+                            className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase ${style.pill}`}
+                          >
+                            {h.severity}
+                          </span>
+                          <code className="truncate font-mono text-xs font-medium text-[#DFC69B]">
+                            &ldquo;{h.text}&rdquo;
+                          </code>
+                          <span className="hidden font-mono text-[11px] text-[#B8B2A7] sm:inline">
+                            {h.ruleId}
+                          </span>
+                        </div>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`h-4 w-4 shrink-0 text-[#C7A67B] transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      <div className="kl-accordion-grid" data-open={isOpen ? 'true' : 'false'}>
+                        <div className="kl-accordion-inner">
+                          <div className="space-y-2 border-t border-[#9B8662]/20 px-3.5 py-3 text-xs">
+                            <p className="leading-relaxed text-[#EAE7DF]">{h.reason}</p>
+                            {matchedMeta && (
+                              <p className="rounded border border-[#9B8662]/20 bg-[#1D1C1C] p-2.5 text-[11px] leading-relaxed text-[#B8B2A7]">
+                                <strong className="mr-1 font-mono uppercase text-[#C7A67B]">
+                                  India Threat Context (+{matchedMeta.scoreContribution} pts):
+                                </strong>
+                                {matchedMeta.indianContext}
+                              </p>
+                            )}
                           </div>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-
-            {/* Collapsible Raw Character X-Ray */}
-            <section
-              aria-label="Raw Character X-Ray Inspector"
-              className="rounded-xl border border-[#1E2536] bg-[#0D111A]"
-            >
-              <button
-                type="button"
-                aria-expanded={xrayOpen}
-                onClick={() => setXrayOpen((prev) => !prev)}
-                className="kl-pressable flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#121826]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 sm:px-5"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Microscope className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
-                  <h3 className="text-base font-semibold text-zinc-100">Raw Character X-Ray</h3>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
-                      analysis.charAnomalies.length > 0
-                        ? 'border-rose-500/45 bg-rose-500/15 text-rose-300'
-                        : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                    }`}
-                  >
-                    {analysis.charAnomalies.length > 0
-                      ? `${analysis.charAnomalies.length} flagged`
-                      : 'ASCII clean'}
-                  </span>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-150 ${
-                      xrayOpen ? 'rotate-180 text-zinc-100' : ''
-                    }`}
-                  />
-                </div>
-              </button>
-
-              <div className="kl-accordion-grid" data-open={xrayOpen ? 'true' : 'false'}>
-                <div className="kl-accordion-inner">
-                  <div className="space-y-3 border-t border-[#1E2536] p-4 sm:p-5">
-                    <div className="inline-flex rounded-lg border border-[#1E2536] bg-[#05070B] p-1">
-                      <button
-                        type="button"
-                        aria-pressed={xrayFilter === 'anomalies'}
-                        onClick={() => setXrayFilter('anomalies')}
-                        className={`kl-pressable min-h-[44px] cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] ${
-                          xrayFilter === 'anomalies'
-                            ? 'bg-[#121826] text-zinc-50'
-                            : 'text-zinc-400 hover:text-zinc-200'
-                        }`}
-                      >
-                        Flagged Anomalies ({analysis.charAnomalies.length})
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={xrayFilter === 'non-ascii'}
-                        onClick={() => setXrayFilter('non-ascii')}
-                        className={`kl-pressable min-h-[44px] cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-[34px] ${
-                          xrayFilter === 'non-ascii'
-                            ? 'bg-[#121826] text-zinc-50'
-                            : 'text-zinc-400 hover:text-zinc-200'
-                        }`}
-                      >
-                        All Non-ASCII ({nonAsciiInventory.length})
-                      </button>
                     </div>
-
-                    {displayedAnomalies.length === 0 ? (
-                      <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-200">
-                        {xrayFilter === 'anomalies'
-                          ? 'No suspicious homoglyphs, zero-width invisibles, or BiDi override characters detected.'
-                          : 'All characters are standard printable ASCII.'}
-                      </p>
-                    ) : (
-                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        {displayedAnomalies.map((a, idx) => {
-                          const isBenign = a.kind === 'non-ascii';
-                          const isZwsp = a.kind === 'zwsp' || a.kind === 'bidi' || a.kind === 'control';
-                          return (
-                            <div
-                              key={`${a.codePoint}-${a.index}-${idx}`}
-                              className={`flex items-start gap-3 rounded-lg border p-3 ${
-                                isBenign
-                                  ? 'border-emerald-500/30 bg-emerald-500/10'
-                                  : isZwsp
-                                    ? 'border-amber-500/40 bg-amber-500/10'
-                                    : 'border-rose-500/45 bg-rose-500/10'
-                              }`}
-                            >
-                              <span
-                                translate="no"
-                                className="inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center rounded-md border border-[#283249] bg-[#05070B] px-1.5 font-mono text-xs font-bold text-zinc-100"
-                              >
-                                {isZwsp ? a.kind.toUpperCase() : a.char}
-                              </span>
-                              <div className="min-w-0">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <code
-                                    translate="no"
-                                    className="rounded bg-[#05070B] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-100"
-                                  >
-                                    {a.codePoint}
-                                  </code>
-                                  <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
-                                    pos {a.index}
-                                  </span>
-                                </div>
-                                <p className="mt-1 text-xs leading-snug text-zinc-200">
-                                  {a.name}
-                                  {a.looksLike ? ` (looks like '${a.looksLike}')` : ''}
-                                </p>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
+                  );
+                })}
               </div>
-            </section>
-          </div>
-        </div>
+            </div>
+          )}
+        </section>
       )}
 
-      {/* Reassuring Emerald "Why Safe?" Card */}
-      {showWhySafeBanner && (
-        <section className="rounded-xl border border-emerald-500/35 bg-[#061812] p-4 sm:p-5">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
-            <div className="space-y-2">
-              <h3 className="text-base font-semibold text-emerald-200">
-                {hasInput && analysis.safeSignals.length > 0
-                  ? 'Why Safe? — Passed Local Trust Checks'
-                  : 'How "Why Safe?" Verifies Genuine Bank Alerts'}
-              </h3>
-              {hasInput && analysis.safeSignals.length > 0 ? (
-                <ul className="grid grid-cols-1 gap-2 text-xs text-emerald-100/90 sm:grid-cols-2">
-                  {analysis.safeSignals.map((sig) => (
-                    <li
-                      key={sig.id}
-                      className="rounded-lg border border-emerald-500/25 bg-[#04110D] p-2.5"
-                    >
-                      <p className="font-semibold text-emerald-200">{sig.label}</p>
-                      <p className="mt-0.5 text-emerald-100/80">{sig.detail}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-xs leading-relaxed text-emerald-100/85 sm:text-sm">
-                  Low-risk messages highlight verified DLT sender headers, official bank or `.gov.in` domains, anti-fraud disclaimers, and absence of urgency traps. Text scanning cannot inspect phone calls or screenshots.
+      {/* Collapsible Raw Character X-Ray Inspector */}
+      {hasInput && (
+        <section
+          aria-label="Raw Character X-Ray Inspector"
+          className="kl-atelier-card rounded-lg"
+        >
+          <button
+            type="button"
+            aria-expanded={xrayOpen}
+            onClick={() => setXrayOpen((prev) => !prev)}
+            className="kl-pressable flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 px-5 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#9B8662]/35 bg-[#282728] text-[#C7A67B]">
+                <Microscope className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#EAE7DF]">
+                  Raw Character &amp; Homoglyph X-Ray Inspector
                 </p>
-              )}
+                <p className="font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+                  {analysis.charAnomalies.length} adversarial code point
+                  {analysis.charAnomalies.length === 1 ? '' : 's'} &middot;{' '}
+                  {nonAsciiInventory.length} non-ASCII total
+                </p>
+              </div>
+            </div>
+            <ChevronDown
+              aria-hidden="true"
+              className={`h-4 w-4 shrink-0 text-[#C7A67B] transition-transform duration-200 ${
+                xrayOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          <div className="kl-accordion-grid" data-open={xrayOpen ? 'true' : 'false'}>
+            <div className="kl-accordion-inner">
+              <div className="border-t border-[#9B8662]/22 p-5">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex rounded border border-[#9B8662]/30 bg-[#141313] p-1">
+                    <button
+                      type="button"
+                      aria-pressed={xrayFilter === 'anomalies'}
+                      onClick={() => setXrayFilter('anomalies')}
+                      className={`kl-pressable cursor-pointer rounded px-3 py-1 font-mono text-[11px] font-medium transition-colors ${
+                        xrayFilter === 'anomalies'
+                          ? 'bg-[#282728] text-[#DFC69B]'
+                          : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
+                      }`}
+                    >
+                      Flagged Anomalies ({analysis.charAnomalies.length})
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={xrayFilter === 'non-ascii'}
+                      onClick={() => setXrayFilter('non-ascii')}
+                      className={`kl-pressable cursor-pointer rounded px-3 py-1 font-mono text-[11px] font-medium transition-colors ${
+                        xrayFilter === 'non-ascii'
+                          ? 'bg-[#282728] text-[#DFC69B]'
+                          : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
+                      }`}
+                    >
+                      All Non-ASCII ({nonAsciiInventory.length})
+                    </button>
+                  </div>
+                </div>
+
+                {displayedAnomalies.length === 0 ? (
+                  <p className="rounded border border-[#9B8662]/20 bg-[#141313] p-3.5 text-xs text-[#B8B2A7]">
+                    No {xrayFilter === 'anomalies' ? 'adversarial Unicode' : 'non-ASCII'} code
+                    points present in the inspected message.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {displayedAnomalies.map((a, idx) => {
+                      const isBenign = a.kind === 'non-ascii';
+                      const isInvisible =
+                        a.kind === 'zwsp' || a.kind === 'bidi' || a.kind === 'control';
+
+                      return (
+                        <div
+                          key={`${a.codePoint}-${a.index}-${idx}`}
+                          className={`rounded border p-3 text-xs ${
+                            isBenign
+                              ? 'border-[#8BA38C]/35 bg-[#172D22]/65'
+                              : 'border-[#C76B53]/45 bg-[#141313]'
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span
+                              className={`font-mono text-xs font-semibold ${
+                                isBenign ? 'text-[#8BA38C]' : 'text-[#D97888]'
+                              }`}
+                            >
+                              {a.codePoint}
+                            </span>
+                            <span className="font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+                              Index {a.index} &middot; {a.kind.toUpperCase()}
+                            </span>
+                          </div>
+                          <p className="mt-1 font-medium text-[#EAE7DF]">{a.name}</p>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                            <span className="rounded border border-[#9B8662]/30 bg-[#282728] px-2 py-0.5 text-[#DFC69B]">
+                              {isInvisible ? '[INVISIBLE CODE POINT]' : `Char: "${a.char}"`}
+                            </span>
+                            {a.looksLike && (
+                              <span className="text-[#CFA681]">
+                                Spoofs ASCII &ldquo;{a.looksLike}&rdquo;
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </section>
       )}
-      {/* Bottom Action Kit CTA Banner */}
-      <section className="flex flex-col justify-between gap-4 rounded-xl border border-[#1E2536] bg-[#0D111A] p-4 sm:flex-row sm:items-center sm:p-5">
-        <div>
-          <h3 className="text-base font-semibold tracking-tight text-zinc-50 sm:text-lg">
-            Suspicious or already lost money? Prepare an official report in 60 seconds.
-          </h3>
-          <p className="mt-1 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-            Organize your 12-digit UTR, bank freeze helpline, and 1930 / cybercrime.gov.in checklist locally.
-          </p>
-        </div>
-        {onNavigateTab && (
-          <button
-            type="button"
-            onClick={() => onNavigateTab('action')}
-            className="kl-pressable inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:w-auto"
-          >
-            <span>Open India Action Kit</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          </button>
-        )}
-      </section>
+
+      {/* Heritage Forest Sanctuary: "Why Safe?" Transparent Legitimacy Signals */}
+      {showWhySafeBanner && (
+        <section
+          aria-label="Why Safe Legitimacy Signals"
+          className="kl-vault-sanctuary rounded-lg p-5 sm:p-6"
+        >
+          <div className="flex items-start gap-3 border-b border-[#8BA38C]/25 pb-3.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#8BA38C]/45 bg-[#214231] text-[#8BA38C]">
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 className="font-serif-display text-lg font-semibold text-[#EAE7DF] sm:text-xl">
+                Why Safe? Verified Legitimate Cues ({analysis.safeSignals.length})
+              </h3>
+              <p className="text-xs text-[#8BA38C]">
+                Positive verification signals confirming absence of coercion or phishing traps.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {analysis.safeSignals.map((sig) => (
+              <div
+                key={sig.id}
+                className="flex items-start gap-2.5 rounded-md border border-[#8BA38C]/30 bg-[#141313]/85 p-3.5 text-xs"
+              >
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8BA38C]" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-[#EAE7DF]">{sig.label}</p>
+                  <p className="mt-1 leading-relaxed text-[#B8B2A7]">{sig.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Preserved Next-Step Action Kit Strip */}
+      {onNavigateTab && (
+        <section
+          aria-label="Next-step Action Kit"
+          className="kl-charcoal-card flex flex-col justify-between gap-4 rounded-lg p-5 sm:flex-row sm:items-center sm:p-6"
+        >
+          <div>
+            <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
+              Need Immediate 1930 Golden Hour Help, Reporting, or Family Alerts?
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#B8B2A7]">
+              Carry this forensic scan into the India Action Kit for an NCRP-ready complaint draft,
+              evidence checklist, and multilingual WhatsApp family warnings.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onNavigateTab('action')}
+              className="kl-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border border-[#DFC69B]/55 bg-[#214231] px-4 py-2 text-xs font-semibold text-[#EAE7DF] hover:border-[#DFC69B] hover:bg-[#284f3b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
+            >
+              <span>Open India Action Kit</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 });
