@@ -1,7 +1,11 @@
 import type {
+  AnalysisResult,
+  AttackStage,
+  AttackStageStatus,
   DemoFileSampleKind,
   FileXrayFlag,
   FileXrayResult,
+  MatchedRule,
   RiskLevel,
 } from '../types';
 import { inspectCharAnomalies } from './charXray';
@@ -968,5 +972,230 @@ export function createDemoFileSample(kind: DemoFileSampleKind): DemoFileSample {
     fileName: 'Sample_Verified_Receipt.pdf',
     mimeType: 'application/pdf',
     bytes: encoder.encode(pdfBody),
+  };
+}
+
+/**
+ * Returns an idle `AnalysisResult` placeholder when File / APK X-Ray mode is active without a file.
+ */
+export function createIdleFileAnalysis(): AnalysisResult {
+  return {
+    score: 0,
+    level: 'safe',
+    latencyMs: 0,
+    matchedRules: [],
+    highlights: [],
+    urls: [],
+    charAnomalies: [],
+    safeSignals: [],
+    attackPath: [
+      {
+        id: 'lure-channel',
+        step: 1,
+        title: 'Lure & Channel',
+        description: 'Awaiting local file or APK buffer to inspect filename masquerading.',
+        status: 'clear',
+        matchedRules: [],
+      },
+      {
+        id: 'deception-layer',
+        step: 2,
+        title: 'Deception Layer',
+        description: 'Checking magic-byte signature alignment and BiDi filename spoofing.',
+        status: 'clear',
+        matchedRules: [],
+      },
+      {
+        id: 'delivery-vector',
+        step: 3,
+        title: 'Delivery Vector',
+        description: 'Inspecting container structure and ZIP Central Directory entries.',
+        status: 'clear',
+        matchedRules: [],
+      },
+      {
+        id: 'payload-action',
+        step: 4,
+        title: 'Payload / Action',
+        description: 'Detecting Android APK internals, PE/ELF headers, or nested executables.',
+        status: 'clear',
+        matchedRules: [],
+      },
+      {
+        id: 'impact-defense',
+        step: 5,
+        title: 'Impact & Defense',
+        description: 'Local file triage ready; drop a file or pick a synthetic specimen.',
+        status: 'clear',
+        matchedRules: [],
+      },
+    ],
+    summary: 'Drop a local file or select a synthetic specimen in File / APK X-Ray to inspect it locally.',
+    inspectionLimited: false,
+  };
+}
+
+/**
+ * Maps an offline `FileXrayResult` into an `AnalysisResult` so Tab 2 (3D Attack Path)
+ * and Tab 4 (India Action Kit) reflect file scans synchronously without stale message data.
+ */
+export function mapFileResultToAnalysis(fileResult: FileXrayResult): AnalysisResult {
+  const hasFlag = (ids: string[]) => fileResult.flags.some((f) => ids.includes(f.id));
+  const collectIds = (ids: string[]) =>
+    fileResult.flags.filter((f) => ids.includes(f.id)).map((f) => f.id);
+
+  const stage1Rules = collectIds([
+    'DOUBLE_EXTENSION_MASQUERADE',
+    'FILENAME_UNICODE_SPOOF',
+    'SIDELOAD_APK_EXTENSION',
+    'SCRIPT_PAYLOAD_HEADER',
+  ]);
+  const stage1Status: AttackStageStatus =
+    fileResult.isDoubleExtension || hasFlag(['FILENAME_UNICODE_SPOOF'])
+      ? 'critical'
+      : stage1Rules.length > 0
+        ? 'triggered'
+        : 'clear';
+
+  const stage2Rules = collectIds([
+    'MAGIC_EXTENSION_MISMATCH',
+    'DOUBLE_EXTENSION_MASQUERADE',
+    'FILENAME_UNICODE_SPOOF',
+  ]);
+  const stage2Status: AttackStageStatus =
+    fileResult.isExtensionMismatch || fileResult.isDoubleExtension || hasFlag(['FILENAME_UNICODE_SPOOF'])
+      ? 'critical'
+      : 'clear';
+
+  const stage3Rules = collectIds([
+    'ANDROID_APK_INTERNALS',
+    'SIDELOAD_APK_EXTENSION',
+    'NATIVE_EXECUTABLE_BINARY',
+    'ZIP_NESTED_EXECUTABLE',
+    'ARCHIVE_CONTAINER_CAUTION',
+    'SCRIPT_PAYLOAD_HEADER',
+    'LOCAL_SIZE_CAP_NOTICE',
+  ]);
+  const stage3Status: AttackStageStatus =
+    hasFlag(['ANDROID_APK_INTERNALS', 'NATIVE_EXECUTABLE_BINARY', 'ZIP_NESTED_EXECUTABLE'])
+      ? 'critical'
+      : stage3Rules.length > 0
+        ? 'triggered'
+        : 'clear';
+
+  const stage4Rules = collectIds([
+    'ANDROID_APK_INTERNALS',
+    'NATIVE_EXECUTABLE_BINARY',
+    'ZIP_NESTED_EXECUTABLE',
+    'SCRIPT_PAYLOAD_HEADER',
+    'SIDELOAD_APK_EXTENSION',
+  ]);
+  const stage4Status: AttackStageStatus =
+    hasFlag(['ANDROID_APK_INTERNALS', 'NATIVE_EXECUTABLE_BINARY', 'ZIP_NESTED_EXECUTABLE'])
+      ? 'critical'
+      : stage4Rules.length > 0
+        ? 'triggered'
+        : 'clear';
+
+  const stage5Rules = fileResult.flags.map((f) => f.id);
+  const stage5Status: AttackStageStatus =
+    fileResult.riskScore >= 75
+      ? 'critical'
+      : fileResult.riskScore >= 25 || fileResult.inspectionLimited
+        ? 'triggered'
+        : 'clear';
+
+  const attackPath: AttackStage[] = [
+    {
+      id: 'lure-channel',
+      step: 1,
+      title: 'Lure & Channel',
+      description:
+        stage1Rules.length > 0
+          ? `Filename "${fileResult.fileName}" exhibits masquerading, BiDi override, or sideload naming lure.`
+          : `Filename "${fileResult.fileName}" shows no double-extension or filename Unicode lure.`,
+      status: stage1Status,
+      matchedRules: stage1Rules,
+    },
+    {
+      id: 'deception-layer',
+      step: 2,
+      title: 'Deception Layer',
+      description:
+        stage2Rules.length > 0
+          ? `Extension (${fileResult.reportedExtension || 'none'}) conflicts with detected ${fileResult.detectedType} signature.`
+          : `Header magic bytes align with claimed extension (${fileResult.reportedExtension || fileResult.detectedType}).`,
+      status: stage2Status,
+      matchedRules: stage2Rules,
+    },
+    {
+      id: 'delivery-vector',
+      step: 3,
+      title: 'Delivery Vector',
+      description:
+        stage3Rules.length > 0
+          ? `Detected ${fileResult.detectedType} delivery container${fileResult.apkMarkersFound.length > 0 ? ` (${fileResult.apkMarkersFound.slice(0, 3).join(', ')})` : ''}.`
+          : `Standard non-executable container (${fileResult.detectedType}) with no archive execution markers.`,
+      status: stage3Status,
+      matchedRules: stage3Rules,
+    },
+    {
+      id: 'payload-action',
+      step: 4,
+      title: 'Payload / Action',
+      description:
+        stage4Rules.length > 0
+          ? 'Executable runtime payload capable of Android OTP interception, native code execution, or script execution.'
+          : 'No Android DEX/manifest, native PE/ELF binary, or nested archive executables found locally.',
+      status: stage4Status,
+      matchedRules: stage4Rules,
+    },
+    {
+      id: 'impact-defense',
+      step: 5,
+      title: 'Impact & Defense',
+      description: fileResult.inspectionLimited
+        ? 'Inspection limited above 25 MB cap; deep archive parsing and SHA-256 hashing skipped.'
+        : stage5Status === 'critical'
+          ? 'High-risk file payload flagged locally before execution; do not install or open.'
+          : stage5Status === 'triggered'
+            ? 'Low-confidence file signals observed; verify sender authenticity before opening.'
+            : 'No known file anomalies matched local signatures; verify sender via official channels.',
+      status: stage5Status,
+      matchedRules: stage5Rules,
+    },
+  ];
+
+  const matchedRules: MatchedRule[] = fileResult.flags.map((flag) => ({
+    ruleId: flag.id,
+    name: flag.title,
+    category: flag.id.includes('APK') || flag.id.includes('EXECUTABLE') ? 'remote_access' : 'obfuscation',
+    weight: flag.severity === 'critical' ? 45 : flag.severity === 'suspicious' ? 30 : 15,
+    scoreContribution: flag.severity === 'critical' ? 45 : flag.severity === 'suspicious' ? 30 : 15,
+    matchedText: [fileResult.fileName],
+    reason: flag.detail,
+    indianContext:
+      'Indian fraudsters circulate disguised .pdf.apk and .pdf.exe attachments on WhatsApp under fake RTO e-Challan, KYC, and wedding-invite lures.',
+  }));
+
+  const summary = fileResult.inspectionLimited
+    ? `Inspection limited (${fileResult.riskScore}/100) for "${fileResult.fileName}": ${fileResult.inspectionLimitReason ?? 'exceeded local 25 MB deep-scan cap'}`
+    : fileResult.flags.length > 0
+      ? `File X-Ray (${fileResult.riskScore}/100) flagged ${fileResult.flags.length} indicator(s) on "${fileResult.fileName}" (${fileResult.detectedType}).`
+      : `No known file anomalies (${fileResult.riskScore}/100) for "${fileResult.fileName}" (${fileResult.detectedType}). Local header triage only.`;
+
+  return {
+    score: fileResult.riskScore,
+    level: fileResult.level,
+    latencyMs: fileResult.latencyMs,
+    matchedRules,
+    highlights: [],
+    urls: [],
+    charAnomalies: [],
+    safeSignals: [],
+    attackPath,
+    summary,
+    inspectionLimited: fileResult.inspectionLimited,
+    inspectionLimitReason: fileResult.inspectionLimitReason,
   };
 }

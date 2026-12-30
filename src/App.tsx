@@ -1,12 +1,23 @@
 import { Suspense, lazy, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { PhoneCall, Radar, Shield, SlidersHorizontal } from 'lucide-react';
-import { analyzeMessage } from './engine';
+import {
+  analyzeMessage,
+  createIdleFileAnalysis,
+  getTrustLevelLabel,
+  mapFileResultToAnalysis,
+} from './engine';
 import { PrivacyBadge } from './components/PrivacyBadge';
 import { ScannerLab } from './components/ScannerLab';
 import { RulesEvalLab } from './components/RulesEvalLab';
 import { IndiaActionKit } from './components/IndiaActionKit';
 import defaultScamRules from './data/rules';
-import type { AppTab, RiskLevel, ScamRule } from './types';
+import type {
+  ActiveScanSource,
+  AppTab,
+  FileXrayResult,
+  RiskLevel,
+  ScamRule,
+} from './types';
 
 const loadThreatScene = () => import('./components/ThreatScene');
 const ThreatScene = lazy(loadThreatScene);
@@ -29,28 +40,21 @@ const TABS: TabConfig[] = [
   { id: 'action', label: 'India Action Kit', shortLabel: 'Action Kit', icon: PhoneCall },
 ];
 
-const RISK_STYLES: Record<
-  RiskLevel,
-  { badge: string; label: string; dot: string }
-> = {
+const RISK_STYLES: Record<RiskLevel, { badge: string; dot: string }> = {
   safe: {
     badge: 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]',
-    label: 'SAFE',
     dot: 'bg-[#8BA38C]',
   },
   caution: {
     badge: 'border-[#CFA681]/45 bg-[#282728] text-[#CFA681]',
-    label: 'CAUTION',
     dot: 'bg-[#CFA681]',
   },
   suspicious: {
     badge: 'border-[#C76B53]/55 bg-[#6D3628]/70 text-[#EAE7DF]',
-    label: 'SUSPICIOUS',
     dot: 'bg-[#C76B53]',
   },
   critical: {
     badge: 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]',
-    label: 'CRITICAL',
     dot: 'bg-[#D97888]',
   },
 };
@@ -58,12 +62,7 @@ const RISK_STYLES: Record<
 function KavachShieldMark() {
   return (
     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#9B8662]/50 bg-[#214231] shadow-[inset_0_1px_0_rgba(223,198,155,0.22)]">
-      <svg
-        viewBox="0 0 36 36"
-        className="h-6 w-6"
-        fill="none"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" aria-hidden="true">
         <path
           d="M18 3.25L6.25 7.8V16.8C6.25 24.1 11.2 30.35 18 32.75C24.8 30.35 29.75 24.1 29.75 16.8V7.8L18 3.25Z"
           fill="#172D22"
@@ -109,16 +108,25 @@ function ThreatSceneSkeleton() {
 
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('scanner');
+  const [scannerMode, setScannerMode] = useState<ActiveScanSource>('message');
   const [inputText, setInputText] = useState<string>('');
+  const [fileResult, setFileResult] = useState<FileXrayResult | null>(null);
   const [activeRules, setActiveRules] = useState<ScamRule[]>(defaultScamRules);
 
   const deferredInputText = useDeferredValue(inputText);
   const deferredRules = useDeferredValue(activeRules);
 
-  const analysisResult = useMemo(
+  const messageAnalysis = useMemo(
     () => analyzeMessage(deferredInputText, deferredRules),
     [deferredInputText, deferredRules]
   );
+
+  const fileAnalysis = useMemo(
+    () => (fileResult ? mapFileResultToAnalysis(fileResult) : createIdleFileAnalysis()),
+    [fileResult]
+  );
+
+  const activeAnalysis = scannerMode === 'file' ? fileAnalysis : messageAnalysis;
 
   const enabledRuleCount = useMemo(
     () => activeRules.filter((rule) => rule.enabled).length,
@@ -148,10 +156,36 @@ export function App() {
 
   const handleLoadInScanner = useCallback((text: string) => {
     setInputText(text);
+    setScannerMode('message');
     setActiveTab('scanner');
   }, []);
 
-  const riskStyle = RISK_STYLES[analysisResult.level];
+  const isFileStandby = scannerMode === 'file' && fileResult === null;
+  const riskLabel = isFileStandby
+    ? 'AWAITING FILE'
+    : getTrustLevelLabel(activeAnalysis.level, activeAnalysis.inspectionLimited);
+
+  const pillColors = isFileStandby
+    ? {
+        badge: 'border-[#9B8662]/45 bg-[#282728] text-[#B8B2A7]',
+        dot: 'bg-[#9B8662]',
+      }
+    : activeAnalysis.inspectionLimited && activeAnalysis.level === 'safe'
+      ? {
+          badge: 'border-[#CFA681]/55 bg-[#282728] text-[#CFA681]',
+          dot: 'bg-[#CFA681]',
+        }
+      : RISK_STYLES[activeAnalysis.level];
+
+  const headerPillText = isFileStandby
+    ? 'File X-Ray: Standby'
+    : scannerMode === 'file'
+      ? `File: ${activeAnalysis.score}/100`
+      : `Score: ${activeAnalysis.score}/100`;
+
+  const mobilePillText = isFileStandby
+    ? 'File X-Ray · Standby'
+    : `${activeAnalysis.score}/100 · ${riskLabel}`;
 
   return (
     <div className="relative flex min-h-screen flex-col text-[#EAE7DF]">
@@ -164,14 +198,14 @@ export function App() {
 
       {/* Atelier Sticky Global Header */}
       <header className="sticky top-0 z-40 border-b border-[#9B8662]/30 bg-[#141313]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3 py-3 sm:gap-3 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <KavachShieldMark />
             <div className="min-w-0">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <span
                   translate="no"
-                  className="font-serif-display truncate text-xl font-semibold tracking-tight text-[#EAE7DF] sm:text-2xl"
+                  className="font-serif-display truncate text-lg font-semibold tracking-tight text-[#EAE7DF] sm:text-2xl"
                 >
                   KavachLens
                 </span>
@@ -179,7 +213,7 @@ export function App() {
                   v1.0 OFFLINE
                 </span>
               </div>
-              <p className="truncate text-xs tracking-wide text-[#B8B2A7]">
+              <p className="truncate text-[11px] tracking-wide text-[#B8B2A7] sm:text-xs">
                 <span className="sm:hidden">Offline Scam Shield</span>
                 <span className="hidden sm:inline">Private Client-Side Indian Scam Shield</span>
               </p>
@@ -187,7 +221,7 @@ export function App() {
           </div>
 
           <PrivacyBadge
-            lastLatencyMs={analysisResult.latencyMs}
+            lastLatencyMs={activeAnalysis.latencyMs}
             activeRuleCount={enabledRuleCount}
           />
         </div>
@@ -208,9 +242,7 @@ export function App() {
                     onMouseEnter={isVisualizer ? preloadThreatScene : undefined}
                     onFocus={isVisualizer ? preloadThreatScene : undefined}
                     className={`kl-pressable relative inline-flex min-h-[46px] cursor-pointer items-center gap-2 px-4 py-2 text-xs font-medium tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
-                      isActive
-                        ? 'text-[#DFC69B]'
-                        : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
+                      isActive ? 'text-[#DFC69B]' : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
                     }`}
                   >
                     <Icon
@@ -233,17 +265,21 @@ export function App() {
 
             <div className="flex items-center gap-2.5 text-xs">
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-medium tabular-nums ${riskStyle.badge}`}
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-medium tabular-nums ${pillColors.badge}`}
               >
-                <span className={`h-1.5 w-1.5 rounded-full ${riskStyle.dot}`} aria-hidden="true" />
-                <span>Score: {analysisResult.score}/100</span>
-                <span className="opacity-50" aria-hidden="true">
-                  &middot;
-                </span>
-                <span>{riskStyle.label}</span>
+                <span className={`h-1.5 w-1.5 rounded-full ${pillColors.dot}`} aria-hidden="true" />
+                <span>{headerPillText}</span>
+                {!isFileStandby && (
+                  <>
+                    <span className="opacity-50" aria-hidden="true">
+                      &middot;
+                    </span>
+                    <span>{riskLabel}</span>
+                  </>
+                )}
               </div>
               <div className="rounded-full border border-[#9B8662]/30 bg-[#141313] px-3 py-1 font-mono text-xs text-[#B8B2A7] tabular-nums">
-                {analysisResult.latencyMs.toFixed(2)} ms
+                {activeAnalysis.latencyMs.toFixed(2)} ms
               </div>
             </div>
           </div>
@@ -254,15 +290,16 @@ export function App() {
       <div className="border-b border-[#9B8662]/20 bg-[#1D1C1C] px-3 py-2 md:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 text-xs">
           <div
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${riskStyle.badge}`}
+            className={`inline-flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${pillColors.badge}`}
           >
-            <span className={`h-1.5 w-1.5 rounded-full ${riskStyle.dot}`} aria-hidden="true" />
-            <span>
-              {analysisResult.score}/100 &middot; {riskStyle.label}
-            </span>
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${pillColors.dot}`}
+              aria-hidden="true"
+            />
+            <span className="truncate">{mobilePillText}</span>
           </div>
-          <span className="font-mono text-[11px] text-[#B8B2A7] tabular-nums">
-            {analysisResult.latencyMs.toFixed(2)} ms &middot; Offline Engine
+          <span className="shrink-0 font-mono text-[11px] text-[#B8B2A7] tabular-nums">
+            {activeAnalysis.latencyMs.toFixed(2)} ms
           </span>
         </div>
       </div>
@@ -277,8 +314,12 @@ export function App() {
             <ScannerLab
               inputText={inputText}
               onInputChange={setInputText}
-              analysis={analysisResult}
+              analysis={messageAnalysis}
               rules={activeRules}
+              scannerMode={scannerMode}
+              onScannerModeChange={setScannerMode}
+              fileResult={fileResult}
+              onFileResultChange={setFileResult}
               onNavigateTab={setActiveTab}
             />
           )}
@@ -286,8 +327,10 @@ export function App() {
           {activeTab === 'visualizer' && (
             <Suspense fallback={<ThreatSceneSkeleton />}>
               <ThreatScene
-                result={analysisResult}
+                analysis={activeAnalysis}
                 inputText={inputText}
+                scanSource={scannerMode}
+                fileResult={fileResult}
                 onNavigateTab={setActiveTab}
               />
             </Suspense>
@@ -305,7 +348,12 @@ export function App() {
           )}
 
           {activeTab === 'action' && (
-            <IndiaActionKit analysis={analysisResult} inputText={inputText} />
+            <IndiaActionKit
+              analysis={activeAnalysis}
+              inputText={inputText}
+              scanSource={scannerMode}
+              fileResult={fileResult}
+            />
           )}
         </div>
       </main>

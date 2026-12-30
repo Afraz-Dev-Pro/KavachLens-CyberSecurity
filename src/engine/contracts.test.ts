@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import datasetJson from '../data/dataset.json';
+import holdoutDatasetJson from '../data/holdoutDataset.json';
 import { FAILURE_CASES } from '../data/failureCases';
 import { SCAM_RULES } from '../data/rules';
 import { SAFETY_RESOURCES } from '../data/safetyResources';
-import { analyzeMessage, evaluateDataset } from './analyzer';
+import { HIGH_IMPACT_CATEGORIES, analyzeMessage, evaluateDataset } from './analyzer';
 import type { DatasetSample } from '../types';
 
 describe('integrated Phase 4 contracts and dataset evaluation', () => {
@@ -26,15 +27,28 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
         ).not.toThrow();
       }
     }
+
+    expect(HIGH_IMPACT_CATEGORIES.has('authority')).toBe(true);
+    expect(HIGH_IMPACT_CATEGORIES.has('upi_payment')).toBe(true);
   });
 
-  it('validates the 60-sample anonymized dataset, failure cases, and safety resources', () => {
+  it('validates the 60-sample dev dataset, 36-sample disjoint holdout dataset, failure cases, and safety resources', () => {
     const dataset = datasetJson as DatasetSample[];
+    const holdout = holdoutDatasetJson as DatasetSample[];
+
     expect(dataset).toHaveLength(60);
     expect(dataset.filter((s) => s.label === 'scam')).toHaveLength(40);
     expect(dataset.filter((s) => s.label === 'legit')).toHaveLength(20);
 
-    for (const sample of dataset) {
+    expect(holdout).toHaveLength(36);
+    expect(holdout.filter((s) => s.label === 'scam')).toHaveLength(24);
+    expect(holdout.filter((s) => s.label === 'legit')).toHaveLength(12);
+
+    const devTexts = new Set(dataset.map((s) => s.text.trim()));
+    const holdoutLangs = new Set(holdout.map((s) => s.language));
+    expect(holdoutLangs).toEqual(new Set(['EN', 'HI', 'Hinglish']));
+
+    for (const sample of [...dataset, ...holdout]) {
       expect(sample.id.length).toBeGreaterThan(0);
       expect(['SMS', 'WhatsApp', 'UPI', 'Email', 'Call']).toContain(sample.channel);
       expect(sample.text.trim().length).toBeGreaterThan(0);
@@ -42,20 +56,28 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
       expect(sample.text).not.toMatch(/(?<!\d)[6-9]\d{9}(?!\d)/);
     }
 
+    for (const sample of holdout) {
+      expect(devTexts.has(sample.text.trim())).toBe(false);
+    }
+
     expect(FAILURE_CASES.length).toBeGreaterThanOrEqual(4);
     expect(SAFETY_RESOURCES.length).toBeGreaterThanOrEqual(5);
   });
 
-  it('achieves strong evaluation metrics across the 60-sample dataset', () => {
+  it('achieves strong evaluation metrics across the 60-sample dev dataset and evaluates holdout cleanly', () => {
     const dataset = datasetJson as DatasetSample[];
-    const metrics = evaluateDataset(dataset, SCAM_RULES);
+    const holdout = holdoutDatasetJson as DatasetSample[];
 
-    expect(metrics.confusionMatrix.tp).toBeGreaterThanOrEqual(35);
-    expect(metrics.confusionMatrix.fp).toBe(0);
+    const metrics = evaluateDataset(dataset, SCAM_RULES, 50);
+    expect(metrics.confusionMatrix).toEqual({ tp: 37, fp: 0, tn: 20, fn: 3 });
     expect(metrics.precision).toBeGreaterThanOrEqual(0.95);
     expect(metrics.recall).toBeGreaterThanOrEqual(0.88);
     expect(metrics.falsePositiveRate).toBe(0);
     expect(metrics.avgLatencyMs).toBeLessThan(15);
+
+    const holdoutMetrics = evaluateDataset(holdout, SCAM_RULES, 50);
+    expect(holdoutMetrics.perSampleResults).toHaveLength(36);
+    expect(holdoutMetrics.confusionMatrix.fp).toBe(0);
 
     const legit1 = analyzeMessage(dataset.find((s) => s.id === 'LEGIT_002')!.text, SCAM_RULES);
     expect(legit1.level).toBe('safe');

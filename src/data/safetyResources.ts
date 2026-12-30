@@ -1,4 +1,5 @@
-import type { AlertLanguage, SafetyResource } from '../types';
+import { getTrustLevelLabel } from '../engine/trustLabels';
+import type { AlertLanguage, RiskLevel, SafetyResource } from '../types';
 
 export interface EvidenceItem {
   id: string;
@@ -7,20 +8,30 @@ export interface EvidenceItem {
   requiredForLoss: boolean;
 }
 
+export interface FileIncidentEvidence {
+  fileName: string;
+  sha256: string;
+  detectedType: string;
+  sizeBytes: number;
+  flags: string[];
+}
+
 export interface SafetyAlertTemplate {
   lang: AlertLanguage;
   label: string;
   build: (params: {
     category: string;
     riskScore: number;
-    riskLevel: string;
+    riskLevel: RiskLevel;
+    inspectionLimited?: boolean;
     summaryLine: string;
     primaryUrl?: string;
+    fileEvidence?: FileIncidentEvidence | null;
   }) => string;
 }
 
 export interface ComplaintFormInput {
-  triageMode: 'loss' | 'no-loss';
+  triageMode: 'loss' | 'no-loss' | 'pending';
   dateTime: string;
   suspectContact: string;
   amountInr: string;
@@ -28,10 +39,12 @@ export interface ComplaintFormInput {
   bankOrApp: string;
   category: string;
   riskScore: number;
-  riskLevel: string;
+  riskLevel: RiskLevel;
+  inspectionLimited?: boolean;
   summaryLine: string;
   originalMessage: string;
   primaryUrl?: string;
+  fileEvidence?: FileIncidentEvidence | null;
 }
 
 export const SAFETY_RESOURCES: SafetyResource[] = [
@@ -184,35 +197,47 @@ export const GOLDEN_SAFETY_RULES: string[] = [
 
 function defangForAlert(url?: string): string {
   if (!url) return '';
-  return url.replace(/\./g, '[.]');
+  return url.replace(/\[\.\]|\./g, '[.]');
 }
 
 export const FAMILY_ALERT_TEMPLATES: Record<AlertLanguage, SafetyAlertTemplate> = {
   en: {
     lang: 'en',
     label: 'EN',
-    build: ({ category, riskScore, riskLevel, summaryLine, primaryUrl }) => {
+    build: ({ category, riskScore, riskLevel, inspectionLimited, summaryLine, primaryUrl, fileEvidence }) => {
       const defanged = defangForAlert(primaryUrl);
       const linkLine = defanged ? `\nSuspicious link (DO NOT OPEN): ${defanged}` : '';
-      return `⚠️ KavachLens Scam Alert\nType: ${category}\nRisk: ${riskScore}/100 (${riskLevel.toUpperCase()})\n\n${summaryLine}${linkLine}\n\nPlease DO NOT click links, share OTP/UPI PIN, or scan QR codes to receive money.\nIf money is lost: Call 1930 immediately and report at cybercrime.gov.in.\nNo money lost: Report the sender on Chakshu (sancharsaathi.gov.in/sfc).`;
+      const fileLine = fileEvidence
+        ? `\nSuspicious attachment (DO NOT OPEN): ${fileEvidence.fileName} (${fileEvidence.detectedType}${fileEvidence.sha256 ? `, SHA-256 ${fileEvidence.sha256.slice(0, 16)}...` : ''})`
+        : '';
+      const tierLabel = getTrustLevelLabel(riskLevel, inspectionLimited);
+      return `⚠️ KavachLens Scam Alert\nType: ${category}\nAssessment: ${riskScore}/100 (${tierLabel})\n\n${summaryLine}${linkLine}${fileLine}\n\nPlease DO NOT click unknown links, install .apk files, share OTP/UPI PIN, or scan QR codes to receive money.\nIf money is lost: Call 1930 immediately and report at cybercrime.gov.in.\nNo money lost: Report the sender on Chakshu (sancharsaathi.gov.in/sfc).`;
     },
   },
   hi: {
     lang: 'hi',
     label: 'हिन्दी',
-    build: ({ category, riskScore, riskLevel, summaryLine, primaryUrl }) => {
+    build: ({ category, riskScore, riskLevel, inspectionLimited, summaryLine, primaryUrl, fileEvidence }) => {
       const defanged = defangForAlert(primaryUrl);
       const linkLine = defanged ? `\nसंदिग्ध लिंक (बिल्कुल न खोलें): ${defanged}` : '';
-      return `⚠️ KavachLens साइबर फ्रॉड चेतावनी\nप्रकार: ${category}\nजोखिम स्तर: ${riskScore}/100 (${riskLevel.toUpperCase()})\n\n${summaryLine}${linkLine}\n\nकृपया किसी लिंक पर क्लिक न करें, OTP/UPI PIN साझा न करें और पैसे "पाने" के लिए QR कोड स्कैन न करें।\nयदि पैसे कट गए हों: तुरंत 1930 पर कॉल करें और cybercrime.gov.in पर शिकायत दर्ज करें।\nयदि पैसे नहीं कटे हैं: चक्षु (sancharsaathi.gov.in/sfc) पर रिपोर्ट करें।`;
+      const fileLine = fileEvidence
+        ? `\nसंदिग्ध फ़ाइल (बिल्कुल न खोलें): ${fileEvidence.fileName} (${fileEvidence.detectedType})`
+        : '';
+      const tierLabel = getTrustLevelLabel(riskLevel, inspectionLimited);
+      return `⚠️ KavachLens साइबर फ्रॉड चेतावनी\nप्रकार: ${category}\nजोखिम स्तर: ${riskScore}/100 (${tierLabel})\n\n${summaryLine}${linkLine}${fileLine}\n\nकृपया किसी संदिग्ध लिंक पर क्लिक न करें, अज्ञात .apk फ़ाइल इंस्टॉल न करें, OTP/UPI PIN साझा न करें और पैसे "पाने" के लिए QR कोड स्कैन न करें।\nयदि पैसे कट गए हों: तुरंत 1930 पर कॉल करें और cybercrime.gov.in पर शिकायत दर्ज करें।\nयदि पैसे नहीं कटे हैं: चक्षु (sancharsaathi.gov.in/sfc) पर रिपोर्ट करें।`;
     },
   },
   hinglish: {
     lang: 'hinglish',
     label: 'Hinglish',
-    build: ({ category, riskScore, riskLevel, summaryLine, primaryUrl }) => {
+    build: ({ category, riskScore, riskLevel, inspectionLimited, summaryLine, primaryUrl, fileEvidence }) => {
       const defanged = defangForAlert(primaryUrl);
       const linkLine = defanged ? `\nSuspicious link (OPEN MAT KAREIN): ${defanged}` : '';
-      return `⚠️ KavachLens Scam Alert\nType: ${category}\nRisk: ${riskScore}/100 (${riskLevel.toUpperCase()})\n\n${summaryLine}${linkLine}\n\nPlease kisi bhi unknown link pe click mat karein, OTP/UPI PIN share mat karein, aur refund ke liye QR scan mat karein.\nAgar paise kat gaye hain: turant 1930 pe call karein aur cybercrime.gov.in pe complaint karein.\nAgar paise nahi kate hain: Chakshu (sancharsaathi.gov.in/sfc) pe report karein.`;
+      const fileLine = fileEvidence
+        ? `\nSuspicious file (OPEN MAT KAREIN): ${fileEvidence.fileName} (${fileEvidence.detectedType})`
+        : '';
+      const tierLabel = getTrustLevelLabel(riskLevel, inspectionLimited);
+      return `⚠️ KavachLens Scam Alert\nType: ${category}\nAssessment: ${riskScore}/100 (${tierLabel})\n\n${summaryLine}${linkLine}${fileLine}\n\nPlease kisi bhi unknown link pe click mat karein, .apk file install mat karein, OTP/UPI PIN share mat karein, aur refund ke liye QR scan mat karein.\nAgar paise kat gaye hain: turant 1930 pe call karein aur cybercrime.gov.in pe complaint karein.\nAgar paise nahi kate hain: Chakshu (sancharsaathi.gov.in/sfc) pe report karein.`;
     },
   },
 };
@@ -220,7 +245,7 @@ export const FAMILY_ALERT_TEMPLATES: Record<AlertLanguage, SafetyAlertTemplate> 
 export function sanitizeForNcrpPortal(text: string): string {
   const defang = (value: string) => value
     .replace(/^https?:\/\//i, (scheme) => scheme.toLowerCase().startsWith('https') ? 'hxxps://' : 'hxxp://')
-    .replace(/\./g, '[.]');
+    .replace(/\[\.\]|\./g, '[.]');
   return text
     .replace(/(?:https?:\/\/|hxxps?:\/\/)[^\s<>"']+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi, (url) => defang(url))
     .replace(/@/g, ' at ')
@@ -241,13 +266,17 @@ export function buildComplaintSummary(
   const modeLabel =
     data.triageMode === 'loss'
       ? 'Financial loss already occurred (urgent freeze request)'
-      : 'Suspected fraud attempt (no money lost yet)';
+      : data.triageMode === 'pending'
+        ? 'Triage pending — confirm whether any funds were debited'
+        : 'Preventive report (no financial debit reported)';
+
+  const tierLabel = getTrustLevelLabel(data.riskLevel, data.inspectionLimited);
 
   const lines: string[] = [
     'Cyber Crime Incident Summary (Prepared locally via KavachLens)',
     `Status: ${modeLabel}`,
     `Suspected Category: ${data.category || 'Suspected Online Fraud'}`,
-    `Local Risk Assessment: ${data.riskScore}/100 (${data.riskLevel.toUpperCase()})`,
+    `Local Heuristic Triage: ${data.riskScore}/100 (${tierLabel})`,
     `Date and Time: ${data.dateTime.trim() || 'To be confirmed'}`,
     `Suspect Phone / UPI / Handle: ${data.suspectContact.trim() || 'See attached screenshot'}`,
   ];
@@ -258,11 +287,23 @@ export function buildComplaintSummary(
     lines.push(`Bank / UPI App: ${data.bankOrApp.trim() || 'To be added'}`);
   }
 
+  if (data.fileEvidence) {
+    lines.push(
+      `Inspected File: ${data.fileEvidence.fileName} (${data.fileEvidence.sizeBytes} bytes, ${data.fileEvidence.detectedType})`
+    );
+    lines.push(
+      `File SHA-256: ${data.fileEvidence.sha256 || 'Not computed (exceeded 25 MB local cap)'}`
+    );
+    lines.push(
+      `File Flags: ${data.fileEvidence.flags.length > 0 ? data.fileEvidence.flags.join('; ') : 'None flagged locally'}`
+    );
+  }
+
   lines.push(`Suspicious URL (defanged): ${safeUrl}`);
   lines.push(`Assessment Summary: ${data.summaryLine}`);
 
   const trimmedOriginal = data.originalMessage.trim();
-  if (trimmedOriginal) {
+  if (trimmedOriginal && !data.fileEvidence) {
     const processedOriginal = options.ncrpSafe
       ? sanitizeForNcrpPortal(trimmedOriginal)
       : trimmedOriginal;
@@ -291,7 +332,12 @@ export function buildWhatsAppShareUrl(message: string): string {
 }
 
 export function downloadTextReport(filename: string, content: string, ncrpSafe: boolean): void {
-  const report = ncrpSafe ? sanitizeForNcrpPortal(content) : content;
+  const report = ncrpSafe
+    ? content
+        .split('\n')
+        .map((line) => sanitizeForNcrpPortal(line))
+        .join('\n')
+    : content;
   const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');

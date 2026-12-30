@@ -14,12 +14,19 @@ import {
   XCircle,
 } from 'lucide-react';
 import datasetJson from '../data/dataset.json';
+import holdoutDatasetJson from '../data/holdoutDataset.json';
 import failureCases from '../data/failureCases';
 import defaultCatalogRules from '../data/rules';
-import { analyzeMessage } from '../engine/index';
+import {
+  analyzeMessage,
+  evaluateDataset,
+  HIGH_IMPACT_CATEGORIES,
+  SCORING_MODEL,
+} from '../engine/index';
 import type {
-  AnalysisResult,
+  DatasetLanguage,
   DatasetSample,
+  EvalMetrics,
   FailureCase,
   RulesEvalLabProps,
   ScamRule,
@@ -27,24 +34,32 @@ import type {
 
 type MatrixQuadrant = 'TP' | 'FP' | 'FN' | 'TN';
 type MatrixFilter = 'all' | MatrixQuadrant;
+type BenchmarkSplit = 'dev' | 'holdout';
 
 interface SampleEvaluation {
   sample: DatasetSample;
-  result: AnalysisResult;
   predictedScam: boolean;
+  score: number;
+  matchedRuleIds: string[];
   quadrant: MatrixQuadrant;
 }
 
-const DATASET = datasetJson as DatasetSample[];
-const FAILURES = failureCases as FailureCase[];
-const DEFAULT_THRESHOLD = 50;
+interface SliceMetricsRow {
+  key: string;
+  total: number;
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
+  precision: number;
+  recall: number;
+}
 
-const HIGH_IMPACT_CATEGORIES = new Set<string>([
-  'upi_payment',
-  'remote_access',
-  'credential_harvest',
-  'link_deception',
-]);
+const DEV_DATASET = datasetJson as DatasetSample[];
+const HOLDOUT_DATASET = holdoutDatasetJson as DatasetSample[];
+const FAILURES = failureCases as FailureCase[];
+const DEFAULT_THRESHOLD = SCORING_MODEL.defaultCutoff;
+const LANGUAGE_ORDER: DatasetLanguage[] = ['EN', 'HI', 'Hinglish'];
 
 const CATEGORY_LABELS: Record<string, string> = {
   urgency: 'Urgency & Fear',
@@ -56,7 +71,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   remote_access: 'Remote APK / RAT',
   reward_lure: 'Lottery / Reward',
   obfuscation: 'Unicode / ZWSP',
-  safe_context: 'Safe Context',
+  safe_context: 'Routine Alert Cues',
 };
 
 const QUADRANT_META: Record<
@@ -101,13 +116,62 @@ const QUADRANT_META: Record<
   TN: {
     code: 'TN',
     label: 'True Negative',
-    subtitle: 'Legit alert cleared',
+    subtitle: 'Routine alert below cutoff',
     pillClass: 'border-[#8BA38C]/45 bg-[#214231]/80 text-[#EAE7DF]',
     cellBg: 'border-[#9B8662]/35 bg-[#1D1C1C] hover:border-[#C7A67B]',
     selectedRing: 'ring-2 ring-[#DFC69B] border-[#DFC69B]',
     textAccent: 'text-[#DFC69B]',
   },
 };
+
+const HINGLISH_MARKERS =
+  /\b(?:hai|hain|aapka|aapke|paise|karo|daalo|bheja|jaldi|khata|nikal|band|kijiye|abhi|milega|jeeta|turant|batao|bhejo)\b/i;
+
+function inferSampleLanguage(sample: DatasetSample): DatasetLanguage {
+  if (sample.language) return sample.language;
+  if (/[\u0900-\u097F]/.test(sample.text)) return 'HI';
+  if (HINGLISH_MARKERS.test(sample.text)) return 'Hinglish';
+  return 'EN';
+}
+
+function buildSliceRows(
+  evaluations: SampleEvaluation[],
+  getKey: (sample: DatasetSample) => string,
+  orderedKeys?: string[]
+): SliceMetricsRow[] {
+  const buckets = new Map<string, { tp: number; fp: number; tn: number; fn: number }>();
+
+  for (const ev of evaluations) {
+    const key = getKey(ev.sample);
+    const current = buckets.get(key) ?? { tp: 0, fp: 0, tn: 0, fn: 0 };
+    if (ev.quadrant === 'TP') current.tp += 1;
+    else if (ev.quadrant === 'FP') current.fp += 1;
+    else if (ev.quadrant === 'TN') current.tn += 1;
+    else current.fn += 1;
+    buckets.set(key, current);
+  }
+
+  const keys = orderedKeys
+    ? orderedKeys.filter((k) => buckets.has(k))
+    : Array.from(buckets.keys()).sort((a, b) => a.localeCompare(b));
+
+  return keys.map((key) => {
+    const c = buckets.get(key) ?? { tp: 0, fp: 0, tn: 0, fn: 0 };
+    const total = c.tp + c.fp + c.tn + c.fn;
+    const precision = c.tp + c.fp > 0 ? c.tp / (c.tp + c.fp) : 0;
+    const recall = c.tp + c.fn > 0 ? c.tp / (c.tp + c.fn) : 0;
+    return {
+      key,
+      total,
+      tp: c.tp,
+      fp: c.fp,
+      tn: c.tn,
+      fn: c.fn,
+      precision,
+      recall,
+    };
+  });
+}
 
 function formatCategoryLabel(category: string): string {
   if (CATEGORY_LABELS[category]) {
@@ -123,64 +187,31 @@ function formatPercent(ratio: number): string {
   return `${(ratio * 100).toFixed(1)}%`;
 }
 
-function computeBenchmarkSummary(evalRules: ScamRule[], cutoff: number) {
-  const defaultMap = new Map<string, ScamRule>(
-    defaultCatalogRules.map((rule) => [rule.id, rule])
-  );
-
-  let tp = 0;
-  let fp = 0;
-  let fn = 0;
-  let tn = 0;
-  let totalLatencyMs = 0;
-
-  const evaluations: SampleEvaluation[] = DATASET.map((sample) => {
-    const result = analyzeMessage(sample.text, evalRules);
-    totalLatencyMs += result.latencyMs;
-    const predictedScam = result.score >= cutoff;
+function toSampleEvaluations(
+  samples: DatasetSample[],
+  metrics: EvalMetrics
+): SampleEvaluation[] {
+  return samples.map((sample, index) => {
+    const row = metrics.perSampleResults[index];
+    const predictedScam = row?.predicted === 'scam';
     const isScam = sample.label === 'scam';
+    const quadrant: MatrixQuadrant =
+      isScam && predictedScam
+        ? 'TP'
+        : !isScam && predictedScam
+          ? 'FP'
+          : isScam && !predictedScam
+            ? 'FN'
+            : 'TN';
 
-    let quadrant: MatrixQuadrant;
-    if (isScam && predictedScam) {
-      quadrant = 'TP';
-      tp += 1;
-    } else if (!isScam && predictedScam) {
-      quadrant = 'FP';
-      fp += 1;
-    } else if (isScam && !predictedScam) {
-      quadrant = 'FN';
-      fn += 1;
-    } else {
-      quadrant = 'TN';
-      tn += 1;
-    }
-
-    return { sample, result, predictedScam, quadrant };
+    return {
+      sample,
+      predictedScam,
+      score: row?.score ?? 0,
+      matchedRuleIds: row?.matchedRuleIds ?? [],
+      quadrant,
+    };
   });
-
-  const precision = tp + fp > 0 ? tp / (tp + fp) : 1;
-  const recall = tp + fn > 0 ? tp / (tp + fn) : 0;
-  const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
-  const falsePositiveRate = fp + tn > 0 ? fp / (fp + tn) : 0;
-  const avgLatencyMs = evaluations.length > 0 ? totalLatencyMs / evaluations.length : 0;
-  const modifiedRules = evalRules.filter((rule) => {
-    const def = defaultMap.get(rule.id);
-    return def && (def.enabled !== rule.enabled || def.weight !== rule.weight);
-  }).length;
-
-  return {
-    evaluations,
-    tp,
-    fp,
-    fn,
-    tn,
-    precision,
-    recall,
-    f1,
-    falsePositiveRate,
-    avgLatencyMs,
-    modifiedRules,
-  };
 }
 
 interface RuleCatalogCardProps {
@@ -302,6 +333,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
   evaluateText,
   onLoadInScanner,
 }: RulesEvalLabProps) {
+  const [benchmarkSplit, setBenchmarkSplit] = useState<BenchmarkSplit>('dev');
   const [threshold, setThreshold] = useState<number>(DEFAULT_THRESHOLD);
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [matrixFilter, setMatrixFilter] = useState<MatrixFilter>('all');
@@ -311,82 +343,72 @@ export const RulesEvalLab = memo(function RulesEvalLab({
     FC_001: true,
   });
 
-  const deferredRules = useDeferredValue(rules);
-  const deferredThreshold = useDeferredValue(threshold);
-  const deferredEvaluateText = useDeferredValue(evaluateText);
-
-  const baseline = useMemo(
-    () => computeBenchmarkSummary(defaultCatalogRules, DEFAULT_THRESHOLD),
-    []
+  const activeDataset = useMemo(
+    () => (benchmarkSplit === 'dev' ? DEV_DATASET : HOLDOUT_DATASET),
+    [benchmarkSplit]
   );
 
-  const liveEval = useMemo(() => {
-    const defaultMap = new Map<string, ScamRule>(
-      defaultCatalogRules.map((rule) => [rule.id, rule])
-    );
-
-    let tp = 0;
-    let fp = 0;
-    let fn = 0;
-    let tn = 0;
-    let totalLatencyMs = 0;
-
-    const evaluations: SampleEvaluation[] = DATASET.map((sample) => {
-      const result = deferredEvaluateText
-        ? deferredEvaluateText(sample.text)
-        : analyzeMessage(sample.text, deferredRules);
-      totalLatencyMs += result.latencyMs;
-
-      const predictedScam = result.score >= deferredThreshold;
-      const isScam = sample.label === 'scam';
-
-      let quadrant: MatrixQuadrant;
-      if (isScam && predictedScam) {
-        quadrant = 'TP';
-        tp += 1;
-      } else if (!isScam && predictedScam) {
-        quadrant = 'FP';
-        fp += 1;
-      } else if (isScam && !predictedScam) {
-        quadrant = 'FN';
-        fn += 1;
-      } else {
-        quadrant = 'TN';
-        tn += 1;
-      }
-
-      return { sample, result, predictedScam, quadrant };
-    });
-
-    const precision = tp + fp > 0 ? tp / (tp + fp) : 1;
-    const recall = tp + fn > 0 ? tp / (tp + fn) : 0;
-    const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
-    const falsePositiveRate = fp + tn > 0 ? fp / (fp + tn) : 0;
-    const avgLatencyMs = evaluations.length > 0 ? totalLatencyMs / evaluations.length : 0;
-    const modifiedRules = deferredRules.filter((rule) => {
-      const def = defaultMap.get(rule.id);
-      return def && (def.enabled !== rule.enabled || def.weight !== rule.weight);
-    }).length;
-
-    return {
-      evaluations,
-      tp,
-      fp,
-      fn,
-      tn,
-      precision,
-      recall,
-      f1,
-      falsePositiveRate,
-      avgLatencyMs,
-      modifiedRules,
-    };
-  }, [deferredEvaluateText, deferredRules, deferredThreshold]);
+  const deferredRules = useDeferredValue(rules);
+  const deferredThreshold = useDeferredValue(threshold);
+  const deferredDataset = useDeferredValue(activeDataset);
 
   const defaultRuleMap = useMemo(
     () => new Map<string, ScamRule>(defaultCatalogRules.map((rule) => [rule.id, rule])),
     []
   );
+
+  const baseline = useMemo(
+    () => evaluateDataset(deferredDataset, defaultCatalogRules, DEFAULT_THRESHOLD),
+    [deferredDataset]
+  );
+
+  const liveMetrics = useMemo(
+    () => evaluateDataset(deferredDataset, deferredRules, deferredThreshold),
+    [deferredDataset, deferredRules, deferredThreshold]
+  );
+
+  const modifiedRulesCount = useMemo(
+    () =>
+      deferredRules.filter((rule) => {
+        const def = defaultRuleMap.get(rule.id);
+        return def && (def.enabled !== rule.enabled || def.weight !== rule.weight);
+      }).length,
+    [defaultRuleMap, deferredRules]
+  );
+
+  const liveEval = useMemo(() => {
+    const evaluations = toSampleEvaluations(deferredDataset, liveMetrics);
+    return {
+      evaluations,
+      tp: liveMetrics.confusionMatrix.tp,
+      fp: liveMetrics.confusionMatrix.fp,
+      fn: liveMetrics.confusionMatrix.fn,
+      tn: liveMetrics.confusionMatrix.tn,
+      precision: liveMetrics.precision,
+      recall: liveMetrics.recall,
+      f1: liveMetrics.f1,
+      falsePositiveRate: liveMetrics.falsePositiveRate,
+      avgLatencyMs: liveMetrics.avgLatencyMs,
+      modifiedRules: modifiedRulesCount,
+    };
+  }, [deferredDataset, liveMetrics, modifiedRulesCount]);
+
+  const languageBreakdown = useMemo(
+    () => buildSliceRows(liveEval.evaluations, inferSampleLanguage, LANGUAGE_ORDER),
+    [liveEval.evaluations]
+  );
+
+  const categoryBreakdown = useMemo(
+    () => buildSliceRows(liveEval.evaluations, (sample) => sample.category),
+    [liveEval.evaluations]
+  );
+
+  const handleSelectSplit = useCallback((split: BenchmarkSplit) => {
+    setBenchmarkSplit(split);
+    setMatrixFilter('all');
+    setSearchQuery('');
+    setExpandedSampleIds({});
+  }, []);
 
   const categories = useMemo(() => {
     const unique = Array.from(new Set(rules.map((r) => r.category)));
@@ -449,13 +471,50 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                 Deterministic Rules, Calibration &amp; Confusion Matrix
               </h2>
               <span className="rounded-full border border-[#8BA38C]/40 bg-[#214231] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#EAE7DF] tabular-nums">
-                {DATASET.length} Curated Messages &middot; {rules.length} Rules
+                {activeDataset.length} Synthetic Messages &middot; {rules.length} Rules
               </span>
             </div>
             <p className="mt-1 text-xs text-[#B8B2A7]">
-              Adjust individual rule weights or the classification cutoff below — live precision,
-              recall, FPR, and sample verdicts recalculate strictly offline in milliseconds.
+              Adjust individual rule weights or the classification cutoff below — precision, recall,
+              FPR, and per-slice verdicts recalculate locally using shared{' '}
+              <code className="font-mono text-[#DFC69B]">evaluateDataset()</code>.
             </p>
+
+            {/* Dev vs Held-Out Benchmark Switcher */}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div
+                role="tablist"
+                aria-label="Select Evaluation Benchmark Split"
+                className="inline-flex rounded-md border border-[#9B8662]/35 bg-[#141313] p-1"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={benchmarkSplit === 'dev'}
+                  onClick={() => handleSelectSplit('dev')}
+                  className={`kl-pressable min-h-[36px] cursor-pointer rounded px-3 py-1 font-mono text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                    benchmarkSplit === 'dev'
+                      ? 'bg-[#282728] text-[#DFC69B] shadow-[inset_0_1px_0_rgba(223,198,155,0.2)]'
+                      : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
+                  }`}
+                >
+                  Development Corpus (N={DEV_DATASET.length})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={benchmarkSplit === 'holdout'}
+                  onClick={() => handleSelectSplit('holdout')}
+                  className={`kl-pressable min-h-[36px] cursor-pointer rounded px-3 py-1 font-mono text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
+                    benchmarkSplit === 'holdout'
+                      ? 'bg-[#282728] text-[#DFC69B] shadow-[inset_0_1px_0_rgba(223,198,155,0.2)]'
+                      : 'text-[#B8B2A7] hover:text-[#EAE7DF]'
+                  }`}
+                >
+                  Held-Out Benchmark (N={HOLDOUT_DATASET.length})
+                </button>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -557,6 +616,34 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             </p>
           </div>
         </div>
+
+        {/* Honest Benchmark Notice + Scoring Model Disclosure */}
+        <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="flex items-start gap-2.5 rounded-md border border-[#CFA681]/40 bg-[#141313] p-3.5 text-xs text-[#DFC69B]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA681]" aria-hidden="true" />
+            <p className="leading-relaxed">
+              Results on curated synthetic benchmark (Dev N={DEV_DATASET.length} / Held-Out N=
+              {HOLDOUT_DATASET.length}, cutoff={threshold}). Not a real-world production accuracy
+              claim.
+            </p>
+          </div>
+          <div className="rounded-md border border-[#9B8662]/28 bg-[#141313] p-3.5 text-xs text-[#B8B2A7]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#C7A67B]">
+              Scoring Model Disclosure
+            </p>
+            <p className="mt-1 leading-relaxed">
+              First match in high-impact categories (
+              <code className="font-mono text-[#EAE7DF]">
+                upi_payment, remote_access, credential_harvest, authority
+              </code>
+              , weight &ge; {SCORING_MODEL.highImpactMinWeight}) receives a{' '}
+              <strong className="text-[#DFC69B]">{SCORING_MODEL.highImpactMultiplier}&times;</strong>{' '}
+              multiplier; repeat rules in the same category decay (100% &rarr; 60% &rarr; 35%); URL
+              cap {SCORING_MODEL.urlScoreCap} pts; Unicode cap {SCORING_MODEL.charAnomalyScoreCap}{' '}
+              pts.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* Interactive 2x2 Confusion Matrix + Live Sample Drill-Down */}
@@ -568,7 +655,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
         >
           <div className="border-b border-[#9B8662]/22 pb-3.5">
             <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
-              2&times;2 Confusion Matrix ({DATASET.length} Samples)
+              2&times;2 Confusion Matrix ({activeDataset.length} Samples)
             </h3>
             <p className="mt-0.5 text-xs text-[#B8B2A7]">
               Select any cell to isolate matching scam or tricky legitimate alerts.
@@ -657,7 +744,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9B8662]/22 pb-3.5">
             <div>
               <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
-                Inspect {filteredSamples.length} of {DATASET.length} Messages &middot;{' '}
+                Inspect {filteredSamples.length} of {activeDataset.length} Messages &middot;{' '}
                 <strong className="font-semibold text-[#DFC69B]">
                   {matrixFilter === 'all' ? 'All Corpus Samples' : QUADRANT_META[matrixFilter].label}
                 </strong>
@@ -721,14 +808,19 @@ export const RulesEvalLab = memo(function RulesEvalLab({
             {filteredSamples.length === 0 ? (
               <div className="rounded border border-[#9B8662]/22 bg-[#141313] p-5 text-center text-xs text-[#B8B2A7]">
                 No dataset records match your current filter. Click Clear Filters to restore all{' '}
-                {DATASET.length} samples.
+                {activeDataset.length} samples.
               </div>
             ) : (
-              filteredSamples.map(({ sample, result, predictedScam, quadrant }) => {
+              filteredSamples.map(({ sample, predictedScam, score, quadrant }) => {
                 const qMeta = QUADRANT_META[quadrant];
                 const isExpanded = Boolean(expandedSampleIds[sample.id]);
                 const predictedLabel = predictedScam ? 'scam' : 'legit';
                 const isCorrect = predictedLabel === sample.label;
+                const detailResult = isExpanded
+                  ? evaluateText
+                    ? evaluateText(sample.text)
+                    : analyzeMessage(sample.text, deferredRules)
+                  : null;
 
                 return (
                   <div
@@ -744,6 +836,9 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                         </span>
                         <span className="font-mono text-xs font-semibold text-[#DFC69B]">
                           {sample.id}
+                        </span>
+                        <span className="rounded border border-[#9B8662]/25 bg-[#1D1C1C] px-2 py-0.5 font-mono text-[11px] text-[#B8B2A7]">
+                          {inferSampleLanguage(sample)}
                         </span>
                         <span className="rounded border border-[#9B8662]/25 bg-[#1D1C1C] px-2 py-0.5 font-mono text-[11px] text-[#B8B2A7]">
                           {sample.channel}
@@ -764,7 +859,7 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                           />
                         )}
                         <span className="font-mono text-xs font-semibold text-[#DFC69B] tabular-nums">
-                          {result.score}/100
+                          {score}/100
                         </span>
                       </div>
                     </div>
@@ -822,43 +917,132 @@ export const RulesEvalLab = memo(function RulesEvalLab({
 
                     <div className="kl-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
                       <div className="kl-accordion-inner">
-                        <div className="mt-2.5 space-y-2 border-t border-[#9B8662]/20 pt-2.5 text-xs">
-                          <p className="text-[#B8B2A7]">
-                            <strong className="mr-1 font-mono text-[11px] uppercase text-[#C7A67B]">
-                              Curator Note:
-                            </strong>
-                            {sample.notes}
-                          </p>
-                          <p className="text-[#EAE7DF]">
-                            <strong className="mr-1 font-mono text-[11px] uppercase text-[#C7A67B]">
-                              Engine Summary:
-                            </strong>
-                            {result.summary}
-                          </p>
-                          {result.matchedRules.length > 0 && (
-                            <div>
-                              <p className="mb-1 font-mono text-[11px] font-semibold tracking-wider uppercase text-[#C7A67B]">
-                                MATCHED RULE REASONING
-                              </p>
-                              <div className="flex flex-wrap gap-1.5">
-                                {result.matchedRules.map((mr) => (
-                                  <span
-                                    key={mr.ruleId}
-                                    className="rounded border border-[#C7A67B]/35 bg-[#282728] px-2 py-0.5 font-mono text-[11px] text-[#DFC69B]"
-                                  >
-                                    {mr.ruleId} (+{mr.scoreContribution})
-                                  </span>
-                                ))}
+                        {detailResult && (
+                          <div className="mt-2.5 space-y-2 border-t border-[#9B8662]/20 pt-2.5 text-xs">
+                            <p className="text-[#B8B2A7]">
+                              <strong className="mr-1 font-mono text-[11px] uppercase text-[#C7A67B]">
+                                Curator Note:
+                              </strong>
+                              {sample.notes}
+                            </p>
+                            <p className="text-[#EAE7DF]">
+                              <strong className="mr-1 font-mono text-[11px] uppercase text-[#C7A67B]">
+                                Engine Summary:
+                              </strong>
+                              {detailResult.summary}
+                            </p>
+                            {detailResult.matchedRules.length > 0 && (
+                              <div>
+                                <p className="mb-1 font-mono text-[11px] font-semibold tracking-wider uppercase text-[#C7A67B]">
+                                  MATCHED RULE REASONING
+                                </p>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {detailResult.matchedRules.map((mr) => (
+                                    <span
+                                      key={mr.ruleId}
+                                      className="rounded border border-[#C7A67B]/35 bg-[#282728] px-2 py-0.5 font-mono text-[11px] text-[#DFC69B]"
+                                    >
+                                      {mr.ruleId} (+{mr.scoreContribution})
+                                    </span>
+                                  ))}
+                                </div>
                               </div>
-                            </div>
-                          )}
-                        </div>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
                 );
               })
             )}
+          </div>
+        </section>
+      </div>
+
+      {/* Per-Language & Per-Category Breakdown Tables */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <section
+          aria-label="Per-Language Benchmark Breakdown"
+          className="kl-atelier-card rounded-lg p-5 sm:p-6 lg:col-span-5"
+        >
+          <div className="border-b border-[#9B8662]/22 pb-3">
+            <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
+              Per-Language FP / FN Breakdown
+            </h3>
+            <p className="text-xs text-[#B8B2A7]">
+              Coverage across English, Devanagari Hindi, and Hinglish messages.
+            </p>
+          </div>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left font-mono text-xs tabular-nums">
+              <thead>
+                <tr className="border-b border-[#9B8662]/25 text-[11px] uppercase text-[#C7A67B]">
+                  <th className="py-2 pr-3 font-semibold">Language</th>
+                  <th className="px-2 py-2 font-semibold">N</th>
+                  <th className="px-2 py-2 font-semibold">TP</th>
+                  <th className="px-2 py-2 font-semibold">FP</th>
+                  <th className="px-2 py-2 font-semibold">FN</th>
+                  <th className="py-2 pl-2 text-right font-semibold">Recall</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#9B8662]/15 text-[#EAE7DF]">
+                {languageBreakdown.map((row) => (
+                  <tr key={row.key}>
+                    <td className="py-2.5 pr-3 font-semibold text-[#DFC69B]">{row.key}</td>
+                    <td className="px-2 py-2.5 text-[#B8B2A7]">{row.total}</td>
+                    <td className="px-2 py-2.5 text-[#8BA38C]">{row.tp}</td>
+                    <td className="px-2 py-2.5 text-[#CFA681]">{row.fp}</td>
+                    <td className="px-2 py-2.5 text-[#D97888]">{row.fn}</td>
+                    <td className="py-2.5 pl-2 text-right text-[#EAE7DF]">
+                      {row.tp + row.fn > 0 ? formatPercent(row.recall) : 'N/A'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          aria-label="Per-Category Benchmark Breakdown"
+          className="kl-atelier-card rounded-lg p-5 sm:p-6 lg:col-span-7"
+        >
+          <div className="border-b border-[#9B8662]/22 pb-3">
+            <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
+              Per-Category FP / FN Breakdown
+            </h3>
+            <p className="text-xs text-[#B8B2A7]">
+              Pinpoints which scam lures or benign templates generate false positives or misses.
+            </p>
+          </div>
+          <div className="mt-4 max-h-[280px] overflow-x-auto overflow-y-auto pr-1">
+            <table className="w-full text-left font-mono text-xs tabular-nums">
+              <thead>
+                <tr className="border-b border-[#9B8662]/25 text-[11px] uppercase text-[#C7A67B]">
+                  <th className="py-2 pr-3 font-semibold">Category</th>
+                  <th className="px-2 py-2 font-semibold">N</th>
+                  <th className="px-2 py-2 font-semibold">TP</th>
+                  <th className="px-2 py-2 font-semibold">TN</th>
+                  <th className="px-2 py-2 font-semibold">FP</th>
+                  <th className="px-2 py-2 font-semibold">FN</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#9B8662]/15 text-[#EAE7DF]">
+                {categoryBreakdown.map((row) => (
+                  <tr key={row.key}>
+                    <td className="py-2 pr-3 font-sans text-xs font-medium text-[#EAE7DF]">
+                      {row.key}
+                    </td>
+                    <td className="px-2 py-2 text-[#B8B2A7]">{row.total}</td>
+                    <td className="px-2 py-2 text-[#8BA38C]">{row.tp}</td>
+                    <td className="px-2 py-2 text-[#B8B2A7]">{row.tn}</td>
+                    <td className="px-2 py-2 text-[#CFA681]">{row.fp}</td>
+                    <td className="px-2 py-2 text-[#D97888]">{row.fn}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       </div>

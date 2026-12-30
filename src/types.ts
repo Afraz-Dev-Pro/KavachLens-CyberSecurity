@@ -167,6 +167,9 @@ export type SampleChannel = 'SMS' | 'WhatsApp' | 'UPI' | 'Email' | 'Call';
 /** Ground-truth binary classification label for dataset samples and failure cases. */
 export type SampleLabel = 'scam' | 'legit';
 
+/** Linguistic stratum for benchmark evaluation breakdowns. */
+export type DatasetLanguage = 'EN' | 'HI' | 'Hinglish';
+
 /** Labeled evaluation record maintained by Member 2 in `src/data/dataset.json`. */
 export interface DatasetSample {
   /** Unique sample ID (e.g., `SCAM_001`, `LEGIT_001`). */
@@ -177,6 +180,8 @@ export interface DatasetSample {
   category: string;
   /** Originating delivery channel. */
   channel: SampleChannel;
+  /** Optional explicit linguistic stratum (`EN`, `HI`, or `Hinglish`). */
+  language?: DatasetLanguage;
   /** Raw message text fed directly into the analyzer. */
   text: string;
   /** Curator notes explaining tricky signals or expected behavior. */
@@ -295,12 +300,19 @@ export interface AnalysisResult {
 /** Top-level workspace navigation tabs across the 4 KavachLens modules. */
 export type AppTab = 'scanner' | 'visualizer' | 'eval' | 'action';
 
+/** Active forensic input mode driving global header, 3D scene, and Action Kit state. */
+export type ActiveScanSource = 'message' | 'file';
+
 /** Shared component props contract for Member 3's Tab 1 Scanner Lab. */
 export interface ScannerLabProps {
   inputText: string;
   onInputChange: (value: string) => void;
   analysis: AnalysisResult;
   rules: ScamRule[];
+  scannerMode: ActiveScanSource;
+  onScannerModeChange: (mode: ActiveScanSource) => void;
+  fileResult: FileXrayResult | null;
+  onFileResultChange: (result: FileXrayResult | null) => void;
   onNavigateTab?: (tab: AppTab) => void;
 }
 
@@ -308,7 +320,10 @@ export interface ScannerLabProps {
 export interface ThreatSceneProps {
   analysis: AnalysisResult;
   inputText?: string;
+  scanSource?: ActiveScanSource;
+  fileResult?: FileXrayResult | null;
   onNavigateTab?: (tab: AppTab) => void;
+  onSelectStage?: (stage: AttackStage) => void;
 }
 
 /** Shared component props contract for Member 2's Tab 3 Rules & Evaluation Lab. */
@@ -325,6 +340,8 @@ export interface RulesEvalLabProps {
 export interface IndiaActionKitProps {
   analysis: AnalysisResult;
   inputText: string;
+  scanSource?: ActiveScanSource;
+  fileResult?: FileXrayResult | null;
   resources?: SafetyResource[];
 }
 

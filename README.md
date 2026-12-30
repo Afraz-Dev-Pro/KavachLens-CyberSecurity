@@ -23,7 +23,7 @@
 ![Three.js](https://img.shields.io/badge/Three.js-R3F_Lazy_Loaded-000000?style=flat-square&logo=three.js&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Offline Fonts](https://img.shields.io/badge/Fonts-100%25_Offline_%40fontsource-C7A67B?style=flat-square)
-![Vitest](https://img.shields.io/badge/Vitest-29%2F29_Passing-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-35%2F35_Passing-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 ![File X-Ray](https://img.shields.io/badge/File_%26_APK_X--Ray-Web_Crypto_SHA--256-7B2A3B?style=flat-square&logo=android&logoColor=white)
 ![Privacy](https://img.shields.io/badge/CSP-connect--src_'none'-10B981?style=flat-square&logo=security&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers_Static_Assets-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)
@@ -34,7 +34,7 @@
 
 <br />
 
-<img src="docs/screenshots/v2-01-scanner-overview.png" alt="KavachLens Heritage Luxury Scanner Lab Overview showing 100/100 CRITICAL Horology Risk Gauge, Scenario Chips, Mode Switcher, and URL Anatomy Dissector" width="100%" />
+<img src="docs/screenshots/v2-01-scanner-overview.png" alt="KavachLens Heritage Luxury Scanner Lab Overview showing 100/100 HIGH-RISK SIGNALS Horology Risk Gauge, Local Triage Scope Banner, Scenario Chips, Mode Switcher, and URL Anatomy Dissector" width="100%" />
 
 </div>
 
@@ -70,7 +70,7 @@ Scam payloads targeting Indian banking, UPI, and telecom users rarely resemble g
 Uploading sensitive SMS messages, bank debit alerts, UTR references, OTP notices, or suspicious local files to cloud LLM APIs introduces unnecessary privacy risk and network latency. **KavachLens** eliminates both:
 
 - **100% Deterministic & Synchronous:** Pure TypeScript heuristic and binary inspection pipelines execute locally in milliseconds with repeatable scores (`0–100`), exact UTF-16 span citations, and plain-English forensic reasoning.
-- **Air-Gapped Static Delivery:** Crafted in a high-contrast **Heritage Luxury Atelier** palette with **100% offline-bundled fonts** (`Cormorant Garamond`, `Plus Jakarta Sans`, `JetBrains Mono` via `@fontsource`) — zero telemetry scripts, zero remote CDNs, and zero backend API calls.
+- **Air-Gapped Static Delivery:** Crafted in a high-contrast **Heritage Luxury Atelier** palette with **100% offline-bundled fonts** (`Cormorant Garamond`, `Plus Jakarta Sans`, `JetBrains Mono`, and `Noto Sans Devanagari` via `@fontsource`) — zero telemetry scripts, zero remote CDNs, and zero backend API calls.
 - **Opt-In Second-Opinion Handoff:** Constructs **explicit user-clicked** VirusTotal web deep-links (`vtLinks.ts`) for extracted URLs, domains, IPs, and locally computed SHA-256 file hashes while never sending a single byte automatically.
 - **Victim-First Action Kit:** Connects forensic verdicts directly into official **1930 / cybercrime.gov.in (NCRP) / Sanchar Saathi Chakshu** workflows and **English / हिन्दी / Hinglish** WhatsApp family warnings.
 
@@ -82,12 +82,12 @@ Uploading sensitive SMS messages, bank debit alerts, UTR references, OTP notices
 |---|---|---|
 | **Message & URL Scanner** | Horology `0–100` SVG risk gauge, 6 one-tap Indian scenarios, defanged URL slicing (`proto`, `userinfo@-trap`, `sub`, `domain`, `path`, `query`), UTF-16 inline highlight stepper (`Prev`/`Next`), opt-in VirusTotal URL/domain/IP links | `ScannerLab.tsx`, `analyzer.ts`, `urlAnatomy.ts`, `vtLinks.ts` |
 | **Unicode & Homoglyph X-Ray** | Cyrillic, Greek, IPA, Fullwidth, and Mathematical Alphanumeric confusable detection, ZWSP/BOM/SHY/BiDi override alerts, Indic-aware Devanagari `ZWJ`/`ZWNJ` preservation (`U+200C`/`U+200D`) | `charXray.ts`, `ScannerLab.tsx` |
-| **"Why Safe?" Trust Guard** | TRAI DLT header checks (`VM-SBIINB`, `AX-HDFCBK`), verified `.gov.in` / `.nic.in` / official bank domains, negation-aware anti-fraud disclaimers, masked account/PNR/timed-OTP recognition | `safeSignals.ts`, `ScannerLab.tsx` |
-| **Offline File & APK X-Ray** | Drag-and-drop & file picker (`25 MB` deep-scan cap), magic-byte sniffer (`PK`, `MZ`, `%PDF`, `\x7FELF`, scripts, media), double-extension traps (`.pdf.apk`, `.pdf.exe`), pure-JS ZIP Central Directory parser exposing APK markers (`AndroidManifest.xml`, `classes*.dex`, `resources.arsc`, `META-INF/*.RSA`), Web Crypto `SHA-256` & opt-in VT lookup | `fileXray.ts`, `vtLinks.ts`, `ScannerLab.tsx` |
-| **3D Attack-Path Gallery** | Lazy-loaded React Three Fiber / Three.js 5-stage sculptural kill-chain on metallic plinths, `Auto-Orbit`, `Reset Camera`, `WebGLErrorBoundary`, `prefers-reduced-motion`, GPU disposal, & **`2D Lite Mode`** SVG schematic + Stage Forensics HUD | `ThreatScene.tsx`, `analyzer.ts` |
-| **Rules & Evaluation Studio** | Live KPI ribbon (`Precision`, `Recall`, `FPR`, `F1 & Speed`), Decision Cutoff slider (`20–85 / 100`), interactive `2×2` Confusion Matrix across `60` samples, 14 rule toggles & weight sliders (`5–60 pts`), 5 documented failure studies (`FC_001`–`FC_005`) | `RulesEvalLab.tsx`, `rules.ts`, `dataset.json`, `failureCases.ts` |
-| **India Action Kit** | 4 official reporting cards (`1930`, `cybercrime.gov.in`, `Chakshu`, `TAFCOP/CEIR`), Quick Triage, Cream Stationery NCRP Complaint Summary Generator (`#$@^*` redaction, `200`-char counter, `.txt` export, 1930 call script), `EN`/`हिन्दी`/`Hinglish` WhatsApp Family Alert Card, 7-item Evidence Checklist | `IndiaActionKit.tsx`, `safetyResources.ts` |
-| **Zero-Network Vault Guard** | Strict `connect-src 'none'` CSP, runtime `fetch()` / `navigator.sendBeacon()` interception (`privacyGuard.ts`), sticky header `0 Bytes Sent · 100% Local` **Vault Telemetry Inspector** | `index.html`, `privacyGuard.ts`, `PrivacyBadge.tsx` |
+| **"No Known Signals" Context Guard** | TRAI DLT header cues (`VM-SBIINB`, `AX-HDFCBK`), `.gov.in` / `.nic.in` / bank format checks, negation-aware anti-fraud disclaimers, masked account/PNR/timed-OTP recognition (explicitly labeled as unverified local heuristic cues) | `safeSignals.ts`, `ScannerLab.tsx` |
+| **Offline File & APK X-Ray** | Drag-and-drop & file picker (`25 MB` deep-scan cap), magic-byte sniffer (`PK`, `MZ`, `%PDF`, `\x7FELF`, scripts, media), double-extension traps (`.pdf.apk`, `.pdf.exe`), pure-JS ZIP Central Directory parser exposing APK markers (`AndroidManifest.xml`, `classes*.dex`, `resources.arsc`, `META-INF/*.RSA`), Web Crypto `SHA-256` & opt-in VT lookup (`INSPECTION LIMITED` guard when partial) | `fileXray.ts`, `vtLinks.ts`, `FileXrayPanel.tsx` |
+| **3D Attack-Path Gallery** | Lazy-loaded React Three Fiber / Three.js 5-stage sculptural kill-chain on bronze stems & plinths, `Auto-Orbit`, `Reset Camera`, `WebGLErrorBoundary`, `prefers-reduced-motion`, GPU disposal, & **`2D Lite Mode`** SVG schematic + conditional Stage Forensics HUD | `ThreatScene.tsx`, `analyzer.ts`, `fileXray.ts` |
+| **Rules & Evaluation Studio** | Live KPI ribbon (`Precision`, `Recall`, `FPR`, `F1 & Speed`), Dev (`N=60`) vs. Held-Out (`N=36`) benchmark switcher, Per-Language (`EN`/`HI`/`Hinglish`) & Per-Category FP/FN tables, shared `evaluateDataset()` math, `14` rule toggles & weight sliders, `5` documented failure studies (`FC_001`–`FC_005`) | `RulesEvalLab.tsx`, `rules.ts`, `dataset.json`, `holdoutDataset.json`, `failureCases.ts` |
+| **India Action Kit** | 4 response cards (`1930`, `cybercrime.gov.in`, `Chakshu`, `TAFCOP/CEIR`) with explicit **External Link** disclosures, neutral-default Quick Triage, Cream Stationery NCRP Dossier (`#$@^*` idempotent redaction, synchronized `.txt` export, file SHA-256 evidence), `EN`/`हिन्दी`/`Hinglish` WhatsApp Alert Card, 7-item Checklist | `IndiaActionKit.tsx`, `safetyResources.ts` |
+| **Zero-Network Vault Guard** | Strict `connect-src 'none'` CSP, runtime `fetch()` / `XMLHttpRequest` / `WebSocket` / `EventSource` / `navigator.sendBeacon()` interception (`privacyGuard.ts`), sticky header `0 Scan Bytes Uploaded · Local Triage` live **Vault Telemetry Inspector** | `index.html`, `privacyGuard.ts`, `PrivacyBadge.tsx` |
 
 ---
 
@@ -101,13 +101,13 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
    img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:;
    connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';
    ```
-2. **Runtime Privacy Guard ([src/engine/privacyGuard.ts](src/engine/privacyGuard.ts)):** Wraps `fetch()` and `navigator.sendBeacon()` in production, rejecting outbound requests and tracking `blockedAttempts` for live verification.
-3. **Interactive Vault Telemetry Inspector ([src/components/PrivacyBadge.tsx](src/components/PrivacyBadge.tsx)):** Sticky header badge (`0 Bytes Sent · 100% Local`) displaying `0 Requests`, active `connect-src 'none'` policy, scan latency, active ruleset count, and an expandable **Verify 0-Byte Local Execution** proof.
+2. **Runtime Privacy Guard ([src/engine/privacyGuard.ts](src/engine/privacyGuard.ts)):** Wraps `fetch()`, `XMLHttpRequest`, `WebSocket`, `EventSource`, and `navigator.sendBeacon()` in production, rejecting outbound requests (including protocol-relative `//` URLs) and measuring live `performance.getEntriesByType('resource')` asset telemetry.
+3. **Interactive Vault Telemetry Inspector ([src/components/PrivacyBadge.tsx](src/components/PrivacyBadge.tsx)):** Sticky header badge (`0 Scan Bytes Uploaded · Local Triage`) displaying live local static asset counts, `0 Outbound` scan API/XHR calls, active `connect-src 'none'` policy, scan latency, active ruleset count, and an expandable verification proof.
 
 <div align="center">
-  <img src="docs/screenshots/v2-06-privacy-telemetry-popover.png" alt="0 Bytes Sent Vault Telemetry Inspector Popover showing connect-src none, 0 Requests, and offline verification proof" width="95%" />
+  <img src="docs/screenshots/v2-06-privacy-telemetry-popover.png" alt="0 Scan Bytes Uploaded Vault Telemetry Inspector Popover showing connect-src none, 0 Outbound scan API calls, live local asset telemetry, and offline verification proof" width="95%" />
   <br />
-  <sub><em><b>Vault Telemetry Inspector:</b> Global sticky header popover confirming <code>connect-src 'none'</code> enforcement, <code>0 Requests</code> egress, and expandable offline verification proof.</em></sub>
+  <sub><em><b>Vault Telemetry Inspector:</b> Global sticky header popover confirming <code>connect-src 'none'</code> enforcement, <code>0 Outbound</code> scan calls, dynamic local bundle asset telemetry, and verification proof.</em></sub>
 </div>
 
 ---
@@ -123,20 +123,20 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 - **Defanged URL Anatomy Dissector ([src/engine/urlAnatomy.ts](src/engine/urlAnatomy.ts)):** Renders every detected URL as non-clickable `hxxp://` / `[.]` plain text, slices it into color-coded structural segments (`proto`, `userinfo@-trap`, `sub`, `domain`, `path`, `query`), flags HTTP-only links, brand lookalikes, risky TLDs (`.top`, `.xyz`, `.click`, `.tk`, etc.), raw IPv4/IPv6 hosts, `xn--` Punycode, and URL shorteners (`bit.ly`, `tinyurl.com`, `cutt.ly`, etc.), and provides **`Copy Defanged`** plus **opt-in VirusTotal external links (`Check URL ↗`, `Check Domain ↗`, `Check IP ↗`)**.
 - **Inline Evidence Highlighting & Navigation:** Non-overlapping UTF-16 character-offset highlights with `Prev` / `Next` flag stepping (`1 / 2`), synchronized hover/focus callouts, and expandable per-rule **India Threat Context** cards.
 - **Raw Character & Homoglyph X-Ray Inspector ([src/engine/charXray.ts](src/engine/charXray.ts)):** Pinpoints Cyrillic, Greek, IPA, Fullwidth, and Mathematical Alphanumeric homoglyphs (e.g., `U+0456` at index `95` spoofing ASCII `"i"`), Zero-Width Spaces (`U+200B`), Soft Hyphens (`U+00AD`), and BiDi overrides (`U+202E`) — while explicitly preserving valid Indic Devanagari `ZWJ`/`ZWNJ` conjuncts (`U+200C`/`U+200D`).
-- **Forest Sanctuary "Why Safe?" Panel ([src/engine/safeSignals.ts](src/engine/safeSignals.ts)):** Prevents panic on genuine alerts by surfacing verifiable legitimacy cues (TRAI DLT sender headers like `VM-SBIINB`/`AX-HDFCBK`, verified `.gov.in` / official bank domains, masked account/PNR formats, non-negated anti-fraud disclaimers, and absence of coercion or APK lures).
+- **Observed Unverified Context Panel ([src/engine/safeSignals.ts](src/engine/safeSignals.ts)):** Prevents false alarm without claiming safety: marks low/zero-signal messages as **`NO KNOWN SIGNALS`** alongside a clear scope disclaimer (*"Local heuristic triage only. Absence of matching rules does not verify the sender or guarantee safety. Verify independently via official apps or 1930."*) while surfacing observed cues (TRAI DLT headers, `.gov.in` domains, masked account formats, non-negated anti-fraud disclaimers).
 
 <div align="center">
-  <img src="docs/screenshots/v2-02-scanner-forensics-xray.png" alt="Defanged URL Anatomy Dissector with opt-in VirusTotal links, Inline Evidence Highlighting stepper, and expanded Raw Character X-Ray Inspector showing U+0456 homoglyph" width="95%" />
+  <img src="docs/screenshots/v2-02-scanner-forensics-xray.png" alt="Defanged URL Anatomy Dissector highlighting brand_in_subdomain spoofed sbi subdomain alongside Cyrillic U+0456 homoglyph URL and Inline Evidence Highlighting" width="95%" />
   <br />
-  <sub><em><b>Forensic Dissection &amp; Unicode X-Ray:</b> Auto-defanged URL slicing with opt-in VirusTotal lookup links, synchronized inline evidence stepper, and Raw Character X-Ray exposing Cyrillic <code>U+0456</code> spoofing ASCII <code>"i"</code>.</em></sub>
+  <sub><em><b>Forensic Dissection &amp; Subdomain/Unicode X-Ray:</b> Auto-defanged URL slicing exposing <code>brand_in_subdomain:sbi</code> spoof highlights, Cyrillic homoglyph URL detection, opt-in VirusTotal external links, and inline evidence spans.</em></sub>
 </div>
 
 <br />
 
 <div align="center">
-  <img src="docs/screenshots/v2-03-scanner-why-safe.png" alt="Legit Bank Debit scoring 0/100 SAFE with Forest Sanctuary Why Safe verified legitimate cues panel" width="95%" />
+  <img src="docs/screenshots/v2-03-scanner-why-safe.png" alt="Legit Bank Debit scoring 0/100 NO KNOWN SIGNALS with Observed Context Cues — Unverified panel" width="95%" />
   <br />
-  <sub><em><b>False-Positive Resistance ("Why Safe?"):</b> Genuine masked bank debit alert clears cleanly at <code>0/100 SAFE</code> inside the Forest Sanctuary trust verification panel.</em></sub>
+  <sub><em><b>False-Positive Resistance &amp; Honest Uncertainty:</b> Genuine masked bank debit alert clears locally at <code>0/100 · NO KNOWN SIGNALS</code> with unverified context cues cleanly framed and an explicit heuristic scope disclosure.</em></sub>
 </div>
 
 ---
@@ -146,15 +146,16 @@ KavachLens enforces an air-gapped client-side boundary across three layers:
 Switch seamlessly to **`File / APK X-Ray`** in Tab 1 to inspect suspicious attachments (`RTO_EChallan.pdf.apk`, `.pdf.exe`, `.zip`, `.pdf`, etc.) completely inside browser memory (`Uint8Array` + Web Crypto `crypto.subtle.digest`) without uploading files anywhere:
 
 - **Local Dropzone & 25 MB Safety Cap:** Supports drag-and-drop and file selection up to `25 MB` (`MAX_LOCAL_INSPECT_BYTES`); oversized files safely inspect only the leading `64 KB` header slice to protect browser memory.
-- **3 One-Tap Synthetic In-Memory Demos:** Harmless spec-compliant `Uint8Array` specimens (`Fake E-Challan .pdf.apk`, `Disguised .pdf.exe`, and `Clean .pdf Receipt`) generated dynamically via `createDemoFileSample()` — zero real malware on disk.
+- **3 One-Tap Synthetic In-Memory Demos:** Harmless spec-compliant `Uint8Array` specimens (`Fake E-Challan .pdf.apk`, `Disguised .pdf.exe`, and `Standard .pdf Receipt`) generated dynamically via `createDemoFileSample()` — zero real malware on disk.
+- **Lifted Cross-Tab Shell State:** File mode and active `FileXrayResult` live in [src/App.tsx](src/App.tsx), synchronizing header telemetry (`File X-Ray: Standby` when unloaded, `File: 90/100 · HIGH-RISK SIGNALS` when loaded), Tab 2's 3D Attack Path, and Tab 4's Action Kit (including SHA-256 & filename evidence).
 - **Binary Magic-Byte & Double-Extension Forensics:** Sniffs true binary headers (`PK\x03\x04` ZIP/APK/DOCX/JAR, `MZ` Windows PE executable, `%PDF`, `\x7FELF` native binary, PNG/JPEG/GIF, RAR, 7-Zip, `#!`/`<script>`/PowerShell scripts), exposes **Magic Extension Mismatches**, catches **Double-Extension Masquerading** (`.pdf.apk`, `.pdf.exe`), and flags adversarial Unicode/BiDi characters in filenames.
 - **Pure-JS ZIP / APK Central Directory Parser (`parseZipEntryNames`):** Enumerates archive entry names without inflating payloads to reveal Android APK runtime markers (`AndroidManifest.xml`, `classes*.dex`, `resources.arsc`, `META-INF/*.RSA|SF`, `lib/*/*.so`) and nested executables inside archives — even when an APK is disguised with a `.pdf` extension.
 - **Local SHA-256 & Opt-In VirusTotal Lookup:** Computes lowercase 64-char SHA-256 digests locally with one-click copy, plus explicit user-clicked **`Verify SHA-256 on VirusTotal ↗`** (passes only the SHA-256 digest when opened) and **`Open VirusTotal Upload Page ↗`** links with privacy guidance.
 
 <div align="center">
-  <img src="docs/screenshots/v2-04-file-apk-xray.png" alt="Offline File and APK X-Ray dropzone showing 90/100 CRITICAL File Threat Calibration, Double Extension and Android APK Payload badges, and locally computed SHA-256 fingerprint" width="95%" />
+  <img src="docs/screenshots/v2-04-file-apk-xray.png" alt="Offline File and APK X-Ray dropzone showing synchronous header File 90/100 HIGH-RISK SIGNALS, scope banner, and APK internals summary" width="95%" />
   <br />
-  <sub><em><b>Offline File &amp; APK X-Ray Dropzone:</b> Pure in-memory inspection of <code>RTO_EChallan_Notice.pdf.apk</code> displaying magic bytes (<code>50 4B 03 04...</code>), <code>90/100 CRITICAL</code> gauge, and copyable Web Crypto SHA-256 digest.</em></sub>
+  <sub><em><b>Offline File &amp; APK X-Ray Dropzone:</b> Pure in-memory inspection of <code>RTO_EChallan_Notice.pdf.apk</code> with synchronized header verdict (<code>File: 90/100 · HIGH-RISK SIGNALS</code>), honest scope banner, and instant tab navigation.</em></sub>
 </div>
 
 <br />
@@ -175,36 +176,36 @@ Switch seamlessly to **`File / APK X-Ray`** in Tab 1 to inspect suspicious attac
   3. `03 · Delivery Vector` (phishing URL / shortener / APK / remote-access lure)
   4. `04 · Payload / Action` (OTP/CVV/PIN harvest or UPI collect trap)
   5. `05 · Impact & Defense` (financial/account takeover blocked locally)
-- **Stage Forensics HUD & Dual Posture Analysis:** Clicking any 3D node, 2D card, or selector rail tab opens the **Stage Forensics** panel contrasting **Adversary Tradecraft Objective** vs. **Vault Verification Posture**, matched signal IDs, and a direct **`Defend in Action Kit ->`** handoff.
-- **Performance & Accessibility Guards:** Code-split via `React.lazy` (preloaded cleanly on tab hover/focus, zero Three.js bytes on initial Tab 1 load), disposes WebGL geometries/materials/textures on unmount, pauses rendering when the browser tab is hidden, respects `prefers-reduced-motion`, wraps the canvas in a `WebGLErrorBoundary`, and includes a one-click **`2D Lite Mode`** SVG schematic fallback.
+- **Conditional Stage Forensics HUD:** Clicking any 3D node, 2D card, or selector rail tab opens the **Stage Forensics** panel: **`CLEAR`** stages summarize local heuristic status alongside typical scam tactics, while **`TRIGGERED`** or **`CRITICAL`** stages display **Adversary Tradecraft Objective** and concrete **Stage Mitigation Guidance** (never contradictory green reassurance cards), matched signal IDs, and a direct **`Defend in Action Kit ->`** handoff.
+- **Performance & Accessibility Guards:** Code-split via `React.lazy` (preloaded cleanly on tab hover/focus, zero Three.js bytes on initial Tab 1 load), aspect-aware framing (`CameraController`), grounded plinth stems aligned with conduit curves, GPU disposal on unmount, background-tab pause, `prefers-reduced-motion`, `WebGLErrorBoundary`, and **`2D Lite Mode`** SVG schematic fallback.
 
 <div align="center">
-  <img src="docs/screenshots/v2-07-attack-path-3d.png" alt="Interactive 3D Attack-Path Visualizer rendered in Heritage gallery lighting with brushed-bronze plinths, crimson conduits, and Stage Forensics HUD" width="95%" />
+  <img src="docs/screenshots/v2-07-attack-path-3d.png" alt="Interactive 3D Attack-Path Visualizer showing grounded nodes aligned on bronze stems and conduits alongside Stage 01 CRITICAL Adversary Objective and Mitigation cards" width="95%" />
   <br />
-  <sub><em><b>3D Attack-Path Visualizer:</b> Lazy-loaded React Three Fiber / Three.js WebGL exhibition gallery with orbit controls, Reset Camera, Auto-Orbit, and dual Stage Forensics HUD.</em></sub>
+  <sub><em><b>3D Attack-Path Visualizer:</b> All 5 sculptural nodes grounded cleanly on conduits and bronze stems, paired with conditional Stage Forensics (Adversary Objective + Mitigation guidance for active/critical stages).</em></sub>
 </div>
 
 <br />
 
 <div align="center">
-  <img src="docs/screenshots/v2-08-attack-path-2d-lite.png" alt="2D Lite Mode synchronized SVG architectural schematic inspecting Stage 02 Deception Layer" width="95%" />
+  <img src="docs/screenshots/v2-08-attack-path-2d-lite.png" alt="2D Lite Mode synchronized SVG architectural schematic inspecting Stage 01 CRITICAL with mitigation guidance" width="95%" />
   <br />
-  <sub><em><b>2D Lite Mode Schematic:</b> Zero-WebGL interactive SVG kill-chain fallback inspecting Stage 02 (<code>Deception Layer</code>) and matched Unicode/brand signals.</em></sub>
+  <sub><em><b>2D Lite Mode Schematic:</b> Zero-WebGL interactive SVG kill-chain fallback showing conditional Adversary Objective + Mitigation cards and <code>No signals at stage</code> on clear nodes.</em></sub>
 </div>
 
 ---
 
 ### Tab 3 — Private-Bank Rules Calibration & Evaluation Studio (`RulesEvalLab`)
 
-- **Live Corpus Benchmark Studio:** Evaluates the deterministic engine across all **60 curated Indian corpus samples** (`40` scams + `20` tricky legitimate alerts across `SMS`, `WhatsApp`, `UPI`, `Email`, and `Call`).
+- **Dev (`N=60`) vs. Held-Out (`N=36`) Synthetic Benchmark:** Evaluates deterministic rules via the single shared `evaluateDataset()` pipeline across a **60-sample Development Corpus** and an independent **36-sample Held-Out Benchmark** (`12 EN`, `12 Devanagari HI`, `12 Hinglish`) with **Per-Language** and **Per-Category** FP/FN breakdown tables, scoring-model disclosure (`1.6×` high-impact boost & category decay), and explicit synthetic benchmark notice.
 - **Real-Time Calibration Controls:** Toggle each of the 14 rules ON/OFF, drag scoring weight sliders (`5–60 pts`), or adjust the global **Decision Cutoff (`20–85 / 100`)** to watch Precision, Recall, False Positive Rate, F1 & Speed, and baseline parity deltas recalculate offline in real time (`React.useDeferredValue`).
 - **Clickable `2×2` Confusion Matrix (`TP`, `FN`, `FP`, `TN`):** Filter the corpus by outcome quadrant, search samples by ID/channel/keyword, inspect per-sample `Curator Note`, `Engine Summary`, and `MATCHED RULE REASONING`, or send any sample straight into Tab 1 (`Scanner ↗`).
 - **Transparent Failure Disclosure:** Documents **5 honest False Negative & Near-Miss Case Studies (`FC_001`–`FC_005`)** detailing root causes and proposed mitigations.
 
 <div align="center">
-  <img src="docs/screenshots/v2-09-eval-lab-matrix.png" alt="Rules and Evaluation Lab displaying 100% Precision, 92.5% Recall, 0.0% FPR, 96.1% F1, interactive 2x2 Confusion Matrix, and expanded SCAM_001 attribution" width="95%" />
+  <img src="docs/screenshots/v2-09-eval-lab-matrix.png" alt="Rules and Evaluation Lab showing Dev vs Held-Out benchmark switcher, honest benchmark disclosure, 1.6x scoring disclosure, KPI strip, and 2x2 Confusion Matrix" width="95%" />
   <br />
-  <sub><em><b>Private-Bank Evaluation Studio:</b> Live KPI ribbon, Decision Cutoff calibration, interactive <code>2×2</code> Confusion Matrix, and expanded <code>SCAM_001</code> attribution drill-down.</em></sub>
+  <sub><em><b>Private-Bank Evaluation Studio:</b> Shared <code>evaluateDataset()</code> KPIs, Dev/Held-Out switcher, synthetic benchmark &amp; scoring disclosures, interactive <code>2×2</code> Confusion Matrix, and sample drill-down.</em></sub>
 </div>
 
 <br />
@@ -219,23 +220,21 @@ Switch seamlessly to **`File / APK X-Ray`** in Tab 1 to inspect suspicious attac
 
 ### Tab 4 — India Cyber-Response Action Kit (`IndiaActionKit`)
 
-- **Sovereign Response Portals & Second-Opinion Strip:** Direct links to **Dial 1930** (24×7 Golden-Hour I4C Helpline), **cybercrime.gov.in** (Official MHA NCRP), **Sanchar Saathi Chakshu** (DoT reporting when no money is lost), and **sancharsaathi.gov.in** (TAFCOP & CEIR), plus an understated **External Second-Opinion Tools** VirusTotal link with privacy reminders.
-- **Quick Situation Triage:** Tailors `IMMEDIATE`, `PREVENT`, and `NEXT` steps based on whether money was debited, OTP/PIN/CVV was shared, or AnyDesk / an APK was installed.
-- **Cream Stationery 1930 / NCRP Complaint Summary Generator:** Pre-fills category, risk score, defanged suspicious URL (` dot `), date/time, suspect ID, amount, and 12-digit UTR locally — featuring **NCRP-Safe Redaction** (strips disallowed `# $ @ ^ *` characters), a live **`200`-char NCRP minimum indicator** (`Ready for Portal`), **Copy Summary**, one-click **`Download .txt Report`**, and a **Read-Aloud Call Script (1930 / Bank)**.
-- **Warm Marble WhatsApp Family Alert Card:** One-tap **EN / हिन्दी / Hinglish** warning generator with defanged links, `Copy Alert`, and **Share on WhatsApp** deep link, paired with a 7-item **Evidence Preservation Checklist** and **5 Golden Anti-Scam Habits**.
+- **External Action Disclosures & Honest Triage Defaults:** Portals (`cybercrime.gov.in`, **Sanchar Saathi Chakshu**, `sancharsaathi.gov.in`), **VirusTotal**, and **Share on WhatsApp** carry explicit **`External Link`** badges with clear 1-line disclosures explaining what clicking opens/shares. Quick Triage begins neutrally (`MODE: TRIAGE PENDING`) without pre-claiming money loss on clean scans, and `Download .txt Report` applies idempotent `NCRP-Safe Redaction` matching the preview byte-for-byte.
+- **Cream Stationery Dossier & Offline Devanagari Family Alert Card:** Pre-fills category, triage label, file SHA-256 (when scanning files), defanged URLs, and redacts `# $ @ ^ *` cleanly; renders **EN / हिन्दी / Hinglish** family alerts offline using bundled **`@fontsource/noto-sans-devanagari`**.
 
 <div align="center">
-  <img src="docs/screenshots/v2-11-action-kit-portals.png" alt="India Action Kit showing 4 sovereign reporting portal cards, External Second-Opinion Tools strip, Quick Triage, and Do These Steps First" width="95%" />
+  <img src="docs/screenshots/v2-11-action-kit-portals.png" alt="India Action Kit showing External Link badges, external send disclosures, and neutral MODE: TRIAGE PENDING Quick Triage" width="95%" />
   <br />
-  <sub><em><b>Sovereign Response Channels &amp; Quick Triage:</b> Direct 1930, NCRP, Chakshu, and TAFCOP/CEIR cards with External Second-Opinion Tools strip and guided post-incident triage.</em></sub>
+  <sub><em><b>Reporting Portals &amp; Neutral Quick Triage:</b> Official 1930, NCRP, Chakshu, and TAFCOP/CEIR links with explicit <code>External Link</code> disclosures and neutral initial triage state.</em></sub>
 </div>
 
 <br />
 
 <div align="center">
-  <img src="docs/screenshots/v2-12-action-kit-whatsapp-checklist.png" alt="Cream stationery 1930/NCRP Complaint Summary Generator, Hindi WhatsApp Family Alert Card, and Evidence Preservation Checklist" width="95%" />
+  <img src="docs/screenshots/v2-12-action-kit-whatsapp-checklist.png" alt="Cream stationery 1930/NCRP Complaint Summary Generator matching Download .txt Report, bundled Devanagari Hindi WhatsApp Family Alert Card, and Evidence Checklist" width="95%" />
   <br />
-  <sub><em><b>NCRP Stationery Dossier &amp; Multilingual Family Alert:</b> Portal-ready summary sanitization, <code>.txt</code> download, Devanagari हिन्दी WhatsApp alert card, and interactive evidence checklist.</em></sub>
+  <sub><em><b>NCRP Stationery Dossier &amp; Offline Devanagari Alert:</b> Idempotent portal-ready summary sanitization matching <code>.txt</code> download, bundled <code>Noto Sans Devanagari</code> हिन्दी alert card (<code>Drafted Locally</code>), and evidence checklist.</em></sub>
 </div>
 
 ---
@@ -245,9 +244,9 @@ Switch seamlessly to **`File / APK X-Ray`** in Tab 1 to inspect suspicious attac
 Built with a sticky compact telemetry ribbon, bottom architectural navigation dock, `>= 44 px` touch targets across interactive controls, balanced `tabular-nums` typography, and **zero horizontal overflow** across all four views.
 
 <div align="center">
-  <img src="docs/screenshots/v2-13-mobile-scanner.png" alt="KavachLens Mobile Responsive View at 375x812 showing zero horizontal overflow, mode switcher, and bottom navigation dock" width="340" />
+  <img src="docs/screenshots/v2-13-mobile-scanner.png" alt="KavachLens Mobile Responsive View at 375x812 showing zero horizontal overflow, 0 Scan Bytes badge, mode switcher, and bottom navigation dock" width="340" />
   <br />
-  <sub><em><b>Mobile View (<code>375×812</code>):</b> Sticky <code>0 Bytes Sent</code> badge, compact risk ribbon, mode switcher, and thumb-friendly bottom navigation dock.</em></sub>
+  <sub><em><b>Mobile View (<code>375×812</code>):</b> Compact <code>0 Scan Bytes · Local</code> telemetry badge, risk ribbon, mode switcher, and thumb-friendly bottom navigation dock.</em></sub>
 </div>
 
 ---
@@ -286,12 +285,10 @@ Built with a sticky compact telemetry ribbon, bottom architectural navigation do
 
 Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer.ts) across all **60 anonymized samples** ([src/data/dataset.json](src/data/dataset.json)) at the balanced cutoff threshold (`>= 50 / 100`):
 
-- **Dataset Composition (`60` samples):** `40` scam · `20` legitimate tricky alerts · Channels: `SMS`, `WhatsApp`, `Email`, `UPI`, `Call`.
-- **Confusion Matrix & Metrics:**
-  - **Precision:** `100.0%` (`37 / 37` flagged)
-  - **Recall:** `92.5%` (`37 / 40` scams caught)
-  - **False Positive Rate:** `0.0%` (`0 / 20` legit alerts misfired)
-  - **F1 Score:** `96.1%` (`TP: 37` · `FN: 3` · `FP: 0` · `TN: 20`)
+- **Synthetic Corpus Metrics (Dev `N=60` · Held-Out `N=36`, cutoff `= 50`):**
+  - **Development Corpus (`60` samples: `40` scam · `20` legit):** Precision `100.0%` (`37/37`), Recall `92.5%` (`37/40`), FPR `0.0%` (`0/20`), F1 `96.1%` (`TP: 37 · FN: 3 · FP: 0 · TN: 20`).
+  - **Held-Out Benchmark ([src/data/holdoutDataset.json](src/data/holdoutDataset.json), `36` samples):** Precision `100.0%` (`16/16`), `0` False Positives (`12/12` legit clear), per-language recall `87.5%` (`EN`), `25.0%` (`HI` Devanagari), `87.5%` (`Hinglish`) — honestly highlighting remaining Hindi Devanagari rule gaps for future iterations rather than overfitting.
+  - **Notice:** *Results on curated synthetic benchmark (`Dev N=60 / Held-Out N=36, cutoff=50`). Not a real-world production accuracy claim.*
 - **Known Limitations ([src/data/failureCases.ts](src/data/failureCases.ts)):**
   - `FC_001` (`SCAM_016`) & `FC_002` (`SCAM_018`): Single-turn zero-link polite Telegram task / IPO lures score `32/100` (`caution`) because explicit payment traps occur in follow-up messages.
   - `FC_003` (`SCAM_032`): Zero-link formal PAN-discrepancy notice scores `24/100` by avoiding standard "blocked/expired" phrasing.
@@ -302,7 +299,7 @@ Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer
 ## Design System & Accessibility Engineering
 
 - **Heritage Luxury Atelier Tokens ([src/index.css](src/index.css)):** Obsidian Canvas (`#141313`), Atelier Cards (`#1D1C1C`), Charcoal Surfaces (`#282728`), Forest Sanctuary (`#214231` / `#172D22`), Antique & Light Gold (`#C7A67B` / `#DFC69B`), Brushed Bronze hairlines (`#9B8662`), Deep Burgundy (`#7B2A3B`), and Cream/Marble Stationery (`#EAE7DF` / `#E7E3DC`).
-- **100% Bundled Offline Typography ([src/main.tsx](src/main.tsx)):** Bundles `@fontsource/cormorant-garamond`, `@fontsource/plus-jakarta-sans`, and `@fontsource/jetbrains-mono` inside `dist/assets/` so typography renders identically offline.
+- **100% Bundled Offline Typography ([src/main.tsx](src/main.tsx)):** Bundles `@fontsource/cormorant-garamond`, `@fontsource/plus-jakarta-sans`, `@fontsource/jetbrains-mono` (`latin` subsets), and `@fontsource/noto-sans-devanagari` (`devanagari` subset) inside `dist/assets/` so Latin and Devanagari script render identically offline.
 - **Responsive & Accessible Craft ([src/App.tsx](src/App.tsx)):** Includes a keyboard skip-to-content link, `>= 44 px` mobile touch targets, custom brushed-bronze `.kl-range` sliders, `useDeferredValue` non-blocking evaluation, `prefers-reduced-motion` transition/animation overrides, and manual Three.js chunk splitting ([vite.config.ts](vite.config.ts)).
 
 ---
@@ -333,27 +330,30 @@ KavachLens/
 ├── docs/screenshots/              # 13 screenshots covering all 4 tabs, File X-Ray & mobile
 ├── src/
 │   ├── components/
-│   │   ├── ScannerLab.tsx         # Tab 1: Message/URL Scanner + Offline File & APK X-Ray mode
+│   │   ├── scanner/               # Modular Tab 1 subcomponents (RiskGauge, MessageBuffer, UrlDissector, HighlightTranscript, CharXrayInspector, FileXrayPanel)
+│   │   ├── ScannerLab.tsx         # Tab 1: Coordinated Message/URL Scanner + File/APK X-Ray shell
 │   │   ├── ThreatScene.tsx        # Tab 2: Lazy 3D Attack-Path Gallery + 2D Lite SVG schematic
-│   │   ├── RulesEvalLab.tsx       # Tab 3: Private-Bank Calibration, Confusion Matrix & Failure Studies
+│   │   ├── RulesEvalLab.tsx       # Tab 3: Calibration Studio, Dev/Held-Out Matrix & Slice Tables
 │   │   ├── IndiaActionKit.tsx     # Tab 4: 1930/NCRP Stationery Dossier & Multilingual Alert Card
-│   │   └── PrivacyBadge.tsx       # Header "0 Bytes Sent · 100% Local" Vault Telemetry Inspector
+│   │   └── PrivacyBadge.tsx       # Header "0 Scan Bytes Uploaded · Local Triage" Telemetry Inspector
 │   ├── data/
 │   │   ├── rules.ts               # 14 explainable Indian scam detection rules (ScamRule[])
-│   │   ├── dataset.json           # 60 anonymized Indian scam & legit test messages
+│   │   ├── dataset.json           # 60 anonymized Indian scam & legit Dev benchmark messages
+│   │   ├── holdoutDataset.json    # 36 disjoint EN / Devanagari HI / Hinglish Held-Out messages
 │   │   ├── failureCases.ts        # 5 honest failure & near-miss engineering studies
 │   │   └── safetyResources.ts     # Verified 1930 / NCRP / Chakshu resources & EN/HI/Hinglish templates
 │   ├── engine/
 │   │   ├── analyzer.ts            # Scoring pipeline, 5-stage attack-path mapper & dataset evaluator
+│   │   ├── trustLabels.ts         # Honest triage tier labels (NO KNOWN SIGNALS, INSPECTION LIMITED, etc.)
 │   │   ├── charXray.ts            # Cyrillic/Greek/Math homoglyph, ZWSP, Indic ZWNJ/ZWJ & BiDi inspector
 │   │   ├── urlAnatomy.ts          # Safe URL parser, defanger, brand lookalike & risky-TLD detector
-│   │   ├── safeSignals.ts         # TRAI DLT header & legitimate bank-disclaimer trust signals
+│   │   ├── safeSignals.ts         # TRAI DLT header & legitimate bank-disclaimer context cues
 │   │   ├── fileXray.ts            # Magic-byte sniffer, double-extension trap, ZIP/APK parser & SHA-256
 │   │   ├── vtLinks.ts             # Pure opt-in VirusTotal Web UI link builders (zero network calls)
-│   │   ├── privacyGuard.ts        # Production fetch() / navigator.sendBeacon() blocker
+│   │   ├── privacyGuard.ts        # Production fetch/XHR/WS/EventSource/sendBeacon blocker & resource telemetry
 │   │   ├── index.ts               # Public engine exports
 │   │   ├── contracts.test.ts      # Integration tests for 14 rules, 60-sample corpus & safety data
-│   │   ├── privacyGuard.test.ts   # Unit tests for outbound blocker & CSP meta check
+│   │   ├── privacyGuard.test.ts   # Unit tests for outbound blockers, // URLs & CSP meta check
 │   │   └── __tests__/
 │   │       ├── analyzer.test.ts   # Core unit tests (scams, legit alerts, X-Ray, URLs, latency)
 │   │       └── fileXray.test.ts   # File & APK X-Ray, SHA-256 NIST vector & VT link unit tests
@@ -390,7 +390,7 @@ npm run dev
 
 ```bash
 npm run typecheck              # Strict TypeScript type-check (tsc --noEmit, 0 errors)
-npm test                       # Runs Vitest suite (4 files, 29 tests passing)
+npm test                       # Runs Vitest suite (4 files, 35 tests passing)
 npm run build                  # Type-checks and builds production bundle into dist/
 npm run preview                # Serves production dist/ locally for verification
 npx wrangler deploy --dry-run  # Validates Cloudflare Workers Static Assets packaging

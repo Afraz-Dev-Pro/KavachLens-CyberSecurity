@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  MAX_LOCAL_INSPECT_BYTES,
   VT_UPLOAD_HOME_URL,
   buildSyntheticZipBuffer,
   buildVtDomainUrl,
@@ -9,6 +10,7 @@ import {
   computeSha256Hex,
   createDemoFileSample,
   inspectFileBuffer,
+  mapFileResultToAnalysis,
   normalizeUrlForVt,
   parseZipEntryNames,
 } from '../index';
@@ -158,5 +160,27 @@ describe('Offline File & APK X-Ray Engine and VirusTotal Link Builders', () => {
         globalRecord.XMLHttpRequest = originalXhr;
       }
     }
+  });
+
+  it('maps FileXrayResult to 5-stage AnalysisResult and marks oversized scans as inspectionLimited', async () => {
+    const fakeApk = createDemoFileSample('fake-apk');
+    const apkReport = await inspectFileBuffer(fakeApk.bytes, fakeApk.fileName);
+    const mapped = mapFileResultToAnalysis(apkReport);
+
+    expect(mapped.score).toBe(apkReport.riskScore);
+    expect(mapped.level).toBe('critical');
+    expect(mapped.attackPath).toHaveLength(5);
+    expect(mapped.attackPath[0].status).toBe('critical');
+    expect(mapped.attackPath[3].status).toBe('critical');
+    expect(mapped.attackPath[4].status).toBe('critical');
+
+    const pdfHead = new TextEncoder().encode('%PDF-1.4\n1 0 obj <<>> endobj\n');
+    const limited = await inspectFileBuffer(pdfHead, 'Large_Statement.pdf', {
+      totalSizeBytes: MAX_LOCAL_INSPECT_BYTES + 1024,
+      oversizedNotice: 'Exceeded 25 MB local cap; header-only inspection executed.',
+    });
+    expect(limited.inspectionLimited).toBe(true);
+    expect(limited.riskScore).toBeGreaterThanOrEqual(25);
+    expect(limited.level).not.toBe('safe');
   });
 });

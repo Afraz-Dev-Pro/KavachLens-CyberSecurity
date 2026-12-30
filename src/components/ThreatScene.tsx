@@ -26,35 +26,27 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
+import { getTrustLevelLabel } from '../engine';
 import type {
   AnalysisResult,
-  AppTab,
   AttackStage,
   AttackStageStatus,
+  ThreatSceneProps,
 } from '../types';
 
-export interface ThreatSceneComponentProps {
-  /** Deterministic analysis output driving the 5-stage 3D & 2D attack path. */
-  result: AnalysisResult | null;
-  /** Optional callback fired when a user selects a node in 3D or 2D mode. */
-  onSelectStage?: (stage: AttackStage) => void;
-  /** Compatibility alias if caller passes `analysis` instead of `result`. */
-  analysis?: AnalysisResult;
-  /** Optional raw message buffer to show clear idle guidance. */
-  inputText?: string;
-  /** Optional tab navigation shortcut. */
-  onNavigateTab?: (tab: AppTab) => void;
-}
+export type ThreatSceneComponentProps = ThreatSceneProps & {
+  /** Compatibility alias if caller passes `result` instead of `analysis`. */
+  result?: AnalysisResult | null;
+};
 
-const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.35, 9.5];
-const MOBILE_CAMERA_POS: [number, number, number] = [0, 3.0, 20.2];
+const DEFAULT_CAMERA_POS: [number, number, number] = [0, 2.2, 11.4];
 
 const STAGE_POSITIONS: [number, number, number][] = [
-  [-5.2, 0.35, 0],
-  [-2.6, -0.45, 0.65],
-  [0, 0.55, -0.35],
-  [2.6, -0.45, 0.65],
-  [5.2, 0.35, 0],
+  [-4.6, 0.28, 0],
+  [-2.3, -0.34, 0.52],
+  [0, 0.42, -0.28],
+  [2.3, -0.34, 0.52],
+  [4.6, 0.28, 0],
 ];
 
 const STATUS_THEME: Record<
@@ -106,36 +98,59 @@ const STATUS_THEME: Record<
   },
 };
 
-const STAGE_PLAIN_EXPLANATIONS: Record<string, { attackerGoal: string; safeNote: string }> = {
+const STAGE_GUIDANCE: Record<
+  string,
+  {
+    attackerGoal: string;
+    clearPosture: string;
+    mitigationTitle: string;
+    mitigationGuidance: string;
+  }
+> = {
   'lure-channel': {
     attackerGoal:
       'Fabricates artificial deadlines (KYC expiry, disconnected power, or customs hold) to trigger panic before verification.',
-    safeNote:
-      'No manufactured deadline, fear trigger, or coercive pressure was detected in the opening lure.',
+    clearPosture:
+      'No manufactured deadline, fear trigger, or coercive pressure matched at this stage. Continue verifying sender identity independently via an official app.',
+    mitigationTitle: 'Break the Artificial Urgency Loop',
+    mitigationGuidance:
+      'Pause for 60 seconds and ignore threats of instant SIM block or midnight disconnection. Independently open your bank or utility app directly rather than using numbers or links in this alert.',
   },
   'deception-layer': {
     attackerGoal:
       'Abuses authority impersonation (SBI, CBI, RBI, courier brands) or Cyrillic/invisible Unicode characters to mimic trusted senders.',
-    safeNote:
-      'Sender posture and Unicode encoding remain clean — zero homoglyphs or zero-width evasion tricks found.',
+    clearPosture:
+      'No brand-impersonation phrasing, homoglyph substitution, or zero-width obfuscation matched here. Sender authenticity still cannot be guaranteed locally without official confirmation.',
+    mitigationTitle: 'Verify Sender & Strip Character Spoofing',
+    mitigationGuidance:
+      'Do not trust display names, government logos, or "digital arrest" video claims. Cross-check with official .gov.in portals or customer-care numbers printed on the back of your card.',
   },
   'delivery-vector': {
     attackerGoal:
-      'Routes the victim away from official portals via IP literals, URL shorteners, `@` traps, risky TLDs, or malicious APK downloads.',
-    safeNote:
-      'No weaponized redirector, spoofed brand subdomain, or rogue APK / remote-access link appeared.',
+      'Routes the victim away from official portals via IP literals, URL shorteners, `@` traps, spoofed subdomains, or risky APKs.',
+    clearPosture:
+      'No suspicious redirectors, raw IP URLs, brand-in-subdomain spoofs, or risky attachment headers matched locally at this stage.',
+    mitigationTitle: 'Quarantine Unrecognized Links & Files',
+    mitigationGuidance:
+      'Do not tap shortened links, sideloaded `.apk` files, or unexpected HTML/archive attachments. Disable "Install unknown apps" in Android settings and verify downloads only via official app stores.',
   },
   'payload-action': {
     attackerGoal:
-      'Extracts immediate value via OTP/CVV capture, "enter UPI PIN to receive" collect traps, or live screen-mirroring access.',
-    safeNote:
-      'No OTP harvesting request, UPI collect PIN demand, or remote-control payload was identified.',
+      'Extracts immediate value via OTP/CVV capture, "enter UPI PIN to receive" collect traps, or live screen-mirroring permissions.',
+    clearPosture:
+      'No direct UPI PIN-to-receive ask, OTP/CVV request, or dangerous remote-access permission pattern matched at this stage.',
+    mitigationTitle: 'Block Credential, PIN & Screen Capture',
+    mitigationGuidance:
+      'Receiving money never requires entering your UPI PIN or scanning a QR code. Decline any collect request immediately and uninstall unknown screen-share or remote-support apps.',
   },
   'impact-defense': {
     attackerGoal:
-      'Completes silent account drainage once credentials, PIN authorization, or remote access grant full fund movement.',
-    safeNote:
-      'KavachLens defense corridor blocks financial exfiltration locally before any action occurs.',
+      'Combines escalated deception vectors toward unauthorized debit, account takeover, or malicious app installation.',
+    clearPosture:
+      'Escalation triggers remain below alert thresholds across this local triage pass. Maintain standard digital hygiene before acting on unexpected financial requests.',
+    mitigationTitle: 'Execute Rapid Containment via 1930 / Chakshu',
+    mitigationGuidance:
+      'If any amount was debited or credentials entered, call 1930 immediately and log a dossier at cybercrime.gov.in. If no funds moved, submit screenshots and sender details on Sanchar Saathi Chakshu.',
   },
 };
 
@@ -312,11 +327,11 @@ function createStageLabelTexture(
   ctx.fillStyle = '#EAE7DF';
   ctx.font = '600 22px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`0${step} · ${title}`, 58, 46);
+  ctx.fillText(`0${step} · ${title}`, 58, 46, 424);
 
   ctx.fillStyle = isSelected ? '#DFC69B' : theme.hex;
   ctx.font = '600 15px "JetBrains Mono", ui-monospace, monospace';
-  ctx.fillText(theme.label, 58, 72);
+  ctx.fillText(theme.label, 58, 72, 424);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -349,7 +364,7 @@ function StageSpriteLabel({
   if (!texture) return null;
 
   return (
-    <sprite position={[0, 1.38, 0]} scale={[2.65, 0.58, 1]}>
+    <sprite position={[0, 1.24, 0]} scale={[2.45, 0.54, 1]}>
       <spriteMaterial map={texture} transparent depthWrite={false} />
     </sprite>
   );
@@ -385,7 +400,7 @@ const StageNodeMesh = memo(function StageNodeMesh({
     if (reducedMotion) {
       if (groupRef.current) {
         groupRef.current.scale.setScalar(targetScale);
-        groupRef.current.position.y = position[1];
+        groupRef.current.position.y = 0;
       }
       return;
     }
@@ -397,7 +412,8 @@ const StageNodeMesh = memo(function StageNodeMesh({
     if (groupRef.current) {
       const nextScale = THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.12);
       groupRef.current.scale.setScalar(nextScale);
-      groupRef.current.position.y = position[1] + Math.sin(t * 1.15 + stage.step) * 0.09;
+      // Keep node centered on the outer <group position={position}> conduit anchor
+      groupRef.current.position.y = Math.sin(t * 1.15 + stage.step) * 0.045;
     }
     if (coreRef.current) {
       coreRef.current.rotation.y += delta * 0.42 * speedFactor;
@@ -424,10 +440,15 @@ const StageNodeMesh = memo(function StageNodeMesh({
     }
   };
 
+  const plinthBottomLocalY = -position[1] - 1.98;
+  const stemTopLocalY = -0.62;
+  const stemHeight = Math.max(0.4, stemTopLocalY - (plinthBottomLocalY + 0.05));
+  const stemCenterY = plinthBottomLocalY + 0.05 + stemHeight * 0.5;
+
   return (
     <group position={position}>
       {/* Architectural Plinth on Exhibition Floor */}
-      <group position={[0, -position[1] - 1.98, 0]}>
+      <group position={[0, plinthBottomLocalY, 0]}>
         <mesh>
           <cylinderGeometry args={[0.68, 0.76, 0.1, 32]} />
           <meshStandardMaterial color="#282728" metalness={0.35} roughness={0.65} />
@@ -441,6 +462,16 @@ const StageNodeMesh = memo(function StageNodeMesh({
           />
         </mesh>
       </group>
+
+      {/* Slender Bronze Pedestal Stem anchoring node to exhibition floor plinth */}
+      <mesh position={[0, stemCenterY, 0]}>
+        <cylinderGeometry args={[0.024, 0.036, stemHeight, 12]} />
+        <meshStandardMaterial
+          color={isSelected ? '#DFC69B' : '#9B8662'}
+          metalness={0.78}
+          roughness={0.3}
+        />
+      </mesh>
 
       <group
         ref={groupRef}
@@ -478,17 +509,6 @@ const StageNodeMesh = memo(function StageNodeMesh({
             emissiveIntensity={isSelected ? 0.45 : 0.15}
             metalness={0.88}
             roughness={0.2}
-          />
-        </mesh>
-
-        {/* Subtle Exhibition Selector Halo */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.78, 0]}>
-          <ringGeometry args={[0.62, isSelected ? 0.78 : 0.7, 36]} />
-          <meshBasicMaterial
-            color={isSelected ? '#DFC69B' : theme.hex}
-            transparent
-            opacity={isSelected ? 0.85 : 0.3}
-            side={THREE.DoubleSide}
           />
         </mesh>
 
@@ -587,32 +607,38 @@ interface CameraControllerProps {
 function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
   const { camera, size } = useThree();
-  const initializedRef = useRef(false);
+  const userInteractedRef = useRef(false);
 
   const applyFittedCamera = useCallback(() => {
     const isNarrowViewport = size.width < 640;
-    const targetPos = isNarrowViewport ? MOBILE_CAMERA_POS : DEFAULT_CAMERA_POS;
-    camera.position.set(...targetPos);
+    const vFovDeg = isNarrowViewport ? 48 : 42;
+    const aspect = Math.max(0.55, size.width / Math.max(size.height, 1));
+    const halfStageSpan = 5.95;
+    const fitZ = halfStageSpan / (aspect * Math.tan((vFovDeg * Math.PI) / 360));
+    const targetZ = Math.max(10.6, Math.min(25, fitZ));
+    const targetY = isNarrowViewport ? 2.65 : 2.15;
+
+    camera.position.set(0, targetY, targetZ);
     if (camera instanceof THREE.PerspectiveCamera) {
-      camera.fov = isNarrowViewport ? 50 : 42;
+      camera.fov = vFovDeg;
       camera.updateProjectionMatrix();
     }
-    camera.lookAt(0, 0.1, 0);
+    camera.lookAt(0, 0.05, 0);
     if (controlsRef.current) {
-      controlsRef.current.target.set(0, 0.1, 0);
+      controlsRef.current.target.set(0, 0.05, 0);
       controlsRef.current.update();
     }
-  }, [camera, size.width]);
+  }, [camera, size.height, size.width]);
 
   useEffect(() => {
-    if (!initializedRef.current) {
+    if (!userInteractedRef.current) {
       applyFittedCamera();
-      initializedRef.current = true;
     }
   }, [applyFittedCamera]);
 
   useEffect(() => {
     if (resetCounter === 0) return;
+    userInteractedRef.current = false;
     applyFittedCamera();
   }, [resetCounter, applyFittedCamera]);
 
@@ -622,13 +648,16 @@ function CameraController({ autoRotate, resetCounter }: CameraControllerProps) {
       makeDefault
       enablePan={false}
       minDistance={5.5}
-      maxDistance={20}
+      maxDistance={32}
       minPolarAngle={Math.PI / 5}
       maxPolarAngle={Math.PI / 2.05}
       autoRotate={autoRotate}
       autoRotateSpeed={0.5}
       enableDamping
       dampingFactor={0.07}
+      onStart={() => {
+        userInteractedRef.current = true;
+      }}
     />
   );
 }
@@ -744,8 +773,8 @@ const AttackPath2DFlowchart = memo(function AttackPath2DFlowchart({
 
                 <div className="mt-3.5 border-t border-[#9B8662]/20 pt-2.5 font-mono text-[11px] text-[#C7A67B] tabular-nums">
                   {stage.matchedRules.length > 0
-                    ? `${stage.matchedRules.length} vector${stage.matchedRules.length > 1 ? 's' : ''} active`
-                    : 'Zero threat signals'}
+                    ? `${stage.matchedRules.length} signal${stage.matchedRules.length > 1 ? 's' : ''} matched`
+                    : 'No signals at stage'}
                 </div>
               </button>
             );
@@ -761,6 +790,8 @@ export function ThreatScene({
   onSelectStage,
   analysis,
   inputText = '',
+  scanSource = 'message',
+  fileResult = null,
   onNavigateTab,
 }: ThreatSceneComponentProps) {
   const activeResult = result ?? analysis ?? null;
@@ -845,12 +876,18 @@ export function ThreatScene({
   const displayedStage =
     hoveredStage ?? stages.find((s) => s.id === selectedStageId) ?? stages[0];
 
-  const hasAnalyzedText = inputText.trim().length > 0;
-  const stageKnowledge = STAGE_PLAIN_EXPLANATIONS[displayedStage.id];
+  const hasActiveInput =
+    scanSource === 'file' ? Boolean(fileResult) : inputText.trim().length > 0;
+  const stageKnowledge = STAGE_GUIDANCE[displayedStage.id];
   const displayedTheme = STATUS_THEME[displayedStage.status];
+  const trustLabel = getTrustLevelLabel(
+    activeResult?.level ?? 'safe',
+    activeResult?.inspectionLimited
+  );
 
-  const overallBadgeClass =
-    activeResult?.level === 'critical'
+  const overallBadgeClass = activeResult?.inspectionLimited
+    ? 'border-[#CFA681]/55 bg-[#6D3628] text-[#EAE7DF]'
+    : activeResult?.level === 'critical'
       ? 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]'
       : activeResult?.level === 'suspicious'
         ? 'border-[#C76B53]/55 bg-[#6D3628] text-[#EAE7DF]'
@@ -873,11 +910,20 @@ export function ThreatScene({
             <span
               className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${overallBadgeClass}`}
             >
-              Score: {activeResult?.score ?? 0}/100 ({(activeResult?.level ?? 'safe').toUpperCase()})
+              {scanSource === 'file' && !fileResult
+                ? 'File X-Ray: Standby'
+                : `${activeResult?.score ?? 0}/100 · ${trustLabel}`}
             </span>
+            {scanSource === 'file' && fileResult && (
+              <span className="max-w-[260px] truncate rounded-full border border-[#9B8662]/35 bg-[#141313] px-2.5 py-0.5 font-mono text-[11px] text-[#DFC69B]">
+                File: {fileResult.fileName}
+              </span>
+            )}
           </div>
           <p className="mt-1 text-xs text-[#B8B2A7]">
-            Inspect how Indian scammers escalate from psychological urgency to financial capture.
+            {scanSource === 'file'
+              ? 'Visualizing structural file signature, extension, and APK inspection stages mapped locally.'
+              : 'Inspect how Indian scammers escalate from psychological urgency to financial capture.'}
           </p>
         </div>
 
@@ -930,14 +976,29 @@ export function ThreatScene({
         </div>
       </section>
 
-      {!hasAnalyzedText && (
+      {!hasActiveInput && (
         <div className="flex items-start gap-2.5 rounded-lg border border-[#9B8662]/30 bg-[#1D1C1C] px-4 py-3 text-xs text-[#DFC69B]">
           <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-[#C7A67B]" aria-hidden="true" />
           <span>
-            No message entered in Scanner Lab yet — showing an idle safe baseline across all 5
-            architectural stages. Paste or select a sample message in Tab 1 to illuminate live
-            vectors.
+            {scanSource === 'file'
+              ? 'No file loaded in File / APK X-Ray yet — upload a suspicious file in Tab 1 to illuminate binary & archive findings.'
+              : 'No message entered in Scanner Lab yet — showing standby stage posture across all 5 triage stages. Paste or select a message in Tab 1 to illuminate live vectors.'}
           </span>
+        </div>
+      )}
+
+      {activeResult?.inspectionLimited && (
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#CFA681]/50 bg-[#6D3628]/45 px-4 py-3 text-xs text-[#EAE7DF]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA681]" aria-hidden="true" />
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#CFA681]">
+              INSPECTION LIMITED
+            </span>
+            <p className="mt-0.5 text-[#EAE7DF]/90">
+              {activeResult.inspectionLimitReason ??
+                'Partial local inspection only — not all file or message content could be parsed locally.'}
+            </p>
+          </div>
         </div>
       )}
 
@@ -991,7 +1052,7 @@ export function ThreatScene({
               }}
             >
               <color attach="background" args={['#141313']} />
-              <fog attach="fog" args={['#141313', 13, 28]} />
+              <fog attach="fog" args={['#141313', 28, 60]} />
 
               {/* Museum Gallery Warm Lighting */}
               <ambientLight intensity={0.48} color="#EAE7DF" />
@@ -1151,22 +1212,55 @@ export function ThreatScene({
 
         {stageKnowledge && (
           <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#9B8662]/20 pt-4 md:grid-cols-2">
-            <div className="rounded border border-[#9B8662]/24 bg-[#141313] p-3.5 text-xs">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#CFA681]">
-                Adversary Tradecraft Objective
-              </p>
-              <p className="mt-1.5 leading-relaxed text-[#B8B2A7]">
-                {stageKnowledge.attackerGoal}
-              </p>
-            </div>
-            <div className="rounded border border-[#8BA38C]/30 bg-[#172D22]/60 p-3.5 text-xs">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#8BA38C]">
-                Vault Verification Posture
-              </p>
-              <p className="mt-1.5 leading-relaxed text-[#EAE7DF]/90">
-                {stageKnowledge.safeNote}
-              </p>
-            </div>
+            {displayedStage.status === 'clear' ? (
+              <>
+                <div className="rounded border border-[#8BA38C]/30 bg-[#172D22]/60 p-3.5 text-xs">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#8BA38C]">
+                    Stage Local Status · Clear
+                  </p>
+                  <p className="mt-1.5 leading-relaxed text-[#EAE7DF]/90">
+                    {stageKnowledge.clearPosture}
+                  </p>
+                </div>
+                <div className="rounded border border-[#9B8662]/24 bg-[#141313] p-3.5 text-xs">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#C7A67B]">
+                    What Scammers Typically Attempt Here
+                  </p>
+                  <p className="mt-1.5 leading-relaxed text-[#B8B2A7]">
+                    {stageKnowledge.attackerGoal}
+                  </p>
+                </div>
+              </>
+            ) : (
+              <>
+                <div
+                  className={`rounded border p-3.5 text-xs ${
+                    displayedStage.status === 'critical'
+                      ? 'border-[#D97888]/45 bg-[#7B2A3B]/25'
+                      : 'border-[#CFA681]/45 bg-[#6D3628]/25'
+                  }`}
+                >
+                  <p
+                    className={`font-mono text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                      displayedStage.status === 'critical' ? 'text-[#D97888]' : 'text-[#CFA681]'
+                    }`}
+                  >
+                    Adversary Tradecraft Objective
+                  </p>
+                  <p className="mt-1.5 leading-relaxed text-[#EAE7DF]">
+                    {stageKnowledge.attackerGoal}
+                  </p>
+                </div>
+                <div className="rounded border border-[#CFA681]/40 bg-[#141313] p-3.5 text-xs">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#DFC69B]">
+                    Mitigation &middot; {stageKnowledge.mitigationTitle}
+                  </p>
+                  <p className="mt-1.5 leading-relaxed text-[#B8B2A7]">
+                    {stageKnowledge.mitigationGuidance}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         )}
 

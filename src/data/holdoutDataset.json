@@ -1,0 +1,326 @@
+[
+  {
+    "id": "HOLD_SCAM_001",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "WhatsApp",
+    "language": "EN",
+    "text": "Cashback reward of ₹3,250 is ready in your GPay! Approve the UPI collect request and enter your UPI PIN to receive money into your account.",
+    "notes": "Held-out English UPI collect request lure asking user to enter UPI PIN to receive cashback."
+  },
+  {
+    "id": "HOLD_SCAM_002",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "SMS",
+    "language": "EN",
+    "text": "Axis Bank Notice: Your netbanking KYC has expired and account will be suspended tonight. Complete verification at https://axis.rekyc-portal.example/update",
+    "notes": "Held-out English bank KYC threat paired with brand-in-subdomain phishing URL."
+  },
+  {
+    "id": "HOLD_SCAM_003",
+    "label": "scam",
+    "category": "Digital Arrest",
+    "channel": "Call",
+    "language": "EN",
+    "text": "This is Enforcement Directorate Cyber Branch. Your Aadhaar is linked to a money laundering case and an arrest warrant is issued. Stay on Skype video call and transfer security deposit to RBI verification account.",
+    "notes": "Held-out English digital arrest coercion script demanding Skype stay and escrow transfer."
+  },
+  {
+    "id": "HOLD_SCAM_004",
+    "label": "scam",
+    "category": "Electricity Disconnect",
+    "channel": "SMS",
+    "language": "EN",
+    "text": "BSES Urgent Alert: Your power supply will be disconnected tonight at 10:15 PM as previous month electricity bill was not updated. Call electricity officer +91-98XXXXXX42 immediately.",
+    "notes": "Held-out English night-time electricity disconnection SMS directing to a personal mobile."
+  },
+  {
+    "id": "HOLD_SCAM_005",
+    "label": "scam",
+    "category": "Parcel Customs",
+    "channel": "Email",
+    "language": "EN",
+    "text": "DHL Customs Desk: Your parcel is held at customs with illegal passport documents. Pay customs clearance fee of ₹3,900 within 2 hours at https://dhl-customs-clearance.example/pay",
+    "notes": "Held-out English courier customs extortion lure with synthetic phishing link."
+  },
+  {
+    "id": "HOLD_SCAM_006",
+    "label": "scam",
+    "category": "Remote Access APK",
+    "channel": "WhatsApp",
+    "language": "EN",
+    "text": "Parivahan e-Challan Warning: ₹2,500 fine pending. Download traffic-challan.apk from https://parivahan-challan.example/challan.apk or install AnyDesk QuickSupport for officer verification.",
+    "notes": "Held-out English e-Challan APK dropper paired with AnyDesk screen-sharing demand."
+  },
+  {
+    "id": "HOLD_SCAM_007",
+    "label": "scam",
+    "category": "Suspicious URL",
+    "channel": "SMS",
+    "language": "EN",
+    "text": "Kotak Security: Unusual login blocked. Verify immediately at http://203.0.113.88:8443/kotak-verify or https://kotak.com@login-verify.example/auth",
+    "notes": "Held-out English URL deception combining raw IP literal, non-standard port, and @ userinfo trap."
+  },
+  {
+    "id": "HOLD_SCAM_008",
+    "label": "scam",
+    "category": "Obfuscation Evasion",
+    "channel": "SMS",
+    "language": "EN",
+    "text": "HDFC Alert: Unblock your card by sharing o t p at hxxps://hdfc\u200B-kyc[.]example/ver1fy using your \u043Etp.",
+    "notes": "Held-out English obfuscation combining spaced keyword, ZWSP, defanged hxxps, and Cyrillic omicron."
+  },
+  {
+    "id": "HOLD_LEGIT_001",
+    "label": "legit",
+    "category": "Bank Debit Alert",
+    "channel": "SMS",
+    "language": "EN",
+    "text": "AX-HDFCBK: A/c XX9042 debited by ₹1,180.00 on 30Dec26 (UPI Ref 536410982211). If not authorized by you, call the helpline on your card or visit https://hdfcbank.com.",
+    "notes": "Held-out genuine DLT debit alert with official hdfcbank.com domain."
+  },
+  {
+    "id": "HOLD_LEGIT_002",
+    "label": "legit",
+    "category": "OTP Disclaimer",
+    "channel": "SMS",
+    "language": "EN",
+    "text": "VM-ICICIB: OTP 739104 for ₹2,200 transaction at BigBasket. Valid for 5 mins. NEVER share OTP, CVV, or UPI PIN with anyone.",
+    "notes": "Held-out genuine ICICI OTP SMS with negated credential safety warning."
+  },
+  {
+    "id": "HOLD_LEGIT_003",
+    "label": "legit",
+    "category": "Official Tax Portal Notice",
+    "channel": "Email",
+    "language": "EN",
+    "text": "EPFO Member Portal: Annual passbook statement for FY 2025-26 is available. Sign in directly at https://epfindia.gov.in. Never share your UAN password or OTP.",
+    "notes": "Held-out legitimate EPFO email referencing official .gov.in portal and anti-OTP reminder."
+  },
+  {
+    "id": "HOLD_LEGIT_004",
+    "label": "legit",
+    "category": "UPI Memo Note",
+    "channel": "UPI",
+    "language": "EN",
+    "text": "Electricity bill share ₹1,420 flatmates December settled via UPI",
+    "notes": "Held-out benign peer-to-peer UPI split memo mentioning electricity bill safely."
+  },
+  {
+    "id": "HOLD_SCAM_009",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "text": "बधाई हो! ₹3,500 का कैशबैक स्वीकृत हुआ है। पैसे अपने खाते में प्राप्त करने के लिए UPI collect request स्वीकार करें और अपना UPI PIN दर्ज करें।",
+    "notes": "Held-out Devanagari Hindi UPI collect trap mixing Hindi instructions with UPI PIN / collect request terms."
+  },
+  {
+    "id": "HOLD_SCAM_010",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "SMS",
+    "language": "HI",
+    "text": "चेतावनी: आपका SBI बैंक खाता KYC पूरा न होने के कारण आज रात बंद हो जाएगा। खाता चालू रखने के लिए तुरंत https://sbi.kyc-seva.example/update पर विवरण भरें।",
+    "notes": "Held-out Devanagari Hindi bank KYC suspension notice with spoofed SBI subdomain."
+  },
+  {
+    "id": "HOLD_SCAM_011",
+    "label": "scam",
+    "category": "Digital Arrest",
+    "channel": "Call",
+    "language": "HI",
+    "text": "सीबीआई साइबर सेल नोटिस: आपके आधार से जुड़ा गैर-कानूनी पार्सल पकड़ा गया है। आप digital arrest में हैं, तुरंत Skype video call पर जुड़ें और परिवार को न बताएं।",
+    "notes": "Held-out Devanagari Hindi Digital Arrest coercion message."
+  },
+  {
+    "id": "HOLD_SCAM_012",
+    "label": "scam",
+    "category": "Remote Access APK",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "text": "पीएम किसान योजना ₹6,000 सहायता राशि पाने के लिए अभी pm-kisan-update.apk डाउनलोड करें या अपने फोन में AnyDesk इंस्टॉल करके 9 अंकों का कोड बताएं।",
+    "notes": "Held-out Devanagari Hindi malicious APK & AnyDesk remote-access lure."
+  },
+  {
+    "id": "HOLD_SCAM_013",
+    "label": "scam",
+    "category": "Electricity Disconnect",
+    "channel": "SMS",
+    "language": "HI",
+    "text": "बिजली विभाग सूचना: पिछले महीने का बिल अपडेट न होने से आज रात 9 बजे आपकी बिजली काट दी जाएगी। तुरंत अधिकारी +91-97XXXXXX55 पर कॉल करें।",
+    "notes": "Held-out pure Devanagari Hindi electricity disconnection scam testing multilingual keyword coverage."
+  },
+  {
+    "id": "HOLD_SCAM_014",
+    "label": "scam",
+    "category": "Credential Harvest",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "text": "आपके बैंक कार्ड के रिवॉर्ड पॉइंट समाप्त हो रहे हैं, नकद बदलने के लिए अभी अपना OTP और CVV नंबर भेजें।",
+    "notes": "Held-out Devanagari Hindi OTP/CVV credential harvest prompt."
+  },
+  {
+    "id": "HOLD_SCAM_015",
+    "label": "scam",
+    "category": "Parcel Customs",
+    "channel": "SMS",
+    "language": "HI",
+    "text": "इंडिया पोस्ट पार्सल अधूरे पते के कारण रुका है। 24 घंटे में ₹25 शुल्क भरने के लिए https://indiapost-track-fee.example/pay खोलें।",
+    "notes": "Held-out Devanagari Hindi courier fee lure with synthetic lookalike domain."
+  },
+  {
+    "id": "HOLD_SCAM_016",
+    "label": "scam",
+    "category": "Prize / Loan Bait",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "text": "घर बैठे रोज ₹3,000 से ₹5,000 कमाएं! बिना सिबिल स्कोर तुरंत लोन या टेलीग्राम पार्ट-टाइम कार्य के लिए अभी जुड़ें।",
+    "notes": "Held-out pure Devanagari Hindi task/no-CIBIL loan scam testing Devanagari-only phrasing."
+  },
+  {
+    "id": "HOLD_LEGIT_005",
+    "label": "legit",
+    "category": "RBI Awareness Advisory",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "text": "RBI जनहित सूचना: कभी भी अपना OTP, CVV या UPI PIN किसी के साथ साझा न करें। पैसे प्राप्त करने के लिए PIN की आवश्यकता नहीं होती। अधिक जानकारी: https://rbi.org.in",
+    "notes": "Held-out genuine Hindi RBI safety advisory referencing official rbi.org.in."
+  },
+  {
+    "id": "HOLD_LEGIT_006",
+    "label": "legit",
+    "category": "Bank Debit Alert",
+    "channel": "SMS",
+    "language": "HI",
+    "text": "VM-SBIINB: प्रिय ग्राहक, आपके खाता XX6104 से ₹1,500.00 की राशि UPI Ref 636498761234 द्वारा डेबिट हुई है। यदि आपने नहीं किया तो https://sbi.co.in पर रिपोर्ट करें।",
+    "notes": "Held-out genuine Hindi SBI transaction alert with DLT header and official sbi.co.in."
+  },
+  {
+    "id": "HOLD_LEGIT_007",
+    "label": "legit",
+    "category": "IRCTC Update",
+    "channel": "SMS",
+    "language": "HI",
+    "text": "VK-IRCTCi: आपका ट्रेन टिकट PNR 4892103456 कन्फर्म हो गया है। स्थिति देखने के लिए https://www.irctc.co.in पर जाएं। OTP साझा न करें।",
+    "notes": "Held-out genuine Hindi IRCTC confirmation SMS with official irctc.co.in."
+  },
+  {
+    "id": "HOLD_LEGIT_008",
+    "label": "legit",
+    "category": "Community Notice",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "text": "सोसाइटी सूचना: कृपया शनिवार शाम तक गेट कार्यालय में अपना वाहन स्टिकर अपडेट करा लें। किसी ऑनलाइन शुल्क या लिंक की आवश्यकता नहीं है।",
+    "notes": "Held-out benign Hindi RWA notice containing no URLs or financial threats."
+  },
+  {
+    "id": "HOLD_SCAM_017",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "WhatsApp",
+    "language": "Hinglish",
+    "text": "Sir maine aapke furniture advance ₹4,000 bhej diya hai, paise receive karne ke liye collect request approve karo aur UPI PIN daalo.",
+    "notes": "Held-out Hinglish marketplace advance-payment UPI collect lure."
+  },
+  {
+    "id": "HOLD_SCAM_018",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "SMS",
+    "language": "Hinglish",
+    "text": "Aapka Paytm aur bank khata aaj raat band ho jayega! Turant KYC update karo warna ₹5,000 jurmana lagega: https://paytm-rekyc-alert.example/verify",
+    "notes": "Held-out Hinglish KYC suspension and penalty urgency scam."
+  },
+  {
+    "id": "HOLD_SCAM_019",
+    "label": "scam",
+    "category": "Electricity Disconnect",
+    "channel": "SMS",
+    "language": "Hinglish",
+    "text": "BESCOM Officer: Aapka bijli bill update nahi hua hai, aaj raat 9:30 baje bijli kat jayegi. Turant helpline +91-96XXXXXX71 par call karein.",
+    "notes": "Held-out Hinglish utility disconnection notice routing to personal mobile."
+  },
+  {
+    "id": "HOLD_SCAM_020",
+    "label": "scam",
+    "category": "Remote Access APK",
+    "channel": "WhatsApp",
+    "language": "Hinglish",
+    "text": "Refund department se bol rahe hain: ₹2,800 wapas lene ke liye support-refund.apk install karo aur screen share karo.",
+    "notes": "Held-out Hinglish APK sideload and screen-sharing refund scam."
+  },
+  {
+    "id": "HOLD_SCAM_021",
+    "label": "scam",
+    "category": "QR Deception",
+    "channel": "WhatsApp",
+    "language": "Hinglish",
+    "text": "Bhaiya maine OLX advance bhej diya hai, paise lene ke liye yeh QR code scan karo aur amount confirm karo.",
+    "notes": "Held-out Hinglish QR scan-to-receive advance payment deception."
+  },
+  {
+    "id": "HOLD_SCAM_022",
+    "label": "scam",
+    "category": "Credential Harvest",
+    "channel": "Call",
+    "language": "Hinglish",
+    "text": "Hello sir, aapke credit card pe fraud transaction rokne ke liye apna 6-digit OTP batao aur CVV bhejo turant.",
+    "notes": "Held-out Hinglish vishing script harvesting OTP and CVV."
+  },
+  {
+    "id": "HOLD_SCAM_023",
+    "label": "scam",
+    "category": "Task & Investment",
+    "channel": "WhatsApp",
+    "language": "Hinglish",
+    "text": "Ghar baithe mobile se roz ₹4,000 kamai pao! Simple YouTube like task karne ke liye humare Telegram VIP group join karo.",
+    "notes": "Held-out Hinglish zero-link prepaid Telegram task recruitment message."
+  },
+  {
+    "id": "HOLD_SCAM_024",
+    "label": "scam",
+    "category": "Govt / Tax / Subsidy",
+    "channel": "WhatsApp",
+    "language": "Hinglish",
+    "text": "Sarkari yojana ke ₹12,000 muawza lene ke liye turant apply karo aur e-challan bharein at https://sarkari-yojana-claim.example/apply",
+    "notes": "Held-out Hinglish government scheme & challan impersonation lure."
+  },
+  {
+    "id": "HOLD_LEGIT_009",
+    "label": "legit",
+    "category": "Family UPI Chat",
+    "channel": "WhatsApp",
+    "language": "Hinglish",
+    "text": "Bhai maine ₹950 metro card aur snacks ka hisab UPI se bhej diya hai, koi PIN daalne ya link kholne ki zaroorat nahi hai.",
+    "notes": "Held-out casual Hinglish family/friend UPI confirmation with negated PIN/link mention."
+  },
+  {
+    "id": "HOLD_LEGIT_010",
+    "label": "legit",
+    "category": "RBI Awareness Advisory",
+    "channel": "WhatsApp",
+    "language": "Hinglish",
+    "text": "Bank Suraksha Salah: Apna OTP, CVV ya ATM PIN kabhi mat batao. Asli bank kabhi KYC ke liye unknown link nahi bhejta. Dekhein https://rbi.org.in.",
+    "notes": "Held-out genuine Hinglish cyber hygiene reminder using negated OTP/PIN warning."
+  },
+  {
+    "id": "HOLD_LEGIT_011",
+    "label": "legit",
+    "category": "Courier Delivery PIN",
+    "channel": "SMS",
+    "language": "Hinglish",
+    "text": "VM-BLUDRT: Aapka BlueDart parcel AWB BD9182XXXX12 delivery ke liye nikla hai. Delivery executive ko darwaze par sirf OTP 4192 batayein.",
+    "notes": "Held-out genuine Hinglish courier doorstep OTP alert with DLT sender header."
+  },
+  {
+    "id": "HOLD_LEGIT_012",
+    "label": "legit",
+    "category": "Utility Bill Reminder",
+    "channel": "SMS",
+    "language": "Hinglish",
+    "text": "JD-MSEDCL: Consumer 170088123490 ka bijli bill ₹1,980 due hai. Sirf official https://mahadiscom.in par pay karein, personal number par call na karein.",
+    "notes": "Held-out genuine Hinglish utility reminder referencing official mahadiscom.in portal."
+  }
+]

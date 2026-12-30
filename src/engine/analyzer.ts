@@ -656,28 +656,50 @@ function buildAttackPath(
   ];
 }
 
+export const HIGH_IMPACT_CATEGORIES = new Set<RuleCategory>([
+  'upi_payment',
+  'remote_access',
+  'credential_harvest',
+  'authority',
+]);
+
+export const SCORING_MODEL = {
+  highImpactMultiplier: 1.6,
+  highImpactMinWeight: 20,
+  categoryDecayFactors: [1.0, 0.6, 0.35] as const,
+  urlScoreCap: 70,
+  charAnomalyScoreCap: 45,
+  defaultCutoff: 50,
+} as const;
+
 function buildSummary(
   level: RiskLevel,
   score: number,
   matchedRules: MatchedRule[],
-  safeSignalCount: number
+  safeSignalCount: number,
+  inspectionLimited = false,
+  inspectionLimitReason?: string
 ): string {
+  if (inspectionLimited) {
+    const limitNote = inspectionLimitReason ? ` ${inspectionLimitReason}` : '';
+    return `Inspection limited (${score}/100): partial local scan only.${limitNote} Verify independently via official apps or 1930.`;
+  }
   if (level === 'critical') {
     const topNames = matchedRules
       .slice(0, 2)
       .map((r) => r.name)
       .join(' + ');
-    return `Critical scam threat (${score}/100): ${topNames || 'multiple high-risk indicators'}. Do not click links, share OTP/PIN, or approve payments.`;
+    return `High-risk signals (${score}/100): ${topNames || 'multiple high-risk indicators'}. Do not click links, share OTP/PIN, or approve payments.`;
   }
   if (level === 'suspicious') {
-    return `Suspicious message (${score}/100) matching ${matchedRules.length} threat indicator(s). Verify strictly via official bank/1930 channels before acting.`;
+    return `Suspicious signals (${score}/100) matching ${matchedRules.length} threat indicator(s). Verify strictly via official bank/1930 channels before acting.`;
   }
   if (level === 'caution') {
-    return `Caution (${score}/100): partial risk signals detected (${matchedRules.length} rule match). Double-check sender authenticity.`;
+    return `Low-confidence signals (${score}/100): partial heuristic matches (${matchedRules.length} rule hit). Double-check sender authenticity.`;
   }
   return safeSignalCount > 0
-    ? `Low risk (${score}/100): ${safeSignalCount} transparent legitimacy cue(s) observed with no active phishing traps.`
-    : `Low risk (${score}/100): no Indian phishing rules, malicious URLs, or Unicode anomalies triggered.`;
+    ? `No known signals (${score}/100): ${safeSignalCount} unverified context cue(s) observed with no active rule matches.`
+    : `No known signals (${score}/100): no Indian phishing rules, malicious URLs, or Unicode anomalies matched locally.`;
 }
 
 /**
@@ -778,20 +800,20 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const candidateHighlights: HighlightSpan[] = [];
   let ruleScore = 0;
 
-  const HIGH_IMPACT_CATEGORIES = new Set<RuleCategory>([
-    'upi_payment',
-    'remote_access',
-    'credential_harvest',
-    'authority',
-  ]);
-
   for (const item of sortedRuleMatches) {
     const hits = categoryHits.get(item.rule.category) ?? 0;
     categoryHits.set(item.rule.category, hits + 1);
-    const scale = hits === 0 ? 1 : hits === 1 ? 0.6 : 0.35;
+    const scale =
+      hits === 0
+        ? SCORING_MODEL.categoryDecayFactors[0]
+        : hits === 1
+          ? SCORING_MODEL.categoryDecayFactors[1]
+          : SCORING_MODEL.categoryDecayFactors[2];
     const impactBoost =
-      hits === 0 && HIGH_IMPACT_CATEGORIES.has(item.rule.category) && item.rule.weight >= 20
-        ? 1.6
+      hits === 0 &&
+      HIGH_IMPACT_CATEGORIES.has(item.rule.category) &&
+      item.rule.weight >= SCORING_MODEL.highImpactMinWeight
+        ? SCORING_MODEL.highImpactMultiplier
         : 1;
     const contribution = Math.round(item.rule.weight * scale * impactBoost);
     ruleScore += contribution;
@@ -836,7 +858,14 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const level = classifyRiskLevel(score);
   const highlights = resolveNonOverlappingHighlights(candidateHighlights);
   const attackPath = buildAttackPath(score, matchedRules, charAnomalies, extractedUrls);
-  const summary = buildSummary(level, score, matchedRules, legitContext.safeSignals.length);
+  const summary = buildSummary(
+    level,
+    score,
+    matchedRules,
+    legitContext.safeSignals.length,
+    inspectionLimited,
+    inspectionLimitReason
+  );
   const latencyMs = Number((performance.now() - startMs).toFixed(3));
 
   return {
@@ -859,7 +888,11 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
  * Evaluates a labeled dataset of Indian scam/legitimate messages against the
  * supplied ScamRule[] configuration and returns confusion-matrix telemetry.
  */
-export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): EvalMetrics {
+export function evaluateDataset(
+  samples: DatasetSample[],
+  rules: ScamRule[],
+  cutoff: number = SCORING_MODEL.defaultCutoff
+): EvalMetrics {
   let tp = 0;
   let fp = 0;
   let tn = 0;
@@ -868,7 +901,7 @@ export function evaluateDataset(samples: DatasetSample[], rules: ScamRule[]): Ev
 
   const perSampleResults: EvalSampleResult[] = samples.map((sample) => {
     const result = analyzeMessage(sample.text, rules);
-    const predicted = result.score >= 50 ? 'scam' : 'legit';
+    const predicted = result.score >= cutoff ? 'scam' : 'legit';
     const correct = predicted === sample.label;
 
     if (sample.label === 'scam' && predicted === 'scam') tp += 1;

@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Lock, ShieldCheck, WifiOff, X } from 'lucide-react';
-import { getPrivacyGuardStatus } from '../engine';
+import {
+  getPrivacyGuardStatus,
+  getResourceNetworkTelemetry,
+  type ResourceNetworkTelemetry,
+} from '../engine';
 
 interface PrivacyBadgeProps {
   lastLatencyMs: number;
@@ -11,14 +15,25 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
   const [open, setOpen] = useState(false);
   const [showProof, setShowProof] = useState(false);
   const [guardStatus, setGuardStatus] = useState(() => getPrivacyGuardStatus());
+  const [resourceTelemetry, setResourceTelemetry] = useState<ResourceNetworkTelemetry>(() =>
+    getResourceNetworkTelemetry()
+  );
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setResourceTelemetry(getResourceNetworkTelemetry());
+  }, []);
 
   useEffect(() => {
     if (!open) return;
 
-    const refreshTimer = window.setInterval(() => {
+    const refreshTelemetry = () => {
       setGuardStatus(getPrivacyGuardStatus());
-    }, 800);
+      setResourceTelemetry(getResourceNetworkTelemetry());
+    };
+
+    refreshTelemetry();
+    const refreshTimer = window.setInterval(refreshTelemetry, 800);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -44,30 +59,45 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
 
   const handleToggle = () => {
     setGuardStatus(getPrivacyGuardStatus());
+    setResourceTelemetry(getResourceNetworkTelemetry());
     setOpen((prev) => !prev);
   };
 
+  const apiCallText = `${resourceTelemetry.outboundApiCallCount} Outbound`;
+  const staticAssetText = resourceTelemetry.entriesSupported
+    ? `${resourceTelemetry.localStaticAssetCount} Local · ${resourceTelemetry.externalAssetCount} Ext`
+    : 'Static Bundle';
+
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative shrink-0">
       <button
         type="button"
         onClick={handleToggle}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label="Zero bytes sent local privacy telemetry"
-        className="kl-pressable inline-flex min-h-[40px] max-w-full cursor-pointer items-center gap-2 rounded-full border border-[#9B8662]/50 bg-[#214231] px-3 py-1.5 text-xs font-medium text-[#EAE7DF] shadow-[inset_0_1px_0_rgba(223,198,155,0.16)] hover:border-[#DFC69B]/75 hover:bg-[#274d3a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[36px] sm:px-3.5"
+        aria-label="0 Scan Bytes Uploaded · Local Triage telemetry"
+        className="kl-pressable inline-flex min-h-[40px] max-w-full cursor-pointer items-center gap-2 rounded-full border border-[#9B8662]/50 bg-[#214231] px-2.5 py-1.5 text-xs font-medium text-[#EAE7DF] shadow-[inset_0_1px_0_rgba(223,198,155,0.16)] hover:border-[#DFC69B]/75 hover:bg-[#274d3a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[36px] sm:px-3.5"
       >
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
           <span className="kl-sage-pulse relative inline-flex h-2 w-2 rounded-full bg-[#8BA38C]" />
         </span>
         <Lock className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
-        <span translate="no" className="truncate font-mono text-[11px] font-semibold tracking-tight text-[#EAE7DF]">
-          0 Bytes Sent
+        <span
+          translate="no"
+          className="truncate font-mono text-[11px] font-semibold tracking-tight text-[#EAE7DF] sm:hidden"
+        >
+          0 Scan Bytes · Local
         </span>
-        <span className="hidden text-[#9B8662] sm:inline" aria-hidden="true">
+        <span
+          translate="no"
+          className="hidden truncate font-mono text-[11px] font-semibold tracking-tight text-[#EAE7DF] sm:inline"
+        >
+          0 Scan Bytes Uploaded
+        </span>
+        <span className="hidden text-[#9B8662] md:inline" aria-hidden="true">
           &middot;
         </span>
-        <span className="hidden text-xs font-medium text-[#EAE7DF] sm:inline">100% Local</span>
+        <span className="hidden text-xs font-medium text-[#EAE7DF] md:inline">Local Triage</span>
       </button>
 
       {open && (
@@ -86,7 +116,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
                   Vault Telemetry Inspector
                 </p>
                 <p className="mt-0.5 text-xs text-[#C7A67B]">
-                  Air-gapped client execution
+                  0 Scan Bytes Uploaded &middot; Local Triage
                 </p>
               </div>
             </div>
@@ -102,9 +132,9 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
 
           <dl className="mt-3.5 grid grid-cols-2 divide-x divide-y divide-[#9B8662]/22 overflow-hidden rounded border border-[#9B8662]/28 bg-[#141313] text-xs">
             <div className="p-3">
-              <dt className="text-xs text-[#B8B2A7]">Outbound Network</dt>
+              <dt className="text-xs text-[#B8B2A7]">Scan API / XHR Calls</dt>
               <dd className="mt-1 font-mono text-sm font-semibold text-[#8BA38C] tabular-nums">
-                0 Requests
+                {apiCallText}
               </dd>
             </div>
             <div className="p-3">
@@ -114,16 +144,17 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               </dd>
             </div>
             <div className="p-3">
-              <dt className="text-xs text-[#B8B2A7]">CSP Enforcement</dt>
-              <dd className="mt-1 font-mono text-xs font-medium text-[#EAE7DF]">
-                {guardStatus.cspEnforced ? "connect-src 'none'" : 'Runtime Guard'}
+              <dt className="text-xs text-[#B8B2A7]">App Static Assets</dt>
+              <dd className="mt-1 font-mono text-xs font-medium text-[#EAE7DF] tabular-nums">
+                {staticAssetText}
               </dd>
             </div>
             <div className="p-3">
-              <dt className="text-xs text-[#B8B2A7]">Local Ruleset</dt>
+              <dt className="text-xs text-[#B8B2A7]">CSP &amp; Local Rules</dt>
               <dd className="mt-1 flex items-center gap-1.5 font-mono text-xs font-medium text-[#8BA38C] tabular-nums">
                 <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                {activeRuleCount !== undefined ? `${activeRuleCount} Active` : 'Offline Ready'}
+                {guardStatus.cspEnforced ? "connect-src 'none'" : 'Guard'}
+                {activeRuleCount !== undefined ? ` · ${activeRuleCount}` : ''}
               </dd>
             </div>
           </dl>
@@ -138,8 +169,8 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             </div>
           ) : (
             <div className="mt-3 rounded border border-[#8BA38C]/35 bg-[#214231]/60 px-3 py-2 text-xs leading-relaxed text-[#EAE7DF]">
-              All forensic text inspection, Unicode X-Ray, and dataset checks execute solely inside
-              your browser memory.
+              0 scan bytes uploaded. Only bundled static app assets load from self; all message,
+              file, and benchmark triage runs solely inside browser memory.
             </div>
           )}
 
@@ -150,7 +181,7 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
               aria-expanded={showProof}
               className="kl-pressable flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2 rounded border border-[#9B8662]/30 bg-[#282728] px-3 py-2 text-xs font-medium text-[#EAE7DF] hover:border-[#C7A67B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
             >
-              <span>Verify 0-Byte Local Execution</span>
+              <span>Inspect Resource &amp; Runtime Proof</span>
               <ChevronDown
                 aria-hidden="true"
                 className={`h-3.5 w-3.5 shrink-0 text-[#C7A67B] transition-transform duration-200 ${
@@ -161,9 +192,13 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             <div className="kl-accordion-grid" data-open={showProof ? 'true' : 'false'}>
               <div className="kl-accordion-inner">
                 <p className="mt-2 rounded border border-[#9B8662]/22 bg-[#141313] p-2.5 text-xs leading-relaxed text-[#B8B2A7]">
-                  KavachLens bundles zero remote fonts, zero analytics, and zero API endpoints.
-                  Even with Airplane Mode enabled, URL slicing, homoglyph X-Ray, and the 60-sample
-                  evaluation suite complete offline with zero bytes sent.
+                  Live telemetry queries <code className="text-[#DFC69B]">performance.getEntriesByType(&apos;resource&apos;)</code>{' '}
+                  to separate local bundled assets ({resourceTelemetry.localStaticAssetCount}) from
+                  outbound scan calls ({resourceTelemetry.outboundApiCallCount}). Runtime guard wraps{' '}
+                  <code className="text-[#DFC69B]">fetch</code>, <code className="text-[#DFC69B]">sendBeacon</code>,{' '}
+                  <code className="text-[#DFC69B]">XMLHttpRequest</code>, <code className="text-[#DFC69B]">WebSocket</code>, and{' '}
+                  <code className="text-[#DFC69B]">EventSource</code> alongside CSP{' '}
+                  <code className="text-[#DFC69B]">connect-src &apos;none&apos;</code>.
                 </p>
               </div>
             </div>

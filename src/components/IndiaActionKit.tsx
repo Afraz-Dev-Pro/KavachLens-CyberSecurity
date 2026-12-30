@@ -16,7 +16,7 @@ import {
   ShieldCheck,
   Volume2,
 } from 'lucide-react';
-import { VT_UPLOAD_HOME_URL } from '../engine';
+import { getTrustLevelLabel, VT_UPLOAD_HOME_URL } from '../engine';
 import {
   EVIDENCE_CHECKLIST,
   FAMILY_ALERT_TEMPLATES,
@@ -25,6 +25,7 @@ import {
   buildComplaintSummary,
   buildWhatsAppShareUrl,
   downloadTextReport,
+  type FileIncidentEvidence,
 } from '../data/safetyResources';
 import type { AlertLanguage, IndiaActionKitProps, SafetyResource } from '../types';
 
@@ -170,7 +171,7 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
           <div className="break-words rounded-md border border-[#214231]/30 bg-[#EAE7DF] p-3.5 text-xs leading-relaxed whitespace-pre-wrap text-[#282728]">
             {familyAlertText}
             <div className="mt-2.5 flex items-center justify-end gap-1 font-mono text-[11px] font-medium text-[#214231]">
-              <span>Offline Verified</span>
+              <span>Drafted Locally</span>
               <CheckCheck className="h-3.5 w-3.5 shrink-0 text-[#214231]" aria-hidden="true" />
             </div>
           </div>
@@ -203,8 +204,16 @@ const WhatsAppAlertCard = memo(function WhatsAppAlertCard({
         >
           <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#DFC69B]" aria-hidden="true" />
           <span>Share on WhatsApp</span>
+          <span className="rounded border border-[#DFC69B]/35 bg-[#172D22] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#DFC69B]">
+            External Link
+          </span>
         </a>
       </div>
+      <p className="mt-2 text-[11px] leading-relaxed text-[#282728]/85">
+        Clicking Share opens external{' '}
+        <span className="font-mono font-semibold">wa.me</span> with this alert draft pre-filled in
+        the compose box.
+      </p>
     </section>
   );
 });
@@ -217,16 +226,16 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <section
-        aria-label="Verified Indian Safety Resources"
+        aria-label="Official Indian Helpline and Portal Directory"
         className="kl-atelier-card rounded-lg p-5 sm:p-6 lg:col-span-7"
       >
         <div className="border-b border-[#9B8662]/22 pb-3.5">
           <h3 className="font-serif-display text-xl font-semibold text-[#EAE7DF]">
-            Verified Indian Safety &amp; Banking Channels ({resources.length})
+            Official Indian Helpline &amp; Portal Directory ({resources.length})
           </h3>
           <p className="mt-0.5 text-xs text-[#B8B2A7]">
-            Every destination targets verified &lsquo;.gov.in&rsquo;, NPCI, RBI, or &lsquo;1930&rsquo;
-            channels.
+            Direct reference links to government (&lsquo;.gov.in&rsquo;), NPCI, RBI, and
+            &lsquo;1930&rsquo; channels (external links open in a new tab).
           </p>
         </div>
 
@@ -282,7 +291,7 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
                       rel={isExternal ? 'noopener noreferrer' : undefined}
                       className="kl-pressable inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded border border-[#9B8662]/40 bg-[#282728] px-3 py-1 font-mono text-[11px] font-medium text-[#DFC69B] hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
                     >
-                      <span>{isExternal ? 'Open' : 'Call'}</span>
+                      <span>{isExternal ? 'External Link' : 'Call'}</span>
                       <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
                     </a>
                   )}
@@ -341,9 +350,11 @@ const VerifiedResourcesPanel = memo(function VerifiedResourcesPanel({
 export const IndiaActionKit = memo(function IndiaActionKit({
   analysis,
   inputText,
+  scanSource = 'message',
+  fileResult = null,
   resources = defaultSafetyResources,
 }: IndiaActionKitProps) {
-  const [moneyDebited, setMoneyDebited] = useState<boolean>(true);
+  const [moneyDebited, setMoneyDebited] = useState<boolean | null>(null);
   const [sharedOtp, setSharedOtp] = useState<boolean>(false);
   const [installedRemote, setInstalledRemote] = useState<boolean>(false);
 
@@ -361,17 +372,40 @@ export const IndiaActionKit = memo(function IndiaActionKit({
   const [alertCopied, setAlertCopied] = useState<boolean>(false);
   const [downloadedNotice, setDownloadedNotice] = useState<boolean>(false);
 
-  const triageMode = moneyDebited ? 'loss' : 'no-loss';
-  const primaryUrl = analysis.urls[0]?.raw;
-  const category = analysis.matchedRules[0]?.name ?? 'Suspected Online Fraud';
-  const summaryLine = inputText.trim()
-    ? analysis.summary
-    : 'No message scanned yet — manual incident details recorded locally.';
+  const fileEvidence = useMemo<FileIncidentEvidence | null>(() => {
+    if (scanSource !== 'file' || !fileResult) return null;
+    return {
+      fileName: fileResult.fileName,
+      sha256: fileResult.sha256,
+      detectedType: fileResult.detectedType,
+      sizeBytes: fileResult.sizeBytes,
+      flags: fileResult.flags.map((flag) => `${flag.title} (${flag.severity})`),
+    };
+  }, [fileResult, scanSource]);
+
+  const triageMode: 'loss' | 'no-loss' | 'pending' =
+    moneyDebited === null ? 'pending' : moneyDebited ? 'loss' : 'no-loss';
+  const primaryUrl = scanSource === 'file' ? undefined : analysis.urls[0]?.raw;
+  const trustLabel = getTrustLevelLabel(analysis.level, analysis.inspectionLimited);
+  const category =
+    scanSource === 'file'
+      ? fileResult
+        ? `File X-Ray (${fileResult.detectedType})`
+        : 'File / APK Inspection'
+      : analysis.matchedRules[0]?.name ?? 'Suspected Online Fraud';
+  const summaryLine =
+    scanSource === 'file'
+      ? fileResult
+        ? analysis.summary
+        : 'No file inspected yet — upload a suspicious file in Scanner Lab or record details manually.'
+      : inputText.trim()
+        ? analysis.summary
+        : 'No message scanned yet — manual incident details recorded locally.';
 
   const prioritySteps = useMemo<PriorityStep[]>(() => {
     const steps: PriorityStep[] = [];
 
-    if (moneyDebited) {
+    if (moneyDebited === true) {
       steps.push({
         id: 'step-1930',
         urgency: 'IMMEDIATE',
@@ -386,13 +420,21 @@ export const IndiaActionKit = memo(function IndiaActionKit({
         detail:
           'Submit under "Report Financial Fraud" using the generated summary below and save your NCRP Acknowledgement Number.',
       });
-    } else {
+    } else if (moneyDebited === false) {
       steps.push({
         id: 'step-chakshu',
         urgency: 'PREVENT',
         title: 'Report Scam Number/Link on Sanchar Saathi Chakshu',
         detail:
           'No money left your account — submit the scam SMS, WhatsApp sender, or call number on sancharsaathi.gov.in/sfc so telecom operators block the fraudster.',
+      });
+    } else {
+      steps.push({
+        id: 'step-verify-statement',
+        urgency: 'NEXT',
+        title: 'Check Your Bank / UPI History Before Choosing Reporting Channel',
+        detail:
+          'Confirm directly inside your official bank or UPI app whether any debit occurred, then select Yes or No above. If money moved, dial 1930 immediately; if no loss occurred, report the sender on Chakshu.',
       });
     }
 
@@ -429,7 +471,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
 
   const complaintInput = useMemo(
     () => ({
-      triageMode: triageMode as 'loss' | 'no-loss',
+      triageMode,
       dateTime,
       suspectContact,
       amountInr,
@@ -438,19 +480,24 @@ export const IndiaActionKit = memo(function IndiaActionKit({
       category,
       riskScore: analysis.score,
       riskLevel: analysis.level,
+      inspectionLimited: analysis.inspectionLimited,
       primaryUrl,
       summaryLine,
-      originalMessage: inputText,
+      originalMessage: scanSource === 'file' ? '' : inputText,
+      fileEvidence,
     }),
     [
       amountInr,
+      analysis.inspectionLimited,
       analysis.level,
       analysis.score,
       bankOrApp,
       category,
       dateTime,
+      fileEvidence,
       inputText,
       primaryUrl,
+      scanSource,
       summaryLine,
       suspectContact,
       triageMode,
@@ -463,11 +510,6 @@ export const IndiaActionKit = memo(function IndiaActionKit({
     [complaintInput, ncrpSafe]
   );
 
-  const fullReportForDownload = useMemo(
-    () => buildComplaintSummary(complaintInput, { ncrpSafe: false }),
-    [complaintInput]
-  );
-
   const callScript = useMemo(() => {
     const amountLabel = amountInr.trim() ? `Rs. ${amountInr.trim()}` : 'an unauthorized amount';
     const bankLabel = bankOrApp.trim() || 'my bank / UPI account';
@@ -477,7 +519,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
     if (triageMode === 'loss') {
       return `Hello, I am reporting an active online financial fraud under ${category}. Fraudulent transfer of ${amountLabel} occurred from ${bankLabel}, UTR number ${utrLabel}. The suspect contacted me from ${contactLabel}. Please freeze the beneficiary transaction immediately and register my 1930 Golden Hour hold request.`;
     }
-    return `Hello, I received a targeted ${category} phishing attempt from ${contactLabel} attempting to steal credentials on ${bankLabel}. No money was debited, and I am reporting the sender details to prevent harm to other citizens.`;
+    return `Hello, I received a suspected ${category} phishing attempt from ${contactLabel} targeting ${bankLabel}. No money was debited, and I am reporting the sender details to help block further attempts.`;
   }, [amountInr, bankOrApp, category, suspectContact, triageMode, utrNumber]);
 
   const familyAlertText = useMemo(() => {
@@ -486,10 +528,21 @@ export const IndiaActionKit = memo(function IndiaActionKit({
       category,
       riskScore: analysis.score,
       riskLevel: analysis.level,
+      inspectionLimited: analysis.inspectionLimited,
       summaryLine,
       primaryUrl,
+      fileEvidence,
     });
-  }, [alertLang, analysis.level, analysis.score, category, primaryUrl, summaryLine]);
+  }, [
+    alertLang,
+    analysis.inspectionLimited,
+    analysis.level,
+    analysis.score,
+    category,
+    fileEvidence,
+    primaryUrl,
+    summaryLine,
+  ]);
 
   const checkedCount = useMemo(
     () => EVIDENCE_CHECKLIST.filter((item) => Boolean(checkedItems[item.id])).length,
@@ -518,10 +571,10 @@ export const IndiaActionKit = memo(function IndiaActionKit({
 
   const handleDownloadReport = useCallback(() => {
     const stamp = new Date().toISOString().slice(0, 10);
-    downloadTextReport(`kavachlens-incident-${stamp}.txt`, fullReportForDownload, ncrpSafe);
+    downloadTextReport(`kavachlens-incident-${stamp}.txt`, displayedSummary, ncrpSafe);
     setDownloadedNotice(true);
     window.setTimeout(() => setDownloadedNotice(false), 2200);
-  }, [fullReportForDownload]);
+  }, [displayedSummary, ncrpSafe]);
 
   const handleClearDetails = useCallback(() => {
     setDateTime('');
@@ -549,8 +602,24 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 INDIA ACTION KIT
               </span>
               <span className="rounded border border-[#9B8662]/30 bg-[#141313] px-2.5 py-0.5 font-mono text-[11px] text-[#DFC69B] tabular-nums">
-                Active Threat: {category} ({analysis.score}/100)
+                {scanSource === 'file' && !fileResult
+                  ? 'File X-Ray: Standby'
+                  : `Active Triage: ${category} · ${analysis.score}/100 (${trustLabel})`}
               </span>
+              {analysis.inspectionLimited && (
+                <span className="rounded border border-[#CFA681]/50 bg-[#6D3628] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#EAE7DF]">
+                  INSPECTION LIMITED
+                </span>
+              )}
+              {fileEvidence && (
+                <span
+                  translate="no"
+                  className="max-w-xs truncate rounded border border-[#8BA38C]/40 bg-[#214231]/70 px-2.5 py-0.5 font-mono text-[11px] text-[#EAE7DF]"
+                >
+                  {fileEvidence.fileName}
+                  {fileEvidence.sha256 ? ` · SHA-256 ${fileEvidence.sha256.slice(0, 12)}...` : ''}
+                </span>
+              )}
               {primaryUrl && (
                 <span
                   translate="no"
@@ -565,7 +634,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#B8B2A7] sm:text-sm">
               Engineered for calm precision under pressure. Prepare an NCRP-ready complaint dossier
-              offline and contact official Indian authorities directly.
+              offline and open official Indian reporting channels only when ready.
             </p>
           </div>
         </div>
@@ -575,7 +644,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
           <a
             href="tel:1930"
             className={`kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
-              moneyDebited
+              moneyDebited === true
                 ? 'border-[#D97888]/65 bg-[#7B2A3B]/80 hover:border-[#EAE7DF]'
                 : 'border-[#D97888]/40 bg-[#7B2A3B]/45 hover:border-[#D97888]'
             }`}
@@ -591,7 +660,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 Dial 1930
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#EAE7DF]/85">
-                National Cybercrime Helpline (I4C) &middot; Freeze stolen UPI / bank transfers fast.
+                National Cybercrime Helpline (I4C) &middot; Opens your device dialer to call 1930.
               </p>
             </div>
           </a>
@@ -603,9 +672,14 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             className="kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border border-[#C7A67B]/45 bg-[#282728] p-4 hover:border-[#DFC69B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full border border-[#C7A67B]/45 bg-[#141313] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#DFC69B]">
-                OFFICIAL MHA NCRP
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full border border-[#C7A67B]/45 bg-[#141313] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#DFC69B]">
+                  OFFICIAL MHA NCRP
+                </span>
+                <span className="rounded border border-[#9B8662]/40 bg-[#141313] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#B8B2A7]">
+                  External Link
+                </span>
+              </div>
               <ExternalLink className="h-4 w-4 shrink-0 text-[#DFC69B]" aria-hidden="true" />
             </div>
             <div className="mt-3">
@@ -613,7 +687,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 cybercrime.gov.in
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#B8B2A7]">
-                Upload ID (.jpg/.png &le; 5 MB) &amp; 200+ char summary without #$@^* symbols.
+                Opens external MHA NCRP portal; nothing is sent automatically from KavachLens.
               </p>
             </div>
           </a>
@@ -623,15 +697,20 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             target="_blank"
             rel="noopener noreferrer"
             className={`kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] ${
-              !moneyDebited
+              moneyDebited === false
                 ? 'border-[#8BA38C]/65 bg-[#214231] hover:border-[#DFC69B]'
                 : 'border-[#8BA38C]/40 bg-[#172D22] hover:border-[#8BA38C]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full border border-[#8BA38C]/45 bg-[#141313]/85 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8BA38C]">
-                DOT CHAKSHU
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full border border-[#8BA38C]/45 bg-[#141313]/85 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8BA38C]">
+                  DOT CHAKSHU
+                </span>
+                <span className="rounded border border-[#8BA38C]/40 bg-[#141313]/85 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#EAE7DF]/80">
+                  External Link
+                </span>
+              </div>
               <ExternalLink className="h-4 w-4 shrink-0 text-[#EAE7DF]" aria-hidden="true" />
             </div>
             <div className="mt-3">
@@ -639,7 +718,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 Sanchar Saathi Chakshu
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#EAE7DF]/85">
-                Report scam SMS headers, WhatsApp accounts, and spoofed caller numbers.
+                Opens external DoT Chakshu page where you submit scam sender details manually.
               </p>
             </div>
           </a>
@@ -651,9 +730,14 @@ export const IndiaActionKit = memo(function IndiaActionKit({
             className="kl-pressable kl-hover-lift group flex min-h-[128px] flex-col justify-between rounded-md border border-[#9B8662]/35 bg-[#141313] p-4 hover:border-[#C7A67B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B]"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full border border-[#9B8662]/35 bg-[#1D1C1C] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8B2A7]">
-                TAFCOP &amp; CEIR
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full border border-[#9B8662]/35 bg-[#1D1C1C] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8B2A7]">
+                  TAFCOP &amp; CEIR
+                </span>
+                <span className="rounded border border-[#9B8662]/35 bg-[#1D1C1C] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#B8B2A7]">
+                  External Link
+                </span>
+              </div>
               <ExternalLink className="h-4 w-4 shrink-0 text-[#C7A67B]" aria-hidden="true" />
             </div>
             <div className="mt-3">
@@ -661,7 +745,7 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 sancharsaathi.gov.in
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#B8B2A7]">
-                Audit SIM cards issued in your name (TAFCOP) or block stolen phones via CEIR.
+                Opens external DoT TAFCOP/CEIR portal; audit SIMs or block stolen handsets manually.
               </p>
             </div>
           </a>
@@ -670,11 +754,18 @@ export const IndiaActionKit = memo(function IndiaActionKit({
         {/* Understated External Second-Opinion Tools Strip */}
         <div className="mt-4 flex flex-col justify-between gap-3 rounded-md border border-[#9B8662]/26 bg-[#141313]/90 px-4 py-3 sm:flex-row sm:items-center">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#EAE7DF]">
-              External Second-Opinion Tools
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-xs font-semibold text-[#EAE7DF]">
+                External Second-Opinion Lookup
+              </p>
+              <span className="rounded border border-[#9B8662]/35 bg-[#1D1C1C] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#DFC69B]">
+                External Link
+              </span>
+            </div>
             <p className="mt-0.5 text-[11px] leading-relaxed text-[#B8B2A7]">
-              Optional external multi-engine lookup after reporting to 1930 or Chakshu. Never upload private KYC, Aadhaar, or bank statements.
+              Clicking opens <span className="font-mono">virustotal.com</span> in a new tab;
+              anything you upload or paste there leaves your browser for third-party scanning. Never
+              upload Aadhaar, PAN, or bank statements.
             </p>
           </div>
 
@@ -701,41 +792,54 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               Quick Triage &mdash; What Just Happened?
             </h3>
             <p className="mt-0.5 text-xs text-[#B8B2A7]">
-              Select what occurred to tailor your immediate sequence of steps.
+              Select whether funds moved to tailor your immediate sequence of steps.
             </p>
           </div>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold ${
               triageMode === 'loss'
                 ? 'border-[#D97888]/50 bg-[#7B2A3B] text-[#EAE7DF]'
-                : 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]'
+                : triageMode === 'no-loss'
+                  ? 'border-[#8BA38C]/45 bg-[#214231] text-[#EAE7DF]'
+                  : 'border-[#CFA681]/45 bg-[#282728] text-[#DFC69B]'
             }`}
           >
-            {triageMode === 'loss' ? 'MODE: ACTIVE LOSS RESPONSE' : 'MODE: PREVENTIVE REPORT'}
+            {triageMode === 'loss'
+              ? 'MODE: ACTIVE LOSS RESPONSE'
+              : triageMode === 'no-loss'
+                ? 'MODE: PREVENTIVE REPORT'
+                : 'MODE: TRIAGE PENDING'}
           </span>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-          {[
-            {
-              id: 'triage-debited',
-              question: '1. Was money debited or transferred?',
-              value: moneyDebited,
-              setter: setMoneyDebited,
-            },
-            {
-              id: 'triage-otp',
-              question: '2. Did you share OTP, PIN, or CVV?',
-              value: sharedOtp,
-              setter: setSharedOtp,
-            },
-            {
-              id: 'triage-apk',
-              question: '3. Installed APK / AnyDesk / screen-share?',
-              value: installedRemote,
-              setter: setInstalledRemote,
-            },
-          ].map((item) => (
+          {(
+            [
+              {
+                id: 'triage-debited',
+                question: '1. Was money debited or transferred?',
+                value: moneyDebited,
+                setter: setMoneyDebited,
+              },
+              {
+                id: 'triage-otp',
+                question: '2. Did you share OTP, PIN, or CVV?',
+                value: sharedOtp,
+                setter: setSharedOtp,
+              },
+              {
+                id: 'triage-apk',
+                question: '3. Installed APK / AnyDesk / screen-share?',
+                value: installedRemote,
+                setter: setInstalledRemote,
+              },
+            ] as {
+              id: string;
+              question: string;
+              value: boolean | null;
+              setter: (next: boolean) => void;
+            }[]
+          ).map((item) => (
             <div
               key={item.id}
               className="flex flex-col justify-between gap-3 rounded-md border border-[#9B8662]/24 bg-[#141313] p-4"
@@ -744,10 +848,10 @@ export const IndiaActionKit = memo(function IndiaActionKit({
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  aria-pressed={item.value}
+                  aria-pressed={item.value === true}
                   onClick={() => item.setter(true)}
                   className={`kl-pressable min-h-[44px] cursor-pointer rounded border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[38px] ${
-                    item.value
+                    item.value === true
                       ? 'border-[#D97888]/55 bg-[#7B2A3B] text-[#EAE7DF]'
                       : 'border-[#9B8662]/26 bg-[#1D1C1C] text-[#B8B2A7] hover:border-[#C7A67B]'
                   }`}
@@ -756,10 +860,10 @@ export const IndiaActionKit = memo(function IndiaActionKit({
                 </button>
                 <button
                   type="button"
-                  aria-pressed={!item.value}
+                  aria-pressed={item.value === false}
                   onClick={() => item.setter(false)}
                   className={`kl-pressable min-h-[44px] cursor-pointer rounded border font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC69B] sm:min-h-[38px] ${
-                    !item.value
+                    item.value === false
                       ? 'border-[#8BA38C]/50 bg-[#214231] text-[#EAE7DF]'
                       : 'border-[#9B8662]/26 bg-[#1D1C1C] text-[#B8B2A7] hover:border-[#C7A67B]'
                   }`}
@@ -865,7 +969,11 @@ export const IndiaActionKit = memo(function IndiaActionKit({
 
           <p className="text-xs text-[#282728]/85">
             Formatted locally inside your browser &mdash; ready to copy cleanly or download as a
-            portable <span className="font-mono font-semibold">.txt</span> file.
+            portable <span className="font-mono font-semibold">.txt</span> file (matching{' '}
+            <span className="font-mono font-semibold">
+              {ncrpSafe ? 'NCRP-Safe Redaction' : 'Raw Unmasked'}
+            </span>{' '}
+            output above).
           </p>
 
           {/* Marble Recessed Inputs */}

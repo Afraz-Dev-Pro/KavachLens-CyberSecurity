@@ -1,4 +1,9 @@
-export { analyzeMessage, evaluateDataset } from './analyzer';
+export {
+  HIGH_IMPACT_CATEGORIES,
+  SCORING_MODEL,
+  analyzeMessage,
+  evaluateDataset,
+} from './analyzer';
 export {
   inspectCharAnomalies,
   lookupHomoglyph,
@@ -8,11 +13,14 @@ export {
 } from './charXray';
 export {
   getPrivacyGuardStatus,
+  getResourceNetworkTelemetry,
   hasStrictConnectNoneCsp,
   installPrivacyGuard,
+  isAllowedDevLocalTarget,
   resetPrivacyGuardState,
   type GuardableGlobal,
   type PrivacyGuardStatus,
+  type ResourceNetworkTelemetry,
 } from './privacyGuard';
 export {
   assessLegitContext,
@@ -26,11 +34,20 @@ export {
   buildSyntheticZipBuffer,
   computeSha256Hex,
   createDemoFileSample,
+  createIdleFileAnalysis,
   inspectFile,
   inspectFileBuffer,
+  mapFileResultToAnalysis,
   parseZipEntryNames,
   type DemoFileSample,
 } from './fileXray';
+export {
+  TRIAGE_SCOPE_BANNER,
+  TRUST_LEVEL_GAUGE_LABELS,
+  TRUST_LEVEL_LABELS,
+  getGaugeTrustLabel,
+  getTrustLevelLabel,
+} from './trustLabels';
 export {
   VT_UPLOAD_HOME_URL,
   buildVtDomainUrl,
