@@ -214,8 +214,8 @@ export function App() {
                 </span>
               </div>
               <p className="truncate text-[11px] tracking-wide text-[#B8B2A7] sm:text-xs">
-                <span className="sm:hidden">Offline Scam Shield</span>
-                <span className="hidden sm:inline">Private Client-Side Indian Scam Shield</span>
+                <span className="sm:hidden">Local Scam Triage</span>
+                <span className="hidden sm:inline">Local Heuristic Indian Scam Triage</span>
               </p>
             </div>
           </div>

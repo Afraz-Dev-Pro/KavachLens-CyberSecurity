@@ -2,9 +2,9 @@
 
 # 🛡️ KavachLens
 
-### Offline-First, Zero-Latency Indian Scam, Phishing &amp; APK Forensics Engine
+### Local Heuristic Indian Scam Triage &amp; File Inspection
 
-*Detect UPI collect traps, fake bank KYC expiry threats, cross-script Unicode homoglyphs, Digital Arrest coercion, spoofed URLs, and disguised `.pdf.apk` / `.pdf.exe` payloads **100% inside your browser** — with zero bytes ever leaving your device.*
+*Inspect suspicious Indian scam messages, links, and selected file structure locally. Findings are heuristic and do not authenticate a sender or guarantee safety.*
 
 <br />
 
@@ -23,7 +23,7 @@
 ![Three.js](https://img.shields.io/badge/Three.js-R3F_Lazy_Loaded-000000?style=flat-square&logo=three.js&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Offline Fonts](https://img.shields.io/badge/Fonts-100%25_Offline_%40fontsource-C7A67B?style=flat-square)
-![Vitest](https://img.shields.io/badge/Vitest-35%2F35_Passing-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-run_locally-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 ![File X-Ray](https://img.shields.io/badge/File_%26_APK_X--Ray-Web_Crypto_SHA--256-7B2A3B?style=flat-square&logo=android&logoColor=white)
 ![Privacy](https://img.shields.io/badge/CSP-connect--src_'none'-10B981?style=flat-square&logo=security&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers_Static_Assets-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)
@@ -31,6 +31,8 @@
 <br />
 
 **[🌐 Launch Live App](https://kavachlens.cybersecuritytool.workers.dev/) · [📦 Repository](https://github.com/Afraz-Dev-Pro/KavachLens-CyberSecurity) · [👤 @Afraz-Dev-Pro](https://github.com/Afraz-Dev-Pro) · [🤝 @tejashdarknorth-creator](https://github.com/tejashdarknorth-creator) · [🤝 @danishhossain12345-pixel](https://github.com/danishhossain12345-pixel) · [💼 LinkedIn](https://www.linkedin.com/in/afraz-ahamed-94601442b/)**
+
+**Security scope and current evidence:** see [SECURITY.md](SECURITY.md). No held-out evaluation set is present in this repository; do not infer held-out metrics from the development corpus.
 
 <br />
 
@@ -44,7 +46,7 @@
 
 - [Why KavachLens?](#why-kavachlens)
 - [Core Capabilities Matrix](#core-capabilities-matrix)
-- [Privacy & Zero-Network Guarantee](#privacy--zero-network-guarantee)
+- [Privacy & Local Scan Boundary](#privacy--local-scan-boundary)
 - [Feature Walkthrough & Live Screenshots](#feature-walkthrough--live-screenshots)
   - [Tab 1 — Message, URL & Homoglyph Forensics (`ScannerLab`)](#tab-1--message-url--homoglyph-forensics-scannerlab)
   - [Tab 1 — Offline File & Android APK X-Ray Mode (`fileXray.ts` + `vtLinks.ts`)](#tab-1--offline-file--android-apk-x-ray-mode-filexrayts--vtlinksts)
@@ -67,10 +69,10 @@
 
 Scam payloads targeting Indian banking, UPI, and telecom users rarely resemble generic western phishing emails. Attackers exploit **SBI YONO / HDFC / ICICI KYC deadlines**, **UPI Collect / PIN-to-receive cashback traps**, **fake BESCOM/MSEDCL night-time electricity disconnection SMSs**, **CBI/ED "Digital Arrest" coercion**, **malicious RTO e-Challan / PM-Kisan `.apk` droppers disguised as `.pdf` documents**, and **Cyrillic/Greek Unicode lookalike URLs** (`sbі-kyc-update[.]top` where `і` is Cyrillic `U+0456`).
 
-Uploading sensitive SMS messages, bank debit alerts, UTR references, OTP notices, or suspicious local files to cloud LLM APIs introduces unnecessary privacy risk and network latency. **KavachLens** eliminates both:
+KavachLens performs heuristic analysis of messages, URLs, and selected file structures in browser memory:
 
-- **100% Deterministic & Synchronous:** Pure TypeScript heuristic and binary inspection pipelines execute locally in milliseconds with repeatable scores (`0–100`), exact UTF-16 span citations, and plain-English forensic reasoning.
-- **Air-Gapped Static Delivery:** Crafted in a high-contrast **Heritage Luxury Atelier** palette with **100% offline-bundled fonts** (`Cormorant Garamond`, `Plus Jakarta Sans`, `JetBrains Mono`, and `Noto Sans Devanagari` via `@fontsource`) — zero telemetry scripts, zero remote CDNs, and zero backend API calls.
+- **Local heuristic triage:** TypeScript rules and file heuristics run client-side and return scores and evidence spans. No score proves that content is safe.
+- **Static delivery:** The app bundle and fonts are served as static assets. Cloudflare sees ordinary delivery requests and metadata (including IP address, asset path, and timing). The app does not send scanned message text, URLs, or file bytes to its origin during local analysis.
 - **Opt-In Second-Opinion Handoff:** Constructs **explicit user-clicked** VirusTotal web deep-links (`vtLinks.ts`) for extracted URLs, domains, IPs, and locally computed SHA-256 file hashes while never sending a single byte automatically.
 - **Victim-First Action Kit:** Connects forensic verdicts directly into official **1930 / cybercrime.gov.in (NCRP) / Sanchar Saathi Chakshu** workflows and **English / हिन्दी / Hinglish** WhatsApp family warnings.
 
@@ -85,24 +87,25 @@ Uploading sensitive SMS messages, bank debit alerts, UTR references, OTP notices
 | **"No Known Signals" Context Guard** | TRAI DLT header cues (`VM-SBIINB`, `AX-HDFCBK`), `.gov.in` / `.nic.in` / bank format checks, negation-aware anti-fraud disclaimers, masked account/PNR/timed-OTP recognition (explicitly labeled as unverified local heuristic cues) | `safeSignals.ts`, `ScannerLab.tsx` |
 | **Offline File & APK X-Ray** | Drag-and-drop & file picker (`25 MB` deep-scan cap), magic-byte sniffer (`PK`, `MZ`, `%PDF`, `\x7FELF`, scripts, media), double-extension traps (`.pdf.apk`, `.pdf.exe`), pure-JS ZIP Central Directory parser exposing APK markers (`AndroidManifest.xml`, `classes*.dex`, `resources.arsc`, `META-INF/*.RSA`), Web Crypto `SHA-256` & opt-in VT lookup (`INSPECTION LIMITED` guard when partial) | `fileXray.ts`, `vtLinks.ts`, `FileXrayPanel.tsx` |
 | **3D Attack-Path Gallery** | Lazy-loaded React Three Fiber / Three.js 5-stage sculptural kill-chain on bronze stems & plinths, `Auto-Orbit`, `Reset Camera`, `WebGLErrorBoundary`, `prefers-reduced-motion`, GPU disposal, & **`2D Lite Mode`** SVG schematic + conditional Stage Forensics HUD | `ThreatScene.tsx`, `analyzer.ts`, `fileXray.ts` |
-| **Rules & Evaluation Studio** | Live KPI ribbon (`Precision`, `Recall`, `FPR`, `F1 & Speed`), Dev (`N=60`) vs. Held-Out (`N=36`) benchmark switcher, Per-Language (`EN`/`HI`/`Hinglish`) & Per-Category FP/FN tables, shared `evaluateDataset()` math, `14` rule toggles & weight sliders, `5` documented failure studies (`FC_001`–`FC_005`) | `RulesEvalLab.tsx`, `rules.ts`, `dataset.json`, `holdoutDataset.json`, `failureCases.ts` |
+| **Rules & Evaluation Studio** | Development-corpus KPI display, rule toggles and weight sliders, documented failure studies | `RulesEvalLab.tsx`, `rules.ts`, `dataset.json`, `failureCases.ts` |
 | **India Action Kit** | 4 response cards (`1930`, `cybercrime.gov.in`, `Chakshu`, `TAFCOP/CEIR`) with explicit **External Link** disclosures, neutral-default Quick Triage, Cream Stationery NCRP Dossier (`#$@^*` idempotent redaction, synchronized `.txt` export, file SHA-256 evidence), `EN`/`हिन्दी`/`Hinglish` WhatsApp Alert Card, 7-item Checklist | `IndiaActionKit.tsx`, `safetyResources.ts` |
-| **Zero-Network Vault Guard** | Strict `connect-src 'none'` CSP, runtime `fetch()` / `XMLHttpRequest` / `WebSocket` / `EventSource` / `navigator.sendBeacon()` interception (`privacyGuard.ts`), sticky header `0 Scan Bytes Uploaded · Local Triage` live **Vault Telemetry Inspector** | `index.html`, `privacyGuard.ts`, `PrivacyBadge.tsx` |
+| **Local Scan Privacy Boundary** | `connect-src 'none'` CSP, runtime network API guard, Cloudflare static-delivery metadata disclosure, and optional user-triggered external handoffs | `index.html`, `public/_headers`, `privacyGuard.ts`, `PrivacyBadge.tsx`, [SECURITY.md](SECURITY.md) |
 
 ---
 
-## Privacy & Zero-Network Guarantee
+## Privacy & Local Scan Boundary
 
-KavachLens enforces an air-gapped client-side boundary across three layers:
+KavachLens does not send scanned message text, URLs, or file bytes to its origin during local analysis. Static delivery is still ordinary network traffic: Cloudflare receives request metadata such as IP address, asset path, and timing. Explicitly opened third-party destinations receive the data encoded in the handoff.
 
-1. **Strict Content-Security-Policy ([index.html](index.html)):**
+1. **Content-Security-Policy ([public/_headers](public/_headers), [index.html](index.html)):**
    ```text
    default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
    img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:;
-   connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';
+   connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';
    ```
-2. **Runtime Privacy Guard ([src/engine/privacyGuard.ts](src/engine/privacyGuard.ts)):** Wraps `fetch()`, `XMLHttpRequest`, `WebSocket`, `EventSource`, and `navigator.sendBeacon()` in production, rejecting outbound requests (including protocol-relative `//` URLs) and measuring live `performance.getEntriesByType('resource')` asset telemetry.
-3. **Interactive Vault Telemetry Inspector ([src/components/PrivacyBadge.tsx](src/components/PrivacyBadge.tsx)):** Sticky header badge (`0 Scan Bytes Uploaded · Local Triage`) displaying live local static asset counts, `0 Outbound` scan API/XHR calls, active `connect-src 'none'` policy, scan latency, active ruleset count, and an expandable verification proof.
+2. **Runtime Privacy Guard ([src/engine/privacyGuard.ts](src/engine/privacyGuard.ts)):** Blocks app calls through `fetch()`, `XMLHttpRequest`, `WebSocket`, `EventSource`, and `navigator.sendBeacon()` in production. CSP also blocks connection destinations.
+3. **Cloudflare configuration ([wrangler.jsonc](wrangler.jsonc)):** Persistent invocation logs and traces are not enabled in this repository config. This does not control platform edge request logs or metadata; consult Cloudflare account settings and terms for retention details.
+4. **Explicit handoffs:** VirusTotal URL/domain/IP links, WhatsApp share links, and official reporting links open only after a user click. See the exact data in [SECURITY.md](SECURITY.md).
 
 <div align="center">
   <img src="docs/screenshots/v2-06-privacy-telemetry-popover.png" alt="0 Scan Bytes Uploaded Vault Telemetry Inspector Popover showing connect-src none, 0 Outbound scan API calls, live local asset telemetry, and offline verification proof" width="95%" />
@@ -195,17 +198,17 @@ Switch seamlessly to **`File / APK X-Ray`** in Tab 1 to inspect suspicious attac
 
 ---
 
-### Tab 3 — Private-Bank Rules Calibration & Evaluation Studio (`RulesEvalLab`)
+### Tab 3 — Rules Calibration & Development Evaluation (`RulesEvalLab`)
 
-- **Dev (`N=60`) vs. Held-Out (`N=36`) Synthetic Benchmark:** Evaluates deterministic rules via the single shared `evaluateDataset()` pipeline across a **60-sample Development Corpus** and an independent **36-sample Held-Out Benchmark** (`12 EN`, `12 Devanagari HI`, `12 Hinglish`) with **Per-Language** and **Per-Category** FP/FN breakdown tables, scoring-model disclosure (`1.6×` high-impact boost & category decay), and explicit synthetic benchmark notice.
+- **Development corpus:** The current UI evaluates the curated development dataset. There is no held-out dataset in this repository, so no held-out results are reported.
 - **Real-Time Calibration Controls:** Toggle each of the 14 rules ON/OFF, drag scoring weight sliders (`5–60 pts`), or adjust the global **Decision Cutoff (`20–85 / 100`)** to watch Precision, Recall, False Positive Rate, F1 & Speed, and baseline parity deltas recalculate offline in real time (`React.useDeferredValue`).
 - **Clickable `2×2` Confusion Matrix (`TP`, `FN`, `FP`, `TN`):** Filter the corpus by outcome quadrant, search samples by ID/channel/keyword, inspect per-sample `Curator Note`, `Engine Summary`, and `MATCHED RULE REASONING`, or send any sample straight into Tab 1 (`Scanner ↗`).
 - **Transparent Failure Disclosure:** Documents **5 honest False Negative & Near-Miss Case Studies (`FC_001`–`FC_005`)** detailing root causes and proposed mitigations.
 
 <div align="center">
-  <img src="docs/screenshots/v2-09-eval-lab-matrix.png" alt="Rules and Evaluation Lab showing Dev vs Held-Out benchmark switcher, honest benchmark disclosure, 1.6x scoring disclosure, KPI strip, and 2x2 Confusion Matrix" width="95%" />
+  <img src="docs/screenshots/v2-09-eval-lab-matrix.png" alt="Rules and Evaluation Lab showing a development corpus KPI strip and 2x2 Confusion Matrix" width="95%" />
   <br />
-  <sub><em><b>Private-Bank Evaluation Studio:</b> Shared <code>evaluateDataset()</code> KPIs, Dev/Held-Out switcher, synthetic benchmark &amp; scoring disclosures, interactive <code>2×2</code> Confusion Matrix, and sample drill-down.</em></sub>
+  <sub><em><b>Development Evaluation Studio:</b> KPI summary, synthetic-corpus notice, interactive <code>2×2</code> Confusion Matrix, and sample drill-down.</em></sub>
 </div>
 
 <br />
@@ -258,7 +261,7 @@ Built with a sticky compact telemetry ribbon, bottom architectural navigation do
 1. **Unicode Pre-Normalization with Exact Offset Mapping (`charXray.ts`):** Strips invisible/BiDi/control code points and folds confusable Cyrillic/Greek/IPA/Fullwidth/Math characters to ASCII while maintaining `rawStartMap` / `rawEndMap` so every highlight maps back to exact UTF-16 indices in the original text.
 2. **Diminishing Returns & High-Impact Weighting:** Multiple rule hits within the same `RuleCategory` scale down (`1.0×` first hit, `0.6×` second hit, `0.35×` subsequent hits) to prevent noisy inflation, while first-time high-impact vectors (`upi_payment`, `remote_access`, `credential_harvest`, `authority` with weight `>= 20`) receive a `1.6×` boost.
 3. **Negation-Aware Credential Matching:** Legitimate bank warnings such as *"Never share OTP or UPI PIN"* or *"OTP mat batao"* are excluded from `IN_CREDENTIAL_HARVEST` via prefix negation checks.
-4. **Legitimate Context Mitigation (`safeSignals.ts`):** When zero high-risk indicators conflict, verified TRAI DLT headers (`+12` mitigation), official `.gov.in`/bank domains (`+10`), anti-fraud disclaimers (`+14`), and masked transactional formats (`+10`) lower false-positive risk and populate the **"Why Safe?"** panel.
+4. **Context-cue mitigation (`safeSignals.ts`):** When no conflicting high-risk evidence is present, DLT-like text, known-domain format, anti-fraud language, and transactional patterns may lower heuristic scores. These are context cues, not authenticated identity or proof of safety.
 
 ### 14 Configurable Indian Scam Rules ([src/data/rules.ts](src/data/rules.ts))
 
@@ -281,14 +284,10 @@ Built with a sticky compact telemetry ribbon, bottom architectural navigation do
 
 ---
 
-## Evaluation Benchmark & Honest Engineering Limits
+## Development Evaluation & Honest Engineering Limits
 
-Measured via `evaluateDataset()` in [src/engine/analyzer.ts](src/engine/analyzer.ts) across all **60 anonymized samples** ([src/data/dataset.json](src/data/dataset.json)) at the balanced cutoff threshold (`>= 50 / 100`):
-
-- **Synthetic Corpus Metrics (Dev `N=60` · Held-Out `N=36`, cutoff `= 50`):**
-  - **Development Corpus (`60` samples: `40` scam · `20` legit):** Precision `100.0%` (`37/37`), Recall `92.5%` (`37/40`), FPR `0.0%` (`0/20`), F1 `96.1%` (`TP: 37 · FN: 3 · FP: 0 · TN: 20`).
-  - **Held-Out Benchmark ([src/data/holdoutDataset.json](src/data/holdoutDataset.json), `36` samples):** Precision `100.0%` (`16/16`), `0` False Positives (`12/12` legit clear), per-language recall `87.5%` (`EN`), `25.0%` (`HI` Devanagari), `87.5%` (`Hinglish`) — honestly highlighting remaining Hindi Devanagari rule gaps for future iterations rather than overfitting.
-  - **Notice:** *Results on curated synthetic benchmark (`Dev N=60 / Held-Out N=36, cutoff=50`). Not a real-world production accuracy claim.*
+- **Held-out evaluation:** Not available. No held-out dataset or held-out precision, recall, FPR, or latency results are present in this repository.
+- **Development evaluation (60 synthetic samples, cutoff 50; measured 2026-12-30 UTC):** precision `1.0000` (37 TP, 0 FP), recall `0.9250` (37 TP, 3 FN), FPR `0.0000` (0 FP, 20 TN), F1 `0.9610`, mean analysis latency `1.029 ms` in the local run. These are curated rule-tuning results, not independent validation or production accuracy; latency depends on the runtime and device.
 - **Known Limitations ([src/data/failureCases.ts](src/data/failureCases.ts)):**
   - `FC_001` (`SCAM_016`) & `FC_002` (`SCAM_018`): Single-turn zero-link polite Telegram task / IPO lures score `32/100` (`caution`) because explicit payment traps occur in follow-up messages.
   - `FC_003` (`SCAM_032`): Zero-link formal PAN-discrepancy notice scores `24/100` by avoiding standard "blocked/expired" phrasing.
@@ -331,15 +330,15 @@ KavachLens/
 ├── src/
 │   ├── components/
 │   │   ├── scanner/               # Modular Tab 1 subcomponents (RiskGauge, MessageBuffer, UrlDissector, HighlightTranscript, CharXrayInspector, FileXrayPanel)
+│   │   ├── __tests__/xssRendering.test.tsx # Hostile text, URL, and filename rendering tests
 │   │   ├── ScannerLab.tsx         # Tab 1: Coordinated Message/URL Scanner + File/APK X-Ray shell
 │   │   ├── ThreatScene.tsx        # Tab 2: Lazy 3D Attack-Path Gallery + 2D Lite SVG schematic
-│   │   ├── RulesEvalLab.tsx       # Tab 3: Calibration Studio, Dev/Held-Out Matrix & Slice Tables
+│   │   ├── RulesEvalLab.tsx       # Tab 3: Development corpus calibration and confusion matrix
 │   │   ├── IndiaActionKit.tsx     # Tab 4: 1930/NCRP Stationery Dossier & Multilingual Alert Card
 │   │   └── PrivacyBadge.tsx       # Header "0 Scan Bytes Uploaded · Local Triage" Telemetry Inspector
 │   ├── data/
 │   │   ├── rules.ts               # 14 explainable Indian scam detection rules (ScamRule[])
 │   │   ├── dataset.json           # 60 anonymized Indian scam & legit Dev benchmark messages
-│   │   ├── holdoutDataset.json    # 36 disjoint EN / Devanagari HI / Hinglish Held-Out messages
 │   │   ├── failureCases.ts        # 5 honest failure & near-miss engineering studies
 │   │   └── safetyResources.ts     # Verified 1930 / NCRP / Chakshu resources & EN/HI/Hinglish templates
 │   ├── engine/
@@ -361,9 +360,15 @@ KavachLens/
 │   ├── App.tsx                    # Responsive shell, tab navigation & unified live state
 │   ├── main.tsx                   # App entry, offline @fontsource imports & privacy guard init
 │   └── index.css                  # Heritage Luxury Atelier palette & motion tokens
+├── tests/e2e/smoke-csp.spec.ts    # Production preview, headers, local-only requests, and UI smoke test
+├── playwright.config.ts           # Chromium production-preview test setup
 ├── index.html                     # Strict CSP (connect-src 'none') SPA host
+├── public/_headers                # Cloudflare Static Assets response security headers
+├── SECURITY.md                    # Assurance scope, evidence matrix, audits, and disclosure
 ├── vite.config.ts                 # Manual vendor/Three.js chunk splitting & dev CSP transform
-├── wrangler.jsonc                 # Cloudflare Workers Static Assets & Observability config
+├── wrangler.jsonc                 # Cloudflare Workers Static Assets config
+├── public/_headers                # Static HTTP security response headers
+├── SECURITY.md                    # Security scope, controls, evidence, and reporting
 ├── tsconfig.json                  # Strict TypeScript compiler configuration
 └── package.json                   # Scripts & dependencies (private: true)
 ```
@@ -390,10 +395,12 @@ npm run dev
 
 ```bash
 npm run typecheck              # Strict TypeScript type-check (tsc --noEmit, 0 errors)
-npm test                       # Runs Vitest suite (4 files, 35 tests passing)
+npm test                       # Runs Vitest unit and React rendering tests
 npm run build                  # Type-checks and builds production bundle into dist/
 npm run preview                # Serves production dist/ locally for verification
+npm run test:e2e               # Playwright production-preview smoke and CSP test
 npx wrangler deploy --dry-run  # Validates Cloudflare Workers Static Assets packaging
+npx playwright install chromium # One-time local browser install for E2E
 ```
 
 Vite's `rolldownOptions` in [vite.config.ts](vite.config.ts) splits `three-core`, `r3f-drei`, and `ThreatScene` into separate lazy chunks and filters them out of initial module preloads, keeping Tab 1's initial load lean while loading WebGL only when Tab 2 opens.
@@ -406,7 +413,7 @@ KavachLens is deployed on **Cloudflare Workers with Static Assets** (`kavachlens
 
 - **Live Production URL:** **[https://kavachlens.cybersecuritytool.workers.dev/](https://kavachlens.cybersecuritytool.workers.dev/)**
 - **SPA Routing:** Native `not_found_handling: "single-page-application"` & `html_handling: "auto-trailing-slash"`.
-- **Observability:** Workers Logs (`invocation_logs: true`, `persist: true`) and Traces (`enabled: true`) enabled at `100%` sampling.
+- **Observability:** This repository does not enable persistent Worker invocation logs or traces. Cloudflare may still observe ordinary edge delivery metadata; check account-level settings and provider terms.
 - **Automated CI/CD:** Every push to `main` automatically runs `npm run build` followed by `npx wrangler deploy` on Cloudflare's build workers.
 
 ---

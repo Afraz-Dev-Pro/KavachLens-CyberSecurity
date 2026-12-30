@@ -12,8 +12,11 @@ node_modules
 dist
 dist-ssr
 coverage
+test-results
+playwright-report
 .vite
 .wrangler
+.playwright-browsers
 .dev.vars*
 *.local
 

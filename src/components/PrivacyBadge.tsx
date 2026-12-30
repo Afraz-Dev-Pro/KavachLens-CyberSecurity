@@ -169,8 +169,9 @@ export function PrivacyBadge({ lastLatencyMs, activeRuleCount }: PrivacyBadgePro
             </div>
           ) : (
             <div className="mt-3 rounded border border-[#8BA38C]/35 bg-[#214231]/60 px-3 py-2 text-xs leading-relaxed text-[#EAE7DF]">
-              0 scan bytes uploaded. Only bundled static app assets load from self; all message,
-              file, and benchmark triage runs solely inside browser memory.
+              0 scan bytes uploaded by the app. Cloudflare still receives ordinary static-asset
+              HTTP requests and delivery metadata (such as IP address, requested asset, and timing);
+              message text, URLs, and file bytes stay in browser memory during local triage.
             </div>
           )}
 
