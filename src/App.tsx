@@ -263,11 +263,11 @@ export function App() {
               })}
             </nav>
 
-            <div className="flex items-center gap-2.5 text-xs">
+            <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xs">
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-medium tabular-nums ${pillColors.badge}`}
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-xs font-medium tabular-nums ${pillColors.badge}`}
               >
-                <span className={`h-1.5 w-1.5 rounded-full ${pillColors.dot}`} aria-hidden="true" />
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${pillColors.dot}`} aria-hidden="true" />
                 <span>{headerPillText}</span>
                 {!isFileStandby && (
                   <>
@@ -278,7 +278,7 @@ export function App() {
                   </>
                 )}
               </div>
-              <div className="rounded-full border border-[#9B8662]/30 bg-[#141313] px-3 py-1 font-mono text-xs text-[#B8B2A7] tabular-nums">
+              <div className="shrink-0 whitespace-nowrap rounded-full border border-[#9B8662]/30 bg-[#141313] px-3 py-1 font-mono text-xs text-[#B8B2A7] tabular-nums">
                 {activeAnalysis.latencyMs.toFixed(2)} ms
               </div>
             </div>
