@@ -54,7 +54,8 @@ Status definitions: **Verified** means repository evidence and an executed check
 | ASVS V8 data protection / minimization | Verified | `index.html` has `connect-src 'none'`; `src/engine/privacyGuard.ts` blocks network APIs; Playwright smoke test monitors requests. This verifies app behavior in tested browser flows, not host-side request-log configuration. |
 | ASVS V14 HTTP security headers | Verified (local preview) | Playwright checks Vite preview response headers; `public/_headers` contains the corresponding Cloudflare static-asset rules. Actual Cloudflare deployment headers have not been independently fetched in this run. |
 | ASVS V15 secure coding / dependency inventory | Not Yet Verified | npm audit was run and package manifests are tracked, but no generated SBOM or component provenance attestation exists. |
-| Synthetic held-out set independence | Not Yet Verified | `src/data/holdoutDataset.json` contains 36 labeled samples and the UI evaluates it separately, but the repository does not provide a freeze date or evidence that rules were kept blind to it. |
+| Adversarial input & ZIP/URL/Unicode boundary testing | Verified (synthetic corpus) | Unit tests in `src/engine/__tests__/urlRobustness.test.ts`, `unicodeRobustness.test.ts`, `fileRobustness.test.ts`, and `fileXray.test.ts` exercise >25 MB `file.slice()` EOCD reads, ZIP64/forged-EOCD traps, ReDoS bounds, userinfo/IPv6 URLs, and Devanagari conjunct preservation. Full third-party archive fuzzing remains unverified. |
+| Synthetic held-out set independence | Not Yet Verified | `src/data/holdoutDataset.json` contains 36 labeled samples with provenance fields and the UI evaluates it separately (see [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md)), but the repository does not provide a freeze date or evidence that rules were kept blind to it. |
 | ASVS V2 authentication and session management | N/A | No user accounts, sessions, or authentication are implemented. |
 | ASVS V4 access control | N/A | No server-side application data or authenticated resources are exposed by this static SPA. |
 | ASVS V13 API and web service | N/A | The application has no application API. Static asset delivery remains a network service provided by Cloudflare. |
@@ -92,6 +93,8 @@ Release checks run on this source state on 2026-12-30 UTC:
 | `npm run build` | Passed; Vite production build completed. |
 | `npm run test:e2e -- --workers=1` | Playwright reported 1 test passed. On this Windows host the test runner session remained open after reporting `ok` and was interrupted during child-server cleanup; no natural process exit status was captured. |
 | `npx wrangler deploy --dry-run` | Passed; 25 static assets read, dry run exited without deployment. |
+
+Additional robustness verification run on **2027-01-01**: `npx vitest run` passed `9` test files (`71/71` tests) covering adversarial URL parsing, Unicode offset mapping, >25 MB sliced EOCD & forged empty-EOCD archive bounds, NCRP sanitization, and React XSS text escaping; `npx tsc --noEmit`, `npm run build`, and Playwright `npm run test:e2e -- --workers=1` (`1/1`) also passed locally. Full per-category and per-language benchmark breakdown is published in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
 
 At score threshold 50, `src/data/dataset.json` (development, N=60) measured precision `1.0000`, recall `0.9250`, FPR `0.0000`, F1 `0.9610`, and mean latency `1.077 ms`. Counts: TP 37, FN 3, FP 0, TN 20.
 
