@@ -32,7 +32,7 @@
 
 **[🌐 Launch Live App](https://kavachlens.cybersecuritytool.workers.dev/) · [📦 Repository](https://github.com/Afraz-Dev-Pro/KavachLens-CyberSecurity) · [👤 @Afraz-Dev-Pro](https://github.com/Afraz-Dev-Pro) · [🤝 @tejashdarknorth-creator](https://github.com/tejashdarknorth-creator) · [🤝 @danishhossain12345-pixel](https://github.com/danishhossain12345-pixel) · [💼 LinkedIn](https://www.linkedin.com/in/afraz-ahamed-94601442b/)**
 
-**Security scope and current evidence:** see [SECURITY.md](SECURITY.md). The UI includes a separate synthetic held-out corpus, but its independence from prior rule tuning is not independently attested here.
+**Security scope, benchmark report & judge walkthrough:** see [SECURITY.md](SECURITY.md), [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), and [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). The UI includes a separate synthetic held-out corpus, but its independence from prior rule tuning is not independently attested here.
 
 <br />
 
@@ -289,6 +289,7 @@ Built with a sticky compact telemetry ribbon, bottom architectural navigation do
 - **Development (`N=60`, cutoff 50; measured 2026-12-30 UTC):** precision `1.0000` (37 TP, 0 FP), recall `0.9250` (37 TP, 3 FN), FPR `0.0000` (0 FP, 20 TN), F1 `0.9610`, mean analysis latency `1.077 ms` in the recorded local run.
 - **Labeled held-out (`N=36`, cutoff 50; measured 2026-12-30 UTC):** precision `1.0000` (16 TP, 0 FP), recall `0.6667` (16 TP, 8 FN), FPR `0.0000` (0 FP, 12 TN), F1 `0.8000`, mean analysis latency `0.239 ms`. Language recall: EN `0.8750`, HI `0.2500`, Hinglish `0.8750`.
 - These are synthetic-corpus diagnostics, not production accuracy. The repository labels one set held-out, but the data does not include a documented freeze date or tuning-separation evidence, so independence is unverified. Latency varies by runtime and device.
+- Full per-category and per-language (`EN` / `HI` / `Hinglish`) confusion-matrix tables are documented in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
 - **Known Limitations ([src/data/failureCases.ts](src/data/failureCases.ts)):**
   - `FC_001` (`SCAM_016`) & `FC_002` (`SCAM_018`): Single-turn zero-link polite Telegram task / IPO lures score `32/100` (`caution`) because explicit payment traps occur in follow-up messages.
   - `FC_003` (`SCAM_032`): Zero-link formal PAN-discrepancy notice scores `24/100` by avoiding standard "blocked/expired" phrasing.
@@ -327,7 +328,10 @@ flowchart LR
 
 ```text
 KavachLens/
-├── docs/screenshots/              # 13 screenshots covering all 4 tabs, File X-Ray & mobile
+├── docs/
+│   ├── EVALUATION_REPORT.md       # Per-category & per-language benchmark report (Dev + Held-Out)
+│   ├── DEMO_SCRIPT.md             # 60-second hackathon judge demo runbook
+│   └── screenshots/               # 13 screenshots covering all 4 tabs, File X-Ray & mobile
 ├── src/
 │   ├── components/
 │   │   ├── scanner/               # Modular Tab 1 subcomponents (RiskGauge, MessageBuffer, UrlDissector, HighlightTranscript, CharXrayInspector, FileXrayPanel)
@@ -340,6 +344,7 @@ KavachLens/
 │   ├── data/
 │   │   ├── rules.ts               # 14 explainable Indian scam detection rules (ScamRule[])
 │   │   ├── dataset.json           # 60 anonymized Indian scam & legit Dev benchmark messages
+│   │   ├── holdoutDataset.json    # 36 synthetic held-out Indian scam & hard-negative samples
 │   │   ├── failureCases.ts        # 5 honest failure & near-miss engineering studies
 │   │   └── safetyResources.ts     # Verified 1930 / NCRP / Chakshu resources & EN/HI/Hinglish templates
 │   ├── engine/
@@ -356,7 +361,11 @@ KavachLens/
 │   │   ├── privacyGuard.test.ts   # Unit tests for outbound blockers, // URLs & CSP meta check
 │   │   └── __tests__/
 │   │       ├── analyzer.test.ts   # Core unit tests (scams, legit alerts, X-Ray, URLs, latency)
-│   │       └── fileXray.test.ts   # File & APK X-Ray, SHA-256 NIST vector & VT link unit tests
+│   │       ├── fileXray.test.ts   # File & APK X-Ray, >25 MB tail EOCD, SHA-256 & VT link unit tests
+│   │       ├── urlRobustness.test.ts     # Userinfo, Punycode, IPv4/IPv6, redirects & ReDoS guard tests
+│   │       ├── unicodeRobustness.test.ts # Confusable script, BiDi, Devanagari ZWJ/ZWNJ & offset tests
+│   │       ├── fileRobustness.test.ts    # Secondary slice CD, ZIP64, nested EXE, PE/ELF & DOCX tests
+│   │       └── ncrpAndTrust.test.ts      # NCRP sanitizer, trust labels, alert templates & benchmark tests
 │   ├── types.ts                   # Single source of truth for all TypeScript domain contracts
 │   ├── App.tsx                    # Responsive shell, tab navigation & unified live state
 │   ├── main.tsx                   # App entry, offline @fontsource imports & privacy guard init
@@ -364,12 +373,10 @@ KavachLens/
 ├── tests/e2e/smoke-csp.spec.ts    # Production preview, headers, local-only requests, and UI smoke test
 ├── playwright.config.ts           # Chromium production-preview test setup
 ├── index.html                     # Strict CSP (connect-src 'none') SPA host
-├── public/_headers                # Cloudflare Static Assets response security headers
-├── SECURITY.md                    # Assurance scope, evidence matrix, audits, and disclosure
 ├── vite.config.ts                 # Manual vendor/Three.js chunk splitting & dev CSP transform
 ├── wrangler.jsonc                 # Cloudflare Workers Static Assets config
 ├── public/_headers                # Static HTTP security response headers
-├── SECURITY.md                    # Security scope, controls, evidence, and reporting
+├── SECURITY.md                    # Assurance scope, evidence matrix, audits, and disclosure
 ├── tsconfig.json                  # Strict TypeScript compiler configuration
 └── package.json                   # Scripts & dependencies (private: true)
 ```
