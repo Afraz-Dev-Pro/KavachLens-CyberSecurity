@@ -45,3 +45,61 @@ Every sample in `holdoutDataset.json` carries provenance fields (`id`, `label`, 
 
 ---
 
+## 4. Per-Category Results
+
+### 4.1 Development Scam Categories (`40` scams)
+
+| Category | Count | TP | FN | Observed Notes |
+|---|---:|---:|---:|---|
+| UPI Collect | 3 | 3 | 0 | Caught via `IN_UPI_COLLECT_TRAP` |
+| KYC Urgency | 3 | 3 | 0 | Caught via `IN_KYC_URGENCY` + URL / spoof rules |
+| Digital Arrest | 3 | 3 | 0 | Caught via `IN_DIGITAL_ARREST_COERCION` |
+| Electricity Disconnect | 3 | 3 | 0 | Caught via `IN_ELECTRICITY_DISCONNECT` |
+| Parcel Customs | 3 | 3 | 0 | Caught via `IN_PARCEL_CUSTOMS_IMPERSONATION` |
+| Task & Investment | 3 | 1 | 2 | `SCAM_016` and `SCAM_018` match 1 rule (`32/100 < 50`) without accompanying risky URL |
+| Remote Access APK | 3 | 3 | 0 | Caught via `IN_REMOTE_ACCESS_APK` |
+| Suspicious URL | 3 | 3 | 0 | Caught via `TECH_URL_DECEPTION` + `IN_SUSPICIOUS_URL_PATTERN` |
+| Obfuscation Evasion | 4 | 4 | 0 | Caught via `TECH_CHAR_*` + `IN_OBFUSCATION_EVASION` |
+| Govt / Tax / Subsidy | 3 | 3 | 0 | Caught via `IN_GOVT_TAX_REFUND_LURE` |
+| Urgency & Penalty | 2 | 1 | 1 | `SCAM_032` matches 1 urgency rule (`24/100 < 50`) |
+| Credential Harvest | 2 | 2 | 0 | Caught via `IN_CREDENTIAL_HARVEST` |
+| QR Deception | 3 | 3 | 0 | Caught via `IN_QR_RECEIVE_DECEPTION` |
+| Prize / Loan Bait | 2 | 2 | 0 | Caught via `IN_PRIZE_LOTTERY_LOAN_BAIT` |
+
+### 4.2 Development Benign / Hard-Negative Categories (`20` samples)
+
+All `20` legitimate samples achieved `0` false positives (`TN = 20, FP = 0`):
+- `UPI Memo Note` (`3/3 TN`), `Bank Debit Alert` (`1/1`), `OTP Disclaimer` (`1/1`), `Official KYC Reminder` (`1/1`), `IRCTC Update` (`1/1`), `Utility Confirmation` (`1/1`), `Courier Delivery PIN` (`1/1`), `Bank Credit Alert` (`1/1`), `Bank Security Notice` (`1/1`), `IT Helpdesk Notice` (`1/1`), `HR Payroll Notice` (`1/1`), `Airline Update` (`1/1`), `Family UPI Chat` (`1/1`), `Official Tax Portal Notice` (`1/1`), `RBI Awareness Advisory` (`1/1`), `Official UIDAI Update` (`1/1`), `Utility Bill Reminder` (`1/1`), `Community Notice` (`1/1`).
+
+### 4.3 Held-Out Per-Category Results (`36` samples)
+
+| Category | Label | Count | Matched Correctly | Missed (`FN` / `FP`) |
+|---|---|---:|---:|---|
+| Remote Access APK | scam | 3 | `3 TP` | `0` |
+| Digital Arrest | scam | 2 | `2 TP` | `0` |
+| Suspicious URL | scam | 1 | `1 TP` | `0` |
+| Obfuscation Evasion | scam | 1 | `1 TP` | `0` |
+| QR Deception | scam | 1 | `1 TP` | `0` |
+| Govt / Tax / Subsidy | scam | 1 | `1 TP` | `0` |
+| UPI Collect | scam | 3 | `2 TP` | `1 FN` (`HOLD_SCAM_009`, Hindi) |
+| KYC Urgency | scam | 3 | `2 TP` | `1 FN` (`HOLD_SCAM_010`, Hindi, `score = 40`) |
+| Electricity Disconnect | scam | 3 | `2 TP` | `1 FN` (`HOLD_SCAM_013`, Hindi) |
+| Credential Harvest | scam | 2 | `1 TP` | `1 FN` (`HOLD_SCAM_014`, Hindi) |
+| Parcel Customs | scam | 2 | `0 TP` | `2 FN` (`HOLD_SCAM_005` EN `42`, `HOLD_SCAM_015` HI `28`) |
+| Prize / Loan Bait | scam | 1 | `0 TP` | `1 FN` (`HOLD_SCAM_016`, Hindi) |
+| Task & Investment | scam | 1 | `0 TP` | `1 FN` (`HOLD_SCAM_023`, Hinglish) |
+| Hard-Negative Benign Categories (8 distinct categories) | legit | 12 | `12 TN` | `0 FP` |
+
+---
+
+## 5. Known Limitations & Reproducibility
+
+1. **Pure Devanagari text coverage:** Hindi rules remain underrepresented, yielding `6/8` false negatives on pure Devanagari held-out scams when URLs/APKs are absent.
+2. **Single-rule threshold floor (`cutoff = 50`):** Isolated single-category urgency/investment/parcel lures without risky links score `24`–`42`, displaying `LOW-CONFIDENCE SIGNALS` rather than cross threshold `>= 50`.
+3. **Rule vs. corpus authorship:** Both datasets and rule sets are hand-authored synthetic benchmarks rather than anonymized carrier/NPCI production logs.
+
+To reproduce all automated benchmark assertions locally:
+
+```bash
+npx vitest run src/engine/contracts.test.ts src/engine/__tests__/ncrpAndTrust.test.ts
+```
