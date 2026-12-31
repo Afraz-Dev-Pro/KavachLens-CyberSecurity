@@ -48,4 +48,91 @@ describe('NCRP Sanitizer, Trust Wording & Benchmark Integrity', () => {
     expect(performance.now() - start).toBeLessThan(50);
   });
 
+  it('builds consistent raw and NCRP-redacted summaries across all triage modes', () => {
+    const base = {
+      triageMode: 'pending' as const,
+      dateTime: '01 Jan 2027, 01:45 IST',
+      suspectContact: 'fraud@okaxis',
+      amountInr: '4,999.00',
+      utrNumber: '700198765432',
+      bankOrApp: 'HDFC UPI',
+      category: 'UPI Collect Trap',
+      riskScore: 88,
+      riskLevel: 'critical' as const,
+      summaryLine: 'Suspicious UPI collect lure',
+      originalMessage: 'Send OTP #now via https://evil.top and pay scam@ybl Rs. 4,999.00',
+      primaryUrl: 'https://evil.top',
+      fileEvidence: {
+        fileName: 'Challan.pdf.apk',
+        detectedType: 'Android Package',
+        sizeBytes: 1024,
+        sha256: 'ab'.repeat(32),
+        flags: ['DOUBLE_EXTENSION_MASQUERADE'],
+      },
+    };
+
+    const raw = buildComplaintSummary(base, { ncrpSafe: false });
+    expect(raw).toContain('Triage pending');
+    expect(raw).toContain('Challan.pdf.apk');
+    expect(raw).toContain('https://evil[.]top');
+
+    const lossOnly = buildComplaintSummary(
+      { ...base, triageMode: 'loss', fileEvidence: null },
+      { ncrpSafe: true }
+    );
+    expect(lossOnly).toContain('Financial loss already occurred');
+    expect(lossOnly).toContain('Rs. 4,999.00');
+    expect(lossOnly).toContain('scam at ybl');
+    expect(lossOnly).toContain('fraud at okaxis');
+    expect(lossOnly).not.toMatch(/[#$^*@]/);
+
+    const safe = buildComplaintSummary({ ...base, triageMode: 'no-loss' }, { ncrpSafe: true });
+    expect(safe).toContain('Preventive report');
+    expect(safe).toContain('fraud at okaxis');
+    expect(safe).toContain('Challan[.]pdf[.]apk');
+    expect(safe).not.toMatch(/[#$^*@]/);
+  });
+
+  it('provides localized English, Hindi, and Hinglish family alert templates and valid India helplines', () => {
+    expect(SAFETY_RESOURCES.length).toBeGreaterThanOrEqual(5);
+    expect(
+      SAFETY_RESOURCES.filter((r) => Boolean(r.url)).every(
+        (r) => r.url!.startsWith('https://') || r.url!.startsWith('tel:')
+      )
+    ).toBe(true);
+
+    const payload = {
+      category: 'KYC Phishing',
+      riskScore: 95,
+      riskLevel: 'critical' as const,
+      summaryLine: 'Matched urgency and homoglyph indicators.',
+      primaryUrl: 'https://sbi-kyc.xyz',
+    };
+
+    expect(FAMILY_ALERT_TEMPLATES.en.build(payload)).toContain('1930');
+    expect(FAMILY_ALERT_TEMPLATES.hi.build(payload)).toContain('1930');
+    expect(FAMILY_ALERT_TEMPLATES.hinglish.build(payload)).toContain('Chakshu');
+    expect(FAMILY_ALERT_TEMPLATES.en.build(payload)).toContain('https://sbi-kyc[.]xyz');
+  });
+
+  it('maintains disjoint Dev (60) and Held-Out (36) benchmarks with 0% false positive rate', () => {
+    const dev = datasetJson as DatasetSample[];
+    const holdout = holdoutDatasetJson as DatasetSample[];
+
+    const devIds = new Set(dev.map((s) => s.id));
+    for (const s of holdout) {
+      expect(devIds.has(s.id)).toBe(false);
+      expect(s.isSynthetic).toBe(true);
+      expect(typeof s.source).toBe('string');
+      expect((s.source ?? '').length).toBeGreaterThan(3);
+    }
+
+    const devMetrics = evaluateDataset(dev, SCAM_RULES, 50);
+    const holdoutMetrics = evaluateDataset(holdout, SCAM_RULES, 50);
+
+    expect(devMetrics.falsePositiveRate).toBe(0);
+    expect(holdoutMetrics.falsePositiveRate).toBe(0);
+    expect(holdoutMetrics.precision).toBe(1);
+    expect(holdoutMetrics.confusionMatrix.tn).toBe(12);
+  });
 });
