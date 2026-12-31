@@ -106,4 +106,49 @@ describe('Offline File & Archive Robustness Boundaries', () => {
     expect(report.level).not.toBe('safe');
   });
 
+  it('keeps legitimate Office DOCX archives free of APK malware flags', async () => {
+    const docx = buildSyntheticZipBuffer([
+      { name: '[Content_Types].xml', content: '<Types></Types>' },
+      { name: 'word/document.xml', content: '<w:document />' },
+    ]);
+    const report = await inspectFileBuffer(docx, 'Quarterly_Report.docx');
+    expect(report.isApkLike).toBe(false);
+    expect(report.isExtensionMismatch).toBe(false);
+    expect(report.flags.some((f) => f.id === 'ANDROID_APK_INTERNALS')).toBe(false);
+    expect(report.riskScore).toBeLessThan(25);
+  });
+
+  it('detects native Windows PE (MZ) and Linux ELF headers masquerading as documents', async () => {
+    const peBytes = new Uint8Array([0x4d, 0x5a, 0x90, 0x00, 0x03, 0x00]);
+    const peReport = await inspectFileBuffer(peBytes, 'Aadhaar_Form.pdf.exe');
+    expect(peReport.detectedType).toBe('Windows PE Executable (MZ)');
+    expect(peReport.flags.some((f) => f.id === 'NATIVE_EXECUTABLE_BINARY')).toBe(true);
+    expect(peReport.flags.some((f) => f.id === 'DOUBLE_EXTENSION_MASQUERADE')).toBe(true);
+    expect(peReport.riskScore).toBeGreaterThanOrEqual(75);
+
+    const elfBytes = new Uint8Array([0x7f, 0x45, 0x4c, 0x46, 0x02, 0x01]);
+    const elfReport = await inspectFileBuffer(elfBytes, 'receipt.jpg');
+    expect(elfReport.detectedType).toBe('ELF Linux / Native Binary');
+    expect(elfReport.isExtensionMismatch).toBe(true);
+    expect(elfReport.riskScore).toBeGreaterThanOrEqual(75);
+  });
+
+  it('detects BiDi filename overrides and falls back safely on malformed Local File Headers', async () => {
+    const pdfBytes = new TextEncoder().encode('%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj');
+    const bidiReport = await inspectFileBuffer(pdfBytes, 'Order_\u202Efdp.apk');
+    expect(bidiReport.flags.some((f) => f.id === 'FILENAME_UNICODE_SPOOF')).toBe(true);
+
+    // Genuine minimal 22-byte empty EOCD ZIP stays valid empty ZIP without APK markers
+    const emptyEocd = new Uint8Array(22);
+    emptyEocd.set([0x50, 0x4b, 0x05, 0x06], 0);
+    expect(parseZipEntryNames(emptyEocd)).toEqual([]);
+
+    // Valid PDF keeps zero file anomalies and maps cleanly to clear/no-known-signals
+    const cleanPdf = await inspectFileBuffer(pdfBytes, 'Bank_Statement.pdf');
+    const mapped = mapFileResultToAnalysis(cleanPdf);
+    expect(cleanPdf.inspectionLimited).toBe(false);
+    expect(cleanPdf.riskScore).toBe(0);
+    expect(mapped.attackPath).toHaveLength(5);
+    expect(mapped.attackPath.every((stage) => stage.status === 'clear')).toBe(true);
+  });
 });
