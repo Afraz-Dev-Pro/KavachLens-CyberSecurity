@@ -242,6 +242,10 @@ export const FAMILY_ALERT_TEMPLATES: Record<AlertLanguage, SafetyAlertTemplate> 
   },
 };
 
+/**
+ * Sanitizes complaint text for cybercrime.gov.in NCRP submission: defangs schemes, domains,
+ * and IPv4 URLs without mutating currency decimals, converts `@` to ` at `, and strips `# $ ^ *`.
+ */
 export function sanitizeForNcrpPortal(text: string): string {
   const defang = (value: string) => value
     .replace(/^https?:\/\//i, (scheme) => scheme.toLowerCase().startsWith('https') ? 'hxxps://' : 'hxxp://')
@@ -256,6 +260,10 @@ export function sanitizeForNcrpPortal(text: string): string {
     .replace(/[ \t]{2,}/g, ' ').trim();
 }
 
+/**
+ * Assembles a structured plain-text incident summary covering triage status, transaction
+ * metadata, inspected file evidence, defanged links, and optional NCRP-safe redaction.
+ */
 export function buildComplaintSummary(
   data: ComplaintFormInput,
   options: { ncrpSafe: boolean }
@@ -330,10 +338,15 @@ export function buildComplaintSummary(
     .join('\n');
 }
 
+/** Constructs an explicit user-triggered WhatsApp Web share link without auto-sending. */
 export function buildWhatsAppShareUrl(message: string): string {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Triggers a local client-side `.txt` Blob download for the drafted complaint dossier,
+ * applying NCRP redaction synchronously when `ncrpSafe` is enabled.
+ */
 export function downloadTextReport(filename: string, content: string, ncrpSafe: boolean): void {
   const report = ncrpSafe
     ? content
