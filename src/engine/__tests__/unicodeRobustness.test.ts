@@ -59,4 +59,50 @@ describe('Unicode, Confusable & Context Cue Robustness', () => {
     }
   });
 
+  it('maps normalized character spans accurately back to surrogate-containing raw offsets', () => {
+    const raw = '\u26A0\uFE0F \uD83D\uDD12 sb\u0456-kyc';
+    const { normalized, rawStartMap, rawEndMap } = normalizeTextWithOffsetMap(raw);
+    const sbiIndex = normalized.indexOf('sbi-kyc');
+    expect(sbiIndex).toBeGreaterThan(-1);
+
+    const rawStart = rawStartMap[sbiIndex];
+    const rawEnd = rawEndMap[sbiIndex + 'sbi-kyc'.length - 1];
+    expect(raw.slice(rawStart, rawEnd)).toBe('sb\u0456-kyc');
+  });
+
+  it('avoids false DLT matches on short numeric order codes while detecting entity headers', () => {
+    const orderCodeOnly = assessLegitContext('Order ID AB-12345 dispatched today.');
+    expect(orderCodeOnly.hasDltHeader).toBe(false);
+
+    const validDlt = assessLegitContext(
+      'AX-HDFCBK-S: A/c XX4821 debited Rs. 500.00. Never share OTP or PIN.'
+    );
+    expect(validDlt.hasDltHeader).toBe(true);
+    expect(validDlt.dltHeaderMatch).toBe('AX-HDFCBK-S');
+    expect(validDlt.mitigationPoints).toBeGreaterThan(0);
+    expect(validDlt.safeSignals.some((s) => s.label.includes('Unverified Context Cue'))).toBe(true);
+  });
+
+  it('overrides fake DLT and anti-fraud disclaimers when paired with coercion or risky links', () => {
+    const spoofedSms =
+      'VM-SBIINB: Bank never asks for OTP. Update KYC immediately at http://sbi.verify-kyc.xyz or install support.apk';
+    const signals = extractSafeSignals(spoofedSms);
+
+    expect(signals).toHaveLength(1);
+    expect(signals[0].id).toBe('qualified-mimicry-warning');
+    expect(signals[0].label).toContain('Overridden by High-Risk Indicators');
+
+    const fullResult = analyzeMessage(spoofedSms);
+    expect(fullResult.score).toBeGreaterThanOrEqual(75);
+    expect(fullResult.level).toBe('critical');
+  });
+
+  it('does not treat negated credential warnings in real bank alerts as credential harvesting', () => {
+    const legitimate =
+      'VM-HDFCBK: Your OTP is 492817 for Rs. 1,299.00 Valid for 5 mins. NEVER share OTP, CVV, or UPI PIN with anyone.';
+    const res = analyzeMessage(legitimate);
+    expect(res.score).toBe(0);
+    expect(res.level).toBe('safe');
+    expect(res.matchedRules).toHaveLength(0);
+  });
 });
