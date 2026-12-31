@@ -132,4 +132,40 @@ describe('All 14 Indian Scam Rules, Decay Scoring & Cutoff Behavior', () => {
     expect(res.score).toBeLessThan(60);
   });
 
+  it('monotonically trades recall vs score threshold across dataset evaluation cutoffs', () => {
+    const dev = datasetJson as DatasetSample[];
+    const at40 = evaluateDataset(dev, SCAM_RULES, 40);
+    const at50 = evaluateDataset(dev, SCAM_RULES, 50);
+    const at75 = evaluateDataset(dev, SCAM_RULES, 75);
+
+    expect(at40.recall).toBeGreaterThanOrEqual(at50.recall);
+    expect(at50.recall).toBeGreaterThanOrEqual(at75.recall);
+    expect(at40.falsePositiveRate).toBe(0);
+    expect(at50.falsePositiveRate).toBe(0);
+    expect(at75.falsePositiveRate).toBe(0);
+  });
+
+  it('clamps final threat scores cleanly inside [0, 100] even under stacked high-weight triggers', () => {
+    const stacked =
+      'FINAL WARNING! CBI Officer Digital Arrest warrant! Update SBI KYC at hxxps://sb\u0456.verify-kyc.xyz/patch.apk, install AnyDesk, share OTP and CVV, enter UPI PIN to receive cashback!';
+    const result = analyzeMessage(stacked, SCAM_RULES);
+    expect(result.score).toBe(100);
+    expect(result.level).toBe('critical');
+    expect(result.attackPath).toHaveLength(5);
+    expect(result.attackPath.every((s) => s.matchedRules.length > 0 || s.status !== 'clear')).toBe(
+      true
+    );
+  });
+
+  it('returns clean idle verdict summary and 0 latency bugs on empty/whitespace input', () => {
+    for (const empty of ['', '   \n\t  ']) {
+      const res = analyzeMessage(empty, SCAM_RULES);
+      expect(res.score).toBe(0);
+      expect(res.level).toBe('safe');
+      expect(res.matchedRules).toHaveLength(0);
+      expect(res.urls).toHaveLength(0);
+      expect(res.charAnomalies).toHaveLength(0);
+      expect(res.inspectionLimited).toBe(false);
+    }
+  });
 });
