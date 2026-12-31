@@ -1,5 +1,5 @@
 import type { UrlAnatomy } from '../types';
-import { inspectCharAnomalies, normalizeTextWithOffsetMap } from './charXray';
+import { inspectCharAnomalies, normalizeTextWithOffsetMap, type NormalizedOffsetMap } from './charXray';
 
 export interface ExtractedUrlSpan {
   start: number;
@@ -287,9 +287,11 @@ function splitRegistrableDomain(host: string): {
   };
 }
 
-function isOfficialDomain(domain: string, tld: string, fullHost = domain): boolean {
+function isOfficialDomain(_domain: string, tld: string, fullHost = _domain): boolean {
   const lower = fullHost.toLowerCase();
-  if ([...OFFICIAL_DOMAINS].some((official) => lower === official || lower.endsWith(`.${official}`))) return true;
+  for (const official of OFFICIAL_DOMAINS) {
+    if (lower === official || lower.endsWith(`.${official}`)) return true;
+  }
   if (tld === 'gov.in' || tld === 'nic.in') return true;
   return false;
 }
@@ -533,10 +535,14 @@ function parseUrlAnatomy(raw: string, normalizedCandidate: string): UrlAnatomy |
  * Extracts URLs and their character spans from raw text, catching bare domains,
  * defanged links (`hxxp`, `[.]`), `@` credential traps, and obfuscated Unicode links.
  */
-export function extractUrlsWithSpans(text: string): ExtractedUrlSpan[] {
+export function extractUrlsWithSpans(
+  text: string,
+  preNormalized?: NormalizedOffsetMap
+): ExtractedUrlSpan[] {
   if (!text) return [];
 
-  const { normalized, rawStartMap, rawEndMap } = normalizeTextWithOffsetMap(text);
+  const { normalized, rawStartMap, rawEndMap } =
+    preNormalized ?? normalizeTextWithOffsetMap(text);
   const results: ExtractedUrlSpan[] = [];
   const seenRanges = new Set<string>();
 

@@ -182,6 +182,10 @@ export interface DatasetSample {
   channel: SampleChannel;
   /** Optional explicit linguistic stratum (`EN`, `HI`, or `Hinglish`). */
   language?: DatasetLanguage;
+  /** Provenance label explaining how the sample was authored or sourced. */
+  source?: string;
+  /** True when the message is synthetic rather than raw victim correspondence. */
+  isSynthetic?: boolean;
   /** Raw message text fed directly into the analyzer. */
   text: string;
   /** Curator notes explaining tricky signals or expected behavior. */

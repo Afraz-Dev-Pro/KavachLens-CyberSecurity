@@ -241,6 +241,10 @@ function severityFromWeight(weight: number): Severity {
   return 'low';
 }
 
+const KEYWORD_REGEX_CACHE = new Map<string, RegExp | null>();
+const PATTERN_REGEX_CACHE = new Map<string, RegExp | null>();
+const MAX_REGEX_CACHE_ENTRIES = 1024;
+
 function compilePatternRegex(pattern: string | RegExp): RegExp | null {
   try {
     if (pattern instanceof RegExp) {
@@ -249,8 +253,20 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
       flags.add('i');
       return new RegExp(pattern.source, Array.from(flags).join(''));
     }
-    return new RegExp(pattern, 'gi');
+    const cached = PATTERN_REGEX_CACHE.get(pattern);
+    if (cached !== undefined) {
+      if (cached) cached.lastIndex = 0;
+      return cached;
+    }
+    const compiled = new RegExp(pattern, 'gi');
+    if (PATTERN_REGEX_CACHE.size < MAX_REGEX_CACHE_ENTRIES) {
+      PATTERN_REGEX_CACHE.set(pattern, compiled);
+    }
+    return compiled;
   } catch {
+    if (typeof pattern === 'string' && PATTERN_REGEX_CACHE.size < MAX_REGEX_CACHE_ENTRIES) {
+      PATTERN_REGEX_CACHE.set(pattern, null);
+    }
     return null;
   }
 }
@@ -258,10 +274,19 @@ function compilePatternRegex(pattern: string | RegExp): RegExp | null {
 function findKeywordRegex(keyword: string): RegExp | null {
   const trimmed = keyword.trim();
   if (!trimmed) return null;
+  const cached = KEYWORD_REGEX_CACHE.get(trimmed);
+  if (cached !== undefined) {
+    if (cached) cached.lastIndex = 0;
+    return cached;
+  }
   const escaped = escapeRegExp(trimmed);
   const startBoundary = /^[a-z0-9]/i.test(trimmed) ? '(?<![a-z0-9])' : '';
   const endBoundary = /[a-z0-9]$/i.test(trimmed) ? '(?![a-z0-9])' : '';
-  return new RegExp(`${startBoundary}${escaped}${endBoundary}`, 'gi');
+  const compiled = new RegExp(`${startBoundary}${escaped}${endBoundary}`, 'gi');
+  if (KEYWORD_REGEX_CACHE.size < MAX_REGEX_CACHE_ENTRIES) {
+    KEYWORD_REGEX_CACHE.set(trimmed, compiled);
+  }
+  return compiled;
 }
 
 function mapNormalizedSpanToRaw(
@@ -300,6 +325,7 @@ function collectRuleRegexMatches(
   matchedStrings: Set<string>,
   ruleSpans: HighlightSpan[]
 ): void {
+  regex.lastIndex = 0;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(normalized)) !== null) {
     if (match[0].length === 0) {
@@ -646,10 +672,10 @@ function buildAttackPath(
       title: 'Impact & Defense',
       description:
         impactStatus === 'critical'
-          ? 'High financial/account takeover risk blocked locally by KavachLens.'
+          ? 'High financial/account takeover risk flagged locally by KavachLens.'
           : impactStatus === 'triggered'
             ? 'Moderate caution advised; verify independently via official channels.'
-            : 'No attack chain progression; message aligns with safe baseline.',
+            : 'No known attack-chain rules matched locally; verify sender independently via official channels.',
       status: impactStatus,
       matchedRules: impactRules,
     },
@@ -732,8 +758,10 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   }
 
   const charAnomalies = inspectCharAnomalies(text);
-  const { normalized, rawStartMap, rawEndMap } = normalizeTextWithOffsetMap(text);
-  const extractedUrls = extractUrlsWithSpans(text);
+  const normalizedMap = normalizeTextWithOffsetMap(text);
+  const { normalized, rawStartMap, rawEndMap } = normalizedMap;
+  const normalizedLower = normalized.toLowerCase();
+  const extractedUrls = extractUrlsWithSpans(text, normalizedMap);
   const urls = extractedUrls.map((entry) => entry.anatomy);
 
   const activeRules = getEffectiveRules(customRules).filter((rule) => rule.enabled);
@@ -746,7 +774,9 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
 
     if (rule.keywords) {
       for (const kw of rule.keywords) {
-        const kwRegex = findKeywordRegex(kw);
+        const trimmedKw = kw.trim();
+        if (!trimmedKw || !normalizedLower.includes(trimmedKw.toLowerCase())) continue;
+        const kwRegex = findKeywordRegex(trimmedKw);
         if (kwRegex) {
           collectRuleRegexMatches(
             kwRegex,

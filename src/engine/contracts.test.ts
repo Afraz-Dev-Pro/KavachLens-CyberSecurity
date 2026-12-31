@@ -3,7 +3,11 @@ import datasetJson from '../data/dataset.json';
 import holdoutDatasetJson from '../data/holdoutDataset.json';
 import { FAILURE_CASES } from '../data/failureCases';
 import { SCAM_RULES } from '../data/rules';
-import { SAFETY_RESOURCES } from '../data/safetyResources';
+import {
+  SAFETY_RESOURCES,
+  buildComplaintSummary,
+  sanitizeForNcrpPortal,
+} from '../data/safetyResources';
 import { HIGH_IMPACT_CATEGORIES, analyzeMessage, evaluateDataset } from './analyzer';
 import type { DatasetSample } from '../types';
 
@@ -58,10 +62,46 @@ describe('integrated Phase 4 contracts and dataset evaluation', () => {
 
     for (const sample of holdout) {
       expect(devTexts.has(sample.text.trim())).toBe(false);
+      expect(typeof sample.source).toBe('string');
+      expect((sample.source ?? '').trim().length).toBeGreaterThan(0);
+      expect(sample.isSynthetic).toBe(true);
     }
 
     expect(FAILURE_CASES.length).toBeGreaterThanOrEqual(4);
     expect(SAFETY_RESOURCES.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('preserves currency decimals and UPI VPAs while defanging URLs and stripping #$^* in NCRP summaries', () => {
+    const raw =
+      'Paid Rs. 2,500.00 #fraud $alert ^test *now to scammer@ybl via https://sbi.verify-kyc.example/login and http://198.51.100.42/pay';
+    const sanitized = sanitizeForNcrpPortal(raw);
+
+    expect(sanitized).toContain('Rs. 2,500.00');
+    expect(sanitized).toContain('scammer at ybl');
+    expect(sanitized).toContain('hxxps://sbi[.]verify-kyc[.]example/login');
+    expect(sanitized).toContain('hxxp://198[.]51[.]100[.]42/pay');
+    expect(sanitized).not.toMatch(/[#$^*@]/);
+
+    const summary = buildComplaintSummary(
+      {
+        triageMode: 'loss',
+        dateTime: '31 Dec 2026, 22:00 IST',
+        suspectContact: 'scammer@ybl',
+        amountInr: '2,500.00',
+        utrNumber: '636412345678',
+        bankOrApp: 'SBI UPI',
+        category: 'KYC Urgency',
+        riskScore: 90,
+        riskLevel: 'critical',
+        summaryLine: 'High-risk signals (90/100)',
+        originalMessage: raw,
+        primaryUrl: 'https://sbi.verify-kyc.example/login',
+      },
+      { ncrpSafe: true }
+    );
+    expect(summary).toContain('Rs. 2,500.00');
+    expect(summary).toContain('scammer at ybl');
+    expect(summary).not.toMatch(/[#$^*@]/);
   });
 
   it('achieves strong evaluation metrics across the 60-sample dev dataset and evaluates holdout cleanly', () => {

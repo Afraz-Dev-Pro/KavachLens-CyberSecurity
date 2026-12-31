@@ -925,6 +925,15 @@ export const RulesEvalLab = memo(function RulesEvalLab({
                               </strong>
                               {sample.notes}
                             </p>
+                            {(sample.source || sample.isSynthetic !== undefined) && (
+                              <p className="font-mono text-[11px] text-[#B8B2A7]">
+                                <strong className="mr-1 uppercase text-[#C7A67B]">
+                                  Provenance:
+                                </strong>
+                                {sample.source ?? 'curated-corpus'}
+                                {sample.isSynthetic ? ' · synthetic' : ''}
+                              </p>
+                            )}
                             <p className="text-[#EAE7DF]">
                               <strong className="mr-1 font-mono text-[11px] uppercase text-[#C7A67B]">
                                 Engine Summary:

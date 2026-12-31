@@ -11,10 +11,13 @@ import type {
 import { inspectCharAnomalies } from './charXray';
 import { buildVtFileUrl } from './vtLinks';
 
-/** Safe upper limit (25 MB) for full local buffer hashing and ZIP Central Directory parsing. */
+/** Safe upper limit (25 MB) for full local buffer hashing and full-file reads. */
 export const MAX_LOCAL_INSPECT_BYTES = 25 * 1024 * 1024;
 const MAGIC_HEX_PREVIEW_LIMIT = 12;
 const HEADER_READ_LIMIT_OVERSIZED = 64 * 1024;
+const TAIL_EOCD_READ_LIMIT = 22 + 65535;
+const MAX_OVERSIZED_CD_BYTES = 4 * 1024 * 1024;
+const MAX_ZIP_ENTRIES = 4096;
 
 type MagicFormatKind =
   | 'zip'
@@ -43,6 +46,8 @@ interface ZipInspectionSummary {
   isOfficeContainer: boolean;
   isJarContainer: boolean;
   isApkLike: boolean;
+  truncatedOrMalformed: boolean;
+  limitReason?: string;
 }
 
 export interface DemoFileSample {
@@ -362,12 +367,97 @@ function readUint32LE(bytes: Uint8Array, offset: number): number {
   );
 }
 
-/**
- * Pure-JS ZIP Central Directory parser (with Local File Header fallback for truncated archives).
- * Extracts entry names directly from the Uint8Array without inflating entries.
- */
-export function parseZipEntryNames(bytes: Uint8Array): string[] {
-  if (bytes.length < 22) return [];
+interface ZipParseDetails {
+  entryNames: string[];
+  truncatedOrMalformed: boolean;
+  limitReason?: string;
+}
+
+function findEocdOffset(bytes: Uint8Array): number {
+  const minEocdOffset = Math.max(0, bytes.length - TAIL_EOCD_READ_LIMIT);
+  for (let i = bytes.length - 22; i >= minEocdOffset; i -= 1) {
+    if (
+      bytes[i] === 0x50 &&
+      bytes[i + 1] === 0x4b &&
+      bytes[i + 2] === 0x05 &&
+      bytes[i + 3] === 0x06
+    ) {
+      const commentLen = readUint16LE(bytes, i + 20);
+      if (i + 22 + commentLen <= bytes.length) {
+        return i;
+      }
+    }
+  }
+  return -1;
+}
+
+function parseCentralDirectoryEntries(
+  bytes: Uint8Array,
+  cdOffset: number,
+  cdSize: number,
+  entryCount: number
+): ZipParseDetails {
+  const decoder = new TextDecoder('utf-8', { fatal: false });
+  const names: string[] = [];
+  const seen = new Set<string>();
+  const cdEnd = cdOffset + cdSize;
+  let cursor = cdOffset;
+  let parsed = 0;
+  let truncatedOrMalformed = false;
+  let limitReason: string | undefined;
+
+  while (cursor + 46 <= cdEnd && parsed < entryCount) {
+    if (parsed >= MAX_ZIP_ENTRIES) {
+      truncatedOrMalformed = true;
+      limitReason = `Archive Central Directory exceeded ${MAX_ZIP_ENTRIES} entries; entry inspection was capped safely.`;
+      break;
+    }
+    if (
+      bytes[cursor] !== 0x50 ||
+      bytes[cursor + 1] !== 0x4b ||
+      bytes[cursor + 2] !== 0x01 ||
+      bytes[cursor + 3] !== 0x02
+    ) {
+      truncatedOrMalformed = true;
+      limitReason = 'ZIP Central Directory contains malformed header markers.';
+      break;
+    }
+    const nameLen = readUint16LE(bytes, cursor + 28);
+    const extraLen = readUint16LE(bytes, cursor + 30);
+    const commentLen = readUint16LE(bytes, cursor + 32);
+    const nameStart = cursor + 46;
+    const nameEnd = nameStart + nameLen;
+    if (nameEnd > cdEnd) {
+      truncatedOrMalformed = true;
+      limitReason = 'ZIP Central Directory entry extends past archive boundary (truncated archive).';
+      break;
+    }
+
+    const normalized = decoder.decode(bytes.subarray(nameStart, nameEnd)).replace(/\\/g, '/').trim();
+    if (normalized && !seen.has(normalized)) {
+      seen.add(normalized);
+      names.push(normalized);
+    }
+    cursor = nameEnd + extraLen + commentLen;
+    parsed += 1;
+  }
+
+  if (!truncatedOrMalformed && parsed < entryCount) {
+    truncatedOrMalformed = true;
+    limitReason = 'ZIP Central Directory ended before all declared entries were read.';
+  }
+
+  return { entryNames: names, truncatedOrMalformed, limitReason };
+}
+
+function parseZipEntriesDetailed(bytes: Uint8Array): ZipParseDetails {
+  if (bytes.length < 22) {
+    return {
+      entryNames: [],
+      truncatedOrMalformed: true,
+      limitReason: 'ZIP container is truncated (shorter than 22-byte End of Central Directory).',
+    };
+  }
 
   const decoder = new TextDecoder('utf-8', { fatal: false });
   const names: string[] = [];
@@ -381,61 +471,26 @@ export function parseZipEntryNames(bytes: Uint8Array): string[] {
     }
   };
 
-  // Search backwards for End of Central Directory (PK\x05\x06) within max comment window
-  const minEocdOffset = Math.max(0, bytes.length - (22 + 65535));
-  let eocdOffset = -1;
-  for (let i = bytes.length - 22; i >= minEocdOffset; i -= 1) {
-    if (
-      bytes[i] === 0x50 &&
-      bytes[i + 1] === 0x4b &&
-      bytes[i + 2] === 0x05 &&
-      bytes[i + 3] === 0x06
-    ) {
-      const commentLen = readUint16LE(bytes, i + 20);
-      if (i + 22 + commentLen <= bytes.length) {
-        eocdOffset = i;
-        break;
-      }
-    }
-  }
+  const eocdOffset = findEocdOffset(bytes);
 
   if (eocdOffset >= 0) {
     const entryCount = readUint16LE(bytes, eocdOffset + 10);
     const cdSize = readUint32LE(bytes, eocdOffset + 12);
     const cdOffset = readUint32LE(bytes, eocdOffset + 16);
 
-    if (
-      cdOffset < bytes.length &&
-      cdOffset + cdSize <= bytes.length &&
-      entryCount !== 0xffff
-    ) {
-      let cursor = cdOffset;
-      const cdEnd = cdOffset + cdSize;
-      let parsed = 0;
+    if (entryCount === 0xffff || cdOffset === 0xffffffff || cdSize === 0xffffffff) {
+      return {
+        entryNames: [],
+        truncatedOrMalformed: true,
+        limitReason: 'ZIP64 archive header detected; full entry enumeration is limited in local browser triage.',
+      };
+    }
 
-      while (cursor + 46 <= cdEnd && parsed < entryCount) {
-        if (
-          bytes[cursor] !== 0x50 ||
-          bytes[cursor + 1] !== 0x4b ||
-          bytes[cursor + 2] !== 0x01 ||
-          bytes[cursor + 3] !== 0x02
-        ) {
-          break;
-        }
-        const nameLen = readUint16LE(bytes, cursor + 28);
-        const extraLen = readUint16LE(bytes, cursor + 30);
-        const commentLen = readUint16LE(bytes, cursor + 32);
-        const nameStart = cursor + 46;
-        const nameEnd = nameStart + nameLen;
-        if (nameEnd > cdEnd) break;
-
-        pushName(decoder.decode(bytes.subarray(nameStart, nameEnd)));
-        cursor = nameEnd + extraLen + commentLen;
-        parsed += 1;
-      }
-
-      if (names.length > 0) {
-        return names;
+    if (cdOffset < bytes.length && cdOffset + cdSize <= bytes.length) {
+      const cdResult = parseCentralDirectoryEntries(bytes, cdOffset, cdSize, entryCount);
+      const isGenuineEmptyZip = entryCount === 0 && cdSize === 0 && cdOffset === 0 && eocdOffset === 0;
+      if (cdResult.entryNames.length > 0 || isGenuineEmptyZip) {
+        return cdResult;
       }
     }
   }
@@ -443,6 +498,7 @@ export function parseZipEntryNames(bytes: Uint8Array): string[] {
   // Fallback: walk Local File Headers (PK\x03\x04) if EOCD is missing or truncated
   let offset = 0;
   let scanned = 0;
+
   while (offset + 30 <= bytes.length && scanned < 2048) {
     if (
       bytes[offset] === 0x50 &&
@@ -456,14 +512,15 @@ export function parseZipEntryNames(bytes: Uint8Array): string[] {
       const extraLen = readUint16LE(bytes, offset + 28);
       const nameStart = offset + 30;
       const nameEnd = nameStart + nameLen;
-      if (nameEnd > bytes.length) break;
+      if (nameEnd > bytes.length) {
+        break;
+      }
 
       pushName(decoder.decode(bytes.subarray(nameStart, nameEnd)));
       scanned += 1;
 
       const hasDataDescriptor = (flags & 0x08) !== 0;
       if (hasDataDescriptor && compSize === 0) {
-        // Cannot safely jump unknown compressed payload length without EOCD
         break;
       }
       const nextOffset = nameEnd + extraLen + compSize;
@@ -474,11 +531,29 @@ export function parseZipEntryNames(bytes: Uint8Array): string[] {
     }
   }
 
-  return names;
+  return {
+    entryNames: names,
+    truncatedOrMalformed: true,
+    limitReason:
+      names.length > 0
+        ? 'ZIP End of Central Directory is missing, truncated, or inconsistent with local headers; only local headers could be inspected.'
+        : 'ZIP archive appears truncated or malformed; Central Directory entries could not be parsed.',
+  };
 }
 
-function inspectZipContainer(bytes: Uint8Array): ZipInspectionSummary {
-  const entryNames = parseZipEntryNames(bytes);
+/**
+ * Pure-JS ZIP Central Directory parser (with Local File Header fallback for truncated archives).
+ * Extracts entry names directly from the Uint8Array without inflating entries.
+ */
+export function parseZipEntryNames(bytes: Uint8Array): string[] {
+  return parseZipEntriesDetailed(bytes).entryNames;
+}
+
+function summarizeZipEntries(
+  entryNames: string[],
+  truncatedOrMalformed: boolean,
+  limitReason?: string
+): ZipInspectionSummary {
   const apkMarkersFound: string[] = [];
   const nestedExecutables: string[] = [];
   let hasManifestOrDex = false;
@@ -527,7 +602,18 @@ function inspectZipContainer(bytes: Uint8Array): ZipInspectionSummary {
     isOfficeContainer,
     isJarContainer,
     isApkLike: hasManifestOrDex,
+    truncatedOrMalformed,
+    limitReason,
   };
+}
+
+function inspectZipContainer(bytes: Uint8Array): ZipInspectionSummary {
+  const details = parseZipEntriesDetailed(bytes);
+  return summarizeZipEntries(
+    details.entryNames,
+    details.truncatedOrMalformed,
+    details.limitReason
+  );
 }
 
 function toExactArrayBuffer(bytes: Uint8Array): ArrayBuffer {
@@ -616,7 +702,11 @@ function evaluateExtensionMismatch(
 export async function inspectFileBuffer(
   input: Uint8Array | ArrayBuffer,
   fileName: string,
-  options?: { totalSizeBytes?: number; oversizedNotice?: string }
+  options?: {
+    totalSizeBytes?: number;
+    oversizedNotice?: string;
+    precomputedZipSummary?: ZipInspectionSummary | null;
+  }
 ): Promise<FileXrayResult> {
   const startMs = performance.now();
   const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
@@ -640,7 +730,16 @@ export async function inspectFileBuffer(
   const isDoubleExtension = doubleExt.isDoubleExtension;
 
   const zipSummary =
-    signature.kind === 'zip' && !isOversizedBuffer ? inspectZipContainer(bytes) : null;
+    options?.precomputedZipSummary !== undefined
+      ? options.precomputedZipSummary
+      : signature.kind === 'zip' && !isOversizedBuffer
+        ? inspectZipContainer(bytes)
+        : null;
+
+  const hasArchiveLimitation = Boolean(zipSummary?.truncatedOrMalformed);
+  const inspectionLimited = isOversizedBuffer || hasArchiveLimitation;
+  const inspectionLimitReason =
+    [sizeCapNotice, zipSummary?.limitReason].filter(Boolean).join(' ') || undefined;
 
   const apkMarkersFound = zipSummary?.apkMarkersFound ?? [];
   const isApkLike = Boolean(zipSummary?.isApkLike) || reportedExtension === '.apk';
@@ -770,7 +869,21 @@ export async function inspectFileBuffer(
     });
   }
 
-  // 9. Oversized File Advisory
+  // 9. Oversized or Truncated/Malformed Archive Advisory
+  if (zipSummary?.truncatedOrMalformed) {
+    flags.push({
+      id: 'ZIP_TRUNCATED_OR_MALFORMED',
+      severity: riskScore >= 25 ? 'suspicious' : 'caution',
+      title: 'Archive Inspection Limited (Truncated or Malformed ZIP)',
+      detail:
+        zipSummary.limitReason ??
+        'ZIP Central Directory could not be fully parsed locally; archive contents remain only partially inspected.',
+    });
+    if (riskScore < 25) {
+      riskScore = 25;
+    }
+  }
+
   if (sizeCapNotice) {
     flags.push({
       id: 'LOCAL_SIZE_CAP_NOTICE',
@@ -805,20 +918,96 @@ export async function inspectFileBuffer(
     latencyMs,
     vtFileUrl,
     sizeCapNotice,
-    inspectionLimited: isOversizedBuffer,
-    inspectionLimitReason: sizeCapNotice,
+    inspectionLimited,
+    inspectionLimitReason,
   };
 }
 
+async function inspectOversizedZipViaTailSlice(file: File): Promise<ZipInspectionSummary> {
+  const tailStart = Math.max(0, file.size - TAIL_EOCD_READ_LIMIT);
+  const tailBytes = new Uint8Array(await file.slice(tailStart, file.size).arrayBuffer());
+  const eocdLocalOffset = findEocdOffset(tailBytes);
+
+  if (eocdLocalOffset < 0) {
+    return summarizeZipEntries(
+      [],
+      true,
+      'Tail EOCD signature missing within last 64 KB slice; archive entry list could not be read.'
+    );
+  }
+
+  const entryCount = readUint16LE(tailBytes, eocdLocalOffset + 10);
+  const cdSize = readUint32LE(tailBytes, eocdLocalOffset + 12);
+  const cdOffset = readUint32LE(tailBytes, eocdLocalOffset + 16);
+
+  if (entryCount === 0xffff || cdOffset === 0xffffffff || cdSize === 0xffffffff) {
+    return summarizeZipEntries(
+      [],
+      true,
+      'ZIP64 archive header detected; full entry enumeration is capped in local browser triage.'
+    );
+  }
+
+  if (entryCount === 0) {
+    return summarizeZipEntries(
+      [],
+      true,
+      'ZIP End of Central Directory reports zero entries on an oversized archive; entry enumeration is incomplete.'
+    );
+  }
+
+  if (cdSize > MAX_OVERSIZED_CD_BYTES || cdOffset + cdSize > file.size) {
+    return summarizeZipEntries(
+      [],
+      true,
+      'ZIP Central Directory exceeds the 4 MB bounded slice limit or extends past EOF.'
+    );
+  }
+
+  if (cdOffset >= tailStart && cdOffset + cdSize <= file.size) {
+    const details = parseCentralDirectoryEntries(
+      tailBytes,
+      cdOffset - tailStart,
+      cdSize,
+      entryCount
+    );
+    return summarizeZipEntries(
+      details.entryNames,
+      details.truncatedOrMalformed,
+      details.limitReason
+    );
+  }
+
+  const cdBytes = new Uint8Array(await file.slice(cdOffset, cdOffset + cdSize).arrayBuffer());
+  const details = parseCentralDirectoryEntries(cdBytes, 0, cdBytes.byteLength, entryCount);
+  return summarizeZipEntries(
+    details.entryNames,
+    details.truncatedOrMalformed,
+    details.limitReason
+  );
+}
+
 /**
- * Inspects a browser `File` object completely offline, enforcing a 25 MB safe read cap.
+ * Inspects a browser `File` object completely offline, enforcing a 25 MB safe read cap
+ * while still checking leading magic bytes + tail ZIP EOCD via `file.slice()`.
  */
 export async function inspectFile(file: File): Promise<FileXrayResult> {
   if (file.size > MAX_LOCAL_INSPECT_BYTES) {
     const headBuffer = await file.slice(0, HEADER_READ_LIMIT_OVERSIZED).arrayBuffer();
-    return inspectFileBuffer(headBuffer, file.name, {
+    const headBytes = new Uint8Array(headBuffer);
+    const headSignature = sniffMagicSignature(headBytes);
+    const precomputedZipSummary =
+      headSignature.kind === 'zip' ? await inspectOversizedZipViaTailSlice(file) : null;
+
+    const tailNote =
+      precomputedZipSummary && precomputedZipSummary.entryNames.length > 0
+        ? ` and tail EOCD Central Directory slice parsed ${precomputedZipSummary.entryNames.length} entry name(s) via file.slice()`
+        : '';
+
+    return inspectFileBuffer(headBytes, file.name, {
       totalSizeBytes: file.size,
-      oversizedNotice: `File (${formatByteCount(file.size)}) exceeds the ${formatByteCount(MAX_LOCAL_INSPECT_BYTES)} local deep-scan cap. Magic-byte header (${formatByteCount(headBuffer.byteLength)} slice) and filename checks ran locally; full ZIP entry parsing and SHA-256 hashing were skipped to keep browser memory safe.`,
+      precomputedZipSummary,
+      oversizedNotice: `File (${formatByteCount(file.size)}) exceeds the ${formatByteCount(MAX_LOCAL_INSPECT_BYTES)} local deep-scan cap. Leading magic bytes (${formatByteCount(headBytes.byteLength)} slice)${tailNote} ran locally; full payload SHA-256 hashing was skipped to keep browser memory safe.`,
     });
   }
 
@@ -1074,6 +1263,7 @@ export function mapFileResultToAnalysis(fileResult: FileXrayResult): AnalysisRes
     'ZIP_NESTED_EXECUTABLE',
     'ARCHIVE_CONTAINER_CAUTION',
     'SCRIPT_PAYLOAD_HEADER',
+    'ZIP_TRUNCATED_OR_MALFORMED',
     'LOCAL_SIZE_CAP_NOTICE',
   ]);
   const stage3Status: AttackStageStatus =
@@ -1132,8 +1322,9 @@ export function mapFileResultToAnalysis(fileResult: FileXrayResult): AnalysisRes
       id: 'delivery-vector',
       step: 3,
       title: 'Delivery Vector',
-      description:
-        stage3Rules.length > 0
+      description: hasFlag(['ZIP_TRUNCATED_OR_MALFORMED'])
+        ? `Detected ${fileResult.detectedType} container with truncated or malformed archive headers${fileResult.apkMarkersFound.length > 0 ? ` (${fileResult.apkMarkersFound.slice(0, 3).join(', ')})` : ''}.`
+        : stage3Rules.length > 0
           ? `Detected ${fileResult.detectedType} delivery container${fileResult.apkMarkersFound.length > 0 ? ` (${fileResult.apkMarkersFound.slice(0, 3).join(', ')})` : ''}.`
           : `Standard non-executable container (${fileResult.detectedType}) with no archive execution markers.`,
       status: stage3Status,
@@ -1155,7 +1346,8 @@ export function mapFileResultToAnalysis(fileResult: FileXrayResult): AnalysisRes
       step: 5,
       title: 'Impact & Defense',
       description: fileResult.inspectionLimited
-        ? 'Inspection limited above 25 MB cap; deep archive parsing and SHA-256 hashing skipped.'
+        ? fileResult.inspectionLimitReason ??
+          'Inspection reached a local safety or archive parsing limit; do not assume the file is clean.'
         : stage5Status === 'critical'
           ? 'High-risk file payload flagged locally before execution; do not install or open.'
           : stage5Status === 'triggered'
@@ -1179,7 +1371,7 @@ export function mapFileResultToAnalysis(fileResult: FileXrayResult): AnalysisRes
   }));
 
   const summary = fileResult.inspectionLimited
-    ? `Inspection limited (${fileResult.riskScore}/100) for "${fileResult.fileName}": ${fileResult.inspectionLimitReason ?? 'exceeded local 25 MB deep-scan cap'}`
+    ? `Inspection limited (${fileResult.riskScore}/100) for "${fileResult.fileName}": ${fileResult.inspectionLimitReason ?? 'local inspection limit reached'}`
     : fileResult.flags.length > 0
       ? `File X-Ray (${fileResult.riskScore}/100) flagged ${fileResult.flags.length} indicator(s) on "${fileResult.fileName}" (${fileResult.detectedType}).`
       : `No known file anomalies (${fileResult.riskScore}/100) for "${fileResult.fileName}" (${fileResult.detectedType}). Local header triage only.`;

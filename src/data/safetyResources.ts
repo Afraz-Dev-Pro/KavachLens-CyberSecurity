@@ -247,7 +247,10 @@ export function sanitizeForNcrpPortal(text: string): string {
     .replace(/^https?:\/\//i, (scheme) => scheme.toLowerCase().startsWith('https') ? 'hxxps://' : 'hxxp://')
     .replace(/\[\.\]|\./g, '[.]');
   return text
-    .replace(/(?:https?:\/\/|hxxps?:\/\/)[^\s<>"']+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi, (url) => defang(url))
+    .replace(
+      /(?:https?:\/\/|hxxps?:\/\/)[^\s<>"']+|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])(?::\d{2,5})?(?:\/[^\s<>"']*)?|(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi,
+      (url) => defang(url)
+    )
     .replace(/@/g, ' at ')
     .replace(/[#$^*]/g, '')
     .replace(/[ \t]{2,}/g, ' ').trim();

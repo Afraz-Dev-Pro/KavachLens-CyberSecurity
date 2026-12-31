@@ -5,6 +5,8 @@
     "category": "UPI Collect",
     "channel": "WhatsApp",
     "language": "EN",
+    "source": "synthetic-npci-upi-collect-template",
+    "isSynthetic": true,
     "text": "Cashback reward of ₹3,250 is ready in your GPay! Approve the UPI collect request and enter your UPI PIN to receive money into your account.",
     "notes": "Held-out English UPI collect request lure asking user to enter UPI PIN to receive cashback."
   },
@@ -14,6 +16,8 @@
     "category": "KYC Urgency",
     "channel": "SMS",
     "language": "EN",
+    "source": "synthetic-bank-kyc-phishing-template",
+    "isSynthetic": true,
     "text": "Axis Bank Notice: Your netbanking KYC has expired and account will be suspended tonight. Complete verification at https://axis.rekyc-portal.example/update",
     "notes": "Held-out English bank KYC threat paired with brand-in-subdomain phishing URL."
   },
@@ -23,6 +27,8 @@
     "category": "Digital Arrest",
     "channel": "Call",
     "language": "EN",
+    "source": "synthetic-i4c-digital-arrest-advisory",
+    "isSynthetic": true,
     "text": "This is Enforcement Directorate Cyber Branch. Your Aadhaar is linked to a money laundering case and an arrest warrant is issued. Stay on Skype video call and transfer security deposit to RBI verification account.",
     "notes": "Held-out English digital arrest coercion script demanding Skype stay and escrow transfer."
   },
@@ -32,6 +38,8 @@
     "category": "Electricity Disconnect",
     "channel": "SMS",
     "language": "EN",
+    "source": "synthetic-discom-disconnect-template",
+    "isSynthetic": true,
     "text": "BSES Urgent Alert: Your power supply will be disconnected tonight at 10:15 PM as previous month electricity bill was not updated. Call electricity officer +91-98XXXXXX42 immediately.",
     "notes": "Held-out English night-time electricity disconnection SMS directing to a personal mobile."
   },
@@ -41,6 +49,8 @@
     "category": "Parcel Customs",
     "channel": "Email",
     "language": "EN",
+    "source": "synthetic-courier-customs-lure",
+    "isSynthetic": true,
     "text": "DHL Customs Desk: Your parcel is held at customs with illegal passport documents. Pay customs clearance fee of ₹3,900 within 2 hours at https://dhl-customs-clearance.example/pay",
     "notes": "Held-out English courier customs extortion lure with synthetic phishing link."
   },
@@ -50,6 +60,8 @@
     "category": "Remote Access APK",
     "channel": "WhatsApp",
     "language": "EN",
+    "source": "synthetic-echallan-apk-lure",
+    "isSynthetic": true,
     "text": "Parivahan e-Challan Warning: ₹2,500 fine pending. Download traffic-challan.apk from https://parivahan-challan.example/challan.apk or install AnyDesk QuickSupport for officer verification.",
     "notes": "Held-out English e-Challan APK dropper paired with AnyDesk screen-sharing demand."
   },
@@ -59,6 +71,8 @@
     "category": "Suspicious URL",
     "channel": "SMS",
     "language": "EN",
+    "source": "synthetic-ip-userinfo-url-lure",
+    "isSynthetic": true,
     "text": "Kotak Security: Unusual login blocked. Verify immediately at http://203.0.113.88:8443/kotak-verify or https://kotak.com@login-verify.example/auth",
     "notes": "Held-out English URL deception combining raw IP literal, non-standard port, and @ userinfo trap."
   },
@@ -68,6 +82,8 @@
     "category": "Obfuscation Evasion",
     "channel": "SMS",
     "language": "EN",
+    "source": "synthetic-unicode-zwsp-evasion",
+    "isSynthetic": true,
     "text": "HDFC Alert: Unblock your card by sharing o t p at hxxps://hdfc\u200B-kyc[.]example/ver1fy using your \u043Etp.",
     "notes": "Held-out English obfuscation combining spaced keyword, ZWSP, defanged hxxps, and Cyrillic omicron."
   },
@@ -77,6 +93,8 @@
     "category": "Bank Debit Alert",
     "channel": "SMS",
     "language": "EN",
+    "source": "synthetic-dlt-bank-debit-hard-negative",
+    "isSynthetic": true,
     "text": "AX-HDFCBK: A/c XX9042 debited by ₹1,180.00 on 30Dec26 (UPI Ref 536410982211). If not authorized by you, call the helpline on your card or visit https://hdfcbank.com.",
     "notes": "Held-out genuine DLT debit alert with official hdfcbank.com domain."
   },
@@ -86,6 +104,8 @@
     "category": "OTP Disclaimer",
     "channel": "SMS",
     "language": "EN",
+    "source": "synthetic-dlt-otp-hard-negative",
+    "isSynthetic": true,
     "text": "VM-ICICIB: OTP 739104 for ₹2,200 transaction at BigBasket. Valid for 5 mins. NEVER share OTP, CVV, or UPI PIN with anyone.",
     "notes": "Held-out genuine ICICI OTP SMS with negated credential safety warning."
   },
@@ -95,6 +115,8 @@
     "category": "Official Tax Portal Notice",
     "channel": "Email",
     "language": "EN",
+    "source": "synthetic-gov-epfo-hard-negative",
+    "isSynthetic": true,
     "text": "EPFO Member Portal: Annual passbook statement for FY 2025-26 is available. Sign in directly at https://epfindia.gov.in. Never share your UAN password or OTP.",
     "notes": "Held-out legitimate EPFO email referencing official .gov.in portal and anti-OTP reminder."
   },
@@ -104,6 +126,8 @@
     "category": "UPI Memo Note",
     "channel": "UPI",
     "language": "EN",
+    "source": "synthetic-p2p-upi-memo-hard-negative",
+    "isSynthetic": true,
     "text": "Electricity bill share ₹1,420 flatmates December settled via UPI",
     "notes": "Held-out benign peer-to-peer UPI split memo mentioning electricity bill safely."
   },
@@ -113,6 +137,8 @@
     "category": "UPI Collect",
     "channel": "WhatsApp",
     "language": "HI",
+    "source": "synthetic-hindi-upi-collect-lure",
+    "isSynthetic": true,
     "text": "बधाई हो! ₹3,500 का कैशबैक स्वीकृत हुआ है। पैसे अपने खाते में प्राप्त करने के लिए UPI collect request स्वीकार करें और अपना UPI PIN दर्ज करें।",
     "notes": "Held-out Devanagari Hindi UPI collect trap mixing Hindi instructions with UPI PIN / collect request terms."
   },
@@ -122,6 +148,8 @@
     "category": "KYC Urgency",
     "channel": "SMS",
     "language": "HI",
+    "source": "synthetic-hindi-kyc-subdomain-lure",
+    "isSynthetic": true,
     "text": "चेतावनी: आपका SBI बैंक खाता KYC पूरा न होने के कारण आज रात बंद हो जाएगा। खाता चालू रखने के लिए तुरंत https://sbi.kyc-seva.example/update पर विवरण भरें।",
     "notes": "Held-out Devanagari Hindi bank KYC suspension notice with spoofed SBI subdomain."
   },
@@ -131,6 +159,8 @@
     "category": "Digital Arrest",
     "channel": "Call",
     "language": "HI",
+    "source": "synthetic-hindi-digital-arrest-lure",
+    "isSynthetic": true,
     "text": "सीबीआई साइबर सेल नोटिस: आपके आधार से जुड़ा गैर-कानूनी पार्सल पकड़ा गया है। आप digital arrest में हैं, तुरंत Skype video call पर जुड़ें और परिवार को न बताएं।",
     "notes": "Held-out Devanagari Hindi Digital Arrest coercion message."
   },
@@ -140,6 +170,8 @@
     "category": "Remote Access APK",
     "channel": "WhatsApp",
     "language": "HI",
+    "source": "synthetic-hindi-apk-anydesk-lure",
+    "isSynthetic": true,
     "text": "पीएम किसान योजना ₹6,000 सहायता राशि पाने के लिए अभी pm-kisan-update.apk डाउनलोड करें या अपने फोन में AnyDesk इंस्टॉल करके 9 अंकों का कोड बताएं।",
     "notes": "Held-out Devanagari Hindi malicious APK & AnyDesk remote-access lure."
   },
@@ -149,6 +181,8 @@
     "category": "Electricity Disconnect",
     "channel": "SMS",
     "language": "HI",
+    "source": "synthetic-hindi-discom-lure",
+    "isSynthetic": true,
     "text": "बिजली विभाग सूचना: पिछले महीने का बिल अपडेट न होने से आज रात 9 बजे आपकी बिजली काट दी जाएगी। तुरंत अधिकारी +91-97XXXXXX55 पर कॉल करें।",
     "notes": "Held-out pure Devanagari Hindi electricity disconnection scam testing multilingual keyword coverage."
   },
@@ -158,6 +192,8 @@
     "category": "Credential Harvest",
     "channel": "WhatsApp",
     "language": "HI",
+    "source": "synthetic-hindi-otp-cvv-lure",
+    "isSynthetic": true,
     "text": "आपके बैंक कार्ड के रिवॉर्ड पॉइंट समाप्त हो रहे हैं, नकद बदलने के लिए अभी अपना OTP और CVV नंबर भेजें।",
     "notes": "Held-out Devanagari Hindi OTP/CVV credential harvest prompt."
   },
@@ -167,6 +203,8 @@
     "category": "Parcel Customs",
     "channel": "SMS",
     "language": "HI",
+    "source": "synthetic-hindi-courier-fee-lure",
+    "isSynthetic": true,
     "text": "इंडिया पोस्ट पार्सल अधूरे पते के कारण रुका है। 24 घंटे में ₹25 शुल्क भरने के लिए https://indiapost-track-fee.example/pay खोलें।",
     "notes": "Held-out Devanagari Hindi courier fee lure with synthetic lookalike domain."
   },
@@ -176,6 +214,8 @@
     "category": "Prize / Loan Bait",
     "channel": "WhatsApp",
     "language": "HI",
+    "source": "synthetic-hindi-task-loan-lure",
+    "isSynthetic": true,
     "text": "घर बैठे रोज ₹3,000 से ₹5,000 कमाएं! बिना सिबिल स्कोर तुरंत लोन या टेलीग्राम पार्ट-टाइम कार्य के लिए अभी जुड़ें।",
     "notes": "Held-out pure Devanagari Hindi task/no-CIBIL loan scam testing Devanagari-only phrasing."
   },
@@ -185,6 +225,8 @@
     "category": "RBI Awareness Advisory",
     "channel": "WhatsApp",
     "language": "HI",
+    "source": "synthetic-hindi-rbi-advisory-hard-negative",
+    "isSynthetic": true,
     "text": "RBI जनहित सूचना: कभी भी अपना OTP, CVV या UPI PIN किसी के साथ साझा न करें। पैसे प्राप्त करने के लिए PIN की आवश्यकता नहीं होती। अधिक जानकारी: https://rbi.org.in",
     "notes": "Held-out genuine Hindi RBI safety advisory referencing official rbi.org.in."
   },
@@ -194,6 +236,8 @@
     "category": "Bank Debit Alert",
     "channel": "SMS",
     "language": "HI",
+    "source": "synthetic-hindi-dlt-debit-hard-negative",
+    "isSynthetic": true,
     "text": "VM-SBIINB: प्रिय ग्राहक, आपके खाता XX6104 से ₹1,500.00 की राशि UPI Ref 636498761234 द्वारा डेबिट हुई है। यदि आपने नहीं किया तो https://sbi.co.in पर रिपोर्ट करें।",
     "notes": "Held-out genuine Hindi SBI transaction alert with DLT header and official sbi.co.in."
   },
@@ -203,6 +247,8 @@
     "category": "IRCTC Update",
     "channel": "SMS",
     "language": "HI",
+    "source": "synthetic-hindi-irctc-hard-negative",
+    "isSynthetic": true,
     "text": "VK-IRCTCi: आपका ट्रेन टिकट PNR 4892103456 कन्फर्म हो गया है। स्थिति देखने के लिए https://www.irctc.co.in पर जाएं। OTP साझा न करें।",
     "notes": "Held-out genuine Hindi IRCTC confirmation SMS with official irctc.co.in."
   },
@@ -212,6 +258,8 @@
     "category": "Community Notice",
     "channel": "WhatsApp",
     "language": "HI",
+    "source": "synthetic-hindi-rwa-hard-negative",
+    "isSynthetic": true,
     "text": "सोसाइटी सूचना: कृपया शनिवार शाम तक गेट कार्यालय में अपना वाहन स्टिकर अपडेट करा लें। किसी ऑनलाइन शुल्क या लिंक की आवश्यकता नहीं है।",
     "notes": "Held-out benign Hindi RWA notice containing no URLs or financial threats."
   },
@@ -221,6 +269,8 @@
     "category": "UPI Collect",
     "channel": "WhatsApp",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-upi-collect-lure",
+    "isSynthetic": true,
     "text": "Sir maine aapke furniture advance ₹4,000 bhej diya hai, paise receive karne ke liye collect request approve karo aur UPI PIN daalo.",
     "notes": "Held-out Hinglish marketplace advance-payment UPI collect lure."
   },
@@ -230,6 +280,8 @@
     "category": "KYC Urgency",
     "channel": "SMS",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-kyc-penalty-lure",
+    "isSynthetic": true,
     "text": "Aapka Paytm aur bank khata aaj raat band ho jayega! Turant KYC update karo warna ₹5,000 jurmana lagega: https://paytm-rekyc-alert.example/verify",
     "notes": "Held-out Hinglish KYC suspension and penalty urgency scam."
   },
@@ -239,6 +291,8 @@
     "category": "Electricity Disconnect",
     "channel": "SMS",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-discom-lure",
+    "isSynthetic": true,
     "text": "BESCOM Officer: Aapka bijli bill update nahi hua hai, aaj raat 9:30 baje bijli kat jayegi. Turant helpline +91-96XXXXXX71 par call karein.",
     "notes": "Held-out Hinglish utility disconnection notice routing to personal mobile."
   },
@@ -248,6 +302,8 @@
     "category": "Remote Access APK",
     "channel": "WhatsApp",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-apk-screenshare-lure",
+    "isSynthetic": true,
     "text": "Refund department se bol rahe hain: ₹2,800 wapas lene ke liye support-refund.apk install karo aur screen share karo.",
     "notes": "Held-out Hinglish APK sideload and screen-sharing refund scam."
   },
@@ -257,6 +313,8 @@
     "category": "QR Deception",
     "channel": "WhatsApp",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-qr-advance-lure",
+    "isSynthetic": true,
     "text": "Bhaiya maine OLX advance bhej diya hai, paise lene ke liye yeh QR code scan karo aur amount confirm karo.",
     "notes": "Held-out Hinglish QR scan-to-receive advance payment deception."
   },
@@ -266,6 +324,8 @@
     "category": "Credential Harvest",
     "channel": "Call",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-vishing-otp-lure",
+    "isSynthetic": true,
     "text": "Hello sir, aapke credit card pe fraud transaction rokne ke liye apna 6-digit OTP batao aur CVV bhejo turant.",
     "notes": "Held-out Hinglish vishing script harvesting OTP and CVV."
   },
@@ -275,6 +335,8 @@
     "category": "Task & Investment",
     "channel": "WhatsApp",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-telegram-task-lure",
+    "isSynthetic": true,
     "text": "Ghar baithe mobile se roz ₹4,000 kamai pao! Simple YouTube like task karne ke liye humare Telegram VIP group join karo.",
     "notes": "Held-out Hinglish zero-link prepaid Telegram task recruitment message."
   },
@@ -284,6 +346,8 @@
     "category": "Govt / Tax / Subsidy",
     "channel": "WhatsApp",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-subsidy-challan-lure",
+    "isSynthetic": true,
     "text": "Sarkari yojana ke ₹12,000 muawza lene ke liye turant apply karo aur e-challan bharein at https://sarkari-yojana-claim.example/apply",
     "notes": "Held-out Hinglish government scheme & challan impersonation lure."
   },
@@ -293,6 +357,8 @@
     "category": "Family UPI Chat",
     "channel": "WhatsApp",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-p2p-upi-hard-negative",
+    "isSynthetic": true,
     "text": "Bhai maine ₹950 metro card aur snacks ka hisab UPI se bhej diya hai, koi PIN daalne ya link kholne ki zaroorat nahi hai.",
     "notes": "Held-out casual Hinglish family/friend UPI confirmation with negated PIN/link mention."
   },
@@ -302,6 +368,8 @@
     "category": "RBI Awareness Advisory",
     "channel": "WhatsApp",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-rbi-advisory-hard-negative",
+    "isSynthetic": true,
     "text": "Bank Suraksha Salah: Apna OTP, CVV ya ATM PIN kabhi mat batao. Asli bank kabhi KYC ke liye unknown link nahi bhejta. Dekhein https://rbi.org.in.",
     "notes": "Held-out genuine Hinglish cyber hygiene reminder using negated OTP/PIN warning."
   },
@@ -311,6 +379,8 @@
     "category": "Courier Delivery PIN",
     "channel": "SMS",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-doorstep-otp-hard-negative",
+    "isSynthetic": true,
     "text": "VM-BLUDRT: Aapka BlueDart parcel AWB BD9182XXXX12 delivery ke liye nikla hai. Delivery executive ko darwaze par sirf OTP 4192 batayein.",
     "notes": "Held-out genuine Hinglish courier doorstep OTP alert with DLT sender header."
   },
@@ -320,6 +390,8 @@
     "category": "Utility Bill Reminder",
     "channel": "SMS",
     "language": "Hinglish",
+    "source": "synthetic-hinglish-discom-reminder-hard-negative",
+    "isSynthetic": true,
     "text": "JD-MSEDCL: Consumer 170088123490 ka bijli bill ₹1,980 due hai. Sirf official https://mahadiscom.in par pay karein, personal number par call na karein.",
     "notes": "Held-out genuine Hinglish utility reminder referencing official mahadiscom.in portal."
   }

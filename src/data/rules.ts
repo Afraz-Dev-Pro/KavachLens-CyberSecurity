@@ -239,8 +239,8 @@ export const SCAM_RULES: ScamRule[] = [
       '(?:^|[\\s(])(?:https?:\\/\\/)?(?:bit\\.ly|tinyurl\\.com|cutt\\.ly|rb\\.gy|is\\.gd|shorturl\\.at|ow\\.ly|goo\\.gl|t\\.ly|tiny\\.cc|rebrand\\.ly|buff\\.ly|v\\.gd|bit\\.do|s\\.id|short\\.io|clk\\.sh)\\/[a-z0-9_-]+',
       'https?:\\/\\/(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{2,5})?(?:\\/[^\\s]*)?',
       'https?:\\/\\/[^\\s/@]+@[^\\s/]+',
-      '(?:https?:\\/\\/)?[a-z0-9.-]+\\.(?:xyz|top|click|tk|ml|ga|cf|gq|icu|vip|cfd|sbs|cyou|buzz|loan|win|cam)(?![a-z0-9-])(?::\\d+)?(?:\\/[^\\s]*)?',
-      '(?:https?:\\/\\/)?[a-z0-9-]*(?:sbi|hdfc|icici|axis|kotak|pnb|paytm|phonepe|gpay|upi|npci|rbi|irctc|uidai|aadhaar|echallan|parivahan|indiapost|bescom|msedcl)-(?:kyc|verify|update|login|refund|care|help|bill|secure|claim|block|support|check|fix|pay)[a-z0-9.-]*\\.[a-z]{2,}',
+      '(?:https?:\\/\\/|(?<![a-z0-9.-]))(?:[a-z0-9-]+\\.)+(?:xyz|top|click|tk|ml|ga|cf|gq|icu|vip|cfd|sbs|cyou|buzz|loan|win|cam)(?![a-z0-9-])(?::\\d+)?(?:\\/[^\\s]*)?',
+      '(?:https?:\\/\\/(?:[a-z0-9-]+\\.)*|(?<![a-z0-9-]))[a-z0-9-]{0,63}(?:sbi|hdfc|icici|axis|kotak|pnb|paytm|phonepe|gpay|upi|npci|rbi|irctc|uidai|aadhaar|echallan|parivahan|indiapost|bescom|msedcl)-(?:kyc|verify|update|login|refund|care|help|bill|secure|claim|block|support|check|fix|pay)[a-z0-9.-]{0,63}\\.[a-z]{2,}(?![a-z0-9-])',
     ],
     indianContext:
       'Complements the structural URL Anatomy parser by catching shorteners, raw IPs, risky TLDs, and lookalike phishing domains common in Indian SMS campaigns.',
@@ -262,7 +262,7 @@ export const SCAM_RULES: ScamRule[] = [
     ],
     patterns: [
       'hxxps?:\\/\\/',
-      '[a-z0-9-]+(?:\\[\\.\\]|\\(\\.\\)|\\[dot\\]|\\(dot\\))[a-z0-9-]+',
+      '(?<![a-z0-9-])[a-z0-9-]+(?:\\[\\.\\]|\\(\\.\\)|\\[dot\\]|\\(dot\\))[a-z0-9-]+',
       '\\bxn--[a-z0-9-]{2,}\\b',
       '(?<![a-z0-9])(?:k\\s+y\\s+c|o\\s+t\\s+p|u\\s+p\\s+i|c\\s+v\\s+v|p\\s+i\\s+n|m\\s+p\\s+i\\s+n|s\\s+b\\s+i|r\\s+b\\s+i)(?![a-z0-9])',
       '(?<![a-z0-9])(?:0tp|p@ytm|ph0nepe|g00glepay|sb1|1c1c1|ver1fy|l0gin|r3fund|p1n|c4shback)(?![a-z0-9])',

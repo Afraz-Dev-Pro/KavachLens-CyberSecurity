@@ -9,6 +9,7 @@ import {
   buildVtUrlReport,
   computeSha256Hex,
   createDemoFileSample,
+  inspectFile,
   inspectFileBuffer,
   mapFileResultToAnalysis,
   normalizeUrlForVt,
@@ -182,5 +183,78 @@ describe('Offline File & APK X-Ray Engine and VirusTotal Link Builders', () => {
     expect(limited.inspectionLimited).toBe(true);
     expect(limited.riskScore).toBeGreaterThanOrEqual(25);
     expect(limited.level).not.toBe('safe');
+  });
+
+  it('inspects oversized >25 MB APK tail EOCD via file.slice() and flags truncated ZIPs as inspectionLimited', async () => {
+    const zipApk = buildSyntheticZipBuffer([
+      { name: 'AndroidManifest.xml', content: 'manifest-stub' },
+      { name: 'classes.dex', content: 'dex-stub' },
+    ]);
+    const oversizedSize = MAX_LOCAL_INSPECT_BYTES + 128 * 1024;
+    const fakeFile = {
+      name: 'Oversized_Challan.pdf.apk',
+      size: oversizedSize,
+      slice: (start = 0, end = oversizedSize) => {
+        const clampedStart = Math.max(0, start);
+        const clampedEnd = Math.min(oversizedSize, end);
+        const out = new Uint8Array(Math.max(0, clampedEnd - clampedStart));
+        const tailStart = oversizedSize - zipApk.byteLength;
+        for (let pos = clampedStart; pos < clampedEnd; pos += 1) {
+          if (pos < 30 && pos < zipApk.byteLength) {
+            out[pos - clampedStart] = zipApk[pos];
+          } else if (pos >= tailStart) {
+            const idx = pos - tailStart;
+            if (idx >= zipApk.byteLength - 6 && idx < zipApk.byteLength - 2) {
+              const view = new DataView(zipApk.buffer, zipApk.byteOffset, zipApk.byteLength);
+              const originalCdOffset = view.getUint32(zipApk.byteLength - 6, true);
+              const shifted = originalCdOffset + tailStart;
+              out[pos - clampedStart] = (shifted >>> ((idx - (zipApk.byteLength - 6)) * 8)) & 0xff;
+            } else {
+              out[pos - clampedStart] = zipApk[idx];
+            }
+          }
+        }
+        return {
+          arrayBuffer: async () => out.buffer,
+        } as Blob;
+      },
+      arrayBuffer: async () => {
+        throw new Error('Oversized file must use slice(), not full arrayBuffer()');
+      },
+    } as unknown as File;
+
+    const oversizedReport = await inspectFile(fakeFile);
+    expect(oversizedReport.inspectionLimited).toBe(true);
+    expect(oversizedReport.sha256).toBe('');
+    expect(oversizedReport.isApkLike).toBe(true);
+    expect(oversizedReport.apkMarkersFound).toContain('AndroidManifest.xml');
+    expect(oversizedReport.apkMarkersFound).toContain('classes.dex');
+    expect(oversizedReport.riskScore).toBeGreaterThanOrEqual(75);
+
+    const truncatedZip = new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0x14, 0x00, 0x00, 0x00]);
+    const truncatedReport = await inspectFileBuffer(truncatedZip, 'Corrupt_Archive.zip');
+    expect(truncatedReport.inspectionLimited).toBe(true);
+    expect(truncatedReport.flags.some((f) => f.id === 'ZIP_TRUNCATED_OR_MALFORMED')).toBe(true);
+
+    const mappedTruncated = mapFileResultToAnalysis(truncatedReport);
+    const stage3 = mappedTruncated.attackPath.find((stage) => stage.id === 'delivery-vector');
+    const stage5 = mappedTruncated.attackPath.find((stage) => stage.id === 'impact-defense');
+    expect(stage3?.status).toBe('triggered');
+    expect(stage3?.matchedRules).toContain('ZIP_TRUNCATED_OR_MALFORMED');
+    expect(stage5?.description).not.toContain('SHA-256 hashing skipped');
+
+    // Trailing forged 22-byte empty EOCD must not suppress LFH inspection of APK internals
+    const fakeEmptyEocd = new Uint8Array(22);
+    fakeEmptyEocd.set([0x50, 0x4b, 0x05, 0x06], 0);
+    const forgedEocdApk = new Uint8Array(zipApk.length + fakeEmptyEocd.length);
+    forgedEocdApk.set(zipApk, 0);
+    forgedEocdApk.set(fakeEmptyEocd, zipApk.length);
+    const forgedReport = await inspectFileBuffer(forgedEocdApk, 'Invoice.docx');
+    expect(forgedReport.isApkLike).toBe(true);
+    expect(forgedReport.apkMarkersFound).toContain('AndroidManifest.xml');
+    expect(forgedReport.apkMarkersFound).toContain('classes.dex');
+    expect(forgedReport.inspectionLimited).toBe(true);
+    expect(forgedReport.flags.some((f) => f.id === 'ZIP_TRUNCATED_OR_MALFORMED')).toBe(true);
+    expect(forgedReport.riskScore).toBeGreaterThanOrEqual(75);
   });
 });
