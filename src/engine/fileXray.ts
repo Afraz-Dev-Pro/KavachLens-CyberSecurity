@@ -18,6 +18,59 @@ const HEADER_READ_LIMIT_OVERSIZED = 64 * 1024;
 const TAIL_EOCD_READ_LIMIT = 22 + 65535;
 const MAX_OVERSIZED_CD_BYTES = 4 * 1024 * 1024;
 const MAX_ZIP_ENTRIES = 4096;
+/** Strict hard cap (512 KB) for decompressed AndroidManifest.xml inspection. */
+export const MAX_MANIFEST_DECOMPRESSED_BYTES = 512 * 1024;
+
+interface HighRiskPermissionMeta {
+  permission: string;
+  risk: string;
+  critical: boolean;
+}
+
+const HIGH_RISK_APK_PERMISSIONS: HighRiskPermissionMeta[] = [
+  {
+    permission: 'android.permission.RECEIVE_SMS',
+    risk: 'intercepts incoming SMS OTPs in real time',
+    critical: true,
+  },
+  {
+    permission: 'android.permission.READ_SMS',
+    risk: 'reads stored bank alerts and OTP messages',
+    critical: true,
+  },
+  {
+    permission: 'android.permission.SEND_SMS',
+    risk: 'sends SMS silently for SIM-binding hijacks or forwarding',
+    critical: true,
+  },
+  {
+    permission: 'android.permission.BIND_ACCESSIBILITY_SERVICE',
+    risk: 'enables screen reading and tap injection to steal PINs or auto-approve UPI',
+    critical: true,
+  },
+  {
+    permission: 'android.permission.SYSTEM_ALERT_WINDOW',
+    risk: 'draws fake overlay screens over banking apps to phish credentials',
+    critical: true,
+  },
+  {
+    permission: 'android.permission.REQUEST_INSTALL_PACKAGES',
+    risk: 'prompts installation of secondary dropper APKs',
+    critical: true,
+  },
+  {
+    permission: 'android.permission.READ_CONTACTS',
+    risk: 'harvests contacts for extortion or WhatsApp/SMS worm spreading',
+    critical: false,
+  },
+];
+
+interface ManifestEntryMeta {
+  localHeaderOffset: number;
+  compressionMethod: number;
+  compressedSize: number;
+  uncompressedSize: number;
+}
 
 type MagicFormatKind =
   | 'zip'
@@ -48,6 +101,7 @@ interface ZipInspectionSummary {
   isApkLike: boolean;
   truncatedOrMalformed: boolean;
   limitReason?: string;
+  manifestEntry?: ManifestEntryMeta;
 }
 
 export interface DemoFileSample {
@@ -371,6 +425,7 @@ interface ZipParseDetails {
   entryNames: string[];
   truncatedOrMalformed: boolean;
   limitReason?: string;
+  manifestEntry?: ManifestEntryMeta;
 }
 
 function findEocdOffset(bytes: Uint8Array): number {
@@ -405,6 +460,7 @@ function parseCentralDirectoryEntries(
   let parsed = 0;
   let truncatedOrMalformed = false;
   let limitReason: string | undefined;
+  let manifestEntry: ManifestEntryMeta | undefined;
 
   while (cursor + 46 <= cdEnd && parsed < entryCount) {
     if (parsed >= MAX_ZIP_ENTRIES) {
@@ -422,9 +478,13 @@ function parseCentralDirectoryEntries(
       limitReason = 'ZIP Central Directory contains malformed header markers.';
       break;
     }
+    const compressionMethod = readUint16LE(bytes, cursor + 10);
+    const compressedSize = readUint32LE(bytes, cursor + 20);
+    const uncompressedSize = readUint32LE(bytes, cursor + 24);
     const nameLen = readUint16LE(bytes, cursor + 28);
     const extraLen = readUint16LE(bytes, cursor + 30);
     const commentLen = readUint16LE(bytes, cursor + 32);
+    const localHeaderOffset = readUint32LE(bytes, cursor + 42);
     const nameStart = cursor + 46;
     const nameEnd = nameStart + nameLen;
     if (nameEnd > cdEnd) {
@@ -438,6 +498,15 @@ function parseCentralDirectoryEntries(
       seen.add(normalized);
       names.push(normalized);
     }
+    const lowerNorm = normalized.toLowerCase();
+    if (!manifestEntry && (lowerNorm === 'androidmanifest.xml' || lowerNorm.endsWith('/androidmanifest.xml'))) {
+      manifestEntry = {
+        localHeaderOffset,
+        compressionMethod,
+        compressedSize,
+        uncompressedSize,
+      };
+    }
     cursor = nameEnd + extraLen + commentLen;
     parsed += 1;
   }
@@ -447,7 +516,7 @@ function parseCentralDirectoryEntries(
     limitReason = 'ZIP Central Directory ended before all declared entries were read.';
   }
 
-  return { entryNames: names, truncatedOrMalformed, limitReason };
+  return { entryNames: names, truncatedOrMalformed, limitReason, manifestEntry };
 }
 
 function parseZipEntriesDetailed(bytes: Uint8Array): ZipParseDetails {
@@ -498,6 +567,7 @@ function parseZipEntriesDetailed(bytes: Uint8Array): ZipParseDetails {
   // Fallback: walk Local File Headers (PK\x03\x04) if EOCD is missing or truncated
   let offset = 0;
   let scanned = 0;
+  let fallbackManifestEntry: ManifestEntryMeta | undefined;
 
   while (offset + 30 <= bytes.length && scanned < 2048) {
     if (
@@ -507,7 +577,9 @@ function parseZipEntriesDetailed(bytes: Uint8Array): ZipParseDetails {
       bytes[offset + 3] === 0x04
     ) {
       const flags = readUint16LE(bytes, offset + 6);
+      const compMethod = readUint16LE(bytes, offset + 8);
       const compSize = readUint32LE(bytes, offset + 18);
+      const uncompSize = readUint32LE(bytes, offset + 22);
       const nameLen = readUint16LE(bytes, offset + 26);
       const extraLen = readUint16LE(bytes, offset + 28);
       const nameStart = offset + 30;
@@ -516,7 +588,20 @@ function parseZipEntriesDetailed(bytes: Uint8Array): ZipParseDetails {
         break;
       }
 
-      pushName(decoder.decode(bytes.subarray(nameStart, nameEnd)));
+      const decodedName = decoder.decode(bytes.subarray(nameStart, nameEnd));
+      pushName(decodedName);
+      const lowerDecoded = decodedName.replace(/\\/g, '/').trim().toLowerCase();
+      if (
+        !fallbackManifestEntry &&
+        (lowerDecoded === 'androidmanifest.xml' || lowerDecoded.endsWith('/androidmanifest.xml'))
+      ) {
+        fallbackManifestEntry = {
+          localHeaderOffset: offset,
+          compressionMethod: compMethod,
+          compressedSize: compSize,
+          uncompressedSize: uncompSize,
+        };
+      }
       scanned += 1;
 
       const hasDataDescriptor = (flags & 0x08) !== 0;
@@ -538,6 +623,7 @@ function parseZipEntriesDetailed(bytes: Uint8Array): ZipParseDetails {
       names.length > 0
         ? 'ZIP End of Central Directory is missing, truncated, or inconsistent with local headers; only local headers could be inspected.'
         : 'ZIP archive appears truncated or malformed; Central Directory entries could not be parsed.',
+    manifestEntry: fallbackManifestEntry,
   };
 }
 
@@ -609,11 +695,192 @@ function summarizeZipEntries(
 
 function inspectZipContainer(bytes: Uint8Array): ZipInspectionSummary {
   const details = parseZipEntriesDetailed(bytes);
-  return summarizeZipEntries(
+  const summary = summarizeZipEntries(
     details.entryNames,
     details.truncatedOrMalformed,
     details.limitReason
   );
+  if (details.manifestEntry) {
+    summary.manifestEntry = details.manifestEntry;
+  }
+  return summary;
+}
+
+interface ManifestScanResult {
+  permissions: HighRiskPermissionMeta[];
+  truncatedOrLimited: boolean;
+  limitReason?: string;
+}
+
+async function inflateDeflateRawBounded(
+  compressedBytes: Uint8Array,
+  maxBytes: number
+): Promise<{ bytes: Uint8Array; truncated: boolean; error?: string }> {
+  if (typeof DecompressionStream === 'undefined') {
+    return {
+      bytes: new Uint8Array(0),
+      truncated: true,
+      error: 'Web DecompressionStream API is unavailable in this environment; deflate-compressed AndroidManifest.xml could not be inflated locally.',
+    };
+  }
+
+  try {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(compressedBytes);
+        controller.close();
+      },
+    }).pipeThrough(
+      new DecompressionStream('deflate-raw') as unknown as TransformStream<Uint8Array, Uint8Array>
+    );
+
+    const reader = stream.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    let truncated = false;
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (!value || value.byteLength === 0) continue;
+
+      if (total + value.byteLength > maxBytes) {
+        const remaining = maxBytes - total;
+        if (remaining > 0) {
+          chunks.push(value.subarray(0, remaining));
+          total += remaining;
+        }
+        truncated = true;
+        await reader.cancel().catch(() => undefined);
+        break;
+      }
+
+      chunks.push(value);
+      total += value.byteLength;
+    }
+
+    const out = new Uint8Array(total);
+    let writeOffset = 0;
+    for (const chunk of chunks) {
+      out.set(chunk, writeOffset);
+      writeOffset += chunk.byteLength;
+    }
+
+    return {
+      bytes: out,
+      truncated,
+      error: truncated
+        ? `AndroidManifest.xml exceeded the ${formatByteCount(maxBytes)} decompressed safety cap (ZIP-bomb guard); permission scan was bounded.`
+        : undefined,
+    };
+  } catch {
+    return {
+      bytes: new Uint8Array(0),
+      truncated: true,
+      error: 'AndroidManifest.xml deflate stream was malformed or exceeded local safety bounds.',
+    };
+  }
+}
+
+function scanManifestBytesForPermissions(manifestBytes: Uint8Array): HighRiskPermissionMeta[] {
+  if (manifestBytes.byteLength === 0) return [];
+
+  const utf8Text = new TextDecoder('utf-8', { fatal: false }).decode(manifestBytes);
+  const utf16EvenLen = manifestBytes.byteLength - (manifestBytes.byteLength % 2);
+  const utf16EvenText =
+    utf16EvenLen > 0
+      ? new TextDecoder('utf-16le', { fatal: false }).decode(manifestBytes.subarray(0, utf16EvenLen))
+      : '';
+  const oddSlice = manifestBytes.byteLength > 1 ? manifestBytes.subarray(1) : new Uint8Array(0);
+  const utf16OddLen = oddSlice.byteLength - (oddSlice.byteLength % 2);
+  const utf16OddText =
+    utf16OddLen > 0
+      ? new TextDecoder('utf-16le', { fatal: false }).decode(oddSlice.subarray(0, utf16OddLen))
+      : '';
+
+  const found: HighRiskPermissionMeta[] = [];
+  for (const meta of HIGH_RISK_APK_PERMISSIONS) {
+    if (
+      utf8Text.includes(meta.permission) ||
+      utf16EvenText.includes(meta.permission) ||
+      utf16OddText.includes(meta.permission)
+    ) {
+      found.push(meta);
+    }
+  }
+  return found;
+}
+
+/**
+ * Extracts and statically scans `AndroidManifest.xml` from an in-memory APK/ZIP buffer
+ * using strict ZIP-bomb bounds (max 512 KB decompressed output).
+ */
+export async function extractAndScanApkManifest(
+  bytes: Uint8Array,
+  manifestEntry: ManifestEntryMeta
+): Promise<ManifestScanResult> {
+  const lfhOffset = manifestEntry.localHeaderOffset;
+  if (
+    lfhOffset + 30 > bytes.byteLength ||
+    bytes[lfhOffset] !== 0x50 ||
+    bytes[lfhOffset + 1] !== 0x4b ||
+    bytes[lfhOffset + 2] !== 0x03 ||
+    bytes[lfhOffset + 3] !== 0x04
+  ) {
+    return {
+      permissions: [],
+      truncatedOrLimited: true,
+      limitReason: 'AndroidManifest.xml local file header is missing or malformed.',
+    };
+  }
+
+  const lfhMethod = readUint16LE(bytes, lfhOffset + 8);
+  const lfhCompSize = readUint32LE(bytes, lfhOffset + 18);
+  const lfhNameLen = readUint16LE(bytes, lfhOffset + 26);
+  const lfhExtraLen = readUint16LE(bytes, lfhOffset + 28);
+  const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+  const method = manifestEntry.compressionMethod || lfhMethod;
+  const declaredCompSize = manifestEntry.compressedSize > 0 ? manifestEntry.compressedSize : lfhCompSize;
+
+  if (dataStart > bytes.byteLength) {
+    return {
+      permissions: [],
+      truncatedOrLimited: true,
+      limitReason: 'AndroidManifest.xml payload offset extends past archive boundary.',
+    };
+  }
+
+  const availableEnd =
+    declaredCompSize > 0 ? Math.min(bytes.byteLength, dataStart + declaredCompSize) : bytes.byteLength;
+  const rawEntryBytes = bytes.subarray(dataStart, availableEnd);
+
+  let manifestBytes: Uint8Array;
+  let truncatedOrLimited = false;
+  let limitReason: string | undefined;
+
+  if (method === 0) {
+    if (rawEntryBytes.byteLength > MAX_MANIFEST_DECOMPRESSED_BYTES) {
+      manifestBytes = rawEntryBytes.subarray(0, MAX_MANIFEST_DECOMPRESSED_BYTES);
+      truncatedOrLimited = true;
+      limitReason = `AndroidManifest.xml exceeded the ${formatByteCount(MAX_MANIFEST_DECOMPRESSED_BYTES)} safety cap; static permission scan was bounded.`;
+    } else {
+      manifestBytes = rawEntryBytes;
+    }
+  } else if (method === 8) {
+    const inflated = await inflateDeflateRawBounded(rawEntryBytes, MAX_MANIFEST_DECOMPRESSED_BYTES);
+    manifestBytes = inflated.bytes;
+    truncatedOrLimited = inflated.truncated;
+    limitReason = inflated.error;
+  } else {
+    return {
+      permissions: [],
+      truncatedOrLimited: true,
+      limitReason: `AndroidManifest.xml uses unsupported ZIP compression method (${method}); static permission scan skipped.`,
+    };
+  }
+
+  const permissions = scanManifestBytesForPermissions(manifestBytes);
+  return { permissions, truncatedOrLimited, limitReason };
 }
 
 function toExactArrayBuffer(bytes: Uint8Array): ArrayBuffer {
@@ -736,10 +1003,17 @@ export async function inspectFileBuffer(
         ? inspectZipContainer(bytes)
         : null;
 
-  const hasArchiveLimitation = Boolean(zipSummary?.truncatedOrMalformed);
+  const manifestScan =
+    zipSummary?.manifestEntry && !isOversizedBuffer
+      ? await extractAndScanApkManifest(bytes, zipSummary.manifestEntry)
+      : null;
+
+  const hasArchiveLimitation =
+    Boolean(zipSummary?.truncatedOrMalformed) || Boolean(manifestScan?.truncatedOrLimited);
   const inspectionLimited = isOversizedBuffer || hasArchiveLimitation;
   const inspectionLimitReason =
-    [sizeCapNotice, zipSummary?.limitReason].filter(Boolean).join(' ') || undefined;
+    [sizeCapNotice, zipSummary?.limitReason, manifestScan?.limitReason].filter(Boolean).join(' ') ||
+    undefined;
 
   const apkMarkersFound = zipSummary?.apkMarkersFound ?? [];
   const isApkLike = Boolean(zipSummary?.isApkLike) || reportedExtension === '.apk';
@@ -812,6 +1086,36 @@ export async function inspectFileBuffer(
       detail:
         'Sideloaded .apk files distributed over WhatsApp or SMS are the primary delivery vector for Indian banking trojans (fake RTO e-Challan, PM Kisan, and bank KYC apps).',
     });
+  }
+
+  // 4b. Static AndroidManifest.xml High-Risk Permissions
+  if (manifestScan && manifestScan.permissions.length > 0) {
+    const hasCriticalPerm = manifestScan.permissions.some((p) => p.critical);
+    const permPts = Math.min(35, manifestScan.permissions.length * 10);
+    riskScore += permPts;
+    const formattedPerms = manifestScan.permissions
+      .map((p) => `${p.permission.replace('android.permission.', '')} (${p.risk})`)
+      .join('; ');
+    flags.push({
+      id: 'APK_HIGH_RISK_PERMISSIONS',
+      severity: hasCriticalPerm ? 'critical' : 'suspicious',
+      title: `High-Risk APK Permissions in Manifest (${manifestScan.permissions.length})`,
+      detail: `Static AndroidManifest.xml string scan found: ${formattedPerms}. Note: static string extraction is not dynamic sandboxing.`,
+    });
+  }
+
+  if (manifestScan?.truncatedOrLimited) {
+    flags.push({
+      id: 'APK_MANIFEST_SCAN_LIMITED',
+      severity: riskScore >= 25 ? 'suspicious' : 'caution',
+      title: 'AndroidManifest.xml Scan Bounded (512 KB Safety Cap)',
+      detail:
+        manifestScan.limitReason ??
+        'AndroidManifest.xml decompression exceeded local safety bounds and was halted cleanly.',
+    });
+    if (riskScore < 25) {
+      riskScore = 25;
+    }
   }
 
   // 5. Native Binary Executable (Windows PE / ELF)
@@ -1125,12 +1429,19 @@ export function createDemoFileSample(kind: DemoFileSampleKind): DemoFileSample {
   const encoder = new TextEncoder();
 
   if (kind === 'fake-apk') {
+    const syntheticManifest = [
+      '<manifest package="in.fake.echallan.demo">',
+      '  <uses-permission android:name="android.permission.RECEIVE_SMS" />',
+      '  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />',
+      '  <!-- SYNTHETIC HARMLESS DEMO MANIFEST PLACEHOLDER -->',
+      '</manifest>',
+    ].join('\n');
     return {
       kind,
       fileName: 'RTO_EChallan_Notice.pdf.apk',
       mimeType: 'application/vnd.android.package-archive',
       bytes: buildSyntheticZipBuffer([
-        { name: 'AndroidManifest.xml', content: 'SYNTHETIC_HARMLESS_MANIFEST_PLACEHOLDER' },
+        { name: 'AndroidManifest.xml', content: syntheticManifest },
         { name: 'classes.dex', content: 'SYNTHETIC_HARMLESS_DEX_PLACEHOLDER' },
         { name: 'resources.arsc', content: 'SYNTHETIC_HARMLESS_RESOURCES_PLACEHOLDER' },
         { name: 'META-INF/CERT.RSA', content: 'SYNTHETIC_HARMLESS_CERT_PLACEHOLDER' },
@@ -1275,13 +1586,14 @@ export function mapFileResultToAnalysis(fileResult: FileXrayResult): AnalysisRes
 
   const stage4Rules = collectIds([
     'ANDROID_APK_INTERNALS',
+    'APK_HIGH_RISK_PERMISSIONS',
     'NATIVE_EXECUTABLE_BINARY',
     'ZIP_NESTED_EXECUTABLE',
     'SCRIPT_PAYLOAD_HEADER',
     'SIDELOAD_APK_EXTENSION',
   ]);
   const stage4Status: AttackStageStatus =
-    hasFlag(['ANDROID_APK_INTERNALS', 'NATIVE_EXECUTABLE_BINARY', 'ZIP_NESTED_EXECUTABLE'])
+    hasFlag(['ANDROID_APK_INTERNALS', 'APK_HIGH_RISK_PERMISSIONS', 'NATIVE_EXECUTABLE_BINARY', 'ZIP_NESTED_EXECUTABLE'])
       ? 'critical'
       : stage4Rules.length > 0
         ? 'triggered'
