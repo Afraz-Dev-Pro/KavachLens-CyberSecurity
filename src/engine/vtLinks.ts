@@ -77,7 +77,7 @@ export function normalizeUrlForVt(rawUrl: string): string {
     .trim()
     .replace(/^hxxps:\/\//i, 'https://')
     .replace(/^hxxp:\/\//i, 'http://')
-    .replace(/\[\.\]|\(\.\)|\[dot\]/gi, '.');
+    .replace(/\[\.\]|\(\.\)|\[dot\]|\(dot\)/gi, '.');
 
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(cleaned)) {
     cleaned = `http://${cleaned}`;
