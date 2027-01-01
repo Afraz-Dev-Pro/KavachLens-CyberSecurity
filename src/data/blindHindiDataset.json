@@ -1,0 +1,178 @@
+[
+  {
+    "id": "BLIND_HI_SCAM_001",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "SMS",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "बधाई हो! आपका 4,500 रुपये का रिफंड मंजूर हो गया है। पैसे पाने के लिए यूपीआई पिन दर्ज करें और कलेक्ट रिक्वेस्ट स्वीकार करें।",
+    "notes": "Zero-link Hindi UPI collect + PIN-to-receive scam"
+  },
+  {
+    "id": "BLIND_HI_SCAM_002",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "SMS",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "जरूरी सूचना: आपका बैंक खाता ब्लॉक होने वाला है क्योंकि केवाईसी अपडेट लंबित है। तुरंत पैन अपडेट करें नहीं तो खाता बंद हो जाएगा और ओटीपी बताएं।",
+    "notes": "Zero-link Hindi KYC freeze + OTP coercion"
+  },
+  {
+    "id": "BLIND_HI_SCAM_003",
+    "label": "scam",
+    "category": "Electricity Disconnect",
+    "channel": "SMS",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "आपका बिजली कनेक्शन रात 9:30 बजे काट दिया जाएगा क्योंकि पिछले महीने का बकाया बिल अपडेट नहीं है। तुरंत बिजली विभाग अधिकारी से संपर्क करें।",
+    "notes": "Zero-link Hindi electricity disconnection notice"
+  },
+  {
+    "id": "BLIND_HI_SCAM_004",
+    "label": "scam",
+    "category": "Parcel Customs",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "आपका पार्सल रोका गया है क्योंकि इसमें अवैध सामान मिला है। कस्टम शुल्क जमा करने के लिए तुरंत संपर्क करें।",
+    "notes": "Zero-link Hindi customs parcel intimidation"
+  },
+  {
+    "id": "BLIND_HI_SCAM_005",
+    "label": "scam",
+    "category": "Task & Investment",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "टेलीग्राम टास्क से जुड़ें और घर बैठे रोज कमाएं 5,000 रुपये। पार्ट टाइम जॉब में गारंटीड रिटर्न मिलेगा।",
+    "notes": "Zero-link Hindi Telegram task lure"
+  },
+  {
+    "id": "BLIND_HI_SCAM_006",
+    "label": "scam",
+    "category": "Prize / Loan Bait",
+    "channel": "WhatsApp",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "आपने 25 लाख की लॉटरी इनाम जीता है। साथ ही बिना दस्तावेज लोन तुरंत मंजूर, प्रोसेसिंग शुल्क अभी भेजें।",
+    "notes": "Zero-link Hindi lottery + instant loan bait"
+  },
+  {
+    "id": "BLIND_HI_SCAM_007",
+    "label": "scam",
+    "category": "Digital Arrest",
+    "channel": "Call",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "सीबीआई अधिकारी बोल रहे हैं। आपके नाम पर गिरफ्तारी वारंट जारी हुआ है और डिजिटल अरेस्ट किया जा रहा है। वीडियो कॉल बंद न करें।",
+    "notes": "Zero-link Hindi digital arrest coercion"
+  },
+  {
+    "id": "BLIND_HI_SCAM_008",
+    "label": "scam",
+    "category": "QR Deception",
+    "channel": "UPI",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "एडवांस पैसे पाने के लिए क्यूआर स्कैन करें और तुरंत यूपीआई पिन डालें।",
+    "notes": "Zero-link Hindi QR scan-to-receive trap"
+  },
+  {
+    "id": "BLIND_HL_SCAM_009",
+    "label": "scam",
+    "category": "KYC Urgency",
+    "channel": "SMS",
+    "language": "Hinglish",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "Aapka SBI account band ho jayega aaj raat tak. KYC update nahi hua to OTP batao aur turant verify karo http://sbi-verify-now.top",
+    "notes": "Hinglish KYC + risky TLD + OTP ask"
+  },
+  {
+    "id": "BLIND_HL_SCAM_010",
+    "label": "scam",
+    "category": "UPI Collect",
+    "channel": "UPI",
+    "language": "Hinglish",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "Refund ₹2,800 approved! Paisa receive karne ke liye pin daalo aur collect request approve karo abhi.",
+    "notes": "Zero-link Hinglish UPI collect lure"
+  },
+  {
+    "id": "BLIND_HI_LEGIT_001",
+    "label": "legit",
+    "category": "Bank Security Notice",
+    "channel": "SMS",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "सुरक्षा सूचना: अपना ओटीपी किसी के साथ साझा न करें। बैंक कर्मचारी कभी भी आपका पिन या पासवर्ड नहीं मांगते।",
+    "notes": "Benign Hindi OTP awareness alert"
+  },
+  {
+    "id": "BLIND_HI_LEGIT_002",
+    "label": "legit",
+    "category": "UIDAI Advisory",
+    "channel": "SMS",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "UIDAI सूचना: आपका ओटीपी 649201 है। इसे किसी को न बताएं और कभी शेयर न करें।",
+    "notes": "Benign Hindi UIDAI OTP disclaimer"
+  },
+  {
+    "id": "BLIND_HI_LEGIT_003",
+    "label": "legit",
+    "category": "Bank Debit Alert",
+    "channel": "SMS",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "आपके खाता XX4921 से 750.00 रुपये डेबिट हुए हैं। संदर्भ संख्या 700112233445। यदि यह आपने नहीं किया है तो बैंक के आधिकारिक नंबर पर कॉल करें।",
+    "notes": "Benign Hindi bank debit alert"
+  },
+  {
+    "id": "BLIND_HI_LEGIT_004",
+    "label": "legit",
+    "category": "IRCTC Update",
+    "channel": "SMS",
+    "language": "HI",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "IRCTC सूचना: आपका टिकट PNR 4829104521 कन्फर्म हो गया है। शुभ यात्रा।",
+    "notes": "Benign Hindi railway ticket confirmation"
+  },
+  {
+    "id": "BLIND_HL_LEGIT_005",
+    "label": "legit",
+    "category": "Bank Security Notice",
+    "channel": "SMS",
+    "language": "Hinglish",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "Alert: Apna OTP ya UPI PIN kabhi kisi ke saath share na karein. Bank kabhi call par OTP nahi maangta.",
+    "notes": "Benign Hinglish OTP disclaimer"
+  },
+  {
+    "id": "BLIND_HL_LEGIT_006",
+    "label": "legit",
+    "category": "Utility Confirmation",
+    "channel": "SMS",
+    "language": "Hinglish",
+    "source": "independent-blind-hindi-2027",
+    "isSynthetic": true,
+    "text": "Dhanyawad! Aapka March mahine ka bijli bill Rs. 1,240.00 receive ho gaya hai. Receipt ID 99124.",
+    "notes": "Benign Hinglish utility payment receipt"
+  }
+]

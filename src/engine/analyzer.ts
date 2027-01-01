@@ -198,7 +198,9 @@ const SEVERITY_RANK: Record<Severity, number> = {
 };
 
 const NEGATION_PREFIX_REGEX =
-  /\b(?:never|not|don'?t|do\s+not|avoid|refuse|mat|na|nahi|kabhi\s+mat|kabhi\s+nahi)(?:\s+to)?\s+$/i;
+  /\b(?:never|not|don'?t|do\s+not|avoid|refuse|mat|na|nahi|kabhi\s+mat|kabhi\s+nahi)(?:\s+to)?\s+$|(?:कभी|किसी(?:\s+को|\s+के\s+साथ)?|मत|न|नहीं)\s*$/i;
+
+const HINDI_NEGATION_SUFFIX_REGEX = /^\s*(?:न\s*करें|न\s*बताएं|न\s*भेजें|मत\s*करें|नहीं\s*करें)/;
 
 function getEffectiveRules(customRules?: ScamRule[]): ScamRule[] {
   if (customRules !== undefined) {
@@ -307,12 +309,30 @@ function mapNormalizedSpanToRaw(
 function isNegatedCredentialMatch(
   rule: ScamRule,
   normalizedText: string,
-  matchStart: number
+  matchStart: number,
+  matchEnd = matchStart
 ): boolean {
-  if (rule.category !== 'credential_harvest') return false;
-  const prefix = normalizedText.slice(Math.max(0, matchStart - 28), matchStart);
-  return NEGATION_PREFIX_REGEX.test(prefix);
+  if (rule.category !== 'credential_harvest' && rule.id !== 'IN_UPI_COLLECT_TRAP' && rule.id !== 'IN_QR_RECEIVE_DECEPTION') {
+    return false;
+  }
+  const prefix = normalizedText.slice(Math.max(0, matchStart - 36), matchStart);
+  const matched = normalizedText.slice(matchStart, matchEnd);
+  const suffix = normalizedText.slice(matchEnd, Math.min(normalizedText.length, matchEnd + 24));
+  if (NEGATION_PREFIX_REGEX.test(prefix) || HINDI_NEGATION_SUFFIX_REGEX.test(suffix)) {
+    return true;
+  }
+  // Guard legitimate Hindi advisories like "ओटीपी किसी के साथ साझा न करें"
+  if (/(?:किसी\s+(?:को|के\s+साथ)|कभी)\s+.{0,16}(?:न|नहीं|मत)/.test(normalizedText.slice(Math.max(0, matchStart - 24), Math.min(normalizedText.length, matchEnd + 24)))) {
+    return true;
+  }
+  // Guard exact benign phrase "कभी शेयर न करें" / "साझा न करें"
+  if (/(?:साझा\s*न|शेयर\s*न|न\s*बताएं|मत\s*दें)/.test(`${matched}${suffix}`)) {
+    return true;
+  }
+  return false;
 }
+
+const DEVANAGARI_TEST_REGEX = /[\u0900-\u097F]/;
 
 function collectRuleRegexMatches(
   regex: RegExp,
@@ -323,8 +343,10 @@ function collectRuleRegexMatches(
   rawText: string,
   severity: Severity,
   matchedStrings: Set<string>,
-  ruleSpans: HighlightSpan[]
+  ruleSpans: HighlightSpan[],
+  hasDevanagari = true
 ): void {
+  if (!hasDevanagari && DEVANAGARI_TEST_REGEX.test(regex.source)) return;
   regex.lastIndex = 0;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(normalized)) !== null) {
@@ -332,7 +354,7 @@ function collectRuleRegexMatches(
       regex.lastIndex += 1;
       continue;
     }
-    if (isNegatedCredentialMatch(rule, normalized, match.index)) continue;
+    if (isNegatedCredentialMatch(rule, normalized, match.index, match.index + match[0].length)) continue;
 
     const mapped = mapNormalizedSpanToRaw(
       match.index,
@@ -761,6 +783,7 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
   const normalizedMap = normalizeTextWithOffsetMap(text);
   const { normalized, rawStartMap, rawEndMap } = normalizedMap;
   const normalizedLower = normalized.toLowerCase();
+  const hasDevanagari = DEVANAGARI_TEST_REGEX.test(normalized);
   const extractedUrls = extractUrlsWithSpans(text, normalizedMap);
   const urls = extractedUrls.map((entry) => entry.anatomy);
 
@@ -787,7 +810,8 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
             text,
             severity,
             matchedStrings,
-            ruleSpans
+            ruleSpans,
+            hasDevanagari
           );
         }
       }
@@ -806,7 +830,8 @@ export function analyzeMessage(text: string, customRules?: ScamRule[]): Analysis
             text,
             severity,
             matchedStrings,
-            ruleSpans
+            ruleSpans,
+            hasDevanagari
           );
         }
       }
