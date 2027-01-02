@@ -72,33 +72,33 @@ Direct production and development dependencies are declared in `package.json`; e
 
 Direct production inventory: React / React DOM, React Three Fiber / Drei, Three.js, Lucide, and four locally bundled `@fontsource` families. Direct development and build inventory: Vite, TypeScript, Vitest, Tailwind and its Vite plugin, React Vite plugin, Wrangler, Node/React/Three type packages, `@testing-library/react`, `jsdom`, and `@playwright/test`. Exact direct versions are available from `npm ls --depth=0`; the complete resolved graph is in the lockfile.
 
-Audit run: **2026-12-30 UTC**. Evidence from the release shell:
+Audit run: **2027-01-01 UTC**. Evidence from the release shell:
 
 ```text
 npm audit --omit=dev
-found 0 vulnerabilities
-
-npm audit
 found 0 vulnerabilities
 ```
 
 This is npm advisory database output at the time run, not a guarantee that dependencies are vulnerability-free or that all supply-chain risks are covered. No SBOM has been generated for this release.
 
-Release checks run on this source state on 2026-12-30 UTC:
+Release checks run on this source state on **2027-01-01**:
 
 | Command | Result |
 |---|---|
 | `npx tsc --noEmit` | Passed; no diagnostics. |
-| `npx vitest run` | 5 files passed; 38 tests passed, including 3 React hostile-string rendering tests. |
-| `npm run build` | Passed; Vite production build completed. |
-| `npm run test:e2e -- --workers=1` | Playwright reported 1 test passed. On this Windows host the test runner session remained open after reporting `ok` and was interrupted during child-server cleanup; no natural process exit status was captured. |
-| `npx wrangler deploy --dry-run` | Passed; 25 static assets read, dry run exited without deployment. |
+| `npx vitest run` | `12` test files passed; `88/88` tests passed (including URL/Unicode/file robustness, blind Hindi/Hinglish split, bounded APK manifest scan, NCRP sanitization, React XSS rendering, and UI component tests). |
+| `npm run build` | Passed; Vite production build completed (`1.97s`). |
+| `npx playwright test --workers=1` | Passed (`1/1`, clean exit `0`): zero external requests, `connect-src 'none'` & security headers, `NO KNOWN SIGNALS` + `Unverified Context Cue`, APK `RECEIVE_SMS` manifest detection, Held-Out (`N=36`) benchmark toggle & provenance disclosure, NCRP-safe `.txt` report download (zero `#$@^*`), and `375x812` mobile zero horizontal overflow. |
+| `npm audit --omit=dev` | Passed; `found 0 vulnerabilities`. |
 
-Additional robustness verification run on **2027-01-01**: `npx vitest run` passed `9` test files (`71/71` tests) covering adversarial URL parsing, Unicode offset mapping, >25 MB sliced EOCD & forged empty-EOCD archive bounds, NCRP sanitization, and React XSS text escaping; `npx tsc --noEmit`, `npm run build`, and Playwright `npm run test:e2e -- --workers=1` (`1/1`) also passed locally. Full per-category and per-language benchmark breakdown is published in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
+Full per-category and per-language benchmark breakdowns across Development (`N=60`), Held-Out (`N=36`), and Blind Hindi/Hinglish (`N=16`) splits are published in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
 
-At score threshold 50, `src/data/dataset.json` (development, N=60) measured precision `1.0000`, recall `0.9250`, FPR `0.0000`, F1 `0.9610`, and mean latency `1.077 ms`. Counts: TP 37, FN 3, FP 0, TN 20.
+At score threshold 50:
+- **Development (`src/data/dataset.json`, N=60):** precision `100.0%`, recall `92.5%`, FPR `0.0%`, F1 `96.1%` (`TP=37, FN=3, FP=0, TN=20`).
+- **Held-Out (`src/data/holdoutDataset.json`, N=36):** precision `100.0%`, recall `70.8%`, FPR `0.0%`, F1 `82.9%` (`TP=17, FN=7, FP=0, TN=12`; language recall EN `87.5%`, HI `37.5%`, Hinglish `87.5%`).
+- **Blind Hindi/Hinglish (`src/data/blindHindiDataset.json`, N=16):** precision `100.0%`, recall `80.0%`, FPR `0.0%`, F1 `88.9%` (`TP=8, FN=2, FP=0, TN=6`).
 
-`src/data/holdoutDataset.json` (labeled held-out, N=36) measured precision `1.0000`, recall `0.6667`, FPR `0.0000`, F1 `0.8000`, and mean latency `0.239 ms`. Counts: TP 16, FN 8, FP 0, TN 12. Language recall was EN `0.8750`, HI `0.2500`, and Hinglish `0.8750`. These are synthetic diagnostic results. Since independent freezing and tuning separation are not evidenced, the held-out label should not be treated as independently validated accuracy.
+These are synthetic diagnostic results. Since independent freezing and tuning separation are not evidenced for `holdoutDataset.json`, it should not be treated as independently validated field accuracy.
 
 ## Vulnerability reporting
 

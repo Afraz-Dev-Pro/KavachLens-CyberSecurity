@@ -10,6 +10,7 @@ import {
 } from '../../data/safetyResources';
 import type { DatasetSample, RiskLevel } from '../../types';
 import { evaluateDataset, getGaugeTrustLabel, getTrustLevelLabel } from '../index';
+import { normalizeUrlForVt } from '../vtLinks';
 
 describe('NCRP Sanitizer, Trust Wording & Benchmark Integrity', () => {
   it('enforces honest local heuristic trust labels across every severity and limit state', () => {
@@ -134,5 +135,22 @@ describe('NCRP Sanitizer, Trust Wording & Benchmark Integrity', () => {
     expect(holdoutMetrics.falsePositiveRate).toBe(0);
     expect(holdoutMetrics.precision).toBe(1);
     expect(holdoutMetrics.confusionMatrix.tn).toBe(12);
+  });
+
+  it('refangs (dot) for VT and cleanly handles parenthesized URLs and bracketed IPv6 literals', () => {
+    expect(normalizeUrlForVt('evil(dot)top/verify')).toBe('http://evil.top/verify');
+    expect(normalizeUrlForVt('hxxps://EVIL(DOT)TOP/login')).toBe('https://evil.top/login');
+
+    const paren = sanitizeForNcrpPortal('Report on Chakshu (sancharsaathi.gov.in/sfc).');
+    expect(paren).toBe('Report on Chakshu (sancharsaathi[.]gov[.]in/sfc).');
+    expect(paren).not.toContain('[.][');
+    expect(paren).not.toContain(')[.]');
+
+    const ipv6 = sanitizeForNcrpPortal(
+      'Seen http://[::1]/admin and https://[2001:db8::1]:8443/pay. Keep normal prose intact.'
+    );
+    expect(ipv6).toContain('hxxp://[[:][:]1]/admin');
+    expect(ipv6).toContain('hxxps://[2001[:]db8[:][:]1]:8443/pay.');
+    expect(ipv6).toContain('Keep normal prose intact.');
   });
 });

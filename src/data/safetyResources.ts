@@ -244,15 +244,29 @@ export const FAMILY_ALERT_TEMPLATES: Record<AlertLanguage, SafetyAlertTemplate> 
 
 /**
  * Sanitizes complaint text for cybercrime.gov.in NCRP submission: defangs schemes, domains,
- * and IPv4 URLs without mutating currency decimals, converts `@` to ` at `, and strips `# $ ^ *`.
+ * IPv4, and bracketed IPv6 URLs without mutating currency decimals or trailing sentence
+ * punctuation inside parentheses, converts `@` to ` at `, and strips `# $ ^ *`.
  */
 export function sanitizeForNcrpPortal(text: string): string {
-  const defang = (value: string) => value
-    .replace(/^https?:\/\//i, (scheme) => scheme.toLowerCase().startsWith('https') ? 'hxxps://' : 'hxxp://')
-    .replace(/\[\.\]|\./g, '[.]');
+  const defang = (rawMatch: string) => {
+    // Strip trailing sentence/wrapper punctuation before defanging so `(site.gov.in/sfc).` stays clean.
+    const trailingMatch = /[).,;:!?]+$/.exec(rawMatch);
+    const trailing = trailingMatch ? trailingMatch[0] : '';
+    const core = trailing ? rawMatch.slice(0, -trailing.length) : rawMatch;
+    const isIpv6Url = /^(?:https?:\/\/|hxxps?:\/\/)\[[0-9a-f:.]+\]/i.test(core);
+    const defangedScheme = core.replace(/^https?:\/\//i, (scheme) =>
+      scheme.toLowerCase().startsWith('https') ? 'hxxps://' : 'hxxp://'
+    );
+    const defangedCore = isIpv6Url
+      ? defangedScheme.replace(/^(hxxps?:\/\/\[)([^\]]+)(\].*)$/i, (_m, pre: string, host: string, rest: string) =>
+          `${pre}${host.replace(/:/g, '[:]')}${rest.replace(/\[\.\]|\./g, '[.]')}`
+        )
+      : defangedScheme.replace(/\[\.\]|\./g, '[.]');
+    return `${defangedCore}${trailing}`;
+  };
   return text
     .replace(
-      /(?:https?:\/\/|hxxps?:\/\/)[^\s<>"']+|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])(?::\d{2,5})?(?:\/[^\s<>"']*)?|(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi,
+      /(?:https?:\/\/|hxxps?:\/\/)(?:\[[0-9a-f:.]+\][^\s<>"']*|[^\s<>"']+)|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])(?::\d{2,5})?(?:\/[^\s<>"']*)?|(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi,
       (url) => defang(url)
     )
     .replace(/@/g, ' at ')

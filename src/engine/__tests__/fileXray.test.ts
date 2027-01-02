@@ -257,4 +257,156 @@ describe('Offline File & APK X-Ray Engine and VirusTotal Link Builders', () => {
     expect(forgedReport.flags.some((f) => f.id === 'ZIP_TRUNCATED_OR_MALFORMED')).toBe(true);
     expect(forgedReport.riskScore).toBeGreaterThanOrEqual(75);
   });
+
+  async function deflateRawBytes(raw: Uint8Array): Promise<Uint8Array> {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(raw);
+        controller.close();
+      },
+    }).pipeThrough(new CompressionStream('deflate-raw') as unknown as TransformStream<Uint8Array, Uint8Array>);
+    const reader = stream.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (value) {
+        chunks.push(value);
+        total += value.byteLength;
+      }
+    }
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      out.set(c, offset);
+      offset += c.byteLength;
+    }
+    return out;
+  }
+
+  function buildCustomZip(
+    entries: Array<{ name: string; method: number; compBytes: Uint8Array; uncompSize: number }>
+  ): Uint8Array {
+    const encoder = new TextEncoder();
+    const built = entries.map((e) => ({
+      nameBytes: encoder.encode(e.name),
+      method: e.method,
+      compBytes: e.compBytes,
+      uncompSize: e.uncompSize,
+      offset: 0,
+    }));
+    let localSize = 0;
+    for (const b of built) {
+      b.offset = localSize;
+      localSize += 30 + b.nameBytes.length + b.compBytes.length;
+    }
+    let cdSize = 0;
+    for (const b of built) {
+      cdSize += 46 + b.nameBytes.length;
+    }
+    const out = new Uint8Array(localSize + cdSize + 22);
+    const view = new DataView(out.buffer);
+    for (const b of built) {
+      const o = b.offset;
+      view.setUint32(o, 0x04034b50, true);
+      view.setUint16(o + 4, 20, true);
+      view.setUint16(o + 8, b.method, true);
+      view.setUint32(o + 18, b.compBytes.length, true);
+      view.setUint32(o + 22, b.uncompSize, true);
+      view.setUint16(o + 26, b.nameBytes.length, true);
+      out.set(b.nameBytes, o + 30);
+      out.set(b.compBytes, o + 30 + b.nameBytes.length);
+    }
+    let cursor = localSize;
+    for (const b of built) {
+      view.setUint32(cursor, 0x02014b50, true);
+      view.setUint16(cursor + 4, 20, true);
+      view.setUint16(cursor + 6, 20, true);
+      view.setUint16(cursor + 10, b.method, true);
+      view.setUint32(cursor + 20, b.compBytes.length, true);
+      view.setUint32(cursor + 24, b.uncompSize, true);
+      view.setUint16(cursor + 28, b.nameBytes.length, true);
+      view.setUint32(cursor + 42, b.offset, true);
+      out.set(b.nameBytes, cursor + 46);
+      cursor += 46 + b.nameBytes.length;
+    }
+    view.setUint32(cursor, 0x06054b50, true);
+    view.setUint16(cursor + 8, built.length, true);
+    view.setUint16(cursor + 10, built.length, true);
+    view.setUint32(cursor + 12, cdSize, true);
+    view.setUint32(cursor + 16, localSize, true);
+    return out;
+  }
+
+  function encodeUtf16LE(str: string): Uint8Array {
+    const out = new Uint8Array(str.length * 2);
+    const view = new DataView(out.buffer);
+    for (let i = 0; i < str.length; i += 1) {
+      view.setUint16(i * 2, str.charCodeAt(i), true);
+    }
+    return out;
+  }
+
+  it('extracts high-risk permissions from stored synthetic fake-apk AndroidManifest.xml', async () => {
+    const sample = createDemoFileSample('fake-apk');
+    const report = await inspectFileBuffer(sample.bytes, sample.fileName);
+    const permFlag = report.flags.find((f) => f.id === 'APK_HIGH_RISK_PERMISSIONS');
+
+    expect(permFlag).toBeDefined();
+    expect(permFlag?.severity).toBe('critical');
+    expect(permFlag?.detail).toContain('RECEIVE_SMS');
+    expect(permFlag?.detail).toContain('REQUEST_INSTALL_PACKAGES');
+    expect(permFlag?.detail).toContain('not dynamic sandboxing');
+  });
+
+  it('extracts UTF-16LE high-risk permissions from deflate-compressed AndroidManifest.xml', async () => {
+    const axmlMock =
+      'AXML_HEADER android.permission.BIND_ACCESSIBILITY_SERVICE android.permission.SYSTEM_ALERT_WINDOW';
+    const utf16Bytes = encodeUtf16LE(axmlMock);
+    const compressed = await deflateRawBytes(utf16Bytes);
+    const zipBytes = buildCustomZip([
+      { name: 'AndroidManifest.xml', method: 8, compBytes: compressed, uncompSize: utf16Bytes.length },
+      { name: 'classes.dex', method: 0, compBytes: new Uint8Array([0x64, 0x65, 0x78]), uncompSize: 3 },
+    ]);
+
+    const report = await inspectFileBuffer(zipBytes, 'KYC_Update.apk');
+    const permFlag = report.flags.find((f) => f.id === 'APK_HIGH_RISK_PERMISSIONS');
+
+    expect(permFlag).toBeDefined();
+    expect(permFlag?.detail).toContain('BIND_ACCESSIBILITY_SERVICE');
+    expect(permFlag?.detail).toContain('SYSTEM_ALERT_WINDOW');
+    expect(report.inspectionLimited).toBe(false);
+  });
+
+  it('bounds >512 KB deflate-compressed AndroidManifest.xml without crash or OOM (ZIP-bomb guard)', async () => {
+    const oversizedManifest = new Uint8Array(640 * 1024);
+    oversizedManifest.fill(0x41); // Highly compressible 640 KB payload
+    const compressed = await deflateRawBytes(oversizedManifest);
+    const zipBytes = buildCustomZip([
+      {
+        name: 'AndroidManifest.xml',
+        method: 8,
+        compBytes: compressed,
+        uncompSize: oversizedManifest.length,
+      },
+      { name: 'classes.dex', method: 0, compBytes: new Uint8Array([0x64, 0x65, 0x78]), uncompSize: 3 },
+    ]);
+
+    const report = await inspectFileBuffer(zipBytes, 'Bomb_Test.apk');
+    expect(report.inspectionLimited).toBe(true);
+    expect(report.flags.some((f) => f.id === 'APK_MANIFEST_SCAN_LIMITED')).toBe(true);
+  });
+
+  it('handles non-APK ZIP archives gracefully without manifest permission flags', async () => {
+    const zipBytes = buildSyntheticZipBuffer([
+      { name: 'notes.txt', content: 'Harmless family photo metadata' },
+      { name: 'readme.md', content: 'Safe archive' },
+    ]);
+
+    const report = await inspectFileBuffer(zipBytes, 'Photos.zip');
+    expect(report.isApkLike).toBe(false);
+    expect(report.flags.some((f) => f.id === 'APK_HIGH_RISK_PERMISSIONS')).toBe(false);
+    expect(report.flags.some((f) => f.id === 'APK_MANIFEST_SCAN_LIMITED')).toBe(false);
+  });
 });
